@@ -61,8 +61,8 @@ function rewrite(text, { html = false } = {}) {
 const shim = fs.readFileSync(path.join(ROOT, "scripts", "static", "shim.js"), "utf8").replace("__BASE__", BASE);
 const banner =
   `<div id="portfolio-banner" role="note" translate="no" style="position:relative;z-index:2147483000;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem 1rem;padding:6px 12px;background:#111;color:#f5f0e8;font:500 12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;letter-spacing:0;text-transform:none">` +
-  `<span>Reproduction réalisée pour mon portfolio — ce n'est pas le site officiel de la marque. Aucun achat possible.</span>` +
-  `<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Voir le code</a>` +
+  `<span>Portfolio rebuild: not the official brand website. No purchases possible.</span>` +
+  `<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">View code</a>` +
   `<a href="${PORTFOLIO_URL}" style="color:inherit;text-decoration:underline">← Portfolio</a></div>`;
 
 /** Next.js server output -> static page. */
