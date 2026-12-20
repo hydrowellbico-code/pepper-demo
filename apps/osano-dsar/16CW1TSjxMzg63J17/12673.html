@@ -1,0 +1,79 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Data Access Request</title><link rel="icon" href="/pepper-demo/apps/osano-dsar/favicon.ico"><script>/* eslint-disable @typescript-eslint/no-this-alias -- XHR shim keeps the request object for the async answer */
+/* CLONE: local network for the Osano DSAR form app (scripts/build_osano_dsar.py). The app talks to
+ * dsar-public.api.osano.com through XMLHttpRequest only (unfetch): the form configuration (GET /customer/<id>/form/<form>
+ * [?country=&territory=]) is answered from the English answers recorded on the live API (data/form.json = base answer,
+ * data/juris.json = per-jurisdiction differences), the submission (POST /dsar) and the captcha analytics are answered
+ * locally: nothing leaves the browser. A first visit (no jurisdiction chosen) is answered as a US visitor (default market) located in California: the live
+ * API detects country + state from the IP. */
+(function (w) {
+  if (w.__OSANO_DSAR_SHIM) return;
+  w.__OSANO_DSAR_SHIM = 1;
+  var BASE = "/pepper-demo/apps/osano-dsar/data/";
+  var API = /^https:\/\/dsar-public\.api\.osano\.com(\/[^?#]*)(\?[^#]*)?/;
+  var X = w.XMLHttpRequest;
+  var open = X.prototype.open, send = X.prototype.send, setH = X.prototype.setRequestHeader;
+  var cache = {};
+  function load(name) {
+    if (!cache[name]) {
+      cache[name] = new Promise(function (resolve) {
+        var x = new X();
+        open.call(x, "GET", BASE + name, true);
+        x.onload = function () { resolve(JSON.parse(x.responseText)); };
+        send.call(x);
+      });
+    }
+    return cache[name];
+  }
+  function formAnswer(search) {
+    var q = {};
+    (search || "").replace(/^\?/, "").split("&").forEach(function (p) {
+      var kv = p.split("=");
+      if (kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+    });
+    return Promise.all([load("form.json"), load("juris.json")]).then(function (r) {
+      var form = JSON.parse(JSON.stringify(r[0]));
+      var country = q.country || "US";
+      var territory = q.country ? q.territory || null : "CA";
+      var diff = r[1][territory ? country + "-" + territory : country] || {};
+      Object.keys(diff).forEach(function (k) { form[k] = diff[k]; });
+      form.country = country;
+      form.territory = territory;
+      return [200, form];
+    });
+  }
+  function answer(method, path, search) {
+    if (method === "GET" && /^\/customer\/[^/]+\/form\/[^/]+$/.test(path)) return formAnswer(search);
+    if (method === "POST" && path === "/dsar") return load("confirmation.json").then(function (c) { return [200, c]; });
+    return Promise.resolve([200, {}]);
+  }
+  // the app posts its height to the page on DOM mutations only: post it again once the DM Sans webfont is in (on the
+  // live site the font is usually cached from a previous visit, so the first measure is already the final one)
+  if (w.document.fonts && w.parent !== w) {
+    w.document.fonts.addEventListener("loadingdone", function () {
+      setTimeout(function () { if (w.document.body) w.parent.postMessage(w.document.body.scrollHeight, "*"); }, 50);
+    });
+  }
+  X.prototype.open = function (m, u) {
+    var match = API.exec(String(u));
+    this.__osano = match ? { method: String(m).toUpperCase(), path: match[1], search: match[2] } : null;
+    if (!this.__osano) return open.apply(this, arguments);
+  };
+  X.prototype.setRequestHeader = function () {
+    if (!this.__osano) return setH.apply(this, arguments);
+  };
+  X.prototype.send = function () {
+    if (!this.__osano) return send.apply(this, arguments);
+    var x = this, req = this.__osano;
+    answer(req.method, req.path, req.search).then(function (r) {
+      var body = JSON.stringify(r[1]);
+      var def = function (k, v) { Object.defineProperty(x, k, { value: v, configurable: true }); };
+      def("readyState", 4); def("status", r[0]); def("statusText", "OK");
+      def("responseText", body); def("response", body); def("responseURL", "");
+      x.getAllResponseHeaders = function () { return "content-type: application/json; charset=utf-8\r\n"; };
+      x.getResponseHeader = function (h) { return /content-type/i.test(h) ? "application/json; charset=utf-8" : null; };
+      if (x.onreadystatechange) x.onreadystatechange();
+      if (x.onload) x.onload();
+    });
+  };
+})(window);
+</script><script defer="defer" src="/pepper-demo/apps/osano-dsar/loader.js"></script></head><body><noscript>You need to enable JavaScript to use this form.</noscript></body></html>

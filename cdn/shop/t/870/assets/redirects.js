@@ -1,0 +1,1 @@
+const redirects=[{source:"/pepper-demo/cart",destination:"/#cart-open"}],{destination:destination=null}=redirects.find((n=>n.source===window.location.pathname))??{};null!==destination&&window.location.replace(destination);

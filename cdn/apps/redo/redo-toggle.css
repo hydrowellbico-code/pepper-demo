@@ -1,0 +1,852 @@
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+* { background: unset; border-spacing: unset; border: unset; box-sizing: border-box; color: unset; font-style: unset; font-weight: unset; list-style: none; margin: unset; outline: unset; padding: unset; text-align: unset; text-decoration: unset; }
+:root, :host { --redo-colors-base-white: #ffffff; --redo-colors-base-black: #000000; --redo-colors-gray-light-mode-25: #fcfcfc; --redo-colors-gray-blue-25: #fcfcfd; --redo-colors-gray-cool-25: #fcfcfd; --redo-colors-gray-modern-25: #fcfcfd; --redo-colors-gray-neutral-25: #fcfcfd; --redo-colors-gray-light-mode-50: #fafafa; --redo-colors-gray-neutral-50: #f9fafb; --redo-colors-gray-light-mode-100: #f5f5f5; --redo-colors-gray-light-mode-200: #e5e5e5; --redo-colors-gray-light-mode-300: #d6d6d6; --redo-colors-gray-light-mode-400: #a3a3a3; --redo-colors-gray-light-mode-500: #737373; --redo-colors-gray-light-mode-600: #525252; --redo-colors-gray-light-mode-700: #424242; --redo-colors-gray-light-mode-800: #292929; --redo-colors-gray-light-mode-900: #141414; --redo-colors-gray-light-mode-950: #0f0f0f; --redo-colors-brand-25: #fcfcfc; --redo-colors-brand-50: #fafafa; --redo-colors-brand-100: #f5f5f5; --redo-colors-brand-200: #e5e5e5; --redo-colors-brand-300: #d6d6d6; --redo-colors-brand-400: #a3a3a3; --redo-colors-brand-500: #737373; --redo-colors-brand-600: #525252; --redo-colors-brand-700: #424242; --redo-colors-brand-800: #292929; --redo-colors-brand-900: #141414; --redo-colors-brand-950: #0f0f0f; --redo-colors-error-25: #fffbfa; --redo-colors-error-50: #fef3f2; --redo-colors-error-100: #fee4e2; --redo-colors-error-200: #fecdca; --redo-colors-error-300: #fda29b; --redo-colors-error-400: #f97066; --redo-colors-error-500: #f04438; --redo-colors-error-600: #d92d20; --redo-colors-error-700: #b42318; --redo-colors-error-800: #912018; --redo-colors-error-900: #7a271a; --redo-colors-error-950: #55160c; --redo-colors-warning-25: #fffcf5; --redo-colors-warning-50: #fffaeb; --redo-colors-warning-100: #fef0c7; --redo-colors-warning-200: #fedf89; --redo-colors-warning-300: #fec84b; --redo-colors-warning-400: #fdb022; --redo-colors-warning-500: #f79009; --redo-colors-warning-600: #dc6803; --redo-colors-warning-700: #b54708; --redo-colors-warning-800: #93370d; --redo-colors-warning-900: #7a2e0e; --redo-colors-warning-950: #4e1d09; --redo-colors-success-25: #f6fef9; --redo-colors-success-50: #ecfdf3; --redo-colors-success-100: #dcfae6; --redo-colors-success-200: #abefc6; --redo-colors-success-300: #75e0a7; --redo-colors-success-400: #47cd89; --redo-colors-success-500: #17b26a; --redo-colors-success-600: #079455; --redo-colors-success-700: #067647; --redo-colors-success-800: #085d3a; --redo-colors-success-900: #074d31; --redo-colors-success-950: #053321; --redo-colors-gray-blue-50: #f8f9fc; --redo-colors-gray-blue-100: #eaecf5; --redo-colors-gray-blue-200: #d5d9eb; --redo-colors-gray-blue-300: #b3b8db; --redo-colors-gray-blue-400: #717bbc; --redo-colors-gray-blue-500: #4e5ba6; --redo-colors-gray-blue-600: #3e4784; --redo-colors-gray-blue-700: #363f72; --redo-colors-gray-blue-800: #293056; --redo-colors-gray-blue-900: #101323; --redo-colors-gray-blue-950: #0d0f1c; --redo-colors-gray-cool-50: #f9f9fb; --redo-colors-gray-cool-100: #eff1f5; --redo-colors-gray-cool-200: #dcdfea; --redo-colors-gray-cool-300: #b9c0d4; --redo-colors-gray-cool-400: #7d89b0; --redo-colors-gray-cool-500: #5d6b98; --redo-colors-gray-cool-600: #4a5578; --redo-colors-gray-cool-700: #404968; --redo-colors-gray-cool-800: #30374f; --redo-colors-gray-cool-900: #111322; --redo-colors-gray-modern-50: #f8fafc; --redo-colors-gray-modern-100: #eef2f6; --redo-colors-gray-modern-200: #e3e8ef; --redo-colors-gray-modern-300: #cdd5df; --redo-colors-gray-modern-400: #9aa4b2; --redo-colors-gray-modern-500: #697586; --redo-colors-gray-modern-600: #4b5565; --redo-colors-gray-modern-700: #364152; --redo-colors-gray-modern-800: #202939; --redo-colors-gray-modern-900: #121926; --redo-colors-gray-neutral-100: #f3f4f6; --redo-colors-gray-neutral-200: #e5e7eb; --redo-colors-gray-neutral-300: #d2d6db; --redo-colors-gray-neutral-400: #9da4ae; --redo-colors-gray-neutral-500: #6c737f; --redo-colors-gray-neutral-600: #4d5761; --redo-colors-gray-neutral-700: #384250; --redo-colors-gray-neutral-800: #1f2a37; --redo-colors-gray-neutral-900: #111927; --redo-colors-gray-iron-25: #fcfcfc; --redo-colors-gray-iron-50: #fafafa; --redo-colors-gray-iron-100: #f4f4f5; --redo-colors-gray-iron-200: #e4e4e7; --redo-colors-gray-iron-300: #d1d1d6; --redo-colors-gray-iron-400: #a0a0ab; --redo-colors-gray-iron-500: #70707b; --redo-colors-gray-iron-600: #51525c; --redo-colors-gray-iron-700: #3f3f46; --redo-colors-gray-iron-800: #26272b; --redo-colors-gray-iron-900: #1a1a1e; --redo-colors-gray-true-25: #fcfcfc; --redo-colors-gray-true-50: #fafafa; --redo-colors-gray-true-100: #f5f5f5; --redo-colors-gray-true-200: #e5e5e5; --redo-colors-gray-true-300: #d6d6d6; --redo-colors-gray-true-350: #b1b1b1; --redo-colors-gray-true-400: #a3a3a3; --redo-colors-gray-true-500: #737373; --redo-colors-gray-true-600: #525252; --redo-colors-gray-true-700: #424242; --redo-colors-gray-true-800: #292929; --redo-colors-gray-true-900: #141414; --redo-colors-gray-true-950: #0f0f0f; --redo-colors-gray-warm-25: #fdfdfc; --redo-colors-gray-warm-50: #fafaf9; --redo-colors-gray-warm-100: #f5f5f4; --redo-colors-gray-warm-200: #e7e5e4; --redo-colors-gray-warm-300: #d7d3d0; --redo-colors-gray-warm-400: #a9a29d; --redo-colors-gray-warm-500: #79716b; --redo-colors-gray-warm-600: #57534e; --redo-colors-gray-warm-700: #44403c; --redo-colors-gray-warm-800: #292524; --redo-colors-gray-warm-900: #1c1917; --redo-colors-gray-warm-950: #171412; --redo-colors-moss-25: #fafdf7; --redo-colors-moss-50: #f5fbee; --redo-colors-moss-100: #e6f4d7; --redo-colors-moss-200: #ceeab0; --redo-colors-moss-300: #acdc79; --redo-colors-moss-400: #86cb3c; --redo-colors-moss-500: #669f2a; --redo-colors-moss-600: #4f7a21; --redo-colors-moss-700: #3f621a; --redo-colors-moss-800: #335015; --redo-colors-moss-900: #2b4212; --redo-colors-moss-950: #1a280b; --redo-colors-green-light-25: #fafef5; --redo-colors-green-light-50: #f3fee7; --redo-colors-green-light-100: #e3fbcc; --redo-colors-green-light-200: #d0f8ab; --redo-colors-green-light-300: #a6ef67; --redo-colors-green-light-400: #85e13a; --redo-colors-green-light-500: #66c61c; --redo-colors-green-light-600: #4ca30d; --redo-colors-green-light-700: #3b7c0f; --redo-colors-green-light-800: #326212; --redo-colors-green-light-900: #2b5314; --redo-colors-green-25: #f6fef9; --redo-colors-green-50: #edfcf2; --redo-colors-green-100: #d3f8df; --redo-colors-green-200: #aaf0c4; --redo-colors-green-300: #73e2a3; --redo-colors-green-400: #3ccb7f; --redo-colors-green-500: #16b364; --redo-colors-green-600: #099250; --redo-colors-green-700: #087443; --redo-colors-green-800: #095c37; --redo-colors-green-900: #084c2e; --redo-colors-green-950: #052e1c; --redo-colors-emerald-25: #f6fef9; --redo-colors-emerald-50: #ecfdf5; --redo-colors-emerald-100: #d1fae5; --redo-colors-emerald-200: #a7f3d0; --redo-colors-emerald-300: #6ee7b7; --redo-colors-emerald-400: #34d399; --redo-colors-emerald-500: #10b981; --redo-colors-emerald-600: #059669; --redo-colors-emerald-700: #047857; --redo-colors-emerald-800: #065f46; --redo-colors-emerald-900: #064e3b; --redo-colors-emerald-950: #022c22; --redo-colors-teal-50: #f0fdf9; --redo-colors-teal-100: #ccfbef; --redo-colors-teal-200: #99f6e0; --redo-colors-teal-300: #5fe9d0; --redo-colors-teal-400: #2ed3b7; --redo-colors-teal-500: #15b79e; --redo-colors-teal-600: #0e9384; --redo-colors-teal-700: #107569; --redo-colors-teal-800: #125d56; --redo-colors-teal-900: #134e48; --redo-colors-cyan-50: #ecfdff; --redo-colors-cyan-100: #cff9fe; --redo-colors-cyan-200: #a5f0fc; --redo-colors-cyan-300: #67e3f9; --redo-colors-cyan-400: #22ccee; --redo-colors-cyan-500: #06aed4; --redo-colors-cyan-600: #088ab2; --redo-colors-cyan-700: #0e7090; --redo-colors-cyan-800: #155b75; --redo-colors-cyan-900: #164c63; --redo-colors-cyan-950: #0d2d3a; --redo-colors-blue-light-25: #f5fbff; --redo-colors-blue-light-50: #f0f9ff; --redo-colors-blue-light-100: #e0f2fe; --redo-colors-blue-light-200: #b9e6fe; --redo-colors-blue-light-300: #7cd4fd; --redo-colors-blue-light-400: #36bffa; --redo-colors-blue-light-500: #0ba5ec; --redo-colors-blue-light-600: #0086c9; --redo-colors-blue-light-700: #026aa2; --redo-colors-blue-light-800: #065986; --redo-colors-blue-light-900: #0b4a6f; --redo-colors-blue-light-950: #062c41; --redo-colors-blue-25: #f5faff; --redo-colors-blue-50: #eff8ff; --redo-colors-blue-100: #d1e9ff; --redo-colors-blue-200: #b2ddff; --redo-colors-blue-300: #84caff; --redo-colors-blue-400: #53b1fd; --redo-colors-blue-500: #2e90fa; --redo-colors-blue-600: #1570ef; --redo-colors-blue-700: #175cd3; --redo-colors-blue-800: #1849a9; --redo-colors-blue-900: #194185; --redo-colors-blue-950: #102a56; --redo-colors-blue-dark-25: #f5f8ff; --redo-colors-indigo-25: #f5f8ff; --redo-colors-blue-dark-50: #eff4ff; --redo-colors-blue-dark-100: #d1e0ff; --redo-colors-blue-dark-200: #b2ccff; --redo-colors-blue-dark-300: #84adff; --redo-colors-blue-dark-400: #528bff; --redo-colors-blue-dark-500: #2970ff; --redo-colors-blue-dark-600: #155eef; --redo-colors-blue-dark-700: #004eeb; --redo-colors-blue-dark-800: #0040c1; --redo-colors-blue-dark-900: #00359e; --redo-colors-indigo-50: #eef4ff; --redo-colors-indigo-100: #e0eaff; --redo-colors-indigo-200: #c7d7fe; --redo-colors-indigo-300: #a4bcfd; --redo-colors-indigo-400: #8098f9; --redo-colors-indigo-500: #6172f3; --redo-colors-indigo-600: #444ce7; --redo-colors-indigo-700: #3538cd; --redo-colors-indigo-800: #2d31a6; --redo-colors-indigo-900: #2d3282; --redo-colors-indigo-950: #1f235b; --redo-colors-violet-25: #fbfaff; --redo-colors-violet-50: #f5f3ff; --redo-colors-violet-100: #ece9fe; --redo-colors-violet-200: #ddd6fe; --redo-colors-violet-300: #c3b5fd; --redo-colors-violet-400: #a48afb; --redo-colors-violet-500: #875bf7; --redo-colors-violet-600: #7839ee; --redo-colors-violet-700: #6927da; --redo-colors-violet-800: #5720b7; --redo-colors-violet-900: #491c96; --redo-colors-purple-25: #f9f9ff; --redo-colors-purple-50: #ebe9fd; --redo-colors-purple-100: #dad4fa; --redo-colors-purple-200: #c5bbf7; --redo-colors-purple-300: #a393f2; --redo-colors-purple-400: #8671ed; --redo-colors-purple-500: #5f45e2; --redo-colors-purple-600: #4d35c6; --redo-colors-purple-700: #3e28ad; --redo-colors-purple-800: #291784; --redo-colors-purple-900: #1b0d63; --redo-colors-purple-950: #11064a; --redo-colors-fuchsia-25: #fefaff; --redo-colors-fuchsia-50: #fdf4ff; --redo-colors-fuchsia-100: #fbe8ff; --redo-colors-fuchsia-200: #f6d0fe; --redo-colors-fuchsia-300: #eeaafd; --redo-colors-fuchsia-400: #e478fa; --redo-colors-fuchsia-500: #d444f1; --redo-colors-fuchsia-600: #ba24d5; --redo-colors-fuchsia-700: #9f1ab1; --redo-colors-fuchsia-800: #821890; --redo-colors-fuchsia-900: #6f1877; --redo-colors-pink-25: #fef6fb; --redo-colors-pink-50: #fdf2fa; --redo-colors-pink-100: #fce7f6; --redo-colors-pink-200: #fcceee; --redo-colors-pink-300: #faa7e0; --redo-colors-pink-400: #f670c7; --redo-colors-pink-500: #ee46bc; --redo-colors-pink-600: #dd2590; --redo-colors-pink-700: #c11574; --redo-colors-pink-800: #9e165f; --redo-colors-pink-900: #851651; --redo-colors-pink-950: #4e0d30; --redo-colors-rose-25: #fff5f6; --redo-colors-rose-50: #fff1f3; --redo-colors-rose-100: #ffe4e8; --redo-colors-rose-200: #fecdd6; --redo-colors-rose-300: #fea3b4; --redo-colors-rose-400: #fd6f8e; --redo-colors-rose-500: #f63d68; --redo-colors-rose-600: #e31b54; --redo-colors-rose-700: #c01048; --redo-colors-rose-800: #a11043; --redo-colors-rose-900: #89123e; --redo-colors-rose-950: #510b24; --redo-colors-orange-dark-25: #fff9f5; --redo-colors-orange-dark-50: #fff4ed; --redo-colors-orange-dark-100: #ffe6d5; --redo-colors-orange-dark-200: #ffd6ae; --redo-colors-orange-dark-300: #ff9c66; --redo-colors-orange-dark-400: #ff692e; --redo-colors-orange-dark-500: #ff4405; --redo-colors-orange-dark-600: #e62e05; --redo-colors-orange-dark-700: #bc1b06; --redo-colors-orange-dark-800: #97180c; --redo-colors-orange-dark-900: #771a0d; --redo-colors-orange-dark-950: #57130a; --redo-colors-orange-25: #fefaf5; --redo-colors-orange-50: #fef6ee; --redo-colors-orange-100: #fdead7; --redo-colors-orange-200: #f9dbaf; --redo-colors-orange-300: #f7b27a; --redo-colors-orange-400: #f38744; --redo-colors-orange-500: #ef6820; --redo-colors-orange-600: #e04f16; --redo-colors-orange-700: #b93815; --redo-colors-orange-800: #932f19; --redo-colors-orange-900: #772917; --redo-colors-orange-950: #511c10; --redo-colors-yellow-25: #fefdf0; --redo-colors-yellow-50: #fefbe8; --redo-colors-yellow-100: #fef7c3; --redo-colors-yellow-400: #fac515; --redo-colors-yellow-500: #eaaa08; --redo-colors-yellow-600: #ca8504; --redo-colors-yellow-700: #a15c07; --redo-colors-yellow-800: #854a0e; --redo-colors-yellow-900: #713b12; --redo-colors-gray-cool-950: #0e101b; --redo-colors-gray-modern-950: #0d121c; --redo-colors-gray-neutral-950: #0d121c; --redo-colors-gray-iron-950: #131316; --redo-colors-green-light-950: #15290a; --redo-colors-teal-25: #f6fefc; --redo-colors-teal-950: #0a2926; --redo-colors-cyan-25: #f5feff; --redo-colors-blue-dark-950: #002266; --redo-colors-violet-950: #2e125e; --redo-colors-fuchsia-950: #47104c; --redo-colors-yellow-950: #542c0d; --redo-colors-yellow-200: #feee95; --redo-colors-yellow-300: #fde272; --redo-colors-base-transparent: transparent; --redo-colors-gray-dark-mode-25: #fcfcfc; --redo-colors-gray-dark-mode-50: #fafafa; --redo-colors-gray-dark-mode-100: #f5f5f5; --redo-colors-gray-dark-mode-200: #e5e5e5; --redo-colors-gray-dark-mode-300: #d6d6d6; --redo-colors-gray-dark-mode-400: #b3b3b3; --redo-colors-gray-dark-mode-500: #949494; --redo-colors-gray-dark-mode-600: #525252; --redo-colors-gray-dark-mode-700: #424242; --redo-colors-gray-dark-mode-800: #292929; --redo-colors-gray-dark-mode-900: #141414; --redo-colors-gray-dark-mode-950: #0f0f0f; --redo-colors-categorical-1: var(--redo-colors-cyan-500); --redo-colors-categorical-2: var(--redo-colors-warning-500); --redo-colors-categorical-3: var(--redo-colors-pink-500); --redo-colors-categorical-4: var(--redo-colors-green-light-500); --redo-colors-categorical-5: var(--redo-colors-error-500); --redo-colors-categorical-6: var(--redo-colors-indigo-500); --redo-colors-categorical-7: var(--redo-colors-orange-500); --redo-colors-categorical-8: var(--redo-colors-blue-500); --redo-colors-categorical-9: var(--redo-colors-teal-500); --redo-colors-categorical-10: var(--redo-colors-orange-dark-500); --redo-colors-categorical-11: var(--redo-colors-blue-dark-500); --redo-colors-categorical-12: var(--redo-colors-green-500); --redo-colors-categorical-13: var(--redo-colors-purple-500); --redo-colors-categorical-14: var(--redo-colors-moss-500); --redo-colors-categorical-15: var(--redo-colors-violet-500); --redo-colors-categorical-16: var(--redo-colors-blue-light-500); --redo-colors-categorical-17: var(--redo-colors-emerald-500); --redo-colors-categorical-18: var(--redo-colors-fuchsia-500); --redo-colors-categorical-19: var(--redo-colors-yellow-500); --redo-colors-categorical-20: var(--redo-colors-rose-500); }
+:root, :host, ._1t-0 { --redo-colors-text-text-black: var(--redo-colors-base-black); --redo-colors-text-text-brand-primary: var(--redo-colors-brand-900); --redo-colors-text-text-brand-secondary: var(--redo-colors-brand-600); --redo-colors-text-text-brand-tertiary: var(--redo-colors-brand-500); --redo-colors-text-text-disabled: var(--redo-colors-gray-light-mode-500); --redo-colors-text-text-error-primary: var(--redo-colors-error-600); --redo-colors-text-text-placeholder: var(--redo-colors-gray-light-mode-500); --redo-colors-text-text-placeholder_subtle: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-colors-text-text-primary: var(--redo-colors-gray-light-mode-900); --redo-colors-text-text-primary_on-brand: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-colors-text-text-secondary: var(--redo-colors-gray-light-mode-600); --redo-colors-text-text-secondary_on-brand: var(--redo-colors-brand-200); --redo-colors-text-text-success-primary: var(--redo-colors-success-700); --redo-colors-text-text-tertiary: var(--redo-colors-gray-light-mode-500); --redo-colors-text-text-tertiary_on-brand: var(--redo-colors-brand-300); --redo-colors-text-text-warning-primary: var(--redo-colors-warning-700); --redo-colors-text-text-white: var(--redo-colors-base-white); --redo-colors-foreground-fg-brand-primary: var(--redo-colors-brand-600); --redo-colors-foreground-fg-brand-primary_alt: var(--redo-colors-brand-600); --redo-colors-foreground-fg-brand-secondary: var(--redo-colors-brand-500); --redo-colors-foreground-fg-disabled: var(--redo-colors-gray-light-mode-400); --redo-colors-foreground-fg-disabled_subtle: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-colors-foreground-fg-error-primary: var(--redo-colors-error-600); --redo-colors-foreground-fg-error-secondary: var(--redo-colors-error-500); --redo-colors-foreground-fg-on-brand: var(--redo-colors-base-white); --redo-colors-foreground-fg-primary: var(--redo-colors-gray-light-mode-900); --redo-colors-foreground-fg-secondary: var(--redo-colors-gray-light-mode-600); --redo-colors-foreground-fg-secondary_hover: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-colors-foreground-fg-success-primary: var(--redo-colors-success-700); --redo-colors-foreground-fg-success-secondary: var(--redo-colors-success-500); --redo-colors-foreground-fg-tertiary: var(--redo-colors-gray-light-mode-500); --redo-colors-foreground-fg-tertiary_hover: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-colors-foreground-fg-warning-primary: var(--redo-colors-warning-700); --redo-colors-foreground-fg-warning-secondary: var(--redo-colors-warning-500); --redo-colors-background-bg-action-primary: var(--redo-colors-orange-50); --redo-colors-background-bg-action-secondary: var(--redo-colors-orange-100); --redo-colors-background-bg-active: var(--redo-colors-gray-light-mode-50); --redo-colors-background-bg-alternate: var(--redo-colors-gray-light-mode-950); --redo-colors-background-bg-brand-primary: var(--redo-colors-brand-50); --redo-colors-background-bg-brand-primary_alt: var(--redo-colors-brand-50); --redo-colors-background-bg-brand-secondary: var(--redo-colors-brand-100); --redo-colors-background-bg-brand-section: var(--redo-colors-brand-800); --redo-colors-background-bg-brand-section_subtle: var(
+    --redo-colors-brand-700
+  ); --redo-colors-background-bg-brand-solid: var(--redo-colors-brand-600); --redo-colors-background-bg-brand-solid_hover: var(--redo-colors-brand-700); --redo-colors-background-bg-disabled: var(--redo-colors-gray-light-mode-100); --redo-colors-background-bg-disabled_subtle: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-colors-background-bg-error-primary: var(--redo-colors-error-50); --redo-colors-background-bg-error-secondary: var(--redo-colors-error-100); --redo-colors-background-bg-error-solid: var(--redo-colors-error-600); --redo-colors-background-bg-inverse: var(--redo-colors-gray-light-mode-900); --redo-colors-background-bg-overlay: var(--redo-colors-gray-light-mode-950); --redo-colors-background-bg-primary: var(--redo-colors-base-white); --redo-colors-background-bg-primary_alt: var(
+    --redo-colors-gray-light-mode-25
+  ); --redo-colors-background-bg-primary_hover: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-colors-background-bg-secondary: var(--redo-colors-gray-light-mode-50); --redo-colors-background-bg-secondary-solid: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-colors-background-bg-secondary_alt: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-colors-background-bg-secondary_hover: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-colors-background-bg-secondary_subtle: var(
+    --redo-colors-gray-light-mode-25
+  ); --redo-colors-background-bg-success-primary: var(--redo-colors-success-50); --redo-colors-background-bg-success-secondary: var(--redo-colors-success-100); --redo-colors-background-bg-success-solid: var(--redo-colors-success-600); --redo-colors-background-bg-tertiary: var(--redo-colors-gray-light-mode-100); --redo-colors-background-bg-warning-primary: var(--redo-colors-warning-50); --redo-colors-background-bg-warning-secondary: var(--redo-colors-warning-100); --redo-colors-background-bg-warning-solid: var(--redo-colors-warning-600); --redo-colors-border-border-alt: var(--redo-colors-gray-light-mode-800); --redo-colors-border-border-brand: var(--redo-colors-brand-300); --redo-colors-border-border-brand-solid: var(--redo-colors-brand-600); --redo-colors-border-border-brand-solid_alt: var(--redo-colors-brand-600); --redo-colors-border-border-disabled: var(--redo-colors-gray-light-mode-300); --redo-colors-border-border-disabled_subtle: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-colors-border-border-error: var(--redo-colors-error-300); --redo-colors-border-border-error-solid: var(--redo-colors-error-600); --redo-colors-border-border-fg-action-primary: var(--redo-colors-orange-500); --redo-colors-border-border-primary: var(--redo-colors-gray-light-mode-300); --redo-colors-border-border-primary-active: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-colors-border-border-primary-hover: var(
+    --redo-colors-gray-light-mode-400
+  ); --redo-colors-border-border-secondary: var(--redo-colors-gray-light-mode-200); --redo-colors-border-border-tertiary: var(--redo-colors-gray-light-mode-100); --redo-colors-border-border-transparent: var(--redo-colors-base-transparent); --redo-colors-border-border-white: var(--redo-colors-base-white); --redo-component-colors-components-app-store-badges-app-store-badge-border: #a6a6a6; --redo-component-colors-components-application-navigation-nav-bg: var(
+    --redo-colors-background-bg-alternate
+  ); --redo-component-colors-components-application-navigation-nav-item-bg-active: var(
+    --redo-colors-gray-light-mode-800
+  ); --redo-component-colors-components-application-navigation-nav-item-bg-hover: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-component-colors-components-application-navigation-nav-item-bg-zero: var(
+    --redo-colors-gray-light-mode-950
+  ); --redo-component-colors-components-application-navigation-nav-item-button-icon-fg: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-components-application-navigation-nav-item-button-icon-fg_active: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-application-navigation-nav-item-icon-fg: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-components-application-navigation-nav-item-icon-fg_active: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-component-colors-components-avatars-avatar-bg: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-component-colors-components-avatars-avatar-contrast-border: #000000; --redo-component-colors-components-avatars-avatar-focus-border: #98a2b3; --redo-component-colors-components-avatars-avatar-profile-photo-border: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-bg_hover: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-brand-bg_hover: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-brand-fg_hover: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-brand-icon-fg_hover: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-fg: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-fg_hover: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-icon-fg: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-components-breadcrumbs-breadcrumb-icon-fg_hover: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-buttons-primary-bg_pressed: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-components-buttons-primary-button-primary-bg: var(
+    --redo-colors-gray-light-mode-900
+  ); --redo-component-colors-components-buttons-primary-button-primary-bg_hover: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-buttons-primary-button-primary-border: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-component-colors-components-buttons-primary-button-primary-border_hover: var(
+    --redo-colors-gray-light-mode-950
+  ); --redo-component-colors-components-buttons-primary-button-primary-fg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-primary-button-primary-fg_hover: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-primary-error-bg_pressed: var(
+    --redo-colors-error-800
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-bg: var(
+    --redo-colors-error-600
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-bg_hover: var(
+    --redo-colors-error-700
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-border: var(
+    --redo-colors-error-600
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-border_hover: var(
+    --redo-colors-error-700
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-fg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-primary-error-button-primary-error-fg_hover: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-primary-success-bg_hover: var(
+    --redo-colors-success-50
+  ); --redo-component-colors-components-buttons-primary-success-bg_pressed: var(
+    --redo-colors-success-800
+  ); --redo-component-colors-components-buttons-secondary-bg_pressed: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-bg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-bg_hover: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-border: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-border_hover: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-fg: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-buttons-secondary-button-secondary-fg_hover: var(
+    --redo-colors-gray-light-mode-800
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-bg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-bg_hover: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-border: var(
+    --redo-colors-brand-300
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-border_hover: var(
+    --redo-colors-brand-300
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-fg: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-components-buttons-secondary-color-button-secondary-color-fg_hover: var(
+    --redo-colors-brand-800
+  ); --redo-component-colors-components-buttons-secondary-error-bg_pressed: var(
+    --redo-colors-error-100
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-bg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-bg_hover: var(
+    --redo-colors-error-50
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-border: var(
+    --redo-colors-error-300
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-border_hover: var(
+    --redo-colors-error-300
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-fg: var(
+    --redo-colors-error-700
+  ); --redo-component-colors-components-buttons-secondary-error-button-secondary-error-fg_hover: var(
+    --redo-colors-error-800
+  ); --redo-component-colors-components-buttons-secondary-success-bg_pressed: var(
+    --redo-colors-success-100
+  ); --redo-component-colors-components-buttons-tertiary-bg_pressed: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-component-colors-components-buttons-tertiary-button-tertiary-bg_hover: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-component-colors-components-buttons-tertiary-button-tertiary-fg: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-component-colors-components-buttons-tertiary-button-tertiary-fg_hover: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-components-buttons-tertiary-color-button-tertiary-color-bg_hover: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-components-buttons-tertiary-color-button-tertiary-color-fg: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-components-buttons-tertiary-color-button-tertiary-color-fg_hover: var(
+    --redo-colors-brand-800
+  ); --redo-component-colors-components-buttons-tertiary-error-bg_pressed: var(
+    --redo-colors-error-100
+  ); --redo-component-colors-components-buttons-tertiary-error-button-tertiary-error-bg_hover: var(
+    --redo-colors-error-50
+  ); --redo-component-colors-components-buttons-tertiary-error-button-tertiary-error-fg: var(
+    --redo-colors-error-700
+  ); --redo-component-colors-components-buttons-tertiary-error-button-tertiary-error-fg_hover: var(
+    --redo-colors-error-800
+  ); --redo-component-colors-components-buttons-tertiary-success--bg_pressed: var(
+    --redo-colors-success-100
+  ); --redo-component-colors-components-checkboxes-checkbox-card-selected-border-color: var(
+    --redo-colors-text-text-secondary
+  ); --redo-component-colors-components-footers-footer-badge-bg: var(
+    --redo-colors-success-50
+  ); --redo-component-colors-components-footers-footer-badge-border: var(
+    --redo-colors-success-200
+  ); --redo-component-colors-components-footers-footer-badge-fg: var(
+    --redo-colors-success-700
+  ); --redo-component-colors-components-footers-footer-button-fg: var(
+    --redo-colors-brand-200
+  ); --redo-component-colors-components-footers-footer-button-fg_hover: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-header-sections-header-abstract-50-bg: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-components-header-sections-header-abstract-100-bg: var(
+    --redo-colors-brand-100
+  ); --redo-component-colors-components-header-sections-header-abstract-200-bg: var(
+    --redo-colors-brand-200
+  ); --redo-component-colors-components-header-sections-header-abstract-300-bg: var(
+    --redo-colors-brand-300
+  ); --redo-component-colors-components-icons-featured-icons-dark-featured-icon-dark-fg-brand: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-icons-featured-icons-dark-featured-icon-dark-fg-error: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-icons-featured-icons-dark-featured-icon-dark-fg-gray: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-icons-featured-icons-dark-featured-icon-dark-fg-success: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-icons-featured-icons-dark-featured-icon-dark-fg-warning: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-icons-featured-icons-light-featured-icon-light-fg-brand: var(
+    --redo-colors-brand-600
+  ); --redo-component-colors-components-icons-featured-icons-light-featured-icon-light-fg-error: var(
+    --redo-colors-error-600
+  ); --redo-component-colors-components-icons-featured-icons-light-featured-icon-light-fg-gray: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-components-icons-featured-icons-light-featured-icon-light-fg-success: var(
+    --redo-colors-success-600
+  ); --redo-component-colors-components-icons-featured-icons-light-featured-icon-light-fg-warning: var(
+    --redo-colors-warning-600
+  ); --redo-component-colors-components-icons-featured-icons-modern-featured-icon-modern-border: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-component-colors-components-icons-icons-icon-black: var(
+    --redo-colors-gray-light-mode-900
+  ); --redo-component-colors-components-icons-icons-icon-fg-brand: var(
+    --redo-colors-brand-600
+  ); --redo-component-colors-components-icons-icons-icon-fg-brand_on-brand: var(
+    --redo-colors-brand-200
+  ); --redo-component-colors-components-icons-icons-icon-white: var(
+    --redo-colors-gray-light-mode-25
+  ); --redo-component-colors-components-icons-social-icons-social-icon-fg-angellist: var(
+    --redo-colors-base-black
+  ); --redo-component-colors-components-icons-social-icons-social-icon-fg-apple: var(
+    --redo-colors-base-black
+  ); --redo-component-colors-components-icons-social-icons-social-icon-fg-github: var(
+    --redo-colors-base-black
+  ); --redo-component-colors-components-icons-social-icons-social-icon-fg-instagram: #000100; --redo-component-colors-components-icons-social-icons-social-icon-fg-tumblr: #001935; --redo-component-colors-components-icons-social-icons-social-icon-fg-x: #242e36; --redo-component-colors-components-mockups-screen-mockup-border: var(
+    --redo-colors-gray-light-mode-900
+  ); --redo-component-colors-components-sliders-slider-handle-bg: var(
+    --redo-colors-base-white
+  ); --redo-component-colors-components-sliders-slider-handle-border: var(
+    --redo-colors-border-border-brand-solid
+  ); --redo-component-colors-components-support-message-input-support-internal-note-bg: var(
+    --redo-colors-warning-100
+  ); --redo-component-colors-components-support-message-input-support-internal-note-stroke: var(
+    --redo-colors-warning-500
+  ); --redo-component-colors-components-thumbnail-thumbnail-badge-brand-fg: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-components-thumbnail-thumbnail-badge-success-fg: var(
+    --redo-colors-success-700
+  ); --redo-component-colors-components-toggles-toggle-button-bg: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-component-colors-components-toggles-toggle-button-fg_disabled: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-component-colors-components-tooltips-tooltip-supporting-text: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-component-colors-components-wysiwyg-editor-wysiwyg-editor-icon-fg: var(
+    --redo-colors-gray-light-mode-400
+  ); --redo-component-colors-components-wysiwyg-editor-wysiwyg-editor-icon-fg_active: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-50: var(
+    --redo-colors-blue-dark-50
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-100: var(
+    --redo-colors-blue-dark-100
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-200: var(
+    --redo-colors-blue-dark-200
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-300: var(
+    --redo-colors-blue-dark-300
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-400: var(
+    --redo-colors-blue-dark-400
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-500: var(
+    --redo-colors-blue-dark-500
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-600: var(
+    --redo-colors-blue-dark-600
+  ); --redo-component-colors-utility-blue-dark-utility-blue-dark-700: var(
+    --redo-colors-blue-dark-700
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-50: var(
+    --redo-colors-blue-light-50
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-100: var(
+    --redo-colors-blue-light-100
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-200: var(
+    --redo-colors-blue-light-200
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-300: var(
+    --redo-colors-blue-light-300
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-400: var(
+    --redo-colors-blue-light-400
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-500: var(
+    --redo-colors-blue-light-500
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-600: var(
+    --redo-colors-blue-light-600
+  ); --redo-component-colors-utility-blue-light-utility-blue-light-700: var(
+    --redo-colors-blue-light-700
+  ); --redo-component-colors-utility-blue-utility-blue-50: var(
+    --redo-colors-blue-50
+  ); --redo-component-colors-utility-blue-utility-blue-100: var(
+    --redo-colors-blue-100
+  ); --redo-component-colors-utility-blue-utility-blue-200: var(
+    --redo-colors-blue-200
+  ); --redo-component-colors-utility-blue-utility-blue-300: var(
+    --redo-colors-blue-300
+  ); --redo-component-colors-utility-blue-utility-blue-400: var(
+    --redo-colors-blue-400
+  ); --redo-component-colors-utility-blue-utility-blue-500: var(
+    --redo-colors-blue-500
+  ); --redo-component-colors-utility-blue-utility-blue-600: var(
+    --redo-colors-blue-600
+  ); --redo-component-colors-utility-blue-utility-blue-700: var(
+    --redo-colors-blue-700
+  ); --redo-component-colors-utility-brand-utility-brand-50: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-utility-brand-utility-brand-100: var(
+    --redo-colors-brand-100
+  ); --redo-component-colors-utility-brand-utility-brand-200: var(
+    --redo-colors-brand-200
+  ); --redo-component-colors-utility-brand-utility-brand-300: var(
+    --redo-colors-brand-300
+  ); --redo-component-colors-utility-brand-utility-brand-400: var(
+    --redo-colors-brand-400
+  ); --redo-component-colors-utility-brand-utility-brand-500: var(
+    --redo-colors-brand-500
+  ); --redo-component-colors-utility-brand-utility-brand-600: var(
+    --redo-colors-brand-600
+  ); --redo-component-colors-utility-brand-utility-brand-700: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-utility-brand-utility-brand-800: var(
+    --redo-colors-brand-800
+  ); --redo-component-colors-utility-brand-utility-brand-900: var(
+    --redo-colors-brand-900
+  ); --redo-component-colors-utility-brand-utility-brand-50_alt: var(
+    --redo-colors-brand-50
+  ); --redo-component-colors-utility-brand-utility-brand-100_alt: var(
+    --redo-colors-brand-100
+  ); --redo-component-colors-utility-brand-utility-brand-200_alt: var(
+    --redo-colors-brand-200
+  ); --redo-component-colors-utility-brand-utility-brand-300_alt: var(
+    --redo-colors-brand-300
+  ); --redo-component-colors-utility-brand-utility-brand-400_alt: var(
+    --redo-colors-brand-400
+  ); --redo-component-colors-utility-brand-utility-brand-500_alt: var(
+    --redo-colors-brand-500
+  ); --redo-component-colors-utility-brand-utility-brand-600_alt: var(
+    --redo-colors-brand-600
+  ); --redo-component-colors-utility-brand-utility-brand-700_alt: var(
+    --redo-colors-brand-700
+  ); --redo-component-colors-utility-brand-utility-brand-800_alt: var(
+    --redo-colors-brand-800
+  ); --redo-component-colors-utility-brand-utility-brand-900_alt: var(
+    --redo-colors-brand-900
+  ); --redo-component-colors-utility-error-utility-error-50: var(
+    --redo-colors-error-50
+  ); --redo-component-colors-utility-error-utility-error-100: var(
+    --redo-colors-error-100
+  ); --redo-component-colors-utility-error-utility-error-200: var(
+    --redo-colors-error-200
+  ); --redo-component-colors-utility-error-utility-error-300: var(
+    --redo-colors-error-300
+  ); --redo-component-colors-utility-error-utility-error-400: var(
+    --redo-colors-error-400
+  ); --redo-component-colors-utility-error-utility-error-500: var(
+    --redo-colors-error-500
+  ); --redo-component-colors-utility-error-utility-error-600: var(
+    --redo-colors-error-600
+  ); --redo-component-colors-utility-error-utility-error-700: var(
+    --redo-colors-error-700
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-50: var(
+    --redo-colors-fuchsia-50
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-100: var(
+    --redo-colors-fuchsia-100
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-200: var(
+    --redo-colors-fuchsia-200
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-300: var(
+    --redo-colors-fuchsia-300
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-400: var(
+    --redo-colors-fuchsia-400
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-500: var(
+    --redo-colors-fuchsia-500
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-600: var(
+    --redo-colors-fuchsia-600
+  ); --redo-component-colors-utility-fuchsia-utility-fuchsia-700: var(
+    --redo-colors-fuchsia-700
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-50: var(
+    --redo-colors-gray-blue-50
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-100: var(
+    --redo-colors-gray-blue-100
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-200: var(
+    --redo-colors-gray-blue-200
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-300: var(
+    --redo-colors-gray-blue-300
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-400: var(
+    --redo-colors-gray-blue-400
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-500: var(
+    --redo-colors-gray-blue-500
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-600: var(
+    --redo-colors-gray-blue-600
+  ); --redo-component-colors-utility-gray-blue-utility-gray-blue-700: var(
+    --redo-colors-gray-blue-700
+  ); --redo-component-colors-utility-gray-utility-gray-50: var(
+    --redo-colors-gray-light-mode-50
+  ); --redo-component-colors-utility-gray-utility-gray-100: var(
+    --redo-colors-gray-light-mode-100
+  ); --redo-component-colors-utility-gray-utility-gray-200: var(
+    --redo-colors-gray-light-mode-200
+  ); --redo-component-colors-utility-gray-utility-gray-300: var(
+    --redo-colors-gray-light-mode-300
+  ); --redo-component-colors-utility-gray-utility-gray-400: var(
+    --redo-colors-gray-light-mode-400
+  ); --redo-component-colors-utility-gray-utility-gray-500: var(
+    --redo-colors-gray-light-mode-500
+  ); --redo-component-colors-utility-gray-utility-gray-600: var(
+    --redo-colors-gray-light-mode-600
+  ); --redo-component-colors-utility-gray-utility-gray-700: var(
+    --redo-colors-gray-light-mode-700
+  ); --redo-component-colors-utility-gray-utility-gray-800: var(
+    --redo-colors-gray-light-mode-800
+  ); --redo-component-colors-utility-gray-utility-gray-900: var(
+    --redo-colors-gray-light-mode-900
+  ); --redo-component-colors-utility-green-utility-green-800: var(
+    --redo-colors-success-800
+  ); --redo-component-colors-utility-indigo-utility-indigo-50: var(
+    --redo-colors-indigo-50
+  ); --redo-component-colors-utility-indigo-utility-indigo-100: var(
+    --redo-colors-indigo-100
+  ); --redo-component-colors-utility-indigo-utility-indigo-200: var(
+    --redo-colors-indigo-200
+  ); --redo-component-colors-utility-indigo-utility-indigo-300: var(
+    --redo-colors-indigo-300
+  ); --redo-component-colors-utility-indigo-utility-indigo-400: var(
+    --redo-colors-indigo-400
+  ); --redo-component-colors-utility-indigo-utility-indigo-500: var(
+    --redo-colors-indigo-500
+  ); --redo-component-colors-utility-indigo-utility-indigo-600: var(
+    --redo-colors-indigo-600
+  ); --redo-component-colors-utility-indigo-utility-indigo-700: var(
+    --redo-colors-indigo-700
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-50: var(
+    --redo-colors-orange-dark-50
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-100: var(
+    --redo-colors-orange-dark-100
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-200: var(
+    --redo-colors-orange-dark-200
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-300: var(
+    --redo-colors-orange-dark-300
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-400: var(
+    --redo-colors-orange-dark-400
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-500: var(
+    --redo-colors-orange-dark-500
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-600: var(
+    --redo-colors-orange-dark-600
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-700: var(
+    --redo-colors-orange-dark-700
+  ); --redo-component-colors-utility-orange-dark-utility-orange-dark-900: var(
+    --redo-colors-orange-dark-900
+  ); --redo-component-colors-utility-orange-utility-orange-50: var(
+    --redo-colors-orange-50
+  ); --redo-component-colors-utility-orange-utility-orange-100: var(
+    --redo-colors-orange-100
+  ); --redo-component-colors-utility-orange-utility-orange-200: var(
+    --redo-colors-orange-200
+  ); --redo-component-colors-utility-orange-utility-orange-300: var(
+    --redo-colors-orange-300
+  ); --redo-component-colors-utility-orange-utility-orange-400: var(
+    --redo-colors-orange-400
+  ); --redo-component-colors-utility-orange-utility-orange-500: var(
+    --redo-colors-orange-500
+  ); --redo-component-colors-utility-orange-utility-orange-600: var(
+    --redo-colors-orange-600
+  ); --redo-component-colors-utility-orange-utility-orange-700: var(
+    --redo-colors-orange-700
+  ); --redo-component-colors-utility-pink-utility-pink-50: var(
+    --redo-colors-pink-50
+  ); --redo-component-colors-utility-pink-utility-pink-100: var(
+    --redo-colors-pink-100
+  ); --redo-component-colors-utility-pink-utility-pink-200: var(
+    --redo-colors-pink-200
+  ); --redo-component-colors-utility-pink-utility-pink-300: var(
+    --redo-colors-pink-300
+  ); --redo-component-colors-utility-pink-utility-pink-400: var(
+    --redo-colors-pink-400
+  ); --redo-component-colors-utility-pink-utility-pink-500: var(
+    --redo-colors-pink-500
+  ); --redo-component-colors-utility-pink-utility-pink-600: var(
+    --redo-colors-pink-600
+  ); --redo-component-colors-utility-pink-utility-pink-700: var(
+    --redo-colors-pink-700
+  ); --redo-component-colors-utility-purple-utility-purple-50: var(
+    --redo-colors-purple-50
+  ); --redo-component-colors-utility-purple-utility-purple-100: var(
+    --redo-colors-purple-100
+  ); --redo-component-colors-utility-purple-utility-purple-200: var(
+    --redo-colors-purple-200
+  ); --redo-component-colors-utility-purple-utility-purple-300: var(
+    --redo-colors-purple-300
+  ); --redo-component-colors-utility-purple-utility-purple-400: var(
+    --redo-colors-purple-400
+  ); --redo-component-colors-utility-purple-utility-purple-500: var(
+    --redo-colors-purple-500
+  ); --redo-component-colors-utility-purple-utility-purple-600: var(
+    --redo-colors-purple-600
+  ); --redo-component-colors-utility-purple-utility-purple-700: var(
+    --redo-colors-purple-700
+  ); --redo-component-colors-utility-success-utility-success-50: var(
+    --redo-colors-success-50
+  ); --redo-component-colors-utility-success-utility-success-100: var(
+    --redo-colors-success-100
+  ); --redo-component-colors-utility-success-utility-success-200: var(
+    --redo-colors-success-200
+  ); --redo-component-colors-utility-success-utility-success-300: var(
+    --redo-colors-success-300
+  ); --redo-component-colors-utility-success-utility-success-400: var(
+    --redo-colors-success-400
+  ); --redo-component-colors-utility-success-utility-success-500: var(
+    --redo-colors-success-500
+  ); --redo-component-colors-utility-success-utility-success-600: var(
+    --redo-colors-success-600
+  ); --redo-component-colors-utility-success-utility-success-700: var(
+    --redo-colors-success-700
+  ); --redo-component-colors-utility-warning-utility-warning-50: var(
+    --redo-colors-warning-50
+  ); --redo-component-colors-utility-warning-utility-warning-100: var(
+    --redo-colors-warning-100
+  ); --redo-component-colors-utility-warning-utility-warning-200: var(
+    --redo-colors-warning-200
+  ); --redo-component-colors-utility-warning-utility-warning-300: var(
+    --redo-colors-warning-300
+  ); --redo-component-colors-utility-warning-utility-warning-400: var(
+    --redo-colors-warning-400
+  ); --redo-component-colors-utility-warning-utility-warning-500: var(
+    --redo-colors-warning-500
+  ); --redo-component-colors-utility-warning-utility-warning-600: var(
+    --redo-colors-warning-600
+  ); --redo-component-colors-utility-warning-utility-warning-700: var(
+    --redo-colors-warning-700
+  ); --redo-component-colors-alpha-alpha-black-10: rgb(0 0 0 / 10%); --redo-component-colors-alpha-alpha-black-20: rgb(0 0 0 / 20%); --redo-component-colors-alpha-alpha-black-30: rgb(0 0 0 / 30%); --redo-component-colors-alpha-alpha-black-40: rgb(0 0 0 / 40%); --redo-component-colors-alpha-alpha-black-50: rgb(0 0 0 / 50%); --redo-component-colors-alpha-alpha-black-60: rgb(0 0 0 / 60%); --redo-component-colors-alpha-alpha-black-70: rgb(0 0 0 / 70%); --redo-component-colors-alpha-alpha-black-80: rgb(0 0 0 / 80%); --redo-component-colors-alpha-alpha-black-90: rgb(0 0 0 / 90%); --redo-component-colors-alpha-alpha-black-100: #000000; --redo-component-colors-alpha-alpha-white-10: rgb(255 255 255 / 10%); --redo-component-colors-alpha-alpha-white-20: rgb(255 255 255 / 20%); --redo-component-colors-alpha-alpha-white-30: rgb(255 255 255 / 30%); --redo-component-colors-alpha-alpha-white-40: rgb(255 255 255 / 40%); --redo-component-colors-alpha-alpha-white-50: rgb(255 255 255 / 50%); --redo-component-colors-alpha-alpha-white-60: rgb(255 255 255 / 60%); --redo-component-colors-alpha-alpha-white-70: rgb(255 255 255 / 70%); --redo-component-colors-alpha-alpha-white-80: rgb(255 255 255 / 80%); --redo-component-colors-alpha-alpha-white-90: rgb(255 255 255 / 90%); --redo-component-colors-alpha-alpha-white-100: #ffffff; --redo-component-colors-fg-action-primary: var(--redo-colors-orange-dark-500); --redo-component-colors-fg-action-secondary: var(
+    --redo-colors-orange-dark-400
+  ); --redo-visualization-blue-primary: var(--redo-colors-blue-500); --redo-visualization-blue-secondary: var(--redo-colors-blue-300); --redo-visualization-orange-primary: var(--redo-colors-orange-500); --redo-visualization-orange-secondary: var(--redo-colors-orange-300); --redo-visualization-orange-tertiary: var(--redo-colors-orange-200); --redo-shadow-base: 0px 1px 2px 0px #1018280d; --redo-focus-ring: 0px 0px 0px 4px #5252523d; --redo-focus-ring-shadow: var(--redo-shadow-base), var(--redo-focus-ring); }
+:root, :host { --redo-colors-base-white: #ffffff; --redo-colors-base-black: #000000; --redo-colors-gray-light-mode-25: #fcfcfc; --redo-colors-gray-blue-25: #fcfcfd; --redo-colors-gray-cool-25: #fcfcfd; --redo-colors-gray-modern-25: #fcfcfd; --redo-colors-gray-neutral-25: #fcfcfd; --redo-colors-gray-light-mode-50: #fafafa; --redo-colors-gray-neutral-50: #f9fafb; --redo-colors-gray-light-mode-100: #f5f5f5; --redo-colors-gray-light-mode-200: #e5e5e5; --redo-colors-gray-light-mode-300: #d6d6d6; --redo-colors-gray-light-mode-400: #a3a3a3; --redo-colors-gray-light-mode-500: #737373; --redo-colors-gray-light-mode-600: #525252; --redo-colors-gray-light-mode-700: #424242; --redo-colors-gray-light-mode-800: #292929; --redo-colors-gray-light-mode-900: #141414; --redo-colors-gray-light-mode-950: #0f0f0f; --redo-colors-brand-25: #fcfcfc; --redo-colors-brand-50: #fafafa; --redo-colors-brand-100: #f5f5f5; --redo-colors-brand-200: #e5e5e5; --redo-colors-brand-300: #d6d6d6; --redo-colors-brand-400: #a3a3a3; --redo-colors-brand-500: #737373; --redo-colors-brand-600: #525252; --redo-colors-brand-700: #424242; --redo-colors-brand-800: #292929; --redo-colors-brand-900: #141414; --redo-colors-brand-950: #0f0f0f; --redo-colors-error-25: #fffbfa; --redo-colors-error-50: #fef3f2; --redo-colors-error-100: #fee4e2; --redo-colors-error-200: #fecdca; --redo-colors-error-300: #fda29b; --redo-colors-error-400: #f97066; --redo-colors-error-500: #f04438; --redo-colors-error-600: #d92d20; --redo-colors-error-700: #b42318; --redo-colors-error-800: #912018; --redo-colors-error-900: #7a271a; --redo-colors-error-950: #55160c; --redo-colors-warning-25: #fffcf5; --redo-colors-warning-50: #fffaeb; --redo-colors-warning-100: #fef0c7; --redo-colors-warning-200: #fedf89; --redo-colors-warning-300: #fec84b; --redo-colors-warning-400: #fdb022; --redo-colors-warning-500: #f79009; --redo-colors-warning-600: #dc6803; --redo-colors-warning-700: #b54708; --redo-colors-warning-800: #93370d; --redo-colors-warning-900: #7a2e0e; --redo-colors-warning-950: #4e1d09; --redo-colors-success-25: #f6fef9; --redo-colors-success-50: #ecfdf3; --redo-colors-success-100: #dcfae6; --redo-colors-success-200: #abefc6; --redo-colors-success-300: #75e0a7; --redo-colors-success-400: #47cd89; --redo-colors-success-500: #17b26a; --redo-colors-success-600: #079455; --redo-colors-success-700: #067647; --redo-colors-success-800: #085d3a; --redo-colors-success-900: #074d31; --redo-colors-success-950: #053321; --redo-colors-gray-blue-50: #f8f9fc; --redo-colors-gray-blue-100: #eaecf5; --redo-colors-gray-blue-200: #d5d9eb; --redo-colors-gray-blue-300: #b3b8db; --redo-colors-gray-blue-400: #717bbc; --redo-colors-gray-blue-500: #4e5ba6; --redo-colors-gray-blue-600: #3e4784; --redo-colors-gray-blue-700: #363f72; --redo-colors-gray-blue-800: #293056; --redo-colors-gray-blue-900: #101323; --redo-colors-gray-blue-950: #0d0f1c; --redo-colors-gray-cool-50: #f9f9fb; --redo-colors-gray-cool-100: #eff1f5; --redo-colors-gray-cool-200: #dcdfea; --redo-colors-gray-cool-300: #b9c0d4; --redo-colors-gray-cool-400: #7d89b0; --redo-colors-gray-cool-500: #5d6b98; --redo-colors-gray-cool-600: #4a5578; --redo-colors-gray-cool-700: #404968; --redo-colors-gray-cool-800: #30374f; --redo-colors-gray-cool-900: #111322; --redo-colors-gray-modern-50: #f8fafc; --redo-colors-gray-modern-100: #eef2f6; --redo-colors-gray-modern-200: #e3e8ef; --redo-colors-gray-modern-300: #cdd5df; --redo-colors-gray-modern-400: #9aa4b2; --redo-colors-gray-modern-500: #697586; --redo-colors-gray-modern-600: #4b5565; --redo-colors-gray-modern-700: #364152; --redo-colors-gray-modern-800: #202939; --redo-colors-gray-modern-900: #121926; --redo-colors-gray-neutral-100: #f3f4f6; --redo-colors-gray-neutral-200: #e5e7eb; --redo-colors-gray-neutral-300: #d2d6db; --redo-colors-gray-neutral-400: #9da4ae; --redo-colors-gray-neutral-500: #6c737f; --redo-colors-gray-neutral-600: #4d5761; --redo-colors-gray-neutral-700: #384250; --redo-colors-gray-neutral-800: #1f2a37; --redo-colors-gray-neutral-900: #111927; --redo-colors-gray-iron-25: #fcfcfc; --redo-colors-gray-iron-50: #fafafa; --redo-colors-gray-iron-100: #f4f4f5; --redo-colors-gray-iron-200: #e4e4e7; --redo-colors-gray-iron-300: #d1d1d6; --redo-colors-gray-iron-400: #a0a0ab; --redo-colors-gray-iron-500: #70707b; --redo-colors-gray-iron-600: #51525c; --redo-colors-gray-iron-700: #3f3f46; --redo-colors-gray-iron-800: #26272b; --redo-colors-gray-iron-900: #1a1a1e; --redo-colors-gray-true-25: #fcfcfc; --redo-colors-gray-true-50: #fafafa; --redo-colors-gray-true-100: #f5f5f5; --redo-colors-gray-true-200: #e5e5e5; --redo-colors-gray-true-300: #d6d6d6; --redo-colors-gray-true-350: #b1b1b1; --redo-colors-gray-true-400: #a3a3a3; --redo-colors-gray-true-500: #737373; --redo-colors-gray-true-600: #525252; --redo-colors-gray-true-700: #424242; --redo-colors-gray-true-800: #292929; --redo-colors-gray-true-900: #141414; --redo-colors-gray-true-950: #0f0f0f; --redo-colors-gray-warm-25: #fdfdfc; --redo-colors-gray-warm-50: #fafaf9; --redo-colors-gray-warm-100: #f5f5f4; --redo-colors-gray-warm-200: #e7e5e4; --redo-colors-gray-warm-300: #d7d3d0; --redo-colors-gray-warm-400: #a9a29d; --redo-colors-gray-warm-500: #79716b; --redo-colors-gray-warm-600: #57534e; --redo-colors-gray-warm-700: #44403c; --redo-colors-gray-warm-800: #292524; --redo-colors-gray-warm-900: #1c1917; --redo-colors-gray-warm-950: #171412; --redo-colors-moss-25: #fafdf7; --redo-colors-moss-50: #f5fbee; --redo-colors-moss-100: #e6f4d7; --redo-colors-moss-200: #ceeab0; --redo-colors-moss-300: #acdc79; --redo-colors-moss-400: #86cb3c; --redo-colors-moss-500: #669f2a; --redo-colors-moss-600: #4f7a21; --redo-colors-moss-700: #3f621a; --redo-colors-moss-800: #335015; --redo-colors-moss-900: #2b4212; --redo-colors-moss-950: #1a280b; --redo-colors-green-light-25: #fafef5; --redo-colors-green-light-50: #f3fee7; --redo-colors-green-light-100: #e3fbcc; --redo-colors-green-light-200: #d0f8ab; --redo-colors-green-light-300: #a6ef67; --redo-colors-green-light-400: #85e13a; --redo-colors-green-light-500: #66c61c; --redo-colors-green-light-600: #4ca30d; --redo-colors-green-light-700: #3b7c0f; --redo-colors-green-light-800: #326212; --redo-colors-green-light-900: #2b5314; --redo-colors-green-25: #f6fef9; --redo-colors-green-50: #edfcf2; --redo-colors-green-100: #d3f8df; --redo-colors-green-200: #aaf0c4; --redo-colors-green-300: #73e2a3; --redo-colors-green-400: #3ccb7f; --redo-colors-green-500: #16b364; --redo-colors-green-600: #099250; --redo-colors-green-700: #087443; --redo-colors-green-800: #095c37; --redo-colors-green-900: #084c2e; --redo-colors-green-950: #052e1c; --redo-colors-emerald-25: #f6fef9; --redo-colors-emerald-50: #ecfdf5; --redo-colors-emerald-100: #d1fae5; --redo-colors-emerald-200: #a7f3d0; --redo-colors-emerald-300: #6ee7b7; --redo-colors-emerald-400: #34d399; --redo-colors-emerald-500: #10b981; --redo-colors-emerald-600: #059669; --redo-colors-emerald-700: #047857; --redo-colors-emerald-800: #065f46; --redo-colors-emerald-900: #064e3b; --redo-colors-emerald-950: #022c22; --redo-colors-teal-50: #f0fdf9; --redo-colors-teal-100: #ccfbef; --redo-colors-teal-200: #99f6e0; --redo-colors-teal-300: #5fe9d0; --redo-colors-teal-400: #2ed3b7; --redo-colors-teal-500: #15b79e; --redo-colors-teal-600: #0e9384; --redo-colors-teal-700: #107569; --redo-colors-teal-800: #125d56; --redo-colors-teal-900: #134e48; --redo-colors-cyan-50: #ecfdff; --redo-colors-cyan-100: #cff9fe; --redo-colors-cyan-200: #a5f0fc; --redo-colors-cyan-300: #67e3f9; --redo-colors-cyan-400: #22ccee; --redo-colors-cyan-500: #06aed4; --redo-colors-cyan-600: #088ab2; --redo-colors-cyan-700: #0e7090; --redo-colors-cyan-800: #155b75; --redo-colors-cyan-900: #164c63; --redo-colors-cyan-950: #0d2d3a; --redo-colors-blue-light-25: #f5fbff; --redo-colors-blue-light-50: #f0f9ff; --redo-colors-blue-light-100: #e0f2fe; --redo-colors-blue-light-200: #b9e6fe; --redo-colors-blue-light-300: #7cd4fd; --redo-colors-blue-light-400: #36bffa; --redo-colors-blue-light-500: #0ba5ec; --redo-colors-blue-light-600: #0086c9; --redo-colors-blue-light-700: #026aa2; --redo-colors-blue-light-800: #065986; --redo-colors-blue-light-900: #0b4a6f; --redo-colors-blue-light-950: #062c41; --redo-colors-blue-25: #f5faff; --redo-colors-blue-50: #eff8ff; --redo-colors-blue-100: #d1e9ff; --redo-colors-blue-200: #b2ddff; --redo-colors-blue-300: #84caff; --redo-colors-blue-400: #53b1fd; --redo-colors-blue-500: #2e90fa; --redo-colors-blue-600: #1570ef; --redo-colors-blue-700: #175cd3; --redo-colors-blue-800: #1849a9; --redo-colors-blue-900: #194185; --redo-colors-blue-950: #102a56; --redo-colors-blue-dark-25: #f5f8ff; --redo-colors-indigo-25: #f5f8ff; --redo-colors-blue-dark-50: #eff4ff; --redo-colors-blue-dark-100: #d1e0ff; --redo-colors-blue-dark-200: #b2ccff; --redo-colors-blue-dark-300: #84adff; --redo-colors-blue-dark-400: #528bff; --redo-colors-blue-dark-500: #2970ff; --redo-colors-blue-dark-600: #155eef; --redo-colors-blue-dark-700: #004eeb; --redo-colors-blue-dark-800: #0040c1; --redo-colors-blue-dark-900: #00359e; --redo-colors-indigo-50: #eef4ff; --redo-colors-indigo-100: #e0eaff; --redo-colors-indigo-200: #c7d7fe; --redo-colors-indigo-300: #a4bcfd; --redo-colors-indigo-400: #8098f9; --redo-colors-indigo-500: #6172f3; --redo-colors-indigo-600: #444ce7; --redo-colors-indigo-700: #3538cd; --redo-colors-indigo-800: #2d31a6; --redo-colors-indigo-900: #2d3282; --redo-colors-indigo-950: #1f235b; --redo-colors-violet-25: #fbfaff; --redo-colors-violet-50: #f5f3ff; --redo-colors-violet-100: #ece9fe; --redo-colors-violet-200: #ddd6fe; --redo-colors-violet-300: #c3b5fd; --redo-colors-violet-400: #a48afb; --redo-colors-violet-500: #875bf7; --redo-colors-violet-600: #7839ee; --redo-colors-violet-700: #6927da; --redo-colors-violet-800: #5720b7; --redo-colors-violet-900: #491c96; --redo-colors-purple-25: #f9f9ff; --redo-colors-purple-50: #ebe9fd; --redo-colors-purple-100: #dad4fa; --redo-colors-purple-200: #c5bbf7; --redo-colors-purple-300: #a393f2; --redo-colors-purple-400: #8671ed; --redo-colors-purple-500: #5f45e2; --redo-colors-purple-600: #4d35c6; --redo-colors-purple-700: #3e28ad; --redo-colors-purple-800: #291784; --redo-colors-purple-900: #1b0d63; --redo-colors-purple-950: #11064a; --redo-colors-fuchsia-25: #fefaff; --redo-colors-fuchsia-50: #fdf4ff; --redo-colors-fuchsia-100: #fbe8ff; --redo-colors-fuchsia-200: #f6d0fe; --redo-colors-fuchsia-300: #eeaafd; --redo-colors-fuchsia-400: #e478fa; --redo-colors-fuchsia-500: #d444f1; --redo-colors-fuchsia-600: #ba24d5; --redo-colors-fuchsia-700: #9f1ab1; --redo-colors-fuchsia-800: #821890; --redo-colors-fuchsia-900: #6f1877; --redo-colors-pink-25: #fef6fb; --redo-colors-pink-50: #fdf2fa; --redo-colors-pink-100: #fce7f6; --redo-colors-pink-200: #fcceee; --redo-colors-pink-300: #faa7e0; --redo-colors-pink-400: #f670c7; --redo-colors-pink-500: #ee46bc; --redo-colors-pink-600: #dd2590; --redo-colors-pink-700: #c11574; --redo-colors-pink-800: #9e165f; --redo-colors-pink-900: #851651; --redo-colors-pink-950: #4e0d30; --redo-colors-rose-25: #fff5f6; --redo-colors-rose-50: #fff1f3; --redo-colors-rose-100: #ffe4e8; --redo-colors-rose-200: #fecdd6; --redo-colors-rose-300: #fea3b4; --redo-colors-rose-400: #fd6f8e; --redo-colors-rose-500: #f63d68; --redo-colors-rose-600: #e31b54; --redo-colors-rose-700: #c01048; --redo-colors-rose-800: #a11043; --redo-colors-rose-900: #89123e; --redo-colors-rose-950: #510b24; --redo-colors-orange-dark-25: #fff9f5; --redo-colors-orange-dark-50: #fff4ed; --redo-colors-orange-dark-100: #ffe6d5; --redo-colors-orange-dark-200: #ffd6ae; --redo-colors-orange-dark-300: #ff9c66; --redo-colors-orange-dark-400: #ff692e; --redo-colors-orange-dark-500: #ff4405; --redo-colors-orange-dark-600: #e62e05; --redo-colors-orange-dark-700: #bc1b06; --redo-colors-orange-dark-800: #97180c; --redo-colors-orange-dark-900: #771a0d; --redo-colors-orange-dark-950: #57130a; --redo-colors-orange-25: #fefaf5; --redo-colors-orange-50: #fef6ee; --redo-colors-orange-100: #fdead7; --redo-colors-orange-200: #f9dbaf; --redo-colors-orange-300: #f7b27a; --redo-colors-orange-400: #f38744; --redo-colors-orange-500: #ef6820; --redo-colors-orange-600: #e04f16; --redo-colors-orange-700: #b93815; --redo-colors-orange-800: #932f19; --redo-colors-orange-900: #772917; --redo-colors-orange-950: #511c10; --redo-colors-yellow-25: #fefdf0; --redo-colors-yellow-50: #fefbe8; --redo-colors-yellow-100: #fef7c3; --redo-colors-yellow-400: #fac515; --redo-colors-yellow-500: #eaaa08; --redo-colors-yellow-600: #ca8504; --redo-colors-yellow-700: #a15c07; --redo-colors-yellow-800: #854a0e; --redo-colors-yellow-900: #713b12; --redo-colors-gray-cool-950: #0e101b; --redo-colors-gray-modern-950: #0d121c; --redo-colors-gray-neutral-950: #0d121c; --redo-colors-gray-iron-950: #131316; --redo-colors-green-light-950: #15290a; --redo-colors-teal-25: #f6fefc; --redo-colors-teal-950: #0a2926; --redo-colors-cyan-25: #f5feff; --redo-colors-blue-dark-950: #002266; --redo-colors-violet-950: #2e125e; --redo-colors-fuchsia-950: #47104c; --redo-colors-yellow-950: #542c0d; --redo-colors-yellow-200: #feee95; --redo-colors-yellow-300: #fde272; --redo-colors-base-transparent: transparent; --redo-colors-gray-dark-mode-25: #fcfcfc; --redo-colors-gray-dark-mode-50: #fafafa; --redo-colors-gray-dark-mode-100: #f5f5f5; --redo-colors-gray-dark-mode-200: #e5e5e5; --redo-colors-gray-dark-mode-300: #d6d6d6; --redo-colors-gray-dark-mode-400: #b3b3b3; --redo-colors-gray-dark-mode-500: #949494; --redo-colors-gray-dark-mode-600: #525252; --redo-colors-gray-dark-mode-700: #424242; --redo-colors-gray-dark-mode-800: #292929; --redo-colors-gray-dark-mode-900: #141414; --redo-colors-gray-dark-mode-950: #0f0f0f; --redo-colors-categorical-1: var(--redo-colors-cyan-500); --redo-colors-categorical-2: var(--redo-colors-warning-500); --redo-colors-categorical-3: var(--redo-colors-pink-500); --redo-colors-categorical-4: var(--redo-colors-green-light-500); --redo-colors-categorical-5: var(--redo-colors-error-500); --redo-colors-categorical-6: var(--redo-colors-indigo-500); --redo-colors-categorical-7: var(--redo-colors-orange-500); --redo-colors-categorical-8: var(--redo-colors-blue-500); --redo-colors-categorical-9: var(--redo-colors-teal-500); --redo-colors-categorical-10: var(--redo-colors-orange-dark-500); --redo-colors-categorical-11: var(--redo-colors-blue-dark-500); --redo-colors-categorical-12: var(--redo-colors-green-500); --redo-colors-categorical-13: var(--redo-colors-purple-500); --redo-colors-categorical-14: var(--redo-colors-moss-500); --redo-colors-categorical-15: var(--redo-colors-violet-500); --redo-colors-categorical-16: var(--redo-colors-blue-light-500); --redo-colors-categorical-17: var(--redo-colors-emerald-500); --redo-colors-categorical-18: var(--redo-colors-fuchsia-500); --redo-colors-categorical-19: var(--redo-colors-yellow-500); --redo-colors-categorical-20: var(--redo-colors-rose-500); }
+:root, :host { --redo-border-color: #eee; --redo-border-color-dark: #d6d6d6; --redo-contrast-high-border-color: #d7d7d7; --redo-contrast-low-text-color: #777; --redo-color-text-primary: #141414; --redo-color-text-secondary: #424242; --redo-color-text-tertiary: #525252; --redo-color-text-placeholder-subtle: #d6d6d6; --redo-accent-color-background: #fafafa; --redo-accent-color: #181818; --redo-bg-primary_alt: #fcfcfc; --redo-error-color: #ff5151; --redo-alert-background: #fe4a4c; --redo-home-text-color: #000000; --redo-nav-background-active: #292929; --redo-nav-popup-background: #424242; --redo-nav-color: #181818; --redo-primary-button-color: black; --redo-tertiary-button-color: #3e28ad; --redo-neutral-yellow-color: #fffaeb; --redo-neutral-blue-color: #eff8ff; --redo-utility-gray: #a3a3a3; --redo-utility-brand: #a3a3a3; --redo-dark-gray: #555760; --redo-light-gray: #a6a9ba; --redo-extra-light-gray: #d9d9d9; --redo-fg-brand-primary-color: #525252; --redo-primary-color: #737373; --redo-primary-light-color: #a3a3a3; --redo-primary-extra-light-color: #fafafa; --redo-skeleton-color: #ddd; --redo-surface-danger-color: #ff6550; --redo-surface-danger-light-color: #fef3f2; --redo-border-danger-light-color: #fecdca; --redo-border-success-light-color: #abefc6; --redo-border-warning-light-color: #fedf89; --redo-surface-success-color: #ecfdf3; --redo-text-success-color: #067647; --redo-text-warning-color: #b54708; --redo-text-danger-color: #b42318; --redo-success-secondary-color: #17b26a; --redo-error-secondary-color: #f04438; --redo-surface-dark-color: #ededed; --redo-surface-light-color: white; --redo-surface-light-primary-color: #fafafa; --redo-surface-medium-color: #f8f8f8; --redo-text-color: #fff; --redo-warning-color: #fef0c7; --redo-warning-color-dark: #f79009; --redo-shadow-color-primary: #10182814; --redo-shadow-color-secondary: #10182808; }
+:root, :host { --redo-font-family-body: Inter, "Helvetica Neue", Arial, sans-serif; --redo-font-family-heading: "Maison Neue Extended", sans-serif; --redo-font-family-mono: "Source Code Pro", "Monaco", "Consolas", monospace; --redo-font-family-serif: "Instrument Serif", serif; --redo-font-size-xxs: 10px; --redo-line-height-xxs: 12px; --redo-font-size-xs: 12px; --redo-line-height-xs: 16px; --redo-font-size-sm: 14px; --redo-line-height-sm: 20px; --redo-font-size-md: 16px; --redo-line-height-md: 24px; --redo-font-size-lg: 18px; --redo-line-height-lg: 28px; --redo-font-size-xl: 20px; --redo-line-height-xl: 30px; --redo-font-size-2xl: 24px; --redo-line-height-2xl: 32px; --redo-font-size-3xl: 30px; --redo-line-height-3xl: 38px; --redo-font-size-4xl: 36px; --redo-line-height-4xl: 44px; --redo-font-size-5xl: 48px; --redo-line-height-5xl: 60px; --redo-font-size-6xl: 60px; --redo-line-height-6xl: 72px; --redo-font-size-7xl: 72px; --redo-line-height-7xl: 90px; --redo-line-height-none: 1; --redo-line-height-snug: 1.3; --redo-line-height-normal: 1.5; --redo-font-weight-light: 300; --redo-font-weight-regular: 400; --redo-font-weight-medium: 500; --redo-font-weight-semibold: 600; --redo-font-weight-bold: 700; --redo-letter-spacing-tight: -0.02em; --redo-letter-spacing-normal: 0; --redo-letter-spacing-wide: 0.02em; --redo-letter-spacing-wider: 0.06em; }
+.arb-u-weight-bold { font-weight: var(--redo-font-weight-bold); }
+.arb-u-font-family-inherit { font-family: inherit; }
+:root, :host { --redo-spacing-unit: 4px; --redo-spacing-none: calc(var(--redo-spacing-unit) * 0); --redo-spacing-xxs: calc(var(--redo-spacing-unit) * 0.5); --redo-spacing-xs: calc(var(--redo-spacing-unit) * 1); --redo-spacing-sm: calc(var(--redo-spacing-unit) * 1.5); --redo-spacing-md: calc(var(--redo-spacing-unit) * 2); --redo-spacing-lg: calc(var(--redo-spacing-unit) * 3); --redo-spacing-xl: calc(var(--redo-spacing-unit) * 4); --redo-spacing-2xl: calc(var(--redo-spacing-unit) * 5); --redo-spacing-3xl: calc(var(--redo-spacing-unit) * 6); --redo-spacing-4xl: calc(var(--redo-spacing-unit) * 8); --redo-spacing-5xl: calc(var(--redo-spacing-unit) * 10); --redo-spacing-6xl: calc(var(--redo-spacing-unit) * 12); --redo-spacing-7xl: calc(var(--redo-spacing-unit) * 16); --redo-spacing-8xl: calc(var(--redo-spacing-unit) * 20); --redo-spacing-9xl: calc(var(--redo-spacing-unit) * 24); --redo-spacing-10xl: calc(var(--redo-spacing-unit) * 32); --redo-spacing-11xl: calc(var(--redo-spacing-unit) * 40); --redo-spacing-negative-xxs: calc(var(--redo-spacing-unit) * -0.5); --redo-spacing-negative-xs: calc(var(--redo-spacing-unit) * -1); --redo-spacing-negative-sm: calc(var(--redo-spacing-unit) * -1.5); --redo-spacing-negative-md: calc(var(--redo-spacing-unit) * -2); --redo-spacing-negative-lg: calc(var(--redo-spacing-unit) * -3); --redo-spacing-negative-xl: calc(var(--redo-spacing-unit) * -4); --redo-spacing-negative-2xl: calc(var(--redo-spacing-unit) * -5); --redo-spacing-negative-3xl: calc(var(--redo-spacing-unit) * -6); --redo-spacing-negative-4xl: calc(var(--redo-spacing-unit) * -8); --redo-spacing-negative-5xl: calc(var(--redo-spacing-unit) * -10); --redo-spacing-negative-6xl: calc(var(--redo-spacing-unit) * -12); --redo-spacing-negative-7xl: calc(var(--redo-spacing-unit) * -16); --redo-spacing-negative-8xl: calc(var(--redo-spacing-unit) * -20); --redo-spacing-negative-9xl: calc(var(--redo-spacing-unit) * -24); --redo-spacing-negative-10xl: calc(var(--redo-spacing-unit) * -32); --redo-spacing-negative-11xl: calc(var(--redo-spacing-unit) * -40); }
+:root, :host { --border-radius-none: 0; --border-radius-xs: 2px; --border-radius-sm: 4px; --border-radius-md: 6px; --border-radius-lg: 8px; --border-radius-xl: 10px; --border-radius-2xl: 12px; --border-radius-3xl: 16px; --border-radius-4xl: 20px; --border-radius-5xl: 24px; --border-radius-full: 9999px; }
+:root, :host { --redo-active-border-width: 2px; --redo-border-width: 1px; }
+:root, :host { --redo-icon-large-size: 22px; --redo-icon-medium-size: 16px; --redo-icon-small-size: 8px; }
+:root, :host { --redo-state-duration: 200ms; --redo-collapse-duration: 400ms; --redo-input-duration: 300ms; --redo-enter-duration: 240ms; --redo-enter-stagger: 30ms; --redo-number-duration: 400ms; --redo-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  :root, :host { --redo-enter-duration: 0ms; --redo-enter-stagger: 0ms; --redo-number-duration: 0ms; }
+}
+:root, :host { --redo-analytics-content-max-width: 1244px; --redo-page-content-max-width: 1152px; }
+.arb-u-w-full { width: 100%; }
+:root, :host { --redo-web-page-content-padding-top: 24px; --redo-web-page-content-padding-left: 48px; --redo-web-page-content-padding-right: 48px; --redo-web-page-content-padding-bottom: 32px; --redo-web-page-side-nav-width: 240px; --redo-top-nav-height: 48px; --redo-metric-item-min-width: 240px; }
+._6-0 { cursor: pointer; }
+._6-0:hover, ._6-0:focus { filter: brightness(0.8); }
+._6-0:active { filter: brightness(0.7); }
+._6-b { display: flex; }
+._6-b:focus-visible { outline: rgb(0, 95, 204) solid 3px; outline-offset: 2px; border-radius: var(--border-radius-xs); }
+._6-c { height: 16px; }
+@keyframes _6-2 { 
+  0% { opacity: 0; scale: 0; }
+  80% { opacity: 1; scale: 1.1; }
+}
+@keyframes _6-9 { 
+  0% { opacity: 1; }
+}
+._e-0 { transition: font-size 200ms ease-in-out, color, font-weight; }
+._7-0 { background-position: center center; cursor: pointer; position: relative; border-radius: var(--border-radius-override, var(--border-radius-xl)); border: var(--redo-border-width) solid transparent; max-width: 100%; outline: var(--redo-active-border-width) solid transparent; transition: background var(--redo-state-duration) ease,
+    border var(--redo-state-duration),
+    color var(--redo-state-duration),
+    outline var(--redo-state-duration); }
+._7-0:disabled { background: var(--redo-colors-gray-true-350); color: var(--redo-colors-text-text-white); }
+._7-0:focus-visible:not(:active) { outline-color: var(--redo-colors-border-border-primary-active); outline-width: 1px; }
+._7-0._7-1 { font-weight: var(--redo-font-weight-semibold); font-size: var(--redo-font-size-md); padding: var(--redo-spacing-xl) var(--redo-spacing-3xl); }
+._7-0._7-2 { font-size: var(--redo-font-size-md); padding: var(--redo-spacing-lg) var(--redo-spacing-2xl); }
+._7-0._7-3 { padding: var(--redo-spacing-md) var(--redo-spacing-2xl); }
+._7-0._7-4 { padding: var(--redo-spacing-md) 18px; }
+._7-0._7-5 { padding: var(--redo-spacing-sm) 10px; }
+._7-0._7-6 { height: 28px; padding: var(--redo-spacing-none) var(--redo-spacing-lg)
+      var(--redo-spacing-none) var(--redo-spacing-lg); border-radius: var(--border-radius-md); }
+._7-0._7-7 { height: 28px; padding: var(--redo-spacing-none) var(--redo-spacing-xs)
+      var(--redo-spacing-none) var(--redo-spacing-xs); border-radius: var(--border-radius-md); }
+._7-0._7-8 { width: 100%; }
+._7-0._7-9 { background-color: var(--redo-colors-gray-true-500); color: var(--redo-colors-text-text-white); }
+._7-0._7-9:disabled { background-color: var(--redo-colors-purple-300); }
+._7-0._7-9:hover, ._7-0._7-9._7-a { background-color: rgb(113, 92, 220); }
+._7-0._7-9:active { transition: none; outline-color: rgba(95, 69, 226, 0.5); }
+._7-0._7-b { background-color: var(--redo-colors-background-bg-warning-secondary); color: var(--redo-colors-base-black); }
+._7-0._7-b:disabled { opacity: 0.5; }
+._7-0._7-b:hover, ._7-0._7-b._7-a { background-color: var(--redo-colors-warning-400); }
+._7-0._7-b:active { transition: none; outline-color: rgba(245, 166, 35, 0.5); }
+._7-0._7-c { background-color: var(
+      --redo-component-colors-components-application-navigation-nav-bg
+    ); color: var(--redo-colors-text-text-white); }
+._7-0._7-c:disabled { background-color: var(--redo-colors-text-text-disabled); }
+._7-0._7-c:hover { background-color: var(
+        --redo-component-colors-components-application-navigation-nav-bg
+      ); }
+._7-0._7-c:active { transition: none; outline-color: var(
+        --redo-component-colors-components-application-navigation-nav-bg
+      ); }
+._7-0._7-d { border: solid var(--redo-border-width) transparent; background: transparent; color: var(
+      --redo-component-colors-components-buttons-tertiary-button-tertiary-fg
+    ); }
+._7-0._7-d:disabled { color: var(--redo-colors-text-text-disabled); }
+._7-0._7-d:hover { background-color: var(
+        --redo-component-colors-components-buttons-tertiary-button-tertiary-bg_hover
+      ); }
+._7-0._7-d:active { background-color: var(--redo-colors-gray-light-mode-400) !important; }
+._7-0._7-e { border: solid var(--redo-border-width) transparent; background: var(--redo-colors-background-bg-disabled); color: var(--redo-colors-text-text-black); }
+._7-0._7-e:disabled { color: var(--redo-colors-text-text-disabled); }
+._7-0._7-e:hover { background-color: var(--redo-colors-background-bg-active); border-color: var(--redo-colors-border-border-secondary); }
+._7-0._7-e:active { background: var(--redo-colors-background-bg-disabled); outline-color: rgba(24, 24, 24, 0.5); transition: none; }
+._7-0._7-f { border: solid var(--redo-border-width) transparent; background: var(--redo-colors-purple-100); color: var(--redo-colors-text-text-black); }
+._7-0._7-f:disabled { background-color: var(--redo-colors-background-bg-active); color: var(--redo-colors-text-text-disabled); }
+._7-0._7-f:hover { outline-color: var(--redo-colors-purple-300); }
+._7-0._7-f:active { transition: none; background-color: var(--redo-colors-purple-300); outline-color: var(--redo-colors-border-border-primary-active); }
+._7-0._7-g { border: var(--redo-border-width) solid #e91c00; background: var(--redo-surface-danger-color); color: var(--redo-colors-text-text-white); }
+._7-0._7-g:active { outline-color: rgba(255, 101, 80, 0.5); }
+._7-0._7-g:hover { background: var(--redo-colors-orange-dark-600); }
+._7-0._7-h { border: var(--redo-border-width) solid var(--redo-colors-error-300); color: var(--redo-colors-error-600); }
+._7-0._7-h:active { outline-color: rgba(255, 101, 80, 0.5); }
+._7-0._7-h:hover { background: var(--redo-colors-error-300); color: var(--redo-colors-text-text-white); }
+._7-0._7-i { border: solid var(--redo-border-width)
+      var(
+        --redo-component-colors-components-buttons-primary-button-primary-border
+      ); background-color: var(
+      --redo-component-colors-components-buttons-primary-button-primary-bg
+    ); color: var(
+      --redo-component-colors-components-buttons-primary-button-primary-fg
+    ); }
+._7-0._7-i._7-j { border-color: transparent; }
+._7-0._7-i:disabled { opacity: 0.5; }
+._7-0._7-i:hover, ._7-0._7-i._7-a { filter: brightness(80%); color: var(
+        --redo-component-colors-components-buttons-primary-button-primary-fg_hover
+      ); }
+._7-0._7-i:active { transition: none; outline-color: var(--redo-colors-border-border-primary-active); }
+._7-0._7-k { background-color: var(
+      --redo-component-colors-components-buttons-secondary-button-secondary-bg
+    ); color: var(--redo-colors-text-text-secondary); border: solid 1px
+      var(
+        --redo-component-colors-components-buttons-secondary-button-secondary-border
+      ); }
+._7-0._7-k._7-l { border-color: var(
+        --redo-component-colors-components-buttons-secondary-button-secondary-border
+      ); }
+._7-0._7-k._7-m { border-color: var(--redo-colors-border-border-secondary); }
+._7-0._7-k._7-j { border-color: transparent; }
+._7-0._7-k:disabled { opacity: 0.5; border-color: var(--redo-colors-border-border-disabled_subtle); color: var(--redo-colors-text-text-disabled); }
+._7-0._7-k:hover { background-color: var(
+        --redo-component-colors-components-buttons-secondary-button-secondary-border_hover
+      ); }
+._7-0._7-k:active { background-color: var(
+        --redo-component-colors-components-buttons-secondary-button-secondary-bg
+      ); transition: none; outline-color: var(
+        --redo-component-colors-components-buttons-secondary-button-secondary-border
+      ) !important; }
+._7-0._7-a ._7-n { opacity: 0; }
+._7-0._7-o { box-shadow: rgba(16, 24, 40, 0.05) 0px 1px 2px 0px; }
+._7-n { overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+._7-s._7-l:disabled { color: var(--redo-colors-text-text-disabled); }
+._7-s._7-l:not(:disabled):hover { color: rgb(105, 82, 222); }
+._7-s._7-l:not(:disabled):active { color: rgb(83, 56, 216); transition: none; }
+._7-s._7-2 { padding: var(--redo-spacing-xs); }
+._7-s._7-2 > * { height: var(--redo-icon-large-size); width: var(--redo-icon-large-size); }
+._u-0 { display: flex; flex-direction: column; align-items: center; }
+._u-1 { align-items: center; display: flex; width: 100%; margin: 15px 0px; border-radius: var(--border-radius-none); }
+._u-1:focus-visible { outline: rgb(0, 95, 204) solid 3px !important; outline-offset: 2px !important; border-radius: var(--border-radius-xs) !important; }
+._u-2 { background-color: var(--redo-colors-blue-950); }
+._u-3 { text-wrap: wrap; }
+._u-4 { text-decoration: underline; font-weight: var(--redo-font-weight-regular); color: var(--redo-colors-text-text-black); }
+._u-4._u-5 { cursor: not-allowed; }
+._u-4._u-6 { cursor: wait; }
+._u-4:focus-visible { outline: rgb(0, 95, 204) solid 3px; outline-offset: 2px; border-radius: var(--border-radius-xs); }
+@supports (background-color: var(--button-bg-hover)) {
+  ._h-0:hover:is([style*="--button-bg-hover"]), ._h-1:hover:is([style*="--button-bg-hover"]), ._h-2:hover:is([style*="--button-bg-hover"]), ._h-3:hover:is([style*="--button-bg-hover"]), ._h-4:hover:is([style*="--button-bg-hover"]) { background-color: var(--button-bg-hover) !important; color: var(--button-color-hover) !important; outline-color: var(--button-outline-hover) !important; }
+  ._h-0:active:is([style*="--button-bg-active"]), ._h-0._h-6:is([style*="--button-bg-active"]), ._h-1:active:is([style*="--button-bg-active"]), ._h-1._h-6:is([style*="--button-bg-active"]), ._h-2:active:is([style*="--button-bg-active"]), ._h-2._h-6:is([style*="--button-bg-active"]), ._h-3:active:is([style*="--button-bg-active"]), ._h-3._h-6:is([style*="--button-bg-active"]), ._h-4:active:is([style*="--button-bg-active"]), ._h-4._h-6:is([style*="--button-bg-active"]) { background-color: var(--button-bg-active) !important; color: var(--button-color-active) !important; outline-color: var(--button-outline-active) !important; }
+}
+._w-3 span._w-4 { display: inline-block; position: relative; font-size: var(--redo-font-size-xs); color: var(--redo-colors-foreground-fg-disabled); line-height: 1.6em; flex: 1 1 0%; text-align: left !important; }
+span._w-5 { display: inline-block; position: relative; color: var(--redo-colors-foreground-fg-disabled); flex: 1 1 0%; font-size: 11px; line-height: var(--redo-line-height-xxs); text-align: left !important; }
+._w-6 { font-size: var(--redo-font-size-xs); flex: 1 1 0%; text-align: left; }
+._w-6 ._w-4 { font-weight: var(--redo-font-weight-semibold); }
+._w-3 span._w-4 ._w-7 { display: inline-block; margin-left: var(--redo-spacing-xxs); line-height: var(--redo-line-height-none); margin-bottom: var(--redo-spacing-negative-xs); }
+._w-3 span._w-4 ._w-7 svg { height: 18px; width: auto; opacity: 0.75; display: block; }
+._w-e { color: var(--redo-colors-foreground-fg-disabled); display: inline-block; position: relative; left: 5px; top: 3px; }
+._w-4 [data-target="price-value"] { white-space: nowrap; }
+._s-0 { display: flex; flex-direction: row; margin-top: var(--redo-spacing-md); max-width: 100%; padding-top: var(--redo-spacing-md); padding-bottom: var(--redo-spacing-md); }
+._s-2 { position: relative; margin-right: var(--redo-spacing-md); margin-top: var(--redo-spacing-xs); width: 44px; height: 44px; }
+._s-3 { min-width: 44px; height: 44px; }
+._s-4 { display: flex; width: 100%; line-height: var(--redo-line-height-xs); align-items: center; }
+._s-5 { display: flex; align-items: center; font-size: var(--redo-font-size-sm); white-space: nowrap; }
+
+			[data-target="coverage-button"] {
+				border: none !important;
+			}
+			[data-target="coverage-button"]:hover {
+				background-color: #cddc28 !important;
+				color: #000000 !important;
+				border-color: transparent !important;
+				filter: none !important;
+			}
+			[data-target="non-coverage-button"]:hover {
+				border: 2px solid transparent !important;
+			}
+			[data-target="info-card-image"] {
+				margin-left: -10px !important;
+			}
+		
+[data-target='toggle-label'] {
+    font-size: 14px !important;
+  }[data-target='toggle-label'] {
+    color: #000000 !important;
+  }[data-target='toggle-subtext'] {
+    color: #000000 !important;
+  }[data-target='toggle-subtext'] {
+    font-size: 12px !important;
+  }
+[data-target="coverage-button"] {
+  font-family: var(--font-family-abc-whyte-bold) !important;
+  font-size: var(--font-size-14) !important;
+  font-style: normal !important;
+  font-weight: var(--font-weight-700) !important;
+  letter-spacing: 0.1em !important;
+  border: 2px solid #202020 !important;
+  border-radius: 4px !important;
+  margin-top: 0px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  filter: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+[data-target="coverage-button"] *,
+[data-target="coverage-button"] p,
+[data-target="coverage-button"] div,
+[data-target="coverage-button"] span {
+  background-color: transparent !important;
+  color: inherit !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+[data-target="coverage-button"]:hover {
+  background-color: #cddc28 !important;
+  color: #000000 !important;
+  border-color: #cddc28 !important;
+  filter: none !important;
+}
+
+[data-target="non-coverage-button"] {
+  width: 100% !important;
+  font-family: var(--font-family-abc-whyte-bold) !important;
+  font-size: var(--font-size-14) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  border: 2px solid currentColor !important;
+  border-radius: 4px !important;
+  padding: 12px 12px !important;
+  margin-top: 0px !important;
+  cursor: pointer !important;
+  filter: none !important;
+  text-align: center !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+[data-target="non-coverage-button"] *,
+[data-target="non-coverage-button"] p,
+[data-target="non-coverage-button"] div,
+[data-target="non-coverage-button"] span {
+  background-color: transparent !important;
+  color: inherit !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+[data-target="non-coverage-button"]:hover {
+  background-color: #cddc28 !important;
+  color: #000000 !important;
+  border-color: #cddc28 !important;
+}
+[data-target='coverage-button'] {
+    background-color: #202020 !important;
+  }[data-target='coverage-button'] {
+    border-color: #202020 !important;
+  }[data-target='headline-text-container'] {
+    color: #ffffff !important;
+  }[data-target='subtitle-text-container'] {
+    color: #ffffff !important;
+  }[data-target='headline-text-container'] {
+    font-size: 16px !important;
+  }[data-target='subtitle-text-container'] {
+    font-size: 10px !important;
+  }[data-target='non-coverage-button'] {
+    color: #000000 !important;
+  }[data-target='non-coverage-button'] {
+    font-size: 15px !important;
+  }
+[data-target="coverage-button"] {
+  font-family: var(--font-family-abc-whyte-bold) !important;
+  font-size: var(--font-size-14) !important;
+  font-style: normal !important;
+  font-weight: var(--font-weight-700) !important;
+  letter-spacing: 0.1em !important;
+  border: 2px solid #202020 !important;
+  border-radius: 4px !important;
+  margin-top: 0px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  filter: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+[data-target="coverage-button"] *,
+[data-target="coverage-button"] p,
+[data-target="coverage-button"] div,
+[data-target="coverage-button"] span {
+  background-color: transparent !important;
+  color: inherit !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+[data-target="coverage-button"]:hover {
+  background-color: #cddc28 !important;
+  color: #000000 !important;
+  border-color: #cddc28 !important;
+  filter: none !important;
+}
+
+[data-target="non-coverage-button"] {
+  width: 100% !important;
+  font-family: var(--font-family-abc-whyte-bold) !important;
+  font-size: var(--font-size-14) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  border: 2px solid currentColor !important;
+  border-radius: 4px !important;
+  padding: 12px 12px !important;
+  margin-top: 0px !important;
+  cursor: pointer !important;
+  filter: none !important;
+  text-align: center !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+[data-target="non-coverage-button"] *,
+[data-target="non-coverage-button"] p,
+[data-target="non-coverage-button"] div,
+[data-target="non-coverage-button"] span {
+  background-color: transparent !important;
+  color: inherit !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+[data-target="non-coverage-button"]:hover {
+  background-color: #cddc28 !important;
+  color: #000000 !important;
+  border-color: #cddc28 !important;
+}

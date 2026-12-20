@@ -1,0 +1,1 @@
+const headerForButtons=document.querySelector("header-group");headerForButtons?.setResizeObserver();

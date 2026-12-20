@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>/* CLONE: no request leaves the page. The sign-up POST (register-store) is answered here: an incomplete
+   submission gets the live validation answer (422 {"success":false,"errors":{...}}, same messages: recorded with an
+   empty / invalid submission, reference/socialsnowball/*-answer.json); a complete one fails like an offline request. */
+(function(){var X=XMLHttpRequest.prototype,o=X.open,s=X.send;
+var REQ={first_name:"First Name is required",last_name:"Last Name is required",email:"Email is required"};
+function errorsFor(body){var q={};String(body||"").split("&").forEach(function(p){if(!p)return;var kv=p.split("=");q[decodeURIComponent(kv[0].replace(/\+/g," "))]=decodeURIComponent((kv[1]||"").replace(/\+/g," "));});
+var e={};Object.keys(REQ).forEach(function(k){if(!(q[k]||"").trim())e[k]=[REQ[k]];});
+if(!e.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email.trim()))e.email=["You must enter a valid Email"];
+if(!q.terms_and_conditions)e.terms_and_conditions=["You must agree to the terms and conditions to sign up"];
+for(var i=1;i<=10;i++){var v=q["custom_fields[custom_field_"+i+"]"];if(!(v||"").trim())e["custom_field_"+i]=["This field is required."];}
+return Object.keys(e).length?e:null;}
+X.open=function(m,u){this.__u=String(u);this.__b=!/^\/(?!\/)/.test(this.__u)||/register/i.test(this.__u);if(!this.__b)return o.apply(this,arguments);};
+X.send=function(body){if(!this.__b)return s.apply(this,arguments);var x=this,errs=/register-store/.test(x.__u)?errorsFor(body):null;
+setTimeout(function(){var d=function(k,v){Object.defineProperty(x,k,{value:v,configurable:true});};d("readyState",4);
+if(errs){var t=JSON.stringify({success:false,errors:errs});d("status",422);d("statusText","Unprocessable Content");d("responseText",t);d("response",t);
+x.getAllResponseHeaders=function(){return "content-type: application/json
+
+";};x.getResponseHeader=function(h){return /content-type/i.test(h)?"application/json":null;};
+if(x.onreadystatechange)x.onreadystatechange();if(x.onload)x.onload();}
+else{d("status",0);if(x.onreadystatechange)x.onreadystatechange();if(x.onerror)x.onerror();}
+if(x.onloadend)x.onloadend();},300);};
+X.setRequestHeader=function(){};window.fetch=function(){return Promise.reject(new TypeError('offline'));};})();</script>
+    <meta charset="UTF-8">
+    <title>Social Snowball</title>
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" type="image/png" href="/pepper-demo/apps/socialsnowball/static.socialsnowball.io/icon-logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/css/sumoselect.min.css">
+    <link rel="preload" as="style" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/style-Bh_9zITH.css" /><link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/style-Bh_9zITH.css" />    <link rel="preload" as="style" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/responsive-CQm1Yr4y.css" /><link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/responsive-CQm1Yr4y.css" />    <link rel="preload" as="style" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/powered-by-branding-iAnA9XLD.css" /><link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/build/powered-by-branding-iAnA9XLD.css" />
+    <!-- Disable indexing by search engines -->
+    <meta name="robots" content="noindex">
+
+    <!-- Cache-busting headers -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <link rel="stylesheet" href="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/css/intlTelInput-v25.css" />
+
+    <base target="_parent">
+
+    
+ 
+    <style>
+        html   { height:100% }
+        body   { height:100%; margin:0; }
+        iframe { height:100%; width:100%; border:0; display:block }
+
+        .btn-thanks {
+            border-radius: 24px;
+            background-color: #bfcae5 !important;
+        }
+
+        .iti.iti--allow-dropdown { width: 100%; }
+
+        .hide {
+            display: none !important;
+        }
+
+        .body-login {
+            background-color: #f4f2ef !important;
+        }
+
+        .title-register-form {
+            overflow-wrap: break-word;
+            color: #000000 !important;
+        }
+
+        .body-text-form {
+          overflow-wrap: break-word;
+          color: #000000 !important;
+        }
+
+        .sign-in-text {
+            color: #bfcae5 !important;
+        }
+
+        .terms-conditions,
+        .terms-conditions p {
+            color: #000000 !important;
+        }
+
+        .marketing-consent,
+        .marketing-consent p {
+            color: #000000 !important;
+        }
+
+        .sign-up-form {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .uploaded-image {
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .body-loading-wrapper {
+          filter: blur(8px);
+          -webkit-filter: blur(8px);
+        }
+
+        #loading-details {
+          height: 100%;
+          width: 100%;
+          position: fixed;
+          top: 25%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 99;
+        }
+
+        .required-label {
+            color: red;
+        }
+
+        #loading-details-anim {
+          position: relative;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          opacity: 1;
+          width: 100px;
+          height: 100px;
+          z-index: 999;
+        }
+    </style>
+
+            <style>
+null
+</style>
+    </head>
+<body class="body-login">
+    <div id="loading-details">
+        <img id="loading-details-anim" src="/pepper-demo/apps/socialsnowball/static.socialsnowball.io/loading_view.gif" />
+    </div>
+    <div id="merchant-signup-form" class="container body-loading-wrapper pt-3">
+        <div class="row justify-content-center">
+                            <div class="sign-up-form col-10 col-sm-10 col-md-6 col-lg-6">
+                        <div class="title-register-extern">
+                <span class="title-register-form text-center">
+                    Sign-up for the A-List
+                </span>
+            </div>
+            <div class="body-text-form text-center">
+                
+            </div>
+
+                            <div id="server-error-message" class="invalid-feedback" class="hide" role="alert" style="margin: 10px 0;"></div>
+                <div class="form-group group-register-form">
+                    <label class="label-register-form" for="first_name" style="color: #000000;">First Name: <span class="required-label">*</span></label>
+                    <input type="text" class="form-control input-register-form" id="first_name" name="first_name" value="" required placeholder=" ">
+                    <span class="invalid-feedback hide" role="alert"></span>
+                </div>
+                <div class="form-group group-register-form">
+                    <label class="label-register-form" for="last_name" style="color: #000000;">Last Name: <span class="required-label">*</span></label>
+                    <input type="text" class="form-control input-register-form" id="last_name" name="last_name" value="" required placeholder=" ">
+                    <span class="invalid-feedback hide" role="alert">
+                        <strong></strong>
+                    </span>
+                </div>
+                <div class="form-group group-register-form">
+                    <label class="label-register-form" for="email" style="color: #000000;">Email: <span class="required-label">*</span></label>
+                    <input type="email" class="form-control input-register-form" id="email" name="email" value="" required placeholder=" ">
+                    <span class="invalid-feedback hide" role="alert"></span>
+                </div>
+
+                
+                
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-1"
+                            style="color: #000000;">
+                                Are you 18+ years of age?
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <select
+                                class="custom-fields form-control sumoselect"
+                                id="custom-field-1"
+                                name="custom_field_1"
+                                 required                                                                     data-placeholder="Choose an option"
+                                                            >
+                                                                    <option value="Yes">Yes</option>
+                                                                    <option value="No">No</option>
+                                                            </select>
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-2"
+                            style="color: #000000;">
+                                What country are you in? Note: We&#039;re currently welcoming creators from the US and Canada—but if you&#039;re tuning in from elsewhere, don’t worry. We’re open to international A-Listers on a case-by-case basis.
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-2"
+                                name="custom_field_2"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-3"
+                            style="color: #000000;">
+                                What&#039;s your bra size? (ex: 30A)
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-3"
+                                name="custom_field_3"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-4"
+                            style="color: #000000;">
+                                What&#039;s your bottoms size? (ex: S)
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-4"
+                                name="custom_field_4"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-5"
+                            style="color: #000000;">
+                                Please link your highest-followed social platforms.
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-5"
+                                name="custom_field_5"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-6"
+                            style="color: #000000;">
+                                Are you comfortable sharing content of yourself wearing Pepper bra/undies? If not, how would you share with your community?
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-6"
+                                name="custom_field_6"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-7"
+                            style="color: #000000;">
+                                Why do you want to join The A List: Creator Program?
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-7"
+                                name="custom_field_7"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-8"
+                            style="color: #000000;">
+                                How do you plan to drive Pepper sales as an A-List creator? If you have a history of driving affiliate sales for other brands, we’d love to hear more about it!
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <input
+                                type="text"
+                                class="form-control input-register-form custom-fields"
+                                id="custom-field-8"
+                                name="custom_field_8"
+                                value=""
+                                placeholder=""
+                                 required                             >
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-9"
+                            style="color: #000000;">
+                                How would you prefer to receive your paid commission?
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <select
+                                class="custom-fields form-control sumoselect"
+                                id="custom-field-9"
+                                name="custom_field_9"
+                                 required                                                                     data-placeholder="Choose an option"
+                                                            >
+                                                                    <option value="20% Pepper store credit">20% Pepper store credit</option>
+                                                                    <option value="8% Cash">8% Cash</option>
+                                                            </select>
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                                    
+                    <div class="form-group group-register-form">
+                        <label
+                            class="label-register-form"
+                            for="custom-field-10"
+                            style="color: #000000;">
+                                Are you willing to post one Instagram or TikTok story per month and one Instagram or TikTok feed post per quarter? Please see Terms &amp; Conditions for full details.
+                                 <span class="required-label">*</span>                         </label>
+
+                        
+                                                    <select
+                                class="custom-fields form-control sumoselect"
+                                id="custom-field-10"
+                                name="custom_field_10"
+                                 required                                                                     data-placeholder="Choose an option"
+                                                            >
+                                                                    <option value="Yes">Yes</option>
+                                                                    <option value="No">No</option>
+                                                            </select>
+                                                <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                
+                                    <div class="mt-3">
+                        <div class="form-check">
+                                                            <input type="checkbox" id="terms_and_conditions" name="terms_and_conditions" class="form-check-input" />
+                                                        <span class="terms-conditions"><div class="">I&#39;ve read and agree to the <a href="/pepper-demo/pages/a-list-creator-program-terms-conditions" target="_blank">Terms &amp; Conditions</a>.</div></span>
+                        </div>
+                        <span class="invalid-feedback hide" role="alert"></span>
+                    </div>
+                
+                
+                <button id="create-account-btn" type="button" style="display: block; width: 100%;" class="btn-thanks mt-3">
+                    Create Account
+                </button>
+            
+            <div id="haveAnAccount" class="container pb-3" style="text-align: center;">
+                <p class="have-account">
+                    <a style="font-size: 12px; font-weight: 600;" class="sign-in-text" target="_blank" href="https://affiliates.socialsnowball.io/auth/affiliate/login">
+                        Already have an account? Sign in here.
+                    </a>
+                </p>
+            </div>
+
+                    </div>
+
+        </div>
+    </div></div>
+
+    <script src="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/js/jquery.min.js"></script>
+    <script src="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/js/bootstrap.min.js"></script>
+    <script src="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/js/jquery.sumoselect.min.js"></script>
+
+    <script src="/pepper-demo/apps/socialsnowball/app.socialsnowball.io/assets/js/intlTelInputWithUtils.min.js"></script>
+
+    <script>
+        let phoneInputs = document.querySelectorAll('input[name*="phone"], input[name*="Phone"]');
+        let iti = {};
+        phoneInputs.forEach(function(phoneInput) {
+            iti[phoneInput.name] = window.intlTelInput(phoneInput, {
+                initialCountry: "us",
+                nationalMode: true,
+                strict: true,
+                formatAsYouType: true,
+            });
+        });
+    </script>
+
+    <script>
+        (function() {
+            let merchantSignUpForm = document.getElementById('merchant-signup-form');
+            let loadingDetails = document.getElementById('loading-details');
+            let createAccBtn = document.getElementById('create-account-btn');
+
+            merchantSignUpForm.classList.remove('body-loading-wrapper');
+            loadingDetails.style.display = 'none';
+
+            createAccBtn.onclick = function () {
+                merchantSignUpForm.classList.add('body-loading-wrapper');
+                loadingDetails.style.display = 'block';
+
+                registerAffiliate();
+            };
+
+            // For any existing forms that have type="number" for phone input, change it to type="text"
+            let phoneInputs = document.querySelectorAll('input[name*="phone"], input[name*="Phone"]');
+            phoneInputs.forEach(function(phoneInput) {
+                if (phoneInput && phoneInput.type !== 'tel') {
+                    phoneInput.type = 'tel';
+                }
+            });
+
+            $('.sumoselect').SumoSelect();
+
+            // loop through select elements and unselect all options by default
+            $('select.sumoselect').each(function() {
+                if (this.sumo) this.sumo.unSelectAll()
+            });
+        })();
+    </script>
+
+            <script>
+            function registerAffiliate() {
+                $("#server-error-message").addClass('hide');
+                $("#server-error-message").text('');
+
+                let customFields = {};
+                // the sumo select also applies the custom fields class to another element so we need to exclude it
+                // so that we don't post custom_fields[undefined]: in the request
+                $(".custom-fields").not('p.sumoselect').each(function () {
+                    const name = $(this).attr('name');
+                    if (name.includes('phone') || name.includes('Phone')) {
+                        customFields[name] = iti[name].getNumber();
+                    } else {
+                        customFields[name] = $(this).val();
+                    }
+                });
+
+                $.ajax({
+                    url: "https://api.socialsnowball.io/register-store/8211f47b-2516-4846-aa02-756110f8cf1f",
+                    method: "POST",
+                    data: {
+                        merchant_id: "16289",
+                        first_name: $("#first_name").val(),
+                        last_name: $("#last_name").val(),
+                        email: $("#email").val(),
+                        phone: typeof iti['phone'] === 'undefined' ? null : iti['phone'].getNumber(),
+                        requested_discount_code: $("#requested_discount_code").val(),
+                        custom_fields: customFields,
+                        terms_and_conditions: $("#terms_and_conditions:checked").val(),
+                        marketing_consent: $("#marketing_consent:checked").val(),
+                        token: "4a3bba98-0e28-4da3-88c0-2a7cde3f372f",
+                    },
+                    beforeSend: function () {
+                        $('.is-invalid').removeClass('is-invalid');
+                        $('.invalid-feedback').addClass('hide');
+                    }
+                })
+                .done(function (response) {
+                    if (response.success !== false) {
+                        window.parent.postMessage({ type: 'ss-affiliate-register-success' }, "*");
+                        if (response.includes('<div id="merchant-signup-form"')) {
+                            $("#merchant-signup-form").html($(response).filter('#merchant-signup-form').html());
+                        } else {
+                            $("body").html(response);
+                        }
+                    }
+                })
+                .fail(function (xhr, ajaxOptions, thrownError) {
+                    let response = xhr.responseJSON;
+                    let status = xhr.status;
+
+                    // Handle server errors
+                    if (response && response.message) {
+                        $("#server-error-message").addClass('is-invalid');
+                        $("#server-error-message").removeClass('hide');
+                        $("#server-error-message").text(response.message);
+                        return;
+                    }
+
+                    // Handle validation errors
+                    let $errors = response?.data?.errors || response?.errors;
+                    if ($errors) {
+                        $.each($errors, function (key, result) {
+                            // Transform key to slug for custom fields
+                            let keySlug = key;
+                            if (!['first_name', 'last_name', 'email', 'phone', 'requested_discount_code', 'terms_and_conditions', 'marketing_consent'].includes(key)) {
+                                keySlug = sluglify(key);
+                            }
+
+                            $(`#${keySlug}`).each(function () {
+                                if ($(this).hasClass('sumoselect') && $(this).next('p.sumoselect.SelectBox').length > 0) {
+                                    $(this).next('p.sumoselect.SelectBox').addClass('is-invalid');
+                                } else {
+                                    $(this).addClass('is-invalid');
+                                }
+                            })
+                            const errorMessageEl = $(`#${keySlug}`).nextAll('.invalid-feedback');
+
+                            // If the error message el isn't found check the parent
+                            if (errorMessageEl.length === 0) {
+                                $(`#${keySlug}`).parent().nextAll('.invalid-feedback').removeClass('hide');
+                                $(`#${keySlug}`).parent().nextAll('.invalid-feedback').text(result);
+                            } else {
+                                errorMessageEl.removeClass('hide');
+                                errorMessageEl.text(result);
+                            }
+                        });
+                    }
+                })
+                .always(function () {
+                    if (document.getElementById('merchant-signup-form') && document.getElementById('loading-details')) {
+                        document.getElementById('merchant-signup-form').classList.remove('body-loading-wrapper');
+                        document.getElementById('loading-details').style.display = 'none';
+                    }
+                });
+            }
+
+            function sluglify(string) {
+                return string
+                    .toLowerCase()
+                    .replace(/ /g,'-')
+                    .replace(/_/g,'-')
+                    .replace(/[^\w-]+/g,'');
+            }
+        </script>
+    
+    <script>
+      let branding = document.getElementById('sponsorship-poweredby');
+      if (branding) {
+        branding.href = '#';
+      }
+
+      // Only allow numbers and letters in requested_discount_code
+      $("#requested_discount_code").on('keyup', function () {
+        this.value = this.value.replace(/[^a-zA-Z0-9]/g, '');
+      });
+
+      $("#requested_discount_code").on('input', function () {
+        this.value = this.value.replace(/[^a-zA-Z0-9]/g, '');
+      });
+
+      
+      // Fix the image URL if needed
+      (function () {
+          const $img = $(".uploaded-image");
+
+          if (! $img.length) {
+              return;
+          }
+
+          try {
+              new URL($img.attr("src"));
+          } catch (e) {
+              $img.attr("src", window.location.origin + $img.attr("src"));
+          }
+      })();
+
+      const onResize = () => {
+          parent.postMessage({
+              height: $("#merchant-signup-form").outerHeight(true) + "px"
+          }, "*");
+      };
+
+      window.addEventListener('message', function (event) {
+          if (event.data === 'resized') {
+              onResize();
+          }
+      });
+
+      // Send the total height to the parent when ready
+      $(onResize);
+
+      $(window).on('load', onResize);
+      $(window).on('resize', onResize);
+    </script>
+
+    <!-- Global site tag (gtag.js) - Google Ads: 813841032 -->
+
+ 
+</body>
+</html>
