@@ -1,0 +1,59 @@
+{{ 'section-button-links.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+.pre-footer {
+	  background-color: {{ section.settings.background_color }};
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	.pre-footer-item {
+	  background-color: {{ section.settings.item_background_color }};
+	}
+	.pre-footer .button-heading-wraper {
+	  color: {{ section.settings.text_color }};
+	}
+	.button-link {
+	  color: {{ section.settings.text_color }};
+	}
+{%- endstyle -%}
+<div class="pre-footer">
+	<div class="pre-footer-wrapper  page-width">
+		{%- for block in section.blocks -%}
+			<div class="pre-footer-item" {{ block.shopify_attributes }}>
+				<a
+							href="{{ block.settings.link }}"
+					>
+					<div class="button-heading-wraper abc-whyte-book text-24 lh-13 ls-minus-003">
+						{{ block.settings.heading }}
+					</div>
+					<span class="abc-whyte-book text-14 lh-12 ls-004 text-uppercase text-underline button-link">{{ block.settings.link_label }}</span>
+				</a>
+			</div>
+		{%- endfor -%}
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Pre-footer links",
+  "tag": "section",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "color", "id": "item_background_color", "label": "Card background color", "default": "#bfcae5" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231f20" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding", "default": 100 }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link card",
+      "settings": [
+        { "type": "richtext", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Pre-footer links" }]
+}
+{% endschema %}

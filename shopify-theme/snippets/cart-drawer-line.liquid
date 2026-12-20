@@ -1,0 +1,248 @@
+{%- comment -%}
+  One row of the cart drawer.
+  Accepts:
+  - item: the (first) line item
+  - index: "1" or "1-2-3" (positions of the pack's component lines)
+  - bundle: true when the row is a pack (_bundle_handle) shown as the pack product
+  - ref: data-id / remove target (variant id, or the pack's line keys)
+  - pack: the pack product (bundle rows)
+  - row_product_id: data-product-id of the row
+{%- endcomment -%}
+{%- liquid
+	if bundle
+		assign row_handle = pack.handle
+		assign row_url = pack.url
+		assign row_title = pack.title | escape
+		assign short_title = row_title
+		assign row_image = pack.featured_media
+		assign row_alt = pack.featured_media.alt | default: pack.title
+		assign size_value = item.variant.option1
+		assign row_variant = pack.variants | where: 'option1', size_value | first
+		if row_variant == blank
+			assign row_variant = pack.variants[0]
+		endif
+		assign row_price = row_variant.price
+		assign row_compare = row_variant.compare_at_price
+		assign row_product = pack.id
+	else
+		assign row_handle = item.product.handle
+		assign row_url = item.url | split: '?' | first
+		assign row_title = item.product.title | escape
+		assign color_value = ''
+		for option in item.options_with_values
+			assign option_name = option.name | downcase
+			if option_name == 'color' or option_name == 'colour'
+				assign color_value = option.value
+			endif
+		endfor
+		assign short_title = item.product.title
+		if color_value != blank
+			assign color_size = color_value | size
+			assign title_size = item.product.title | size
+			assign cut = title_size | minus: color_size
+			assign title_tail = item.product.title | slice: cut, color_size
+			if title_tail == color_value
+				assign short_title = item.product.title | slice: 0, cut
+			endif
+		endif
+		assign short_title = short_title | escape
+		assign row_image = item.image
+		assign row_alt = item.image.alt
+		assign row_price = item.original_price
+		assign row_compare = item.variant.compare_at_price
+		assign row_product = item.product_id
+	endif
+	assign final_sale = false
+	if bundle == false and item.properties['Final Sale'] != nil
+		assign final_sale = true
+	endif
+	assign mix_match = ''
+	unless bundle
+		for tag in item.product.tags
+			assign tag_lower = tag | downcase
+			if tag_lower contains 'buy:' and tag_lower contains ' for:'
+				assign buy_n = tag_lower | split: ' for:' | first | remove: 'buy:'
+				assign buy_x_cents = tag_lower | split: ' for:' | last | strip | times: 100
+				assign buy_x_money = buy_x_cents | money_without_trailing_zeros
+				assign mix_match = 'Mix & Match ' | append: buy_n | append: ' for ' | append: buy_x_money
+			endif
+		endfor
+	endunless
+-%}
+{%- capture row_price_html -%}
+	{% render 'header-price', product_id: row_product, price: row_price, compare_at: row_compare, extra_class: 'price--small', rows: rows %}
+{%- endcapture -%}
+<div
+  id="CartDrawer-Item-{{ index }}"
+  class="cart-item"
+  role="row"
+  data-id="{% if bundle %}{{ ref }}{% else %}{{ item.variant_id }}{% endif %}"
+  data-product-id="{{ row_product_id }}"
+  data-is-gift-card="{{ item.gift_card }}">
+  <div class="cart-item__container">
+    <div
+      class="cart-item__media"
+      role="cell"
+      headers="CartDrawer-ColumnProductImage">
+        <a
+          href="/products/{{ row_handle }}"
+          class="cart-item__link"
+          tabindex="-1"
+          aria-hidden="true"
+          data-producttitle="{{ row_title }}">
+          <img
+            data-producttitle="{{ row_title }}"
+            class="cart-item__image rounded-4"
+            src="{{ row_image | image_url: width: 150 }}"
+            alt="{{ row_alt | escape }}"
+            loading="lazy"
+            width="96"
+            height="96">
+        </a>
+    </div>
+    <div class="cart-item__details">
+      <div
+        class="cart-item__content"
+        role="cell"
+        headers="CartDrawer-ColumnProduct">
+        <div class="cart-item__title-container">
+          <a
+            href="/products/{{ row_handle }}"
+            class="cart-item__name control abc-whyte-bold color-black text-14 lh-12"
+            data-producttitle="{{ row_title }}">{{ row_title }}</a>
+          <a
+            href="/products/{{ row_handle }}"
+            class="cart-item__name a-b-test hidden abc-whyte-bold color-black text-14 lh-12"
+            data-producttitle="{{ short_title }}">{{ short_title }}</a>
+            <div
+              class="cart-item__totals right a-b-test hidden"
+              role="cell"
+              headers="CartDrawer-ColumnTotal"
+              >
+              {% if final_sale %}
+                <div class="cart-item__final-sale">Final Sale</div>
+              {% endif %}
+              <div class="cart-item__price-wrapper">
+                {{ row_price_html }}
+              </div>
+            </div>
+<cart-remove-button
+  data-index="{% if bundle %}{{ ref }}{% else %}{{ index }}{% endif %}"
+>
+  <button
+    type="button"
+    class="cart-remove-button "
+    aria-label="Remove {{ row_title }} from cart"
+    data-variant-id="{{ ref }}"
+    data-type={% if bundle %}bundle{% endif %}
+  >
+    ✕
+  </button>
+</cart-remove-button>
+        </div><div class="cart-item__product-options">
+          {%- if bundle -%}
+            <div class="size-color-wrapper">
+                    <div class="product-option abc-whyte-book text-12 lh-15 {{ pack.options[0] | downcase | escape }}">
+                      <div class="option-name-wrapper">{{ pack.options[0] | escape }}:</div>
+                      {{ size_value | escape }}
+                    </div>
+              {%- if item.properties._color != blank -%}
+                {%- assign color_option_name = 'Color' -%}
+                {%- for o in pack.options -%}
+                  {%- assign o_lower = o | downcase -%}
+                  {%- if o_lower == 'color' or o_lower == 'colour' -%}{%- assign color_option_name = o -%}{%- endif -%}
+                {%- endfor %}
+                    <div class="product-option abc-whyte-book text-12 lh-15 {{ color_option_name | downcase | escape }}">
+                      <div class="option-name-wrapper">{{ color_option_name | escape }}:</div>
+                      {{ item.properties._color | escape }}
+                    </div>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            {%- unless item.product_has_only_default_variant -%}
+            <div class="size-color-wrapper">
+              {%- for option in item.options_with_values %}
+                    <div class="product-option abc-whyte-book text-12 lh-15 {{ option.name | downcase | escape }}">
+                      <div class="option-name-wrapper">{{ option.name | escape }}:</div>
+                      {{ option.value | escape }}
+                    </div>
+              {%- endfor -%}
+            </div>
+            {%- endunless -%}
+            {%- for property in item.properties -%}
+              {%- assign property_first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and property_first_char != '_' %}
+      <div class="product-option abc-whyte-book text-12 lh-15 {{ property.first | downcase | escape }}">
+        {{ property.first | escape }}: {{ property.last | escape }}
+      </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif %}
+          </div>
+        {%- if mix_match != blank %}
+<div class="cart-item__mix-match abc-whyte-book text-12 lh-15">{{ mix_match }}</div>
+        {%- endif %}
+      </div>
+        <div class="cart-item__footer  text-14">
+            <div
+              class="cart-item__quantity"
+              role="cell"
+              headers="CartDrawer-ColumnQuantity">
+              <div class="cart-item__quantity-wrapper">
+                {% if bundle %}
+                  <div class="quantity-text text-14">Qty: {{ item.quantity }}</div>
+                {% endif %}
+                <quantity-input class="quantity cart-quantity{% if bundle %} hidden{% endif %}">
+                  <button
+                    class="quantity__button no-js-hidden"
+                    name="minus"
+                    type="button">
+                    <span class="visually-hidden">Decrease quantity for {{ row_title }}</span>
+                    {% render 'cart-icon-minus' %}
+                  </button>
+                  <input
+                    class="quantity__input"
+                    type="number"
+                    data-quantity-variant-id="{{ index }}"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    data-cart-quantity="{{ item.quantity }}"
+                    min="0"
+                    step="1"
+                    aria-label="Quantity for {{ row_title }}"
+                    id="Drawer-quantity-{{ index }}"
+                    data-index="{% if bundle %}{{ ref }}{% else %}{{ index }}{% endif %}"
+                    disabled>
+                  <button
+                    class="quantity__button no-js-hidden"
+                    name="plus"
+                    type="button">
+                    <span class="visually-hidden">Increase quantity for {{ row_title }}</span>
+                    {% render 'cart-icon-plus' %}
+                  </button>
+                </quantity-input>
+              </div>
+            </div>
+          <div
+            class="cart-item__totals right"
+            role="cell"
+            headers="CartDrawer-ColumnTotal"
+            >
+            <div class="cart-item__price-wrapper">
+              {{ row_price_html }}
+            </div>
+          </div>
+            <cart-remove-button class="cart-remove-link hidden" data-index="{% if bundle %}{{ ref }}{% else %}{{ index }}{% endif %}">
+              <button
+                type="button"
+                class="cart-remove-button "
+                aria-label="Remove {{ row_title }} from cart"
+                data-variant-id="{{ ref }}"
+                data-type="{% if bundle %}bundle{% endif %}">
+                Remove
+              </button>
+            </cart-remove-button>
+        </div>
+    </div>
+  </div>
+</div>

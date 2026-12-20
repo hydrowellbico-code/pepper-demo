@@ -1,0 +1,123 @@
+{%- comment -%}
+  Hero slider corner block: sibling colour swatches (products of the product's "-colors" collection,
+  swatch = custom.swatch metaobject: code or file), title, Judge.me rating, price and shop button.
+  Params: product, font_class, button_label
+{%- endcomment -%}
+{%- liquid
+	assign colors_collection = null
+	for c in product.collections
+		if c.handle contains '-colors'
+			assign colors_collection = collections[c.handle]
+			break
+		endif
+	endfor
+-%}
+<div class="swatches-info-wrapper">
+	{% if colors_collection != null and colors_collection.products.size > 0 %}
+			<div class="hero-swatches-wrapper">
+				{% for sibling in colors_collection.products %}
+					{%- liquid
+						assign swatch = sibling.metafields.custom.swatch.value | first
+						assign swatch_name = swatch.name.value | default: sibling.title
+						assign swatch_code = swatch.code.value
+						assign invert = false
+						if swatch_code != blank
+							assign brightness = swatch_code | color_brightness
+							if brightness < 100
+								assign invert = true
+							endif
+						endif
+					-%}
+<a href="{{ sibling.url }}" aria-label="{{ sibling.title | escape }}">
+	<color-swatch>
+		<label title="Color: {{ swatch_name | escape }}">
+			<div class="swatch">
+				<div class="visual{% if invert %} invert{% endif %}">
+					{% if swatch.file.value != blank %}
+						<span
+							class="color"
+							style="--background: url({{ swatch.file.value | image_url: width: 40, height: 40, crop: 'center' }});"
+						></span>
+					{% else %}
+						<span
+							class="color"
+							style="--background: {{ swatch_code }};"
+						></span>
+					{% endif %}
+				</div>
+			</div>
+		</label>
+	</color-swatch>
+</a>
+				{% endfor %}
+			</div>
+	{% endif %}
+
+	<div class="hero-product-info-wrapper ">
+		<div class="title-ratings-wrapper">
+			<a href="{{ product.url }}" class="product-title-link">
+				<h3 class="title__wrapper {{ font_class }} text-16">
+					{{ product.title }}
+				</h3>
+			</a>
+			{% if product.metafields.judgeme.badge != blank %}
+				<div class="rating-wrapper">
+					<div
+						class="jdgm-widget jdgm-preview-badge text-12"
+						data-id="{{ product.id }}"
+						data-template="manual-installation"
+					>
+						{{ product.metafields.judgeme.badge }}
+					</div>
+				</div>
+			{% endif %}
+		</div>
+		{% if button_label != blank %}
+			<a
+				class="light-cream-btn text-14 ls-01 fira-mono  fw-700  rounded-4 text-uppercase  small-hide medium-hide  "
+				href="{{ product.url }}"
+			>
+					{{ button_label | escape }}
+			</a>
+		{% endif %}
+	</div>
+</div>
+
+<div class="price-btn-wrapper">
+		<div class="price-wrapper {{ font_class }}">
+	{%- liquid
+		assign format_parts = shop.money_format | split: '{'
+		assign format_tail = shop.money_format | split: '}' | last
+		assign price_format = format_parts | first | append: '[x]'
+		unless format_tail contains 'amount'
+			assign price_format = price_format | append: format_tail
+		endunless
+	-%}
+	<div
+		class="price price__holder"
+		data-price-format="{{ price_format | escape }}"
+		data-info-price="{{ product.price }}"
+	>
+		<div class="price__container ">
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+				<span
+					class="igPrice price-item price-item--regular"
+					data-lion-price-for-product-id="{{ product.id }}"
+					data-product-id="{{ product.id }}"
+				>{{ product.price | money_without_trailing_zeros }}</span>
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ product.id }}"
+				></span>
+			</div>
+	</div>
+		</div>
+	{% if button_label != blank %}
+	<a
+		class="light-cream-btn text-14 ls-01 fira-mono  fw-700  rounded-4 text-uppercase  large-up-hide "
+		href="{{ product.url }}"
+	>
+			{{ button_label | escape }}
+	</a>
+	{% endif %}
+</div>

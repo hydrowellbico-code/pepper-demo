@@ -1,0 +1,179 @@
+{{ 'section-main-text.css' | asset_url | stylesheet_tag }}
+{%- capture divider_top -%}{% if section.settings.divider_top %}1px solid {{ section.settings.divider_color }}{% else %}none{% endif %}{%- endcapture -%}
+{%- capture divider_bottom -%}{% if section.settings.divider_bottom %}1px solid {{ section.settings.divider_color }}{% else %}none{% endif %}{%- endcapture -%}
+{%- style -%}
+	.section__divider::after{
+		content: "";
+	   	display: block;
+	}
+	#shopify-section-{{ section.id }} .text___wrapper{
+	    background-color: {{ section.settings.background_color }};
+	}
+	#shopify-section-{{ section.id }} .wrapper-main-text{
+	    padding-top: {{ section.settings.padding_top_desktop }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+		row-gap: {{ section.settings.row_gap_desktop }}px;
+	}
+
+	#shopify-section-{{ section.id }} .page-width .section__divider_top{
+		display:block;
+		border-top:  {{ divider_top }} ;
+	}
+	#shopify-section-{{ section.id }} .page-width .section__divider_bottom{
+		display:block;
+		border-bottom:  {{ divider_bottom }} ;
+	}
+
+	#shopify-section-{{ section.id }} .wrapper-main-heading >*{
+		text-align: {{ section.settings.heading_alignment }};
+		font-size: var(--font-size-{{ section.settings.heading_size_desktop }});
+	   	color: {{ section.settings.heading_color }};
+	  }
+	  #shopify-section-{{ section.id }} .wrapper-main-subheading >*{
+		text-align: {{ section.settings.subheading_alignment }};
+		font-size: var(--font-size-{{ section.settings.subheading_size_desktop }});
+	  }
+
+	@media screen and (max-width: 749px){
+		#shopify-section-{{ section.id }} .wrapper-main-text{
+	    padding-top: {{ section.settings.padding_top_mobile }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		row-gap: {{ section.settings.row_gap_mobile }}px;
+	}
+	   #shopify-section-{{ section.id }} .abc-whyte-book{
+	     line-height: 28.8px;
+	  }
+	  #shopify-section-{{ section.id }} .wrapper-main-heading >*{
+		font-size: {{ section.settings.heading_size_mobile }}px;
+		text-align: {{ section.settings.heading_alignment_mobile }};
+	  }
+
+	  #shopify-section-{{ section.id }} .wrapper-main-subheading >*{
+		font-size: {{ section.settings.subheading_size_mobile }}px;
+		text-align: {{ section.settings.subheading_alignment_mobile }};
+	  }
+
+	  #shopify-section-{{ section.id }} .page-width .section__divider_top{
+		display:block;
+		border-top:  {{ divider_top }} ;
+	}
+	  #shopify-section-{{ section.id }} .page-width .section__divider_bottom{
+		display:block;
+		border-bottom:  {{ divider_bottom }} ;
+	}
+	}
+{%- endstyle -%}
+{%- if section.settings.anchor_id != blank %}
+	<a class="scroll-to-section" id="{{ section.settings.anchor_id }}"> </a>
+{% endif %}
+{%- if section.settings.divider_top %}
+	<div class="page-width">
+		<div class="section__divider_top"></div>
+	</div>
+{% endif %}
+<div
+	class="text___wrapper"
+>
+	<div class="wrapper-main-text page-width">
+		{%- if section.settings.icon != blank %}
+			<div class="icon__wrapper">
+				{%- render 'm-picture-legacy', image: section.settings.icon, desktop_size: section.settings.icon_size_desktop, mobile_size: section.settings.icon_size_mobile, alt: section.settings.icon.alt -%}
+			</div>
+		{% endif %}
+		{%- if section.settings.heading != blank %}
+			<div class="wrapper-main-heading {{ section.settings.heading_font }} lh-15">
+				{{ section.settings.heading }}
+			</div>
+		{% endif %}
+		{%- if section.settings.subheading != blank %}
+			<div class="wrapper-main-subheading {{ section.settings.subheading_font }} lh-15">
+				{{ section.settings.subheading }}
+			</div>
+		{% endif %}
+	</div>
+</div>
+
+	<div class="page-width">
+		<div class="section__divider_bottom"></div>
+	</div>
+
+{% schema %}
+{
+  "name": "Main text",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID (scroll target)" },
+    { "type": "image_picker", "id": "icon", "label": "Icon" },
+    { "type": "text", "id": "icon_size_desktop", "label": "Icon desktop size", "default": "90x" },
+    { "type": "text", "id": "icon_size_mobile", "label": "Icon mobile size", "default": "70x" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<h2>Heading</h2>" },
+    {
+      "type": "select", "id": "heading_font", "label": "Heading font",
+      "options": [
+        { "value": "moret-book", "label": "Moret Book" },
+        { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+        { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }
+      ],
+      "default": "moret-book"
+    },
+    { "type": "richtext", "id": "subheading", "label": "Subheading" },
+    {
+      "type": "select", "id": "subheading_font", "label": "Subheading font",
+      "options": [
+        { "value": "moret-book", "label": "Moret Book" },
+        { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+        { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }
+      ],
+      "default": "abc-whyte-book"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#231f20" },
+    { "type": "header", "content": "Desktop" },
+    {
+      "type": "select", "id": "heading_size_desktop", "label": "Heading font size",
+      "options": [{"value": "16", "label": "16px"}, {"value": "18", "label": "18px"}, {"value": "20", "label": "20px"}, {"value": "22", "label": "22px"}, {"value": "24", "label": "24px"}, {"value": "28", "label": "28px"}, {"value": "30", "label": "30px"}, {"value": "32", "label": "32px"}, {"value": "36", "label": "36px"}, {"value": "40", "label": "40px"}, {"value": "44", "label": "44px"}, {"value": "48", "label": "48px"}, {"value": "52", "label": "52px"}, {"value": "56", "label": "56px"}, {"value": "60", "label": "60px"}, {"value": "72", "label": "72px"}],
+      "default": "48"
+    },
+    {
+      "type": "select", "id": "subheading_size_desktop", "label": "Subheading font size",
+      "options": [{"value": "14", "label": "14px"}, {"value": "16", "label": "16px"}, {"value": "18", "label": "18px"}, {"value": "20", "label": "20px"}, {"value": "22", "label": "22px"}, {"value": "24", "label": "24px"}, {"value": "28", "label": "28px"}, {"value": "32", "label": "32px"}],
+      "default": "24"
+    },
+    {
+      "type": "select", "id": "heading_alignment", "label": "Heading alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "center"
+    },
+    {
+      "type": "select", "id": "subheading_alignment", "label": "Subheading alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "center"
+    },
+    { "type": "range", "id": "padding_top_desktop", "label": "Top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "row_gap_desktop", "label": "Row gap", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading font size", "min": 10, "max": 80, "step": 1, "unit": "px", "default": 38 },
+    { "type": "range", "id": "subheading_size_mobile", "label": "Subheading font size", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 16 },
+    {
+      "type": "select", "id": "heading_alignment_mobile", "label": "Heading alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "center"
+    },
+    {
+      "type": "select", "id": "subheading_alignment_mobile", "label": "Subheading alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "center"
+    },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "row_gap_mobile", "label": "Row gap", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "header", "content": "Dividers" },
+    { "type": "checkbox", "id": "divider_top", "label": "Show top divider", "default": false },
+    { "type": "checkbox", "id": "divider_bottom", "label": "Show bottom divider", "default": false },
+    { "type": "color", "id": "divider_color", "label": "Divider color", "default": "#231f20" }
+  ],
+  "presets": [{ "name": "Main text" }]
+}
+{% endschema %}

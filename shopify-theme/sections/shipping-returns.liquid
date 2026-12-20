@@ -1,0 +1,76 @@
+<style>
+	#shopify-section-{{ section.id }}{
+	    background-color: {{ section.settings.background_color }};
+	}
+	#shopify-section-{{ section.id }} .section-shipping-returns {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+</style>
+
+
+
+<div class="section-shipping-returns page-width returns-shipping-wrapper-{{ localization.country.iso_code }} {{ section.settings.ab_test_class }}">
+	{%- for block in section.blocks %}
+		<div class="block rounded-11 {{ block.type }}-block" style="background-color: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+	{% if block.settings.image != blank %}
+		<img
+			loading="lazy"
+			src="{{ block.settings.image | image_url: width: 135 }}"
+			alt="{{ block.settings.image.alt | escape }}"
+			width="90"
+			height="90"
+		>
+	{% endif %}
+	<div class="text-content">
+		<h4 class="text-24 text-20-mobile ls-004 abc-whyte-bold" style="color: {{ block.settings.text_color }};">
+			<span class="metafield-single_line_text_field">{{ block.settings.title | escape }}</span>
+		</h4>
+		{% if block.settings.text != blank %}
+			<div class="text-18 text-16-mobile" style="color: {{ block.settings.text_color }};">
+				<div class="metafield-rich_text_field">{{ block.settings.text }}</div>
+			</div>
+		{% endif %}
+	</div>
+</div>
+	{%- endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Shipping & returns",
+  "tag": "section",
+  "class": "shipping-returns-section",
+  "settings": [
+    {"type": "color", "id": "background_color", "label": "Background color", "default": "#f9f8f4"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 55},
+    {"type": "text", "id": "ab_test_class", "label": "A/B test CSS class", "default": "ab-second-control"}
+  ],
+  "blocks": [
+    {
+      "type": "shipping",
+      "name": "Shipping",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Icon"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Free Shipping Over $125"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p><a href=\"/pages/returns-exchanges\">Learn more.</a></p>"},
+        {"type": "color", "id": "background_color", "label": "Card background", "default": "#ffffff"},
+        {"type": "color", "id": "text_color", "label": "Text color"}
+      ]
+    },
+    {
+      "type": "returns",
+      "name": "Returns",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Icon"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Free Returns & Exchanges"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Within 30 days with tags attached. <a href=\"/pages/returns-exchanges\">Learn more</a></p>"},
+        {"type": "color", "id": "background_color", "label": "Card background", "default": "#ffffff"},
+        {"type": "color", "id": "text_color", "label": "Text color"}
+      ]
+    }
+  ],
+  "presets": [{"name": "Shipping & returns", "blocks": [{"type": "shipping"}, {"type": "returns"}]}]
+}
+{% endschema %}

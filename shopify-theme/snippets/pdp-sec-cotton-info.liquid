@@ -1,0 +1,35 @@
+{%- comment -%} Description + info rows of a "Collection fit feature" slide. Usage: {% render 'pdp-sec-cotton-info', block: block %} {%- endcomment -%}
+									{% if block.settings.description != blank %}
+										<div class="slide_description_wrapper">
+											<h3 class="text-28 text-20-mobile abc-whyte-book">
+												{{ block.settings.description | escape }}
+											</h3>
+										</div>
+									{% endif %}
+
+									{%- liquid
+										assign has_rows = false
+										if block.settings.row_1_title != blank or block.settings.row_2_title != blank or block.settings.row_3_title != blank or block.settings.row_4_title != blank
+											assign has_rows = true
+										endif
+									-%}
+									{% if has_rows %}
+										<div class="info-rows-wrapper">
+											{% for i in (1..4) %}
+												{%- capture title_key %}row_{{ i }}_title{% endcapture -%}
+												{%- capture text_key %}row_{{ i }}_text{% endcapture -%}
+												{%- if block.settings[title_key] != blank %}
+												<div class="info__row_wrapper">
+													<div class="info_row_title_wrapper">
+														<h5 class="abc-whyte-bold text-14">{{ block.settings[title_key] | escape }}</h5>
+													</div>
+													<div class="info_row_description_wrapper">
+														<p class="abc-whyte-book text-16">
+															{{ block.settings[text_key] | escape }}
+														</p>
+													</div>
+												</div>
+												{%- endif %}
+											{% endfor %}
+										</div>
+									{% endif %}

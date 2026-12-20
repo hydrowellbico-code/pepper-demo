@@ -1,0 +1,828 @@
+{
+  "sections": {
+    "product_categories_list_RQtyzC": {
+      "type": "product-categories-list",
+      "settings": {
+        "title": "",
+        "background": "#f4f2ef",
+        "padding_top": 42,
+        "padding_bottom": 42,
+        "gap": 32,
+        "item_width": 128,
+        "underline_names": false,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 16,
+        "gap_mobile": 18,
+        "image_width_mobile": 92,
+        "hide_mobile": false,
+        "hide_desktop": true,
+        "wrapper_class": "homepage-first"
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Mobile_Top_Category_Tiles_Bestsellers.jpg",
+            "title": "Bestsellers",
+            "link": "shopify://collections/best-sellers-1"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Mobile_Top_Category_Tiles_Lingerie.jpg",
+            "title": "Bras",
+            "link": "shopify://collections/bras"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Mobile_Top_Category_Tiles_Underwear.jpg",
+            "title": "Underwear",
+            "link": "shopify://collections/underwear"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Mobile_Top_Category_Tiles_Bundles.jpg",
+            "title": "Bundle & Save",
+            "link": "shopify://collections/bundles"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Lingerie_Category_Tile_Mobile.jpg",
+            "title": "Lingerie",
+            "link": "shopify://collections/lingerie"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Mobile_Top_Category_Tiles_All_Products.jpg",
+            "title": "All",
+            "link": "shopify://collections/all-products"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6"
+      ]
+    },
+    "hero_slider_k8D76Q": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "#131712",
+        "container_width": "",
+        "extra_classes": "hero-ab-control",
+        "slider_id": "",
+        "track_homepage_clicks": true
+      },
+      "blocks": {
+        "slide_NmJxV3": {
+          "type": "slide",
+          "settings": {
+            "link": "shopify://collections/best-sellers-1",
+            "image_desktop": "shopify://shop_images/Pepper_2026_November_Refresh_Hero_Banner_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/Pepper_2026_November_Refresh_Hero_Banner_Mobile.jpg",
+            "overlay_gradient": "",
+            "overlay_opacity": 0,
+            "content_width": "extra-large-page-width",
+            "desktop_content_position": "middle-center",
+            "mobile_content_position": "bottom",
+            "desktop_content_alignment": "center",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": false,
+            "heading_margin_mobile": 15,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 5,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "A Bra That <br class=\"medium-hide large-up-hide\"/>Finally Fits You",
+            "heading_tag": "h2",
+            "heading_classes": "moret-book ls-0",
+            "heading_size_desktop": 70,
+            "heading_size_mobile": 40,
+            "heading_color": "#fafafa",
+            "text_color": "#fafafa",
+            "text_size_desktop": 24,
+            "text_size_mobile": 14,
+            "text_mobile_max_width": 300,
+            "hide_text_mobile": true,
+            "text_classes": "abc-whyte-book lh-10",
+            "text": "Intimates, lingerie, and more designed specifically for AA, A, and B Cups.",
+            "custom_button_colors": true,
+            "button_background": "#fafafa",
+            "button_text_color": "#231f20",
+            "button_hover_background": "#c0dc29",
+            "button_hover_text_color": "#231f20",
+            "button_label": "SHOP NOW",
+            "button_font": "--font-family-abc-whyte-bold",
+            "button_size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "slide_NmJxV3"
+      ]
+    },
+    "hero_slider_kPcBHd": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "#131712",
+        "container_width": "",
+        "extra_classes": "hero-ab-test",
+        "slider_id": "",
+        "track_homepage_clicks": true
+      },
+      "blocks": {
+        "slide_VwdtEf": {
+          "type": "slide",
+          "settings": {
+            "link": "shopify://collections/best-sellers-1",
+            "image_desktop": "shopify://shop_images/NewSeasonBetterBrasHP.png",
+            "image_mobile": "shopify://shop_images/NewBrasMobileHeroTest.jpg",
+            "image_mobile_alt": "A woman modeling a beige two-piece lingerie set consisting of a seamless underwire bra and matching high-waisted briefs, posed against a warm beige wall with dramatic side lighting.",
+            "overlay_gradient": "",
+            "overlay_opacity": 0,
+            "content_width": "extra-large-page-width",
+            "desktop_content_position": "middle-left",
+            "mobile_content_position": "bottom",
+            "desktop_content_alignment": "left",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": false,
+            "heading_margin_mobile": 15,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 5,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "New Season. <br class=\"small-hide\"/> <br class=\"medium-hide large-up-hide\"/> Better Bras.",
+            "heading_tag": "h2",
+            "heading_classes": "moret-book ls-0",
+            "heading_size_desktop": 70,
+            "heading_size_mobile": 40,
+            "heading_color": "#fafafa",
+            "text_color": "#fafafa",
+            "text_size_desktop": 24,
+            "text_size_mobile": 14,
+            "text_mobile_max_width": 300,
+            "hide_text_mobile": false,
+            "text_classes": "abc-whyte-book lh-10",
+            "text": "The perfect first layer, <br class=\"medium-hide large-up-hide\"/> designed for small boobs.",
+            "custom_button_colors": true,
+            "button_background": "#fafafa",
+            "button_text_color": "#231f20",
+            "button_hover_background": "#c0dc29",
+            "button_hover_text_color": "#231f20",
+            "button_label": "SHOP BESTSELLERS",
+            "button_font": "--font-family-abc-whyte-bold",
+            "button_size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "slide_VwdtEf"
+      ]
+    },
+    "rotating_text_dXLp99": {
+      "type": "rotating-text",
+      "settings": {
+        "text_color": "#fafafa",
+        "font_size_desktop": 16,
+        "background": "#231f20",
+        "font_size_mobile": 12,
+        "text_color_mobile": "",
+        "background_mobile": "",
+        "height": 56,
+        "duration": 60,
+        "reverse": false
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_7": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_8": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_9": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        },
+        "text_10": {
+          "type": "text",
+          "settings": {
+            "text": "INTIMATES FOR AA-B CUPS",
+            "text_classes": "abc-whyte-bold text-12-mobile text-uppercase ls-004"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_4",
+        "text_5",
+        "text_6",
+        "text_7",
+        "text_8",
+        "text_9",
+        "text_10"
+      ]
+    },
+    "category_cards_LYAqfn": {
+      "type": "category-cards",
+      "settings": {
+        "title": "Shop by Category",
+        "title_font": "moret-book",
+        "background_color": "#f6f4f2",
+        "image_height": 400,
+        "image_height_mobile": 300,
+        "cards_per_row": 3,
+        "gap_desktop": 16,
+        "cards_per_row_mobile": 1.2,
+        "gap_mobile": 14,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 15,
+        "padding_top": 32,
+        "padding_bottom": 20
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Lift_Up_Bras_HP_Tile_V2.jpg",
+            "heading": "Lift that still looks like you.",
+            "heading_font": "moret-book",
+            "link_label": "Shop Lift Up Bras",
+            "link_font": "abc-whyte-book",
+            "link": "shopify://collections/push-up-bras"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Wireless_Bras_HP_Tile_V2.jpg",
+            "heading": "Support without all the structure.",
+            "heading_font": "moret-book",
+            "link_label": "Shop Wireless Bras",
+            "link_font": "abc-whyte-book",
+            "link": "shopify://collections/wirefree"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Lightly_Lined_Bras_HP_Tile_V2.jpg",
+            "heading": "Plays nicely under everything.",
+            "heading_font": "moret-book",
+            "link_label": "Shop Lightly Lined Bras",
+            "link_font": "abc-whyte-book",
+            "link": "shopify://collections/lightly-lined"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "33170599-56f1-4033-8a80-6ada4364bc04": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 50,
+        "mobile_font_size": 28,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40
+      },
+      "blocks": {
+        "64bc04_0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Small-chested bodies deserve to be celebrated. <br/>We’re here to do just that—exceptionally fitting bras, swim, and more designed for AA, A, and B cups. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "64bc04_0"
+      ]
+    },
+    "image_with_text_UW8nVX": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/Pepper_HP_P3_Gift_Shop.jpg",
+        "image_link": "shopify://collections/gift-shop",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "middle",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "caption_1": {
+          "type": "caption",
+          "settings": {
+            "caption": "TO GIVE OR TO KEEP",
+            "font_family": "abc-whyte-bold",
+            "line_height": "lh-15",
+            "text_color": "color-black",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "large"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Gift Shop <br class=\"medium-hide large-up-hide\"><br class=\"small-hide\">Is Open",
+            "heading_size": "h0",
+            "desktop_font_size": 56,
+            "mobile_font_size": 36
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Bras, lingerie, and little extras for the small-chested women in your life. Including you, of course.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 22,
+            "mobile_font_size": 16,
+            "line_height": "lh-15",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP GIFT SHOP",
+            "button_link": "shopify://collections/gift-shop",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "perks_banner_CkWq3d": {
+      "type": "perks-banner",
+      "settings": {
+        "background_color": "#e1c6b1",
+        "text_color": "#231f20",
+        "show_separator": true,
+        "image": "shopify://shop_images/PepperPerks_Black_2.png",
+        "title": "Unlock Rewards",
+        "title_desktop_font_size": 26,
+        "title_mobile_font_size": 36,
+        "text": "<p>Earn points for every purchase, plus get exclusive access to sales and more.</p>",
+        "button_label": "Sign Up Now",
+        "button_link": "shopify://pages/pepper-rewards"
+      }
+    },
+    "1743171964f7f6ee1a": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "auto"
+      }
+    },
+    "featured_collection_REA9ma": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Check Out Our Bestsellers",
+        "heading_class": "h0 text-56 text-36-mobile",
+        "anchor_id": "",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": true,
+        "show_rating": true,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "1ed1a2bb-cb1e-45e9-b314-c63f6f9a6417": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop Our New Arrivals",
+        "heading_class": "h0 text-56 text-36-mobile",
+        "anchor_id": "",
+        "collection": "homepage-best-sellers",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": true,
+        "show_rating": false,
+        "show_description": false,
+        "padding_top_mobile": 21,
+        "padding_bottom_mobile": 27,
+        "padding_top": 28,
+        "padding_bottom": 36
+      }
+    },
+    "038189e5-46c7-4170-b3f0-fe54dbb96063": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "right",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "background_color": "#e1c6b1"
+      },
+      "blocks": {
+        "b96063_0": {
+          "type": "text_with_button",
+          "settings": {
+            "alignment": "left",
+            "title": "Unsure of your size?",
+            "title_desktop_size": "text-32",
+            "title_mobile_size": "text-24-mobile",
+            "subtitle": "Take this easy quiz and we'll recommend the best size.",
+            "subtitle_desktop_size": "text-22",
+            "subtitle_mobile_size": "text-18-mobile",
+            "button_label": "Find my size",
+            "button_link": "shopify://pages/pepper-size-quiz",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "b96063_0"
+      ]
+    },
+    "5498520e-7056-4fb9-8ae8-b73d2d9d6705": {
+      "type": "feature-row",
+      "settings": {
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "anchor_1": {
+          "type": "anchor",
+          "settings": {
+            "element_id": "shopify-section-1618830897f6b76962",
+            "css_class": "shopify-section index-section index-section-cta",
+            "text_color": "transparent"
+          }
+        },
+        "anchor_2": {
+          "type": "anchor",
+          "settings": {
+            "element_id": "shopify-section-165936138088030244",
+            "css_class": "shopify-section feature-row-customizeble-layout-section index-section",
+            "text_color": "transparent"
+          }
+        }
+      },
+      "block_order": [
+        "anchor_1",
+        "anchor_2"
+      ]
+    },
+    "87f21b18-5634-4c47-a867-d579bed738ca": {
+      "type": "multicolumn",
+      "settings": {
+        "background_style": "none",
+        "color_scheme": "",
+        "title": "How We Do it Differently",
+        "heading_size": "h0",
+        "title_font": "",
+        "title_desktop_font_size": 56,
+        "title_mobile_font_size": 36,
+        "title_alignment": "center",
+        "columns_desktop": "3",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "row_gap": 16,
+        "column_alignment": "left",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "image_border_radius": 0,
+        "card_title_classes": "abc-whyte-bold text-15 ls-005 lh-15 text-uppercase",
+        "card_text_classes": "lh-15 text-16 ls-004 color-black",
+        "button_label": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-lightshiso-13.png",
+            "image_width_desktop": 80,
+            "title": "Made for people with small boobs, by people with small boobs.",
+            "text": "<p>Designed to celebrate and flatter small-chested bodies: no more cup gaps or unnatural pushup padding.</p>"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-lightshiso-03.png",
+            "image_width_desktop": 80,
+            "title": "The perfect bra for all small chested bodies",
+            "text": "<p>Not all small chests are the same. That's why we design for band sizes 30-42, and cup sizes AA-B. Here's to <strong>all</strong> small boobs.</p>"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-lightshiso-05.png",
+            "image_width_desktop": 80,
+            "title": "Looks great, feels great",
+            "text": "<p>Every measurement, seam, and fabric is handpicked to hug you like it was made for you. No poking, bunching, or riding up.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "fadcdc85-4d42-4464-9d41-94921ab10758": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/About_Pepper_HP_Image.jpg",
+        "image_alt": "Four women wearing different styles of lingerie on a light background",
+        "image_link": "shopify://pages/about",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "middle",
+        "layout": "text_first",
+        "container_width": "small-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "We Put the <span class=\"moret-book-oblique\"> Planet </span> <br>and  <span class=\"moret-book-oblique\"> People </span> First",
+            "heading_size": "h0",
+            "desktop_font_size": 56,
+            "mobile_font_size": 36
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are committed to sustainable and ethical manufacturing practices that minimize our footprint and empower women all the way from those who make them to those who wear them.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 22,
+            "mobile_font_size": 16,
+            "line_height": "lh-15",
+            "content_width": 400
+          }
+        },
+        "button_3": {
+          "type": "button",
+          "settings": {
+            "button_label": "about us",
+            "button_link": "shopify://pages/about",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2",
+        "button_3"
+      ]
+    },
+    "0871a370-71e6-458e-b10f-b1c1c2d740ff": {
+      "type": "stories",
+      "settings": {
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "background_color": "#f4f2ef",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "bigger_style": false,
+        "heading": "Join the Movement",
+        "subheading": "<p>Inspiring women to celebrate their small-chested bodies in all their glory.</p>",
+        "button_label": "Shop All",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 36,
+        "subheading_size_desktop": 22,
+        "subheading_size_mobile": 16,
+        "button_link": "shopify://collections/all-products"
+      },
+      "blocks": {
+        "story_1": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Danielle_Pepper_UGC.jpg",
+            "author": "beautylifeeverything",
+            "text": "<p>Danielle is wearing the Cameo Balconette Lift Up Bra in size 34AA.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/cameo-balconette-lift-up-bra-black"
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_UGC_SSTB_4.jpg",
+            "author": "carly_rahmeier",
+            "text": "<p>Carly is wearing the Simply Smooth T-Shirt Bra in size 38B.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-ecru"
+          }
+        },
+        "story_3": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/UGC_3.jpg",
+            "author": "tusksandtails",
+            "text": "<p>Ashlee is wearing the Zero-G Wirefree Lift Up Bra in size 36B.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/zero-g-wirefree-lift-up-bra-buff"
+          }
+        },
+        "story_4": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/UGC_4.jpg",
+            "author": "jadediana",
+            "text": "<p>Jade is wearing the MVP Multiway Strapless Bra in size 32AA.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/mvp-multiway-strapless-bra-black"
+          }
+        },
+        "story_5": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/UGC_5.jpg",
+            "author": "9athomas",
+            "text": "<p>Nina is wearing the Limitless Wirefree Scoop Bra in size 34AA.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/limitless-wirefree-scoop-bra-ecru"
+          }
+        },
+        "story_6": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_kelsey_hubbard_UGC.jpg",
+            "author": "kelsey_hubbard",
+            "text": "<p>Kelsey is wearing the Simply Smooth T-Shirt Bra in size 32B.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-buff"
+          }
+        },
+        "story_7": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Homepage_UGC_V2.jpg",
+            "author": "kaganbrooks",
+            "text": "<p>Kagan is wearing the Zero-G Wirefree Lift Up Bra in size 32B.</p>",
+            "button_label": "Shop the Bra",
+            "button_link": "shopify://products/zero-g-wirefree-lift-up-bra-ecru"
+          }
+        },
+        "story_8": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_kasey.jo.gerst_UGC.jpg",
+            "author": "kasey.jo.gerst",
+            "text": "<p>Kasey is wearing the Simply Smooth T-Shirt Bra in size 34AA.</p>",
+            "button_label": "Shop this Bra",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-terra"
+          }
+        }
+      },
+      "block_order": [
+        "story_1",
+        "story_2",
+        "story_3",
+        "story_4",
+        "story_5",
+        "story_6",
+        "story_7",
+        "story_8"
+      ]
+    },
+    "1743707107004d943f": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "auto"
+      }
+    }
+  },
+  "order": [
+    "product_categories_list_RQtyzC",
+    "hero_slider_k8D76Q",
+    "hero_slider_kPcBHd",
+    "rotating_text_dXLp99",
+    "category_cards_LYAqfn",
+    "33170599-56f1-4033-8a80-6ada4364bc04",
+    "image_with_text_UW8nVX",
+    "perks_banner_CkWq3d",
+    "1743171964f7f6ee1a",
+    "featured_collection_REA9ma",
+    "1ed1a2bb-cb1e-45e9-b314-c63f6f9a6417",
+    "038189e5-46c7-4170-b3f0-fe54dbb96063",
+    "5498520e-7056-4fb9-8ae8-b73d2d9d6705",
+    "87f21b18-5634-4c47-a867-d579bed738ca",
+    "fadcdc85-4d42-4464-9d41-94921ab10758",
+    "0871a370-71e6-458e-b10f-b1c1c2d740ff",
+    "1743707107004d943f"
+  ]
+}

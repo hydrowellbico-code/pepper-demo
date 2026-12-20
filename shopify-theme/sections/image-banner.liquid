@@ -1,0 +1,304 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+@media screen and (max-width: 749px) {
+		  #Banner-{{ section.id }}.banner--custom.banner--mobile-bottom .banner__media,
+		  #Banner-{{ section.id }}.banner--custom.banner--stacked:not(.banner--mobile-bottom) > .banner__media {
+		    height: {{ section.settings.mobile_height }}px;
+		  }
+		  #Banner-{{ section.id }}.banner--custom:not(.banner--mobile-bottom) .banner__content {
+		    min-height: {{ section.settings.mobile_height }}px;
+		  }
+		}
+		@media screen and (min-width: 750px) {
+		  #Banner-{{ section.id }}.banner--custom {
+		    min-height: {{ section.settings.desktop_height }}px;
+		  }
+		}
+{%- endstyle -%}
+{%- style -%}
+#Banner-{{ section.id }}::after {
+	  opacity: {{ section.settings.image_overlay_opacity | times: 0.01 }};
+	}
+{%- endstyle -%}
+{%- liquid
+  assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+  assign banner_link = section.settings.link
+  assign image_mobile = section.settings.image_mobile | default: section.settings.image
+-%}
+<div
+	id="Banner-{{ section.id }}"
+	class="banner image-banner-section banner--content-align-{{ section.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--custom{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if banner_link != blank %} banner--linked{% endif %}"
+>
+	{%- if section.settings.image != blank -%}
+		<div class="banner__media media media small-hide">
+			{%- assign image_height = section.settings.image.width | divided_by: section.settings.image.aspect_ratio -%}
+			{{- section.settings.image | image_url: width: 3840 | image_tag: loading: 'lazy', width: section.settings.image.width, height: image_height, sizes: '100vw', widths: widths -}}
+		</div>
+	{%- endif %}
+	{% if image_mobile != blank %}
+		<div class="banner__media media medium-hide large-up-hide">
+			{%- assign image_height = image_mobile.width | divided_by: image_mobile.aspect_ratio -%}
+			{{- image_mobile | image_url: width: 3840 | image_tag: loading: 'lazy', width: image_mobile.width, height: image_height, sizes: '100vw', widths: widths -}}
+		</div>
+	{%- endif -%}
+	{%- if banner_link != blank -%}
+		<a href="{{ banner_link }}" class="banner__overlay-link" aria-hidden="true" tabindex="-1"></a>
+	{%- endif -%}
+	<div class="banner__content banner__content--{{ section.settings.desktop_content_position }} banner__content--mobile-{{ section.settings.mobile_content_position }} page-width">
+		<div class="banner__box content-container {% if section.settings.full_width_mobile %} content-container--full-width-mobile {% endif %} color-{{ section.settings.color_scheme }} gradient">
+			{%- for block in section.blocks -%}
+				{%- case block.type -%}
+					{%- when 'heading' -%}
+						<h2
+							class="banner__heading inline-richtext {{ block.settings.font_family }}"
+							style=" --desktop-font-size: {{ block.settings.desktop_font_size }}px; --mobile-font-size: {{ block.settings.mobile_font_size }}px; --text-color: {{ block.settings.text_color }};"
+							{{ block.shopify_attributes }}
+						>
+							{{ block.settings.heading }}
+						</h2>
+					{%- when 'text' -%}
+						<div
+							class="banner__text rte {{ block.settings.font_family }}"
+							style="--text-color: {{ block.settings.text_color }}; --desktop-font-size: {{ block.settings.desktop_font_size }}px; --mobile-font-size: {{ block.settings.mobile_font_size }}px; --mobile-max-width: {{ block.settings.mobile_max_width }}px;"
+							{{ block.shopify_attributes }}
+						>
+							{%- if block.settings.star_count > 0 %}
+							<p>{% for i in (1..block.settings.star_count) %}{% render 'm-icon-banner-star' %}{% endfor %}</p>
+							{%- else %}
+							{{ block.settings.text }}
+							{%- endif %}
+						</div>
+					{%- when 'buttons' -%}
+						{%- style -%}
+							{%- if block.settings.button_min_width_mobile > 0 %}
+									@media (max-width: 749px) {
+										#Banner-{{ section.id }} .banner__buttons .button {
+											min-width: {{ block.settings.button_min_width_mobile }}px;
+										}
+									}
+							{%- endif %}
+							{%- if block.settings.button_min_width_desktop > 0 %}
+									@media (min-width: 750px) {
+										#Banner-{{ section.id }} .banner__buttons .button {
+											min-width: {{ block.settings.button_min_width_desktop }}px;
+										}
+									}
+							{%- endif %}
+						{%- endstyle -%}
+						{%- style -%}
+									#Banner-{{ section.id }} .banner__buttons .button:first-child.button--custom {
+										--btn-text: {{ block.settings.button_text_color }};
+										--btn-bg: {{ block.settings.button_background_color }};
+										--btn-border: {{ block.settings.button_border_color }};
+										--btn-text-hover: {{ block.settings.button_text_hover_color }};
+										--btn-bg-hover: {{ block.settings.button_background_hover_color }};
+										--btn-border-hover: {{ block.settings.button_border_hover_color }};
+									}
+						{%- endstyle -%}
+						<div
+							class="banner__buttons {{ block.settings.font_family }}"
+							style="--text-color: {{ block.settings.text_color }};"
+							{{ block.shopify_attributes }}
+						>
+							{%- if block.settings.button_label_1 != blank -%}
+								<a
+									{% if block.settings.button_link_1 == blank %}
+										role="link" aria-disabled="true"
+									{% else %}
+										href="{{ block.settings.button_link_1 }}"
+									{% endif %}
+									class="button button--custom"
+								>{{ block.settings.button_label_1 | escape }}</a>
+							{%- endif -%}
+							{%- if block.settings.button_label_2 != blank -%}
+								<a
+									{% if block.settings.button_link_2 == blank %}
+										role="link" aria-disabled="true"
+									{% else %}
+										href="{{ block.settings.button_link_2 }}"
+									{% endif %}
+									class="button button--custom"
+								>{{ block.settings.button_label_2 | escape }}</a>
+							{%- endif -%}
+						</div>
+				{%- endcase -%}
+			{%- endfor -%}
+		</div>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Image banner",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)", "info": "Leave empty to use the desktop image" },
+    { "type": "url", "id": "link", "label": "Banner link", "info": "Makes the whole banner clickable" },
+    { "type": "range", "id": "image_overlay_opacity", "min": 0, "max": 100, "step": 10, "unit": "%", "label": "Image overlay opacity", "default": 20 },
+    { "type": "range", "id": "desktop_height", "min": 200, "max": 1200, "step": 10, "unit": "px", "label": "Banner height (desktop)", "default": 400 },
+    { "type": "range", "id": "mobile_height", "min": 200, "max": 1000, "step": 10, "unit": "px", "label": "Banner height (mobile)", "default": 320 },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        { "value": "top-left", "label": "Top left" },
+        { "value": "top-center", "label": "Top center" },
+        { "value": "top-right", "label": "Top right" },
+        { "value": "middle-left", "label": "Middle left" },
+        { "value": "middle-center", "label": "Middle center" },
+        { "value": "middle-right", "label": "Middle right" },
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "bottom-center", "label": "Bottom center" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ],
+      "default": "middle-center",
+      "label": "Desktop content position"
+    },
+    { "type": "checkbox", "id": "show_text_box", "default": false, "label": "Show container on desktop" },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center",
+      "label": "Desktop content alignment"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        { "value": "background-1", "label": "Background 1" },
+        { "value": "background-2", "label": "Background 2" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "accent-1", "label": "Accent 1" },
+        { "value": "accent-2", "label": "Accent 2" }
+      ],
+      "default": "background-1",
+      "label": "Color scheme"
+    },
+    { "type": "header", "content": "Mobile layout" },
+    {
+      "type": "select",
+      "id": "mobile_content_position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "center",
+      "label": "Mobile content position"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center",
+      "label": "Mobile content alignment"
+    },
+    { "type": "checkbox", "id": "full_width_mobile", "default": true, "label": "Full-width content box on mobile" },
+    { "type": "checkbox", "id": "show_text_below", "default": false, "label": "Show content below image on mobile" }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        { "type": "inline_richtext", "id": "heading", "default": "Image banner", "label": "Heading" },
+        {
+          "type": "select",
+          "id": "font_family",
+          "options": [
+            { "value": "moret-book", "label": "Moret Book" },
+            { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+            { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }
+          ],
+          "default": "moret-book",
+          "label": "Font"
+        },
+        { "type": "range", "id": "desktop_font_size", "min": 10, "max": 100, "step": 1, "unit": "px", "default": 40, "label": "Font size (desktop)" },
+        { "type": "range", "id": "mobile_font_size", "min": 10, "max": 100, "step": 1, "unit": "px", "default": 26, "label": "Font size (mobile)" },
+        { "type": "color", "id": "text_color", "default": "#fafafa", "label": "Text color" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 3,
+      "settings": [
+        { "type": "richtext", "id": "text", "default": "<p>Give customers details about the banner image(s) or content on the template.</p>", "label": "Text" },
+        { "type": "range", "id": "star_count", "min": 0, "max": 5, "step": 1, "default": 0, "label": "Show rating stars instead of text (0 = text)" },
+        {
+          "type": "select",
+          "id": "font_family",
+          "options": [
+            { "value": "", "label": "Default" },
+            { "value": "moret-book", "label": "Moret Book" },
+            { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+            { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }
+          ],
+          "default": "",
+          "label": "Font"
+        },
+        { "type": "range", "id": "desktop_font_size", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 18, "label": "Font size (desktop)" },
+        { "type": "range", "id": "mobile_font_size", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 16, "label": "Font size (mobile)" },
+        { "type": "range", "id": "mobile_max_width", "min": 100, "max": 600, "step": 10, "unit": "px", "default": 350, "label": "Max width (mobile)" },
+        { "type": "color", "id": "text_color", "default": "#fafafa", "label": "Text color" }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "button_label_1", "default": "Button label", "label": "First button label" },
+        { "type": "url", "id": "button_link_1", "label": "First button link" },
+        { "type": "text", "id": "button_label_2", "label": "Second button label" },
+        { "type": "url", "id": "button_link_2", "label": "Second button link" },
+        {
+          "type": "select",
+          "id": "font_family",
+          "options": [
+            { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" },
+            { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+            { "value": "moret-book", "label": "Moret Book" }
+          ],
+          "default": "abc-whyte-bold",
+          "label": "Font"
+        },
+        { "type": "color", "id": "text_color", "default": "#fafafa", "label": "Text color" },
+        { "type": "range", "id": "button_min_width_mobile", "min": 0, "max": 400, "step": 10, "unit": "px", "default": 0, "label": "Button min width (mobile, 0 = auto)" },
+        { "type": "range", "id": "button_min_width_desktop", "min": 0, "max": 400, "step": 10, "unit": "px", "default": 210, "label": "Button min width (desktop, 0 = auto)" },
+        { "type": "color", "id": "button_text_color", "default": "#ffffff", "label": "Button text" },
+        { "type": "color", "id": "button_background_color", "default": "#231f20", "label": "Button background" },
+        { "type": "color", "id": "button_border_color", "default": "#231f20", "label": "Button border" },
+        { "type": "color", "id": "button_text_hover_color", "default": "#231f20", "label": "Button text (hover)" },
+        { "type": "color", "id": "button_background_hover_color", "default": "#ffffff", "label": "Button background (hover)" },
+        { "type": "color", "id": "button_border_hover_color", "default": "#ffffff", "label": "Button border (hover)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image banner",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "buttons" }
+      ]
+    }
+  ]
+}
+{% endschema %}

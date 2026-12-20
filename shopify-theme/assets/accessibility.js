@@ -1,0 +1,1 @@
+const fixAlt=e=>{e.hasAttribute("alt")||e.setAttribute("alt","")};document.querySelectorAll("img").forEach(fixAlt),new MutationObserver((e=>{e.forEach((e=>{e.addedNodes.forEach((e=>{e.nodeType===Node.ELEMENT_NODE&&("IMG"===e.tagName&&fixAlt(e),e.querySelectorAll("img").forEach(fixAlt))}))}))})).observe(document.body,{childList:!0,subtree:!0});

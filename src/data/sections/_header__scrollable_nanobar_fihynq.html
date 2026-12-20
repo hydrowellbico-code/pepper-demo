@@ -1,0 +1,126 @@
+<div id="shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq" class="shopify-section shopify-section-group-header-group scrolling-nanobar-section">
+
+
+	<div
+		class="scrollable-nanobar-container custom-ab-control"
+		style="--background-color:#231F20;--text-color:#fafafa"
+	>
+		
+			<div class="swiper-buttons page-width">
+				<button type="button" class="btn-slide swiper-button-prev" aria-label="Previous slide">
+					<svg width="37" height="71" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<g clip-path="url(#clip0_2344_2)">
+	<path d="M8.71875 0.315237L1.3845 6.80485C1.35356 6.83222 1.32879 6.86585 1.31182 6.90351C1.29486 6.94117 1.28608 6.98201 1.28608 7.02331C1.28608 7.06462 1.29486 7.10545 1.31182 7.14311C1.32879 7.18077 1.35356 7.2144 1.3845 7.24177L8.71875 13.7319" stroke="#897A7E" stroke-linecap="round" stroke-linejoin="round"/>
+	</g>
+	<defs>
+	<clipPath id="clip0_2344_2">
+	<rect width="10" height="14" fill="white" transform="matrix(-1 0 0 -1 10 14)"/>
+	</clipPath>
+	</defs>
+</svg>
+
+				</button>
+				<button type="button" class="btn-slide swiper-button-next" aria-label="Next slide">
+					<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-chevron-right" width="37" height="71" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M1.28125 13.6846L8.6155 7.19499C8.64644 7.16762 8.67121 7.13399 8.68818 7.09633C8.70514 7.05867 8.71392 7.01783 8.71392 6.97653C8.71392 6.93522 8.70514 6.89439 8.68818 6.85673C8.67121 6.81907 8.64644 6.78544 8.6155 6.75807L1.28125 0.267903" stroke="#897A7E" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+			</div>
+			<swiper-container
+				class="scrollable-nanobar"
+				slides-per-view="1"
+				space-between="50"
+				loop="true"
+				autoplay="true"
+				speed="1000"
+				autoplay-delay="5000"
+				init="false"
+			>
+		
+		
+			<swiper-slide class="slide-mobile-shipping "> 
+				<div class="nanobar-item-wrapper">
+					<a
+						class="nanobar-item  text-14 abc-whyte-book text-center"
+						href="/pages/returns-exchanges"
+					>
+						FREE Shipping Over $125 | FREE Returns
+					</a>
+				</div>
+			</swiper-slide>
+		
+		
+			
+				
+					<swiper-slide class="slide-1">
+						<div class="nanobar-item-wrapper">
+							<a
+								class="nanobar-item  text-14 abc-whyte-book text-center"
+								href="/products/lift-up-bra-midnight-leo "
+							>
+								$15 off 2 Smooth Lift Up Bras with code LIFTUP
+							</a>
+						</div>
+					</swiper-slide>
+				
+			
+				
+					<swiper-slide class="slide-2">
+						<div class="nanobar-item-wrapper">
+							<a
+								class="nanobar-item  text-14 abc-whyte-book text-center"
+								href="/collections/gift-shop "
+							>
+								The Holiday Gift Shop is Open ->
+							</a>
+						</div>
+					</swiper-slide>
+				
+			
+		
+		
+			</swiper-container>
+
+			<script>
+				var swiperElement = document.querySelector('#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container swiper-container');
+				var isDesktop = window.matchMedia('(min-width: 1320px)').matches;
+				if (isDesktop) {
+					var mobileOnlySlides = swiperElement.querySelectorAll('.mobile-only-slide');
+					mobileOnlySlides.forEach(slide => slide.remove());
+				}
+				var remainingSlides = swiperElement.querySelectorAll('swiper-slide').length;
+				var swiperParams = {
+					navigation: {
+						enabled: remainingSlides > 1,
+						nextEl: '#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-next',
+						prevEl: '#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-prev',
+					},
+					speed: 1500,
+					allowTouchMove: remainingSlides > 1,
+				};
+				if (remainingSlides <= 1) {
+					swiperElement.setAttribute('loop', 'false');
+					swiperElement.setAttribute('autoplay', 'false');
+				}
+				Object.assign(swiperElement, swiperParams);
+				swiperElement.initialize();
+
+				swiperElement.addEventListener('swiperready', function() {
+					var prevBtn = document.querySelector('#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-prev');
+					var nextBtn = document.querySelector('#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-next');
+					if (prevBtn) prevBtn.removeAttribute('aria-controls');
+					if (nextBtn) nextBtn.removeAttribute('aria-controls');
+				});
+				setTimeout(function() {
+					var prevBtn = document.querySelector('#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-prev');
+					var nextBtn = document.querySelector('#shopify-section-sections--27830166814803__scrollable_nanobar_fiHYnq .scrollable-nanobar-container .swiper-button-next');
+					if (prevBtn) prevBtn.removeAttribute('aria-controls');
+					if (nextBtn) nextBtn.removeAttribute('aria-controls');
+				}, 100);
+			</script>
+		
+	</div>
+
+
+
+</div>

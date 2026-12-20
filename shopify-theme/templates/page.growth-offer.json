@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "1728582992ee2b31fe": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "auto"
+      }
+    },
+    "featured_collection_fwNf47": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Check Out Our Best Sellers",
+        "heading_class": "h0 text-56 text-36-mobile",
+        "anchor_id": "",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": true,
+        "show_rating": true,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "1728582992ee2b31fe",
+    "featured_collection_fwNf47"
+  ]
+}

@@ -1,0 +1,39 @@
+{%- comment -%}
+  One size chart table (inch or cm). data = {"headers": [...], "rows": [[...], ...], "left_title": "Under Bust" (optional)}
+  Empty cells get the grey "td-background" class.
+  Params: data, type ('inch' | 'cm'), handle (size chart table handle), suffix ('' | '-2' …)
+{%- endcomment -%}
+<div class="size_chart_table_wrapper size_chart_table_{{ handle }}"
+    {%- if type == 'cm' %}
+    style="display: none;"
+    {%- endif %}
+    data-type="{{ type }}"
+    id="size-chart-table-{{ type }}{{ suffix }}"
+>
+    <table
+        class="custom_table size_chart_table one-whole tables-overflow"
+        data-for="size-chart-table-{{ type }}{{ suffix }}"
+    >
+        <thead>
+            <tr>
+                {%- for cell in data.headers %}
+                        <th class="{% if cell == blank %}td-background{% endif %}">{{ cell }}</th>
+                {%- endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {%- for row in data.rows %}
+                <tr>
+                    {%- if forloop.first and data.left_title != blank %}
+                            <th rowspan="{{ data.rows.size }}" class="size_chart_table_left_title">
+                                <span class="size_chart_table_left_title_inner">{{ data.left_title }}</span>
+                            </th>
+                    {%- endif %}
+                    {%- for cell in row %}
+                        <td class="{% if cell == blank %}td-background{% endif %}">{{ cell }}</td>
+                    {%- endfor %}
+                </tr>
+            {%- endfor %}
+        </tbody>
+    </table>
+</div>

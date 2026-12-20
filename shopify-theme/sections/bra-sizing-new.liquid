@@ -1,0 +1,66 @@
+{%- style -%}
+
+	.section-{{ section.id }}-padding {
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+
+	.bra-sizing-wrapper.section-{{ section.id }}-padding{
+	{% if section.settings.border_top %}
+		border-top: 1px solid var(--color-black);
+	{% endif %}
+
+	{% if section.settings.border_bottom %}
+		border-bottom: 1px solid var(--color-black);
+	{% endif %}
+	}
+
+	@media (max-width: 749px){
+	  .section-{{ section.id }}-padding {
+	    padding-top: {{ section.settings.padding_top_mobile }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	  }
+	}
+{%- endstyle %}
+
+<div
+	class="bra-sizing-wrapper new-sizing section-{{ section.id }}-padding large-page-width"
+	
+>
+	{%- render 'g-size-chart',
+		title: section.settings.title,
+		modal_id: '',
+		chart_title: section.settings.chart_title,
+		left_title: section.settings.left_title,
+		row_title: section.settings.row_title,
+		inch_label: section.settings.inch_label,
+		cm_label: section.settings.cm_label,
+		chart_handle: 'size-chart-bra',
+		table_inch: section.settings.table_inch,
+		table_cm: section.settings.table_cm
+	-%}
+</div>
+
+{% schema %}
+{
+  "name": "Bra size chart",
+  "class": "underwear-sizing-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "chart_title", "label": "Chart title" },
+    { "type": "text", "id": "left_title", "label": "Label left of the table", "default": "Under bust" },
+    { "type": "text", "id": "row_title", "label": "Vertical row title (optional)" },
+    { "type": "text", "id": "inch_label", "label": "Inch toggle label", "default": "IN" },
+    { "type": "text", "id": "cm_label", "label": "Centimetre toggle label", "default": "CM" },
+    { "type": "textarea", "id": "table_inch", "label": "Table (inches)", "info": "One row per line, cells separated by |. First line = column headings. Empty cell = grey cell." },
+    { "type": "textarea", "id": "table_cm", "label": "Table (centimetres)", "info": "Same format as the inch table." },
+    { "type": "checkbox", "id": "border_top", "label": "Top border", "default": false },
+    { "type": "checkbox", "id": "border_bottom", "label": "Bottom border", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (desktop)", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (desktop)", "default": 100 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Top padding (mobile)", "default": 45 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Bottom padding (mobile)", "default": 45 }
+  ],
+  "presets": [{ "name": "Bra size chart" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Picture of a "Collection fit feature" slide: desktop image from 990px, mobile image below.
+  Usage: {% render 'pdp-sec-cotton-picture', image: image, image_mobile: image_mobile %}
+{%- endcomment -%}
+{%- assign mobile = image_mobile | default: image -%}
+{%- if image != blank or mobile != blank %}
+  <picture>
+    {%- if image != blank %}
+    <source media="(min-width: 990px)" srcset="{{ image | img_url: '1100x' }}">
+    {%- endif %}
+    <img
+         src="{{ mobile | img_url: '800x' }}"
+         loading="lazy"
+         class=""
+         alt="{{ mobile.alt | escape }}"
+         width="800"
+         height="800"
+         >
+  </picture>
+{%- endif %}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-register",
+      "settings": {
+        "title": "Create account",
+        "first_name_label": "First name",
+        "last_name_label": "Last name",
+        "email_label": "Email",
+        "password_label": "Password",
+        "button_label": "Create Account",
+        "referral_return_to": "/pages/refer-a-friend",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

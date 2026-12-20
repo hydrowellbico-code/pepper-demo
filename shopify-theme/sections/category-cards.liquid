@@ -1,0 +1,130 @@
+<style data-shopify>.section-{{ section.id }}-padding {
+		padding-top: {{ section.settings.padding_top_mobile }}px;
+		padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	}
+	@media screen and (min-width: 750px) {
+		.section-{{ section.id }}-padding {
+			padding-top: {{ section.settings.padding_top }}px;
+			padding-bottom: {{ section.settings.padding_bottom }}px;
+		}
+	}</style><div
+	class="category-cards"
+	style="background-color: {{ section.settings.background_color }}; --image-height: {{ section.settings.image_height }}px; --image-height-mobile: {{ section.settings.image_height_mobile }}px;"
+>
+	<div class="page-width section-{{ section.id }}-padding">
+		{%- if section.settings.title != blank -%}
+			<div class="category-cards__header"><h2 class="category-cards__title {{ section.settings.title_font }}">{{ section.settings.title }}</h2></div>
+		{%- endif -%}
+		<swiper-container
+			class="category-cards__swiper"
+			slides-per-view="{{ section.settings.cards_per_row }}"
+			space-between="{{ section.settings.gap_desktop }}"
+			pagination="false"
+			navigation="false"
+			observer="true"
+			observe-parents="true"
+		>
+			{%- for block in section.blocks -%}
+				{%- liquid
+					assign card = block.settings
+					assign desktop_image = card.image
+					assign mobile_image = card.image_mobile | default: card.image
+				-%}
+				<swiper-slide {{ block.shopify_attributes }}>
+					<div class="category-cards__card">
+						{%- if desktop_image != blank or mobile_image != blank -%}
+							<div class="category-cards__image-wrapper">
+  <picture>
+    {% if desktop_image != blank %}<source media="(min-width: 750px)" srcset="{{ desktop_image | img_url: '1000x' }}">{% endif %}
+    <img
+         src="{{ mobile_image | img_url: '600x' }}"
+         loading="lazy"
+         class=""
+         alt="{{ mobile_image.alt | escape }}"
+         width="600"
+         height="{{ 600 | divided_by: mobile_image.aspect_ratio | round }}"
+         >
+  </picture>
+{% if card.link != blank %}<a href="{{ card.link }}" class="category-cards__image-link" aria-label="{{ card.heading | strip_html | escape }}"></a>{% endif %}</div>
+						{%- endif -%}
+						<div class="category-cards__content">
+							<div class="category-cards__text">
+								{%- if card.heading != blank -%}<h3 class="category-cards__heading {{ card.heading_font }}">{{ card.heading }}</h3>{%- endif -%}
+							</div>
+							{%- if card.link_label != blank -%}
+								<a
+									class="category-cards__link {{ card.link_font }}"
+									{% if card.link != blank %}
+										href="{{ card.link }}"
+									{% endif %}
+								>
+									{{ card.link_label | escape }}
+								</a>
+							{%- endif -%}
+						</div>
+					</div>
+				</swiper-slide>
+			{%- endfor -%}
+		</swiper-container>
+	</div>
+</div>
+<script>
+	Object.assign(document.querySelector('#shopify-section-{{ section.id }} swiper-container'), {
+		enabled: true,
+		breakpoints: {
+			200: {
+				slidesPerView: {{ section.settings.cards_per_row_mobile }},
+				spaceBetween: {{ section.settings.gap_mobile }},
+				enabled: true
+			},
+			750: {
+				slidesPerView: {{ section.settings.cards_per_row }},
+				spaceBetween: {{ section.settings.gap_desktop }},
+				enabled: false
+			},
+		},
+	});
+	document.querySelector('#shopify-section-{{ section.id }} swiper-container')?.initialize();
+</script>
+
+{% schema %}
+{
+  "name": "Category cards",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop by Category" },
+    { "type": "text", "id": "title_font", "label": "Title font class", "default": "moret-book" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f6f4f2" },
+    { "type": "range", "id": "image_height", "label": "Image height desktop", "min": 100, "max": 800, "step": 10, "unit": "px", "default": 400 },
+    { "type": "range", "id": "image_height_mobile", "label": "Image height mobile", "min": 100, "max": 800, "step": 10, "unit": "px", "default": 300 },
+    { "type": "range", "id": "cards_per_row", "label": "Cards per row desktop", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "cards_per_row_mobile", "label": "Cards visible mobile", "min": 1, "max": 3, "step": 0.1, "default": 1.2 },
+    { "type": "range", "id": "gap_desktop", "label": "Card spacing desktop", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "gap_mobile", "label": "Card spacing mobile", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "label": "Top padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 15 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)", "info": "Leave empty to use the desktop image" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "heading_font", "label": "Heading font class", "default": "moret-book" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "text", "id": "link_font", "label": "Link font class", "default": "abc-whyte-book" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Category cards", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] }
+  ]
+}
+{% endschema %}

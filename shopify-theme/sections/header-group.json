@@ -1,0 +1,766 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "scrollable_nanobar_fiHYnq": {
+      "type": "scrollable-nanobar",
+      "settings": {
+        "background_color": "#231F20",
+        "text_color": "#fafafa",
+        "container_class": "custom-ab-control",
+        "speed": 1000,
+        "autoplay_delay": 5000
+      },
+      "blocks": {
+        "shipping_1": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "US",
+            "text": "FREE Shipping Over $125 | FREE Returns",
+            "link": "https://www.wearpepper.com/pages/returns-exchanges",
+            "mobile_only": false
+          }
+        },
+        "shipping_2": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "AU",
+            "text": "Free shipping over $150 AUD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_3": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "AT,BE,NL",
+            "text": "FREE shipping over €165 EUR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_4": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "CA",
+            "text": "Free shipping over $130 CAD | Duties included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_5": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "CZ",
+            "text": "FREE shipping over 3,960 Kč | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_6": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "DK",
+            "text": "FREE shipping over 1,225 DKK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_7": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "FR,DE,IE,IT,ES",
+            "text": "FREE shipping over €160 EUR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_8": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "HK",
+            "text": "FREE shipping over HK$1,335 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_9": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "IL",
+            "text": "FREE shipping over 645 NIS | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_10": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "JP",
+            "text": "FREE shipping over ¥25,210 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_11": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "MX",
+            "text": "FREE shipping over $2,930 MXN | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_12": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "NZ",
+            "text": "FREE shipping over $285 NZD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_13": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "NO",
+            "text": "FREE shipping over 1,875 NOK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_14": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "SA",
+            "text": "FREE shipping over 660 SAR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_15": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "SG",
+            "text": "FREE shipping over $205 SGD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_16": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "KR",
+            "text": "FREE shipping over ₩233,830",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_17": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "SE",
+            "text": "FREE shipping over 1,915 SEK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_18": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "CH",
+            "text": "FREE shipping over CHF 155 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_19": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "AE",
+            "text": "FREE shipping over Dhs. 645 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "shipping_20": {
+          "type": "shipping",
+          "settings": {
+            "country_codes": "GB",
+            "text": "FREE shipping over £80 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "mobile_only": false
+          }
+        },
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "$15 off 2 Smooth Lift Up Bras with code LIFTUP",
+            "link": "https://www.wearpepper.com/products/lift-up-bra-midnight-leo",
+            "mobile_only": false,
+            "country_codes": "US"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "The Holiday Gift Shop is Open ->",
+            "link": "https://www.wearpepper.com/collections/gift-shop",
+            "mobile_only": false
+          }
+        }
+      },
+      "block_order": [
+        "shipping_1",
+        "shipping_2",
+        "shipping_3",
+        "shipping_4",
+        "shipping_5",
+        "shipping_6",
+        "shipping_7",
+        "shipping_8",
+        "shipping_9",
+        "shipping_10",
+        "shipping_11",
+        "shipping_12",
+        "shipping_13",
+        "shipping_14",
+        "shipping_15",
+        "shipping_16",
+        "shipping_17",
+        "shipping_18",
+        "shipping_19",
+        "shipping_20",
+        "message_1",
+        "message_2"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "shopify://shop_images/Pepper_Logo_2400x356_cc6c5a1a-de0f-481f-a427-fad7346f5dee.png",
+        "logo_width": 115,
+        "logo_offset": 0,
+        "logo_position": "middle-left",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "mobile_menu": "mobile-menu",
+        "mobile_secondary_menu": "mobile-menu-links",
+        "mobile_account_text": "Sign Up / Login",
+        "menu_title_color": "#202020",
+        "menu_padding": 20,
+        "mobile_megamenu_background": "#dfe2db",
+        "color_scheme": "background-1",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "margin_bottom": 0,
+        "announcement_secondary_background": "#e4f5e5"
+      },
+      "blocks": {
+        "announcement_us": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "US",
+            "text": "FREE Shipping Over $125 | FREE Returns",
+            "link": "https://www.wearpepper.com/pages/returns-exchanges",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_1": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "AU",
+            "text": "Free shipping over $150 AUD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "AT,BE,NL",
+            "text": "FREE shipping over €165 EUR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "CA",
+            "text": "Free shipping over $130 CAD | Duties included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_4": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "CZ",
+            "text": "FREE shipping over 3,960 Kč | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_5": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "DK",
+            "text": "FREE shipping over 1,225 DKK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_6": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "FR,DE,IE,IT,ES",
+            "text": "FREE shipping over €160 EUR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_7": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "HK",
+            "text": "FREE shipping over HK$1,335 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_8": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "IL",
+            "text": "FREE shipping over 645 NIS | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_9": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "JP",
+            "text": "FREE shipping over ¥25,210 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_10": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "MX",
+            "text": "FREE shipping over $2,930 MXN | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_11": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "NZ",
+            "text": "FREE shipping over $285 NZD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_12": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "NO",
+            "text": "FREE shipping over 1,875 NOK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_13": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "SA",
+            "text": "FREE shipping over 660 SAR | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_14": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "SG",
+            "text": "FREE shipping over $205 SGD | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_15": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "KR",
+            "text": "FREE shipping over ₩233,830",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_16": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "SE",
+            "text": "FREE shipping over 1,915 SEK | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_17": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "CH",
+            "text": "FREE shipping over CHF 155 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_18": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "AE",
+            "text": "FREE shipping over Dhs. 645 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "announcement_19": {
+          "type": "announcement",
+          "settings": {
+            "country_codes": "GB",
+            "text": "FREE shipping over £80 | Duties & taxes included",
+            "link": "https://www.wearpepper.com/collections/all-products",
+            "color_scheme": "accent-2"
+          }
+        },
+        "mega_image_shop_1": {
+          "type": "mega_image",
+          "settings": {
+            "menu_item": "Shop",
+            "image": "shopify://shop_images/Pepper_Featured_Nav_Image.jpg",
+            "link": "/collections/fall-occasions-edit",
+            "cta_text": "Shop Fall Occasions Edit",
+            "background_color": "#f4f2ef"
+          }
+        },
+        "mega_collection_bestsellers": {
+          "type": "mega_collection",
+          "settings": {
+            "menu_item": "Bestsellers",
+            "collection": "best-sellers-1",
+            "products_limit": 4,
+            "card_message": "Shop",
+            "cta_text": "Shop Bestsellers",
+            "cta_link": "shopify://collections/best-sellers-1"
+          }
+        },
+        "mobile_card_bras_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Bras",
+            "link": "https://www.wearpepper.com/products/lift-up-bra-espresso",
+            "title": "Our #1 Selling Bra",
+            "text": "Shop The Lift Up Bra",
+            "image": "shopify://shop_images/Pepper_Bras_Mobine_Nav_Image.jpg"
+          }
+        },
+        "mobile_card_underwear_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Underwear",
+            "link": "https://www.wearpepper.com/collections/underwear",
+            "title": "Wildly Undetectable",
+            "text": "Shop No-Show Undies",
+            "image": "shopify://shop_images/Pepper_Underwear_Mobine_Nav_Image.jpg"
+          }
+        },
+        "mobile_card_lingerie_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Lingerie",
+            "link": "https://www.wearpepper.com/collections/lingerie",
+            "title": "Too Good To Cover",
+            "text": "Shop New Lingerie",
+            "image": "shopify://shop_images/Pepper_Lingerie_Mobile_Nav_Image.jpg"
+          }
+        },
+        "mobile_card_clothing_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Clothing",
+            "link": "https://www.wearpepper.com/products/plunge-halter-top-white",
+            "title": "Built-In Bra Tops",
+            "text": "Shop Plunge Halter Top",
+            "image": "shopify://shop_images/Pepper_Clothing_Mobile_Banner.jpg"
+          }
+        },
+        "mobile_card_swim_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Swim",
+            "link": "https://www.wearpepper.com/collections/prow-swim",
+            "title": "Prow Swim Collection",
+            "text": "Shop Now",
+            "image": "shopify://shop_images/Swim_Mobile_Nav.png"
+          }
+        },
+        "mobile_card_featured_1": {
+          "type": "mobile_card",
+          "settings": {
+            "menu_item": "Featured",
+            "link": "https://www.wearpepper.com/collections/fall-occasions-edit",
+            "title": "The Pre-Outfit Outfit",
+            "text": "Shop Fall Occasions Edit",
+            "image": "shopify://shop_images/Pepper_Featured_Nav_Image.jpg"
+          }
+        },
+        "flag_au": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AU",
+            "flag": "shopify://shop_images/au.svg"
+          }
+        },
+        "flag_at": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AT",
+            "flag": "shopify://shop_images/austria.png"
+          }
+        },
+        "flag_be": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "BE",
+            "flag": "shopify://shop_images/belgium.png"
+          }
+        },
+        "flag_ca": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CA",
+            "flag": "shopify://shop_images/ca.svg"
+          }
+        },
+        "flag_cz": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CZ",
+            "flag": "shopify://shop_images/Flags-CZ-Czech-Republic-Flag.png"
+          }
+        },
+        "flag_dk": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "DK",
+            "flag": "shopify://shop_images/denmark.png"
+          }
+        },
+        "flag_fr": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "FR",
+            "flag": "shopify://shop_images/france_1.png"
+          }
+        },
+        "flag_de": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "DE",
+            "flag": "shopify://shop_images/Flag-Germany_copy.jpg"
+          }
+        },
+        "flag_hk": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "HK",
+            "flag": "shopify://shop_images/hongkong.png"
+          }
+        },
+        "flag_ie": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IE",
+            "flag": "shopify://shop_images/ireland_1.png"
+          }
+        },
+        "flag_il": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IL",
+            "flag": "shopify://shop_images/Flag-Israel.jpg"
+          }
+        },
+        "flag_it": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IT",
+            "flag": "shopify://shop_images/italy.png"
+          }
+        },
+        "flag_jp": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "JP",
+            "flag": "shopify://shop_images/Flag-Japan.jpg"
+          }
+        },
+        "flag_mx": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "MX",
+            "flag": "shopify://shop_images/flag.png"
+          }
+        },
+        "flag_nl": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NL",
+            "flag": "shopify://shop_images/netherlands.png"
+          }
+        },
+        "flag_nz": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NZ",
+            "flag": "shopify://shop_images/nzflag_copy.jpg"
+          }
+        },
+        "flag_no": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NO",
+            "flag": "shopify://shop_images/norway.png"
+          }
+        },
+        "flag_sa": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SA",
+            "flag": "shopify://shop_images/Flag-Saudi-Arabia.jpg"
+          }
+        },
+        "flag_sg": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SG",
+            "flag": "shopify://shop_images/singapore.png"
+          }
+        },
+        "flag_kr": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "KR",
+            "flag": "shopify://shop_images/Flag-South-Korea.jpg"
+          }
+        },
+        "flag_es": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "ES",
+            "flag": "shopify://shop_images/flag_1.png"
+          }
+        },
+        "flag_se": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SE",
+            "flag": "shopify://shop_images/sweden.png"
+          }
+        },
+        "flag_ch": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CH",
+            "flag": "shopify://shop_images/switzerland.png"
+          }
+        },
+        "flag_ae": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AE",
+            "flag": "shopify://shop_images/Flag-United-Arab-Emirates.jpg"
+          }
+        },
+        "flag_gb": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "GB",
+            "flag": "shopify://shop_images/gb.svg"
+          }
+        },
+        "flag_us": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "US",
+            "flag": "shopify://shop_images/us.svg"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_us",
+        "announcement_1",
+        "announcement_2",
+        "announcement_3",
+        "announcement_4",
+        "announcement_5",
+        "announcement_6",
+        "announcement_7",
+        "announcement_8",
+        "announcement_9",
+        "announcement_10",
+        "announcement_11",
+        "announcement_12",
+        "announcement_13",
+        "announcement_14",
+        "announcement_15",
+        "announcement_16",
+        "announcement_17",
+        "announcement_18",
+        "announcement_19",
+        "mega_image_shop_1",
+        "mega_collection_bestsellers",
+        "mobile_card_bras_1",
+        "mobile_card_underwear_1",
+        "mobile_card_lingerie_1",
+        "mobile_card_clothing_1",
+        "mobile_card_swim_1",
+        "mobile_card_featured_1",
+        "flag_au",
+        "flag_at",
+        "flag_be",
+        "flag_ca",
+        "flag_cz",
+        "flag_dk",
+        "flag_fr",
+        "flag_de",
+        "flag_hk",
+        "flag_ie",
+        "flag_il",
+        "flag_it",
+        "flag_jp",
+        "flag_mx",
+        "flag_nl",
+        "flag_nz",
+        "flag_no",
+        "flag_sa",
+        "flag_sg",
+        "flag_kr",
+        "flag_es",
+        "flag_se",
+        "flag_ch",
+        "flag_ae",
+        "flag_gb",
+        "flag_us"
+      ]
+    }
+  },
+  "order": [
+    "scrollable_nanobar_fiHYnq",
+    "header"
+  ]
+}

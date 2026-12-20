@@ -1,0 +1,189 @@
+{%- comment -%}
+  Featured image + product tiles (influencer pages). Each block = one product with a lifestyle image (desktop/mobile),
+  colour swatches of its sibling colour products (block product list), Judge.me badge (product.metafields.judgeme.badge),
+  price and Shop button, plus an optional quote below.
+{%- endcomment -%}
+{%- style -%}
+#shopify-section-{{ section.id }}.featured-img-product-section:has(.featured-img-product-holder){
+	    background-color: {{ section.settings.background }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }} .content__container .absolute-text{
+		color: {{ section.settings.text_color }};
+	}
+	@media(max-width: 989px){
+		#shopify-section-{{ section.id }}.featured-img-product-section:has(.featured-img-product-holder){
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+		#shopify-section-{{ section.id }} .content__container .absolute-text{
+			color: {{ section.settings.text_color_mobile }};
+		}
+	 }
+	@media(min-width:990px){
+	    #shopify-section-{{ section.id }}.featured-img-product-section .content__container{
+	        justify-content: {{ section.settings.justify }};
+	    }
+	   #shopify-section-{{ section.id }}.featured-img-product-section .content__container .featured-img-product-holder {
+	        max-width: {{ section.settings.max_width }}%;
+	    }
+	}
+{%- endstyle %}
+	<div
+		class="content__container {{ section.settings.container }}"
+			id=""
+	>
+		<div
+			class="featured-img-product-holder  "
+			style="
+				{%- for block in section.blocks %}
+				  --block-{{ forloop.index }}: {{ block.settings.ratio }}fr;
+				{%- endfor %}
+			"
+		>
+			{%- for block in section.blocks -%}
+				{%- assign p = block.settings.product -%}
+				<div
+					class="featured-product-info-wrapper {{ block.settings.text_align }} {{ block.settings.text_align }}-mobile block-{{ forloop.index }}   mobile-position-default"
+					style="--text-position:baseline;"
+					{{ block.shopify_attributes }}
+				>
+						<div class="featured-img-info-wrapper card-hover">
+							{%- if block.settings.image != blank %}
+								<a class="link-img-wrapper" href="{{ p.url }}" aria-label="Go to  {{ p.handle | replace: '-', ' ' }}">
+									{%- render 'collection-banner-picture', image: block.settings.image, image_mobile: block.settings.image_mobile, desktop_size: '1500x', mobile_size: '800x', width: 800, height: 800, alt: '' -%}
+								</a>
+							{%- endif %}
+							{%- if p != blank %}
+							<div class="corner-block-wrapper pos-bottom width-{{ section.settings.container }} ">
+<div class="swatches-info-wrapper">
+			<div class="hero-swatches-wrapper">
+				{%- for sp in block.settings.swatch_products -%}
+					{%- render 'product-img-grid-swatch', swatch_product: sp -%}
+				{%- endfor %}
+			</div>
+	<div class="hero-product-info-wrapper ">
+		<div class="title-ratings-wrapper">
+			<a href="{{ p.url }}" class="product-title-link">
+				<h3 class="title__wrapper gt-esti-display text-16">
+					{{ p.title }}
+				</h3>
+			</a>
+			{%- if p.metafields.judgeme.badge != blank %}
+				<div class="rating-wrapper">
+					<div
+						class="jdgm-widget jdgm-preview-badge text-12"
+						data-id="{{ p.id }}"
+						data-template="manual-installation"
+					>
+						{{ p.metafields.judgeme.badge }}
+					</div>
+				</div>
+			{%- endif %}
+		</div>
+			<a
+				class="light-cream-btn text-14 ls-01 fira-mono  rounded-4 text-uppercase  hidden  "
+				href="{{ p.url }}"
+			>
+					{{ block.settings.button_label }}
+			</a>
+	</div>
+</div>
+<div class="price-btn-wrapper">
+		<div class="price-wrapper gt-esti-display">
+	<div
+		class="price price__holder"
+		data-price-format="$[x]"
+		data-info-price="{{ p.price }}"
+	>
+		<div class="price__container ">
+			{%- if p.compare_at_price > p.price %}
+				<span class="visually-hidden visually-hidden--inline">Sale price</span>
+				<span
+					class="igPrice price-item price-item--sale"
+					data-lion-price-for-product-id="{{ p.id }}"
+					data-product-id="{{ p.id }}"
+				>{{ p.price | money_without_trailing_zeros }}</span>
+				<s data-product-id="{{ p.id }}" class="igComparePrice price-item price-item--regular">{{ p.compare_at_price | money_without_trailing_zeros }}</s>
+			{%- else %}
+				<span class="visually-hidden visually-hidden--inline">Regular price</span>
+				<span
+					class="igPrice price-item price-item--regular"
+					data-lion-price-for-product-id="{{ p.id }}"
+					data-product-id="{{ p.id }}"
+				>{{ p.price | money_without_trailing_zeros }}</span>
+			{%- endif %}
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ p.id }}"
+				></span>
+			</div>
+	</div>
+		</div>
+	<a
+		class="light-cream-btn text-14 ls-01 fira-mono  rounded-4 text-uppercase "
+		href="{{ p.url }}"
+	>
+			{{ block.settings.button_label }}
+	</a>
+</div>
+							</div>
+							{%- endif %}
+						</div>
+						{%- if block.settings.text != blank %}
+						<p
+							class="product-info-text abc-whyte-book text-18 text-20-mobile"
+							style="--text-color: {{ block.settings.text_color }};--text-color-mobile:{{ block.settings.text_color_mobile }}"
+						>
+							{{ block.settings.text | escape }}
+						</p>
+						{%- endif %}
+				</div>
+			{%- endfor %}
+		</div>
+	</div>
+{% schema %}
+{
+  "name": "Product image grid",
+  "tag": "section",
+  "class": "featured-img-product-section",
+  "settings": [
+    { "type": "select", "id": "container", "label": "Width", "default": "page-width", "options": [
+      { "value": "page-width", "label": "Page width" }, { "value": "extra-large-page-width", "label": "Extra large" }
+    ] },
+    { "type": "select", "id": "justify", "label": "Desktop alignment", "default": "flex-start", "options": [
+      { "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }
+    ] },
+    { "type": "range", "id": "max_width", "label": "Desktop max width", "min": 50, "max": 100, "step": 1, "unit": "%", "default": 100 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f2ef" },
+    { "type": "color", "id": "text_color", "label": "Text colour (desktop)", "default": "#231f20" },
+    { "type": "color", "id": "text_color_mobile", "label": "Text colour (mobile)", "default": "#231f20" },
+    { "type": "range", "id": "padding_top", "label": "Padding top (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product tile",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)" },
+        { "type": "product_list", "id": "swatch_products", "label": "Colour swatches (sibling products)" },
+        { "type": "text", "id": "ratio", "label": "Column width (fr)", "default": "1.2" },
+        { "type": "select", "id": "text_align", "label": "Text alignment", "default": "text-left", "options": [
+          { "value": "text-left", "label": "Left" }, { "value": "text-center", "label": "Center" }
+        ] },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop" },
+        { "type": "textarea", "id": "text", "label": "Text below" },
+        { "type": "color", "id": "text_color", "label": "Text colour (desktop)", "default": "#231f20" },
+        { "type": "color", "id": "text_color_mobile", "label": "Text colour (mobile)", "default": "#231f20" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Product image grid" } ]
+}
+{% endschema %}

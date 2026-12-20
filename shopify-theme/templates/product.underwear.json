@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_swim_collection": "prow-swim",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36": {
+          "type": "judgeme_badge",
+          "settings": {}
+        },
+        "text_with_icon_shipping": {
+          "type": "text_with_icon",
+          "settings": {}
+        },
+        "text_with_icon_returns": {
+          "type": "text_with_icon",
+          "settings": {
+            "icon": "shopify://shop_images/pepper_box.svg",
+            "text": "Free returns & exchanges.",
+            "link": "https://pepper-bra.myshopify.com/pages/returns-exchanges",
+            "link_title": "Returns Exchanges",
+            "is_returns_message": true
+          }
+        }
+      },
+      "block_order": [
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36",
+        "text_with_icon_shipping",
+        "text_with_icon_returns"
+      ]
+    },
+    "b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f": {
+      "type": "product-model-images",
+      "settings": {
+        "heading": "See The Fit In Other Sizes",
+        "background_color": "#f9f8f4",
+        "text_color": "#202020",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "slides_per_view_mobile": "1.8",
+        "slides_per_view_desktop": 3,
+        "space_between": 37,
+        "ab_test_class": "control-group"
+      }
+    },
+    "styles_comparison_slider_MpwRbn": {
+      "type": "styles-comparison-slider",
+      "settings": {
+        "ab_test": false,
+        "slides_mobile": "1.8",
+        "slides_desktop": "3",
+        "space_between": 10,
+        "padding_top": 42,
+        "padding_bottom": 42,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 36
+      }
+    },
+    "1786958357f1818c1d": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "88d611c4-6793-430c-b008-50d75719a05b": {
+      "type": "accordion-section",
+      "settings": {
+        "heading": "FAQs",
+        "allow_multiple_open": false,
+        "title_bold": false,
+        "title_smaller_width_mobile": false,
+        "first_item_border_top": false,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#f9f8f4",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "content": "<p>Our underwear fit true to size! Here’s the scoop: If you base it on your pant size your size will be XXS (00-0), XS (0-2), S (2-4), M (6-8), L (10-12), and XL (14) or you can check out our<a href=\"https://www.wearpepper.com/pages/fit-guide\"> <span style=\"text-decoration:underline\">fit guide </span></a>to find your perfect match and get the best fit!</p>",
+            "size_desktop": "large",
+            "size_mobile": "large"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "What is your return & exchange policy?",
+            "content": "<p>Undies are final sale and not eligible for return or exchange.</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Where are your garments manufactured?",
+            "content": "<p>Pepper bras and underwear are made with so much love and care in Colombia and Sri Lanka! Our factory supports amazing female heads of households—most of them single moms—by offering fair wages, benefits, and skill-building programs. Empowering women, one bra at a time! <a href=\"https://pepper-bra.myshopify.com/pages/sustainability\"><span style=\"text-decoration:underline\">Read more about how we’re keeping it sustainable and socially responsible</span></a>!</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "169754106812472328": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "judgeme"
+      }
+    },
+    "custom_accordion_Gz44ht": {
+      "type": "custom-accordion",
+      "settings": {
+        "heading": "FAQ's",
+        "allow_multiple_open": false,
+        "title_bold": false,
+        "title_smaller_width_mobile": false,
+        "first_item_border_top": false,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#f4f5c6",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "ab_test_class": "ab-second-test"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "content": "<p>Our underwear fit true to size. XXS (00-0), XS (0-2), S (2-4), M (6-8), L (10-12), XL (14)</p>",
+            "size_desktop": "large",
+            "size_mobile": "large"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "What is your return & exchange policy?",
+            "content": "<p>Undies are final sale and not eligible for return or exchange.</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Where are your garments manufactured?",
+            "content": "<p>Pepper bras and undies are ethically and sustainably manufactured with love in Colombia. Our socially responsible factory employs female heads of households who are single mothers, pays fair wages with benefits, and offers skill-based training programs. <a href=\"https://pepper-bra.myshopify.com/pages/sustainability\" target=\"_blank\">Read more about our sustainability.</a></p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "3b9ecd18-2b04-400b-85ed-d32f70ee2e9e": {
+      "type": "waitlist-modal",
+      "settings": {
+        "klaviyo_company_id": "HDsh8C",
+        "klaviyo_list_id": "J7V53L",
+        "klaviyo_revision": "2024-06-15",
+        "heading": "Tell me when it's back in stock",
+        "text": "Sorry this item is currently sold out. These sizes are going very fast so make sure you’re signed up to be the first in line to get it!",
+        "email_placeholder": "Email address",
+        "email_aria_label": "Enter your email address to know then it's back in stock.",
+        "consent_text": "<p>Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "consent_checked": true,
+        "button_label": "HOLD MY PLACE IN LINE",
+        "success_message": "Your notification has been registered.",
+        "error_message": "An error occured, try again!",
+        "privacy_note": "*We respect your privacy and won't share your email with anyone else."
+      }
+    },
+    "1755605776bfa5e184": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f",
+    "styles_comparison_slider_MpwRbn",
+    "1786958357f1818c1d",
+    "88d611c4-6793-430c-b008-50d75719a05b",
+    "169754106812472328",
+    "custom_accordion_Gz44ht",
+    "3b9ecd18-2b04-400b-85ed-d32f70ee2e9e",
+    "1755605776bfa5e184"
+  ]
+}

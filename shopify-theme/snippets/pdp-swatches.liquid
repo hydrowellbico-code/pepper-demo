@@ -1,0 +1,126 @@
+{%- comment -%}
+  Colour swatches placeholder: <product-swatches> (assets/product-swatches.js) loads the colours of the product's colour
+  collection (product.metafields.custom.colors_collection) from the Storefront API and replaces the skeleton.
+  Optional fabric selector (product.metafields.custom.fabrications = list of "fabrication" metaobjects, shown when
+  product.metafields.custom.fabric_selector is true).
+  Params: product, section, mode ('default' | 'no_color' | 'bundle' | 'kit')
+{%- endcomment -%}
+{%- liquid
+	assign colors_collection = product.metafields.custom.colors_collection.value
+	assign fabrications = product.metafields.custom.fabrications.value
+	assign fabric_selector = product.metafields.custom.fabric_selector.value
+	assign skeleton_count = 3
+	if colors_collection != blank
+		assign skeleton_count = colors_collection.products_count
+	endif
+	# split_sale: theme setting, or per colour collection (collection metafield custom.split_sale)
+	assign split_sale = section.settings.split_sale
+	if colors_collection.metafields.custom.split_sale.value == true
+		assign split_sale = true
+	endif
+	assign color_label = 'Color'
+	if split_sale and section.settings.sale_split_tags != blank and product.tags contains section.settings.sale_split_tags
+		assign color_label = section.settings.sale_split_label_sale
+	endif
+-%}
+{%- capture skeleton -%}
+<fieldset class="js product-form__input option-color swatches-loader" data-option="color" data-option-position="1">
+	<legend class="form__label abc-whyte-bold text-14">
+		{{ color_label }}: <span class="abc-whyte-book"></span>
+		<div class="pdp-color-badge color-badge text-12 text-uppercase"></div>
+	</legend>
+	{% if mode != 'bundle' %}
+		<div class="swatches">
+			{% for i in (1..skeleton_count) %}
+	<color-swatch>
+		<input
+			type="radio"
+			id="loading"
+			name="loading"
+			value="Loading"
+		>
+		<label for="loading">
+			<div class="swatch">
+				<div class="visual skeleton">
+					<span class="color"></span>
+				</div>
+			</div>
+		</label>
+	</color-swatch>
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="swatches">
+		</div>
+	{% endif %}
+</fieldset>
+{%- endcapture -%}
+{%- capture collections_json -%}
+	[{%- if colors_collection != blank -%}{"id":{{ colors_collection.id }},"handle":{{ colors_collection.handle | json }},"title":{{ colors_collection.title | json }}}{%- endif -%}]
+{%- endcapture -%}
+{%- case mode -%}
+	{%- when 'no_color' %}
+<product-swatches class="product-options" data-option-position="1">
+	{{ skeleton }}
+	<script type="application/json" id="data-json">
+		{
+			"collections": {{ collections_json | strip }},
+			"no_color_option": true,
+			"product_id": "{{ product.id }}",
+			"product_handle": "{{ product.handle }}"
+		}
+	</script>
+</product-swatches>
+	{%- when 'bundle' %}
+<product-swatches class="product-options" data-option-position="1" >
+	{{ skeleton }}
+			<script type="application/json" id="data-json">
+				{
+					"type": "bundle",
+					"product_id": "{{ product.id }}",
+					"product_handle": "{{ product.handle }}"
+ 				}
+			</script>
+</product-swatches>
+	{%- when 'kit' %}
+					<product-swatches class="product-options">
+						{{ skeleton }}
+							<script type="application/json" id="data-json">
+							{
+							    "collections": {{ collections_json | strip }},
+							    "product_handle": "{{ product.handle }}",
+							    "product_id": "{{ product.id }}",
+								"isStarterKit": true
+							 }
+							</script>
+					</product-swatches>
+	{%- else %}
+<product-swatches class="product-options" data-option-position="1" >
+			{%- if fabric_selector and fabrications.size > 0 %}
+				<div class="fabric-selector fabric-selector--loading">
+					<span class="fabric-selector__label abc-whyte-bold text-14">{{ section.settings.fabric_label }}</span>
+					<div class="fabric-selector__options">
+						{%- for fabrication in fabrications %}
+							<span class="fabric-option fabric-option--loading abc-whyte-book text-14">{{ fabrication.heading.value }}</span>
+						{%- endfor %}
+					</div>
+				</div>
+			{%- endif %}
+	{{ skeleton }}
+			<script type="application/json" id="data-json">
+				{
+					"collections": {{ collections_json | strip }},
+					"fabrications": {% if fabrications.size > 0 %}[{%- for fabrication in fabrications -%}{% if fabrication.collection != blank %}"collection":{{ fabrication.collection.value.id | prepend: 'gid://shopify/Collection/' | json }},{% endif %}"entry_display_name":{{ fabrication.entry_display_name.value | json }},"heading":{{ fabrication.heading.value | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{% else %}null{% endif %},
+					"split_core_limited": {{ section.settings.split_core_limited }},
+					"split_sale": {{ split_sale }},
+					"promo_collection_handle": "{{ section.settings.promo_collection_handle }}",
+					"sale_split_tags": "{{ section.settings.sale_split_tags }}",
+					"sale_split_label_sale": "{{ section.settings.sale_split_label_sale }}",
+					"sale_split_label_rest": "{{ section.settings.sale_split_label_rest }}",
+					"fabric_selector": {% if fabric_selector %}true{% else %}false{% endif %},
+					"product_id": "{{ product.id }}",
+					"product_handle": "{{ product.handle }}"
+ 				}
+			</script>
+</product-swatches>
+{%- endcase -%}

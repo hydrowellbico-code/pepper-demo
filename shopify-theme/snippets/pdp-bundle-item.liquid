@@ -1,0 +1,225 @@
+{%- comment -%}
+  One component product of the bundle form (see pdp-bundle-items): image, title link, Judge.me badge
+  (item.metafields.judgeme.badge), colour swatches (item.metafields.custom.colors_collection), size pickers with the
+  item's size chart (item.metafields.custom.size_chart), variants JSON, final sale message.
+  Radio ids/names end with the bundle id = item id + position in the bundle (read by assets/pdp-bundles.js).
+  Params: item (product), index (1-based position), section
+{%- endcomment -%}
+{%- liquid
+	assign bundle_id = item.id | append: index
+	assign color_value = ''
+	for option in item.options_with_values
+		assign option_name_down = option.name | downcase
+		if option_name_down == 'color'
+			assign color_value = option.values | first
+		endif
+	endfor
+	if color_value == blank and item.metafields.custom.backup_option != blank
+		assign color_value = item.metafields.custom.backup_option.value
+	endif
+	if color_value != blank
+		assign item_title = item.title | remove: color_value
+	else
+		assign item_title = item.title
+	endif
+	assign item_final_sale = false
+	if section.settings.final_sale_tag != blank and item.tags contains section.settings.final_sale_tag
+		assign item_final_sale = true
+	endif
+	assign size_chart = item.metafields.custom.size_chart.value
+	assign size_chart_done = false
+	assign item_image = item.featured_image
+-%}
+<div class="bundle-item-products-wrapper flex-col">
+	<div class="img-variant-picker-wrapper" data-bundle-id="{{ bundle_id }}">
+		<div class="product-img-wrapper flex-row">
+			{%- if item_image != blank %}
+				<img
+					class="rounded-4"
+					src="{{ item_image | image_url: width: 650 }}"
+					alt="{{ item_image.alt | escape }}"
+					loading="lazy"
+					width="96"
+					height="96"
+				>
+			{%- endif %}
+		</div>
+		<div class="variant-picker-wrapper flex-col full-width">
+			<div class="title-size-chart-wrapper lh-1">
+				<div class="selector_title_wrapper text-14 abc-whyte-bold">
+					<a class="selector_title_link" href="{{ item.url }}">{{ item_title }}</a>
+				</div>
+
+				<div
+					class="jdgm-widget jdgm-preview-badge text-12"
+					data-id="{{ item.id }}"
+					data-template="manual-installation"
+				>
+					{{ item.metafields.judgeme.badge }}
+				</div>
+			</div>
+			<bundle-variant-radios class="flex-col" data-section-id="{{ section.id }}">
+				{%- unless item.has_only_default_variant %}
+					{% render 'pdp-swatches', product: item, section: section, mode: 'kit' %}
+				{%- endunless %}
+				{%- for option in item.options_with_values -%}
+					{%- liquid
+						assign option_index = forloop.index0
+						assign option_name_down = option.name | downcase
+						if option_name_down == 'color' or option_name_down == 'style' or option_name_down == 'title'
+							continue
+						endif
+						assign is_bra_size = false
+						if option_name_down == 'size'
+							assign is_bra_size = true
+							for value in option.values
+								assign band = value | slice: 0, 2
+								assign band_num = band | plus: 0
+								assign cup = value | remove_first: band
+								if band_num < 28 or cup == blank or cup contains '-'
+									assign is_bra_size = false
+									break
+								endif
+							endfor
+						endif
+					-%}
+					{%- if is_bra_size -%}
+						{%- liquid
+							assign bands = ''
+							assign cups = ''
+							for value in option.values
+								assign band = value | slice: 0, 2
+								assign cup = value | remove_first: band
+								assign band_key = band | prepend: '|' | append: '|'
+								unless bands contains band_key
+									assign bands = bands | append: band_key
+								endunless
+								assign cup_key = cup | prepend: '|' | append: '|'
+								unless cups contains cup_key
+									assign cups = cups | append: cup_key
+								endunless
+							endfor
+							assign band_list = bands | remove_first: '|' | split: '||'
+							assign cup_list = cups | remove_first: '|' | split: '||'
+						-%}
+<fieldset
+	class="js option_size_wrapper product-form__input option-band-size"
+	data-label="Band Size"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			Band Size:
+			<span class="abc-whyte-book"> </span>
+		</div>
+		{%- if size_chart != blank and size_chart_done == false %}
+			{%- assign size_chart_done = true %}
+			<div class="size-chart-wrapper">
+				{% render 'pdp-size-chart', product: item, size_chart: size_chart, display_title: item.title %}
+			</div>
+		{%- endif %}
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in band_list -%}
+			{%- assign band_value = value | remove: '|' -%}
+			{%- capture radio_id %}0{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ band_value }}{{ bundle_id }}{% endcapture -%}
+		<input
+			type="radio"
+			id="{{ radio_id }}"
+			name="0{{ option_name_down }}{{ bundle_id }}"
+			value="{{ band_value }}"
+			form="product-form-{{ section.id }}"
+			position="{{ option_index }}"
+			class="option"
+		>
+		<label for="{{ radio_id }}" data-size="{{ band_value }}">{{ band_value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+		</label>
+		{%- endfor -%}
+</div>
+</fieldset>
+<fieldset
+	class="js option_size_wrapper product-form__input option-cup-size"
+	data-label="Cup Size"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			Cup Size:
+			<span class="abc-whyte-book"> </span>
+		</div>
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in cup_list -%}
+			{%- assign cup_value = value | remove: '|' -%}
+			{%- capture radio_id %}1{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ cup_value }}{{ bundle_id }}{% endcapture -%}
+		<input
+			type="radio"
+			id="{{ radio_id }}"
+			name="1{{ option_name_down }}{{ bundle_id }}"
+			value="{{ cup_value }}"
+			form="product-form-{{ section.id }}"
+			position="{{ option_index }}"
+			class="option"
+		>
+		<label for="{{ radio_id }}" data-size="{{ cup_value }}">{{ cup_value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+		</label>
+		{%- endfor -%}
+</div>
+</fieldset>
+					{%- else -%}
+<fieldset
+	class="js option_size_wrapper product-form__input option-{{ option.name | handleize }}"
+	data-label="{{ option.name }}"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			{{ option.name }}:
+			<span class="abc-whyte-book"> </span>
+		</div>
+		{%- if size_chart != blank and size_chart_done == false %}
+			{%- assign size_chart_done = true %}
+			<div class="size-chart-wrapper">
+				{% render 'pdp-size-chart', product: item, size_chart: size_chart, display_title: item.title %}
+			</div>
+		{%- endif %}
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in option.values -%}
+			{%- capture radio_id %}2{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ value }}{{ bundle_id }}{% endcapture -%}
+		<input
+			type="radio"
+			id="{{ radio_id | escape }}"
+			name="2{{ option_name_down }}{{ bundle_id }}"
+			value="{{ value | escape }}"
+			form="product-form-{{ section.id }}"
+			position="{{ option_index }}"
+			class="option"
+		>
+		<label for="{{ radio_id | escape }}" data-size="{{ value | escape }}">{{ value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+		</label>
+		{%- endfor -%}
+</div>
+</fieldset>
+					{%- endif -%}
+				{%- endfor %}
+				<script type="application/json" id="variants-json">
+					{{ item.variants | json }}
+				</script>
+			</bundle-variant-radios>
+<div class="final-sale-message-holder">
+				{%- if item_final_sale %}
+							<div class="final-sale-message text-12"><strong class="abc-whyte-bold">{{ section.settings.final_sale_title }}</strong> {{ section.settings.final_sale_text }} <a class="underline" href="{{ section.settings.final_sale_link }}">{{ section.settings.final_sale_link_label }}</a></div>
+				{%- endif %}
+</div>
+			<div class="line-item-properties hidden">
+				{%- if item_final_sale %}
+<input id="line_item_prop_final_sale" type="hidden" name="properties[Final Sale]" value="{{ section.settings.final_sale_property }}" >
+				{%- endif %}
+			</div>
+		</div>
+	</div>
+</div>

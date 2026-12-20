@@ -1,0 +1,25 @@
+{%- comment -%}
+  Area M: responsive <picture> with legacy img_url sizes (as printed by the original theme).
+  Params: image (image object or file name), desktop_size (e.g. '1200x'), mobile_size (e.g. '749x'), mobile_image (optional), alt (optional)
+  width/height attributes = mobile size (square), as on the original.
+{%- endcomment -%}
+{%- liquid
+  assign m_image = mobile_image | default: image
+  assign m_width = mobile_size | remove: 'x'
+  if alt == nil
+    assign m_alt = image.alt
+  else
+    assign m_alt = alt
+  endif
+-%}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ image | img_url: desktop_size }}">
+    <img
+         src="{{ m_image | img_url: mobile_size }}"
+         loading="lazy"
+         class=""
+         alt="{{ m_alt | escape }}"
+         width="{{ m_width }}"
+         height="{{ m_width }}"
+         >
+  </picture>

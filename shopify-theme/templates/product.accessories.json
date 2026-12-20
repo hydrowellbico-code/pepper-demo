@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_swim_collection": "prow-swim",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36": {
+          "type": "judgeme_badge",
+          "settings": {}
+        },
+        "text_with_icon_shipping": {
+          "type": "text_with_icon",
+          "settings": {}
+        },
+        "text_with_icon_returns": {
+          "type": "text_with_icon",
+          "settings": {
+            "icon": "shopify://shop_images/pepper_box.svg",
+            "text": "Free returns & exchanges.",
+            "link": "https://pepper-bra.myshopify.com/pages/returns-exchanges",
+            "link_title": "Returns Exchanges",
+            "is_returns_message": true
+          }
+        }
+      },
+      "block_order": [
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36",
+        "text_with_icon_shipping",
+        "text_with_icon_returns"
+      ]
+    },
+    "1786958357f1818c1d": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "1718729483adeb0384": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "judgeme"
+      }
+    },
+    "waitlist_gXLMyq": {
+      "type": "waitlist",
+      "settings": {
+        "klaviyo_company_id": "HDsh8C",
+        "klaviyo_list_id": "J7V53L",
+        "klaviyo_revision": "2024-06-15",
+        "heading": "Tell me when it's back in stock",
+        "text": "Sorry this item is currently sold out. These sizes are going very fast so make sure you’re signed up to be the first in line to get it!",
+        "email_placeholder": "Email address",
+        "email_aria_label": "Enter your email address to know then it's back in stock.",
+        "consent_text": "<p>Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "consent_checked": true,
+        "button_label": "HOLD MY PLACE IN LINE",
+        "success_message": "Your notification has been registered.",
+        "error_message": "An error occured, try again!",
+        "privacy_note": "*We respect your privacy and won't share your email with anyone else."
+      }
+    },
+    "1753137742f8e88d6a": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1786958357f1818c1d",
+    "1718729483adeb0384",
+    "waitlist_gXLMyq",
+    "1753137742f8e88d6a"
+  ]
+}

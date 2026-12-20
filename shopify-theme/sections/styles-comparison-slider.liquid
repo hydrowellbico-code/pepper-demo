@@ -1,0 +1,112 @@
+{%- comment -%}
+  Style comparison slider. Slides = the section's "slide" blocks; when the section has no blocks and is on a product page,
+  slides come from the product JSON metafield custom.styles_comparison:
+    {"title": "Compare Swim Tops",
+     "slides": [{"name": "Triangle Bikini Top", "image": "Frame_101286061.jpg", "product": "triangle-bikini-top-black",
+                 "features": ["Lining Level: Lightly lined removable cups", "Closure: Adjustable back"]}, ...]}
+  (image = file name in Content > Files). Nothing but the stylesheet is printed when there are no slides.
+{%- endcomment -%}
+{{ 'slider-styles-comparison.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign cmp = blank
+  if section.blocks.size == 0 and product
+    assign cmp = product.metafields.custom.styles_comparison.value
+  endif
+  assign title = section.settings.title
+  if cmp != blank and cmp.title != blank
+    assign title = cmp.title
+  endif
+  if section.blocks.size > 0
+    assign count = section.blocks.size
+  elsif cmp != blank
+    assign count = cmp.slides.size
+  else
+    assign count = 0
+  endif
+-%}
+{%- if count > 0 -%}
+{%- style -%}
+#shopify-section-{{ section.id }} .styles-comparison-slider-holder{
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	@media screen and (max-width: 749px){
+		#shopify-section-{{ section.id }} .styles-comparison-slider-holder{
+	    padding-top: {{ section.settings.padding_top_mobile }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	   }
+    }
+{%- endstyle -%}
+<div class="styles-comparison-slider-holder {% if section.settings.ab_test %}ab-test{% endif %}">
+    <div class="page-width large-page-width">
+        {%- if title != blank %}
+            <h2 class="section-title moret-book text-44 text-36-mobile text-center">
+                {{ title }}
+            </h2>
+        {%- endif %}
+        <swiper-container
+            role="region"
+            aria-label="{{ title | default: 'Style Comparison' | escape }}"
+            aria-roledescription="carousel"
+            slides-per-view="{{ section.settings.slides_mobile }}"
+            space-between="{{ section.settings.space_between }}"
+            pagination="true"
+            pagination-clickable="true"
+            breakpoints='{"749":{"slidesPerView":{{ section.settings.slides_desktop }}}}'
+        >
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign features = block.settings.features | newline_to_br | split: '<br />' -%}
+            {%- assign slide_img = block.settings.image | img_url: '600x' -%}
+            {%- render 'styles-comparison-slide',
+              index: forloop.index, count: count, name: block.settings.name, link: block.settings.link,
+              image_url: slide_img,
+              features: features, button_label: section.settings.button_label, attrs: block.shopify_attributes
+            -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for slide in cmp.slides -%}
+            {%- assign slide_link = '/products/' | append: slide.product -%}
+            {%- assign slide_img = slide.image | file_img_url: '600x' -%}
+            {%- render 'styles-comparison-slide',
+              index: forloop.index, count: count, name: slide.name, link: slide_link,
+              image_url: slide_img,
+              features: slide.features, button_label: section.settings.button_label, attrs: ''
+            -%}
+          {%- endfor -%}
+        {%- endif -%}
+        </swiper-container>
+    </div>
+</div>
+{%- endif %}
+{% schema %}
+{
+  "name": "Styles comparison",
+  "settings": [
+    { "type": "paragraph", "content": "Without blocks, on a product page, the slides come from the product metafield custom.styles_comparison (JSON)." },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop" },
+    { "type": "checkbox", "id": "ab_test", "label": "A/B test group class", "default": false },
+    { "type": "text", "id": "slides_mobile", "label": "Slides per view (mobile)", "default": "1.8" },
+    { "type": "text", "id": "slides_desktop", "label": "Slides per view (desktop)", "default": "3" },
+    { "type": "range", "id": "space_between", "label": "Space between slides", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "padding_top", "label": "Padding top (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Style",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "textarea", "id": "features", "label": "Features (one per line, Label: value)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Styles comparison" } ]
+}
+{% endschema %}

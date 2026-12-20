@@ -1,0 +1,51 @@
+{%- style -%}
+#shopify-section-{{ section.id }}.richtext-with-background-section .text-with-background-container{
+	    background-color: {{ section.settings.background_color }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }}.richtext-with-background-section .text__wrapper *{
+		color: {{ section.settings.text_color }};
+	}
+	 @media(max-width: 989px){
+		#shopify-section-{{ section.id }}.richtext-with-background-section .text-with-background-container{
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+	 }
+{%- endstyle -%}
+	<div class="text-with-background-container page-width">
+		<div class="text__wrapper">
+			{{ section.settings.text }}
+		</div>
+		{% if section.settings.background_image != blank %}
+			<div class="background-image-wrapper">
+				<img
+					class="logo-icon"
+					src="{{ section.settings.background_image | image_url: width: 1500 }}"
+					alt="{{ section.settings.background_image.alt | escape }}"
+					width="{{ section.settings.background_image.width }}"
+					height="{{ section.settings.background_image.height }}"
+				>
+			</div>
+		{% endif %}
+	</div>
+
+{% schema %}
+{
+  "name": "Rich text with background",
+  "tag": "section",
+  "class": "richtext-with-background-section",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share information about your brand with your customers.</p>" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#dfe2db" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231f20" },
+    { "type": "range", "id": "padding_top", "label": "Desktop top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 68 },
+    { "type": "range", "id": "padding_bottom", "label": "Desktop bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 68 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Mobile top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Mobile bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 22 }
+  ],
+  "presets": [{ "name": "Rich text with background" }]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{%- comment -%}
+	Price with the Intelligems A/B price-test hooks (price-a-b-control / price-a-b-test), as printed by the original theme.
+	Usage: {% render 'kit-price', price: <cents> %}
+{%- endcomment %}
+
+	<span class="price-a-b-control">{{ price | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+
+	
+

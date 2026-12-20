@@ -1,0 +1,87 @@
+{%- comment -%}
+  In-grid tile of the collection grid (sections/api-collection.liquid).
+  Accepts: block {Metaobject} collection_grid_block (fields documented in sections/api-collection.liquid)
+{%- endcomment -%}
+{%- liquid
+  assign url = block.link.value | default: '#'
+  assign url = url | replace: 'shopify://', '/'
+  assign url_start = url | slice: 0
+  if url_start == '/'
+    assign url = shop.url | append: url
+  endif
+  assign target_name = url | split: '/' | last | replace: '-', ' '
+  if block.title != blank
+    assign title_attr = block.title | metafield_tag | strip_html
+  else
+    assign title_attr = ''
+  endif
+-%}
+<a
+	class="collection-img-block single-width flex-row rounded-11 {{ block.css_class.value }}"
+	title="{{ title_attr }}"
+	style="--background:{{ block.background.value }}"
+	aria-label="Go to {{ target_name }}"
+	href="{{ url }}"
+	{%- if block.new_tab.value %}
+		target="_blank"
+	{%- endif %}
+>
+	{%- if block.label != blank %}
+		<div
+			class="img-block-label-wrapper {{ block.label_position.value }} {{ block.label_font.value }}"
+			style="--font-size-desktop:{{ block.label_size_desktop.value }};--font-size-mobile:{{ block.label_size_mobile.value }};--font-family:{{ block.label_font.value }};--text-color:{{ block.label_color.value }};--subtitle_color:{{ block.label_subtitle_color.value }};"
+		>
+			{{ block.label | metafield_tag }}
+		</div>
+	{%- endif %}
+	{%- if block.video_url != blank %}
+		<video playsinline="playsinline" autoplay="autoplay" loop="loop" muted="muted" lazy="false" preload="auto" poster="{{ block.video_poster.value | img_url: 'small' }}"><source src="{{ block.video_url.value }}" type="video/mp4"><img src="{{ block.video_poster.value | img_url: 'small' }}" width="{{ block.video_poster.value.width }}" height="{{ block.video_poster.value.height }}"></video>
+	{%- elsif block.image != blank %}
+			<img
+				class="rounded-4 flex-row"
+				loading="lazy"
+				src="{{ block.image.value | image_url: width: 540 }}"
+				alt=""
+				width="{{ block.image.value.width }}"
+				height="{{ block.image.value.height }}"
+			>
+	{%- endif %}
+			<div class="subtitle-title-wrapper {{ block.text_position.value }} {% if block.text_reverse.value %}reverse{% endif %}">
+				{%- if block.subtitle != blank %}
+					<div
+						class="subtitle-wrapper {{ block.subtitle_font.value }}"
+						style="--subtitle-font-size-desktop:{{ block.subtitle_size_desktop.value }};--subtitle-font-size-mobile:{{ block.subtitle_size_mobile.value }};--subtitle-color:{{ block.subtitle_color.value }}"
+					>
+						{{ block.subtitle | metafield_tag }}
+					</div>
+				{%- endif %}
+				{%- if block.title != blank %}
+					<div
+						class="title-wrapper {{ block.title_font.value }}"
+						style="--title-font-size-desktop:{{ block.title_size_desktop.value }};--title-font-size-mobile:{{ block.title_size_mobile.value }};--title-color:{{ block.title_color.value }}"
+					>
+						{{ block.title | metafield_tag }}
+					</div>
+				{%- endif %}
+			</div>
+	{%- if block.description_position != blank %}
+			<div class="description-btn-wrapper {{ block.description_position.value }}">
+				{%- if block.description != blank %}
+					<div
+						class="description-wrapper {{ block.description_font.value }}"
+						style="--description-font-size-desktop:{{ block.description_size_desktop.value }};--description-font-size-mobile:{{ block.description_size_mobile.value }};--description-color:{{ block.description_color.value }}"
+					>
+						{{ block.description | metafield_tag }}
+					</div>
+				{%- endif %}
+				{%- if block.button_label != blank %}
+					<button
+						class="btn_wrapper {{ block.button_font.value }}"
+						style="--button-font-size-desktop:{{ block.button_size_desktop.value }};--button-font-size-mobile:{{ block.button_size_mobile.value }};--button-text-color:{{ block.button_color.value }};--button-background:{{ block.button_background.value }}"
+					>
+						{{ block.button_label.value }}
+					</button>
+				{%- endif %}
+			</div>
+	{%- endif %}
+</a>

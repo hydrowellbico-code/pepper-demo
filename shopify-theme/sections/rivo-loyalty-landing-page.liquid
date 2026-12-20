@@ -1,0 +1,387 @@
+
+
+<link rel="stylesheet" type="text/css" href="https://cdn.shopify.com/s/files/1/0194/1736/6592/t/1/assets/ba_rivo_lp.css?v=1791224028"/>
+
+<style type="text/css">
+  :root {
+    --rivo-title-font-family: {{ section.settings.rivo_title_font_family }};
+    --rivo-subtitle-font-family: {{ section.settings.rivo_subtitle_font_family }};
+    --rivo-primary-color: {{ section.settings.rivo_primary_color }};
+    --rivo-secondary-color: {{ section.settings.rivo_secondary_color }};
+    --rivo-page-background-color: {{ section.settings.rivo_page_background_color }};
+    --rivo-title-font-style: {{ section.settings.rivo_title_font_style }};
+    --rivo-page-icon-color: {{ section.settings.rivo_page_icon_color }};
+    --rivo-card-background-color: {{ section.settings.rivo_card_background_color }};
+    --rivo-card-font-color: {{ section.settings.rivo_card_font_color }};
+    --rivo-border-radius-square: {{ section.settings.rivo_border_radius_square }};
+    --rivo-border-radius-rounded: {{ section.settings.rivo_border_radius_rounded }};
+    --rivo-border-radius-circle: {{ section.settings.rivo_border_radius_circle }};
+    --rivo-card-height: {{ section.settings.rivo_card_height }};
+    --rivo-page-max-width: {{ section.settings.rivo_page_max_width }};
+    --rivo-card-container-max-width: {{ section.settings.rivo_card_container_max_width }};
+    --rivo-card-corners: {{ section.settings.rivo_card_corners }};
+    --rivo-card-title-font-family: {{ section.settings.rivo_card_title_font_family }};
+    --rivo-card-title-font-weight: {{ section.settings.rivo_card_title_font_weight }};
+    --rivo-card-subtitle-font-family: {{ section.settings.rivo_card_subtitle_font_family }};
+    --rivo-card-subtitle-font-weight: {{ section.settings.rivo_card_subtitle_font_weight }};
+    --rivo-card-title-font-size: {{ section.settings.rivo_card_title_font_size }};
+    --rivo-card-subtitle-font-size: {{ section.settings.rivo_card_subtitle_font_size }};
+    --rivo-card-icon-size: {{ section.settings.rivo_card_icon_size }};
+    --rivo-page-section-title-font-size: {{ section.settings.rivo_page_section_title_font_size }};
+    --rivo-page-section-title-font-weight: {{ section.settings.rivo_page_section_title_font_weight }};
+    --rivo-page-section-subtitle-font-size: {{ section.settings.rivo_page_section_subtitle_font_size }};
+    --rivo-page-section-subtitle-font-weight: {{ section.settings.rivo_page_section_subtitle_font_weight }};
+    --rivo-page-section-title-font-color: {{ section.settings.rivo_page_section_title_font_color }};
+    --rivo-page-section-subtitle-font-color: {{ section.settings.rivo_page_section_subtitle_font_color }};
+    --rivo-page-section-padding: {{ section.settings.rivo_page_section_padding }};
+    --rivo-modal-text-color: {{ section.settings.rivo_modal_text_color }};
+    --rivo-modal-background-color: {{ section.settings.rivo_modal_background_color }};
+    --rivo-modal-icon-color: {{ section.settings.rivo_modal_icon_color }};
+    --rivo-modal-title-font-size: {{ section.settings.rivo_modal_title_font_size }};
+    --rivo-modal-subtitle-font-size: {{ section.settings.rivo_modal_subtitle_font_size }};
+    --rivo-modal-login-title-font-size: {{ section.settings.rivo_modal_login_title_font_size }};
+    --rivo-modal-body-font-size: {{ section.settings.rivo_modal_body_font_size }};
+    --rivo-modal-icon-size: {{ section.settings.rivo_modal_icon_size }};
+    --rivo-modal-icon-position-top: {{ section.settings.rivo_modal_icon_position_top }};
+    --rivo-modal-icon-position-right: {{ section.settings.rivo_modal_icon_position_right }};
+    --rivo-vip-tier-table-progress-bar-width: {{ section.settings.rivo_vip_tier_table_progress_bar_width }};
+    --rivo-vip-tier-table-td-border-top: {{ section.settings.rivo_vip_tier_table_td_border_top }};
+  }
+
+  
+
+  
+</style>
+
+<script type="text/javascript">window.rivo_page_loader_enabled = true;</script>
+
+
+
+
+
+
+
+
+
+<div class="rivo-modal micromodal-slide" id="login-modal" aria-hidden="true">
+  <div class="rivo-modal__overlay" tabindex="-1" data-micromodal-close>
+    <div class="rivo-modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+      <header class="rivo-modal__header">
+        <h2 class="rivo-modal__title" id="modal-1-title">
+          {{ section.settings.modal_title }}
+        </h2>
+        <button class="rivo-modal__close" aria-label="Close modal" data-micromodal-close></button>
+      </header>
+      <div class="rivo-modal__content">
+        <p class="rivo-modal-p">{{ section.settings.modal_text }}</p>
+        <div class="rivo-modal-cta">
+          <a href="/account/register?checkout_url={{ shop.url }}{{ request.path }}" class="rivo-modal-button rivo-modal__btn rivo-modal__btn-primary">
+            {{ section.settings.modal_button }}
+          </a>
+        </div>
+        <p class="rivo-modal-p">
+          <span>{{ section.settings.modal_login_prompt }}</span> &nbsp; <a href="/account/login?checkout_url={{ shop.url }}{{ request.path }}">{{ section.settings.modal_login_label }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+{% schema %}
+{
+  "name": "Rivo landing page",
+  "settings": [
+    {
+      "id": "rivo_title_font_family",
+      "type": "text",
+      "label": "--rivo-title-font-family"
+    },
+    {
+      "id": "rivo_subtitle_font_family",
+      "type": "text",
+      "label": "--rivo-subtitle-font-family"
+    },
+    {
+      "id": "rivo_primary_color",
+      "type": "color",
+      "label": "--rivo-primary-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_secondary_color",
+      "type": "color",
+      "label": "--rivo-secondary-color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "rivo_page_background_color",
+      "type": "text",
+      "label": "--rivo-page-background-color"
+    },
+    {
+      "id": "rivo_title_font_style",
+      "type": "text",
+      "label": "--rivo-title-font-style",
+      "default": "inherit"
+    },
+    {
+      "id": "rivo_page_icon_color",
+      "type": "color",
+      "label": "--rivo-page-icon-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_card_background_color",
+      "type": "color",
+      "label": "--rivo-card-background-color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "rivo_card_font_color",
+      "type": "color",
+      "label": "--rivo-card-font-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_border_radius_square",
+      "type": "text",
+      "label": "--rivo-border-radius-square",
+      "default": "0px"
+    },
+    {
+      "id": "rivo_border_radius_rounded",
+      "type": "text",
+      "label": "--rivo-border-radius-rounded",
+      "default": "10px"
+    },
+    {
+      "id": "rivo_border_radius_circle",
+      "type": "text",
+      "label": "--rivo-border-radius-circle",
+      "default": "30px"
+    },
+    {
+      "id": "rivo_card_height",
+      "type": "text",
+      "label": "--rivo-card-height",
+      "default": "px"
+    },
+    {
+      "id": "rivo_page_max_width",
+      "type": "text",
+      "label": "--rivo-page-max-width",
+      "default": "960px"
+    },
+    {
+      "id": "rivo_card_container_max_width",
+      "type": "text",
+      "label": "--rivo-card-container-max-width",
+      "default": "960px"
+    },
+    {
+      "id": "rivo_card_corners",
+      "type": "text",
+      "label": "--rivo-card-corners",
+      "default": "var(--rivo-border-radius-rounded)"
+    },
+    {
+      "id": "rivo_card_title_font_family",
+      "type": "text",
+      "label": "--rivo-card-title-font-family"
+    },
+    {
+      "id": "rivo_card_title_font_weight",
+      "type": "text",
+      "label": "--rivo-card-title-font-weight",
+      "default": "600"
+    },
+    {
+      "id": "rivo_card_subtitle_font_family",
+      "type": "text",
+      "label": "--rivo-card-subtitle-font-family"
+    },
+    {
+      "id": "rivo_card_subtitle_font_weight",
+      "type": "text",
+      "label": "--rivo-card-subtitle-font-weight",
+      "default": "500"
+    },
+    {
+      "id": "rivo_card_title_font_size",
+      "type": "text",
+      "label": "--rivo-card-title-font-size",
+      "default": "18px"
+    },
+    {
+      "id": "rivo_card_subtitle_font_size",
+      "type": "text",
+      "label": "--rivo-card-subtitle-font-size",
+      "default": "16px"
+    },
+    {
+      "id": "rivo_card_icon_size",
+      "type": "text",
+      "label": "--rivo-card-icon-size",
+      "default": "44px"
+    },
+    {
+      "id": "rivo_page_section_title_font_size",
+      "type": "text",
+      "label": "--rivo-page-section-title-font-size",
+      "default": "32px"
+    },
+    {
+      "id": "rivo_page_section_title_font_weight",
+      "type": "text",
+      "label": "--rivo-page-section-title-font-weight",
+      "default": "600"
+    },
+    {
+      "id": "rivo_page_section_subtitle_font_size",
+      "type": "text",
+      "label": "--rivo-page-section-subtitle-font-size",
+      "default": "18px"
+    },
+    {
+      "id": "rivo_page_section_subtitle_font_weight",
+      "type": "text",
+      "label": "--rivo-page-section-subtitle-font-weight",
+      "default": "400"
+    },
+    {
+      "id": "rivo_page_section_title_font_color",
+      "type": "color",
+      "label": "--rivo-page-section-title-font-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_page_section_subtitle_font_color",
+      "type": "color",
+      "label": "--rivo-page-section-subtitle-font-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_page_section_padding",
+      "type": "text",
+      "label": "--rivo-page-section-padding",
+      "default": "40px"
+    },
+    {
+      "id": "rivo_modal_text_color",
+      "type": "color",
+      "label": "--rivo-modal-text-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_modal_background_color",
+      "type": "color",
+      "label": "--rivo-modal-background-color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "rivo_modal_icon_color",
+      "type": "color",
+      "label": "--rivo-modal-icon-color",
+      "default": "#000000"
+    },
+    {
+      "id": "rivo_modal_title_font_size",
+      "type": "text",
+      "label": "--rivo-modal-title-font-size",
+      "default": "22px"
+    },
+    {
+      "id": "rivo_modal_subtitle_font_size",
+      "type": "text",
+      "label": "--rivo-modal-subtitle-font-size",
+      "default": "16px"
+    },
+    {
+      "id": "rivo_modal_login_title_font_size",
+      "type": "text",
+      "label": "--rivo-modal-login-title-font-size",
+      "default": "22px"
+    },
+    {
+      "id": "rivo_modal_body_font_size",
+      "type": "text",
+      "label": "--rivo-modal-body-font-size",
+      "default": "16px"
+    },
+    {
+      "id": "rivo_modal_icon_size",
+      "type": "text",
+      "label": "--rivo-modal-icon-size",
+      "default": "44px"
+    },
+    {
+      "id": "rivo_modal_icon_position_top",
+      "type": "text",
+      "label": "--rivo-modal-icon-position-top",
+      "default": "15px"
+    },
+    {
+      "id": "rivo_modal_icon_position_right",
+      "type": "text",
+      "label": "--rivo-modal-icon-position-right",
+      "default": "15px"
+    },
+    {
+      "id": "rivo_vip_tier_table_progress_bar_width",
+      "type": "text",
+      "label": "--rivo-vip-tier-table-progress-bar-width",
+      "default": "50%"
+    },
+    {
+      "id": "rivo_vip_tier_table_td_border_top",
+      "type": "text",
+      "label": "--rivo-vip-tier-table-td-border-top",
+      "default": "none"
+    },
+    {
+      "id": "modal_title",
+      "type": "text",
+      "label": "Join modal: title",
+      "default": "Join and Earn Rewards"
+    },
+    {
+      "id": "modal_text",
+      "type": "text",
+      "label": "Join modal: text",
+      "default": "Earn points and turn these into rewards!"
+    },
+    {
+      "id": "modal_button",
+      "type": "text",
+      "label": "Join modal: button label",
+      "default": "Start Earning"
+    },
+    {
+      "id": "modal_login_prompt",
+      "type": "text",
+      "label": "Join modal: sign-in prompt",
+      "default": "Already a member?"
+    },
+    {
+      "id": "modal_login_label",
+      "type": "text",
+      "label": "Join modal: sign-in link label",
+      "default": "Sign in"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo landing page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,349 @@
+{
+  "sections": {
+    "hero_columns_CpJQBD": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "ab_control": false,
+        "text_alignment": "",
+        "show_savings": true,
+        "savings_label": "Save"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/LaceRacerbackLiftUpBraTrioBundleFcaeoutImage.jpg",
+            "alt": "Three racerback bras with lace trim in black, cream, and beige displayed front-center view."
+          }
+        },
+        "block_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/LaceRacerbackLiftUpBraSand3.jpg",
+            "alt": "Sand-colored lace racerback bra with decorative lace back panel, shown from behind on model."
+          }
+        },
+        "block_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/LRLUP_LST_ECRU_0800.jpg",
+            "alt": "Ecru lace racerback bra with underwire cups, lace trim, and front clasp closure."
+          }
+        },
+        "block_4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/240509_BLACK_LACERB_BIKINI_137.jpg",
+            "alt": "Yassi is 5'6"
+          }
+        },
+        "block_5": {
+          "type": "text",
+          "settings": {
+            "text": "Lace Racerback Lift Up Bra Trio Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_6": {
+          "type": "text",
+          "settings": {
+            "text": "Confidence comes in threes—luxury lace, effortless lift, and everyday ease",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6"
+      ]
+    },
+    "starter_kit_config_wffHPd": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Lace Racerback Lift Up Bra Trio Bundle",
+        "details": "<p>Made‑to‑be‑seen lace, no‑slip racerback, confidence‑boosting lift, and effortless clasp. Grab it before it's gone.<br/><br/>Fits true to size. We recommend your usual bra size. Unsure about size? Take our<a href=\"/pages/size-quiz\" title=\"Size Quiz\">Size Quiz</a>.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "lace-racerback-lift-up-bra-ecru",
+            "collections": [
+              "lace-racerback-lift-up-bra-colors"
+            ],
+            "title": "Lace Racerback Lift Up Bra",
+            "description": "The perfect blend of lift, lace, and luxury"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "lace-racerback-lift-up-bra-rosette",
+            "collections": [
+              "lace-racerback-lift-up-bra-colors-2"
+            ],
+            "title": "Lace Racerback Lift Up Bra",
+            "description": "The perfect blend of lift, lace, and luxury"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "lace-racerback-lift-up-bra-rosette",
+            "collections": [
+              "lace-racerback-lift-up-bra-colors-3"
+            ],
+            "title": "Lace Racerback Lift Up Bra",
+            "description": "The perfect blend of lift, lace, and luxury"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_zFTweJ": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/LaceRacerbackLiftUpBraSand3.jpg",
+        "image_alt": "Sand-colored lace racerback bra with decorative lace back panel, shown from behind on model.",
+        "image_link": "shopify://products/lace-racerback-lift-up-bra-sand",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "lace-racerback-lift-up-bra-sand",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "3 <a href=\"shopify://products/lace-racerback-lift-up-bra-sand\" title=\"Lace Racerback Lift Up Bra Sand\">Lace Racerback Lift Up Bras</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Featuring made-to-be-seen details, a racerback design to prevent annoying strap slippage, push-up padding for confidence-inducing lift, and a front clasp and strap adjusters for easy on and easier off, this bra checks all your boxes.<em>And then some.</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/lace-racerback-lift-up-bra-sand",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_RWhxkR": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "RWhxkR_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "RWhxkR_0"
+      ]
+    },
+    "image_with_text_mQ6cE4": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/LaceStringThongBlack1_1ce3e15c-20cf-4ea0-aafd-93d1a1e9d22a.jpg",
+        "image_alt": "Black lace thong with thin string straps and decorative lace front panel on model.",
+        "image_link": "shopify://products/lace-string-thong-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "lace-string-thong-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/lace-string-thong-black\" title=\"Lace String Thong Black\">Lace String Thong</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted from ultra-soft, breathable fabrics with delicate lace detailing, our Lace String Thong is comfortable, confidence-inducing, and designed to add a bit of romance to your everyday.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/lace-string-thong-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "hero_columns_CpJQBD",
+    "starter_kit_config_wffHPd",
+    "rich_text_GwAra6",
+    "image_with_text_zFTweJ",
+    "rich_text_RWhxkR",
+    "image_with_text_mQ6cE4",
+    "172362335479896873"
+  ]
+}

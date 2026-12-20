@@ -1,0 +1,384 @@
+{%- style -%}
+	.section-{{ section.id }}-padding {
+	  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+	  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+	}
+	@media screen and (min-width: 750px) {
+	  .section-{{ section.id }}-padding {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	  }
+	}
+{%- endstyle -%}
+
+
+<div class="section-{{ section.id }}-padding">
+	<div class="page-width">
+		<div class="account_login_register_holder">
+			<div class="customer login">
+				<h1 id="recover" tabindex="-1" class="hidden account_title moret-book text-40 lh-14 ls-004 text-uppercase">
+					{{ section.settings.recover_title }}
+				</h1>
+
+				<h1 id="login" tabindex="-1" class="account_title moret-book text-40 lh-14 ls-004 text-uppercase">
+					{{ section.settings.login_title }}
+				</h1>
+				<div class="account_login_holder">
+					{%- form 'customer_login', novalidate: 'novalidate' -%}
+						{%- if form.errors -%}
+							<h2 class="form__message" tabindex="-1" autofocus>
+								<svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13"><use href="#icon-error" /></svg>
+								{{ 'templates.contact.form.error_heading' | t }}
+							</h2>
+							{{ form.errors | default_errors }}
+						{%- endif -%}
+						<div class="field">
+							<input
+								type="email"
+								name="customer[email]"
+								id="CustomerEmail"
+								autocomplete="email"
+								autocorrect="off"
+								autocapitalize="off"
+								{% if form.errors contains 'form' %}
+									aria-invalid="true"
+								{% endif %}
+								placeholder="{{ section.settings.email_label | escape }}"
+							>
+							<label for="CustomerEmail">
+								{{ section.settings.email_label }}
+							</label>
+						</div>
+						{%- if form.password_needed -%}
+							<div class="field">
+								<input
+									type="password"
+									value=""
+									name="customer[password]"
+									id="CustomerPassword"
+									autocomplete="current-password"
+									{% if form.errors contains 'form' %}
+										aria-invalid="true"
+									{% endif %}
+									placeholder="{{ section.settings.password_label | escape }}"
+								>
+								<label for="CustomerPassword">
+									{{ section.settings.password_label }}
+								</label>
+							</div>
+						{%- endif -%}
+						<button>
+							{{ section.settings.login_button }}
+						</button>
+						{%- if form.password_needed -%}
+							<p class="link" id="forgot-password-btn">
+								{{ section.settings.forgot_password }}
+							</p>
+						{%- endif -%}
+					{%- endform -%}
+				</div>
+				<div class="recover-pass-wrapper hidden">
+					<p>
+						{{ section.settings.recover_text }}
+					</p>
+					{%- form 'recover_customer_password' -%}
+						<div class="field">
+							<input
+								type="email"
+								value=""
+								name="email"
+								id="RecoverEmail"
+								autocorrect="off"
+								autocapitalize="off"
+								autocomplete="email"
+								{% if form.errors %}
+									aria-invalid="true"
+									aria-describedby="RecoverEmail-email-error"
+									autofocus
+								{% endif %}
+								placeholder="{{ section.settings.email_label | escape }}"
+							>
+							<label for="RecoverEmail" class="hidden">
+								{{ section.settings.email_label }}
+							</label>
+						</div>
+						{%- if form.errors -%}
+							<small id="RecoverEmail-email-error" class="form__message">
+								<svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13"><use href="#icon-error" /></svg>
+								{{ form.errors.messages.form }}
+							</small>
+						{%- endif -%}
+						<button class="recover-submit-btn">
+							{{ section.settings.recover_submit }}
+						</button>
+
+						<p class="reset-pass-cancel link">
+							{{ section.settings.recover_cancel }}
+						</p>
+					{%- endform -%}
+				</div>
+			</div>
+			<form
+				id="email_signup_klaviyo"
+				class="contact-form form-single-field hidden"
+				action="//manage.kmail-lists.com/subscriptions/subscribe"
+				method="POST"
+			>
+				<div class="klaviyo_field_group klaviyo_form_actions">
+					<input type="hidden" name="contact[tags]" value="newsletter">
+					<input type="hidden" name="g" value="{{ section.settings.klaviyo_list_id }}">
+					<input type="hidden" name="$fields" value="$consent">
+					<input type="hidden" name="$list_fields" value="$consent">
+					<input type="hidden" name="Country" value="{{ localization.country.iso_code }}">
+					<div class="email-input-wrapper">
+						<input
+							type="email"
+							id="k_id_email"
+							class="input-email"
+							value=""
+							placeholder="{{ section.settings.newsletter_placeholder | escape }}"
+							aria-label="Enter your {{ section.settings.newsletter_placeholder | escape }} to subscribe to our newsletter."
+							aria-required="true"
+							required
+							autocorrect="off"
+							autocapitalize="off"
+							autocomplete="email"
+							name="email"
+
+						>
+						<button class="btn-submit"><svg version="1.1" id="Layer_1" width=36px height=36px aria-labelledby="icon_arrow_right_news_title" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+    <title id="icon_arrow_right_news_title">Newsletter Form Submit Button</title>
+    <path d="M508.875,248.458l-160-160c-4.167-4.167-10.917-4.167-15.083,0c-4.167,4.167-4.167,10.917,0,15.083l141.792,141.792 H10.667C4.771,245.333,0,250.104,0,256s4.771,10.667,10.667,10.667h464.917L333.792,408.458c-4.167,4.167-4.167,10.917,0,15.083 c2.083,2.083,4.813,3.125,7.542,3.125c2.729,0,5.458-1.042,7.542-3.125l160-160C513.042,259.375,513.042,252.625,508.875,248.458z"></path>
+</svg></button>
+					</div>
+				</div>
+			</form>
+			<div class="customer register">
+				{% render 'g-icon-error-symbol' %}
+				<h1 class="account_title moret-book text-40 lh-14 ls-004 text-uppercase">
+					{{ section.settings.register_title }}
+				</h1>
+				{%- form 'create_customer', novalidate: 'novalidate' -%}
+					{%- if form.errors -%}
+						<h2 class="form__message" tabindex="-1" autofocus>
+							<span class="visually-hidden">{{ 'accessibility.error' | t }} </span>
+							<svg aria-hidden="true" focusable="false"><use href="#icon-error" /></svg>
+							{{ 'templates.contact.form.error_heading' | t }}
+						</h2>
+					{%- endif -%}
+					<div class="field">
+						<input
+							type="text"
+							name="customer[first_name]"
+							id="RegisterForm-FirstName"
+							{% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+							autocomplete="given-name"
+							placeholder="{{ section.settings.first_name_label | escape }}"
+						>
+						<label for="RegisterForm-FirstName">
+							{{ section.settings.first_name_label }}
+						</label>
+					</div>
+					<div class="field">
+						<input
+							type="text"
+							name="customer[last_name]"
+							id="RegisterForm-LastName"
+							{% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+							autocomplete="family-name"
+							placeholder="{{ section.settings.last_name_label | escape }}"
+						>
+						<label for="RegisterForm-LastName">
+							{{ section.settings.last_name_label }}
+						</label>
+					</div>
+					<div class="field">
+						<input
+							type="email"
+							name="customer[email]"
+							id="RegisterForm-email"
+							{% if form.email %} value="{{ form.email }}"{% endif %}
+							spellcheck="false"
+							autocapitalize="off"
+							autocomplete="email"
+							aria-required="true"
+							{% if form.errors contains 'email' %}
+								aria-invalid="true"
+								aria-describedby="RegisterForm-email-error"
+							{% endif %}
+							placeholder="{{ section.settings.email_label | escape }}"
+						>
+						<label for="RegisterForm-email">
+							{{ section.settings.email_label }}
+						</label>
+					</div>
+					{%- if form.errors contains 'email' -%}
+						<span id="RegisterForm-email-error" class="form__message">
+							<svg aria-hidden="true" focusable="false"><use href="#icon-error" /></svg>
+							{{ form.errors.translated_fields.email | capitalize }}
+							{{ form.errors.messages.email }}.
+						</span>
+					{%- endif -%}
+					<div class="field">
+						<input
+							type="password"
+							name="customer[password]"
+							id="RegisterForm-password"
+							aria-required="true"
+							{% if form.errors contains 'password' %}
+								aria-invalid="true"
+								aria-describedby="RegisterForm-password-error"
+							{% endif %}
+							placeholder="{{ section.settings.password_label | escape }}"
+						>
+						<label for="RegisterForm-password">
+							{{ section.settings.password_label }}
+						</label>
+					</div>
+					{%- if form.errors contains 'password' -%}
+						<span id="RegisterForm-password-error" class="form__message">
+							<svg aria-hidden="true" focusable="false"><use href="#icon-error" /></svg>
+							{{ form.errors.translated_fields.password | capitalize }}
+							{{ form.errors.messages.password }}.
+						</span>
+					{%- endif -%}
+					<div class="field checkbox__field">
+						<input type="hidden" name="customer[accepts_marketing]" value="false">
+						<input
+							class="consent-checkbox"
+							type="checkbox"
+							name="customer[accepts_marketing]"
+							id="consent-email"
+							required=""
+						>
+
+						<input
+							type="checkbox"
+							name="$consent"
+							id="klaviyo-consent-email"
+							value="email"
+							class="hidden"
+
+								checked
+
+							required
+						>
+
+						<label class="consent-label text-14" for="consent-email">
+							{% if section.settings.consent_text != blank %}
+								<div class="metafield-rich_text_field">{{ section.settings.consent_text }}</div>
+							{% endif %}
+						</label>
+					</div>
+
+					<button class="register-btn">
+						{{ section.settings.register_button }}
+					</button>
+				{%- endform -%}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	if (typeof KlaviyoSubscribe !== 'undefined') {
+		KlaviyoSubscribe.attachToForms('#email_signup_klaviyo', {
+			extra_properties: {
+				$method_type: 'Klaviyo Form',
+				$method_id: 'embed',
+			},
+		});
+	}
+</script>
+
+<script>
+	const defaultFormCheckbox = document.querySelector('#consent-email');
+	const klaviyoCheckbox = document.querySelector('#k_id_email');
+	const signupBtn = document.querySelector('.register-btn');
+
+	const defaultForm = document.querySelector('#create_customer');
+	const klaviyoForm = document.querySelector('#email_signup_klaviyo');
+
+	const loginForm = document.querySelector('#customer_login');
+
+	const defaultEmail = document.querySelector('#RegisterForm-email');
+	const klaviyoEmail = document.querySelector('#k_id_email');
+
+	defaultFormCheckbox.addEventListener('click', (e) => {
+		klaviyoCheckbox.checked = defaultFormCheckbox.checked;
+		klaviyoEmail.value = defaultEmail.value;
+	});
+
+	defaultForm.addEventListener('submit', (e) => {
+		e.preventDefault();
+		klaviyoForm.submit();
+		setTimeout(() => {
+			defaultForm.submit();
+		}, 0);
+	});
+	[loginForm, defaultForm]?.forEach((form) => {
+		form.addEventListener('submit', (e) => {
+			const isFromReferral = getCookie('account-from-referral');
+			if (isFromReferral === 'true') {
+				event.preventDefault();
+				const returnInput = document.createElement('input');
+				returnInput.type = 'hidden';
+				returnInput.name = 'return_to';
+				form.appendChild(returnInput);
+				returnInput.value = '{{ section.settings.referral_return_to }}';
+				form.submit();
+			}
+		});
+	});
+
+	const onRecoverClick = () => {
+		loginWrapper.classList.add('hidden');
+		recoverPassWrapper.classList.remove('hidden');
+	};
+
+	const onCancelRecoverClick = () => {
+		loginWrapper.classList.remove('hidden');
+		recoverPassWrapper.classList.add('hidden');
+	};
+	const resetPassBtn = document.getElementById('forgot-password-btn');
+	const cancelResetBtn = document.querySelector('.reset-pass-cancel');
+
+	const recoverPassWrapper = document.querySelector('.recover-pass-wrapper');
+	const loginWrapper = document.querySelector('.account_login_holder');
+
+	resetPassBtn.addEventListener('click', onRecoverClick);
+	cancelResetBtn.addEventListener('click', onCancelRecoverClick);
+</script>
+
+
+{% schema %}
+{
+  "name": "Customer login",
+  "settings": [
+    { "type": "header", "content": "Log in" },
+    { "type": "text", "id": "login_title", "label": "Login heading", "default": "Log in" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email" },
+    { "type": "text", "id": "password_label", "label": "Password label", "default": "Password" },
+    { "type": "text", "id": "login_button", "label": "Login button", "default": "Login" },
+    { "type": "text", "id": "forgot_password", "label": "Forgot password link", "default": "Forgot your password?" },
+    { "type": "header", "content": "Password reset" },
+    { "type": "text", "id": "recover_title", "label": "Reset heading", "default": "Reset your password" },
+    { "type": "text", "id": "recover_text", "label": "Reset text", "default": "We will send you an email to reset your password" },
+    { "type": "text", "id": "recover_submit", "label": "Reset submit button", "default": "Submit" },
+    { "type": "text", "id": "recover_cancel", "label": "Reset cancel link", "default": "Cancel" },
+    { "type": "header", "content": "Create account" },
+    { "type": "text", "id": "register_title", "label": "Create account heading", "default": "Create account" },
+    { "type": "text", "id": "first_name_label", "label": "First name label", "default": "First name" },
+    { "type": "text", "id": "last_name_label", "label": "Last name label", "default": "Last name" },
+    { "type": "richtext", "id": "consent_text", "label": "Email consent text" },
+    { "type": "text", "id": "register_button", "label": "Create account button", "default": "Create Account" },
+    { "type": "text", "id": "referral_return_to", "label": "Return URL after a referral sign-in", "default": "/pages/refer-a-friend" },
+    { "type": "header", "content": "Klaviyo newsletter (consent)" },
+    { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo list ID", "default": "J7V53L" },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Newsletter email placeholder", "default": "Email Address" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 36 }
+  ]
+}
+{% endschema %}

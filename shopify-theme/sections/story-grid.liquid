@@ -1,0 +1,109 @@
+{%- style -%}
+	   #shopify-section-{{ section.id }} .story-grid{
+	     background-color: {{ section.settings.background }};
+	   }
+	 #shopify-section-{{ section.id }} .story-title{
+	  font-size: {{ section.settings.title_size }}px;
+	  color: {{ section.settings.title_color }};
+	}
+	 #shopify-section-{{ section.id }} .story-description{
+	  font-size: {{ section.settings.description_size }}px;
+	  color: {{ section.settings.description_color }};
+	}
+	@media(max-width: 749px){
+	  #shopify-section-{{ section.id }} .story-title{
+	    font-size: {{ section.settings.title_size_mobile }}px;
+	  }
+	  #shopify-section-{{ section.id }} .story-description{
+	    font-size: {{ section.settings.description_size_mobile }}px;
+	  }
+	}
+{%- endstyle %}
+<section class="story-grid">
+	<div class="page-width">
+		<div class="headline">
+			{%- if section.settings.title != blank %}
+				<h2 class="story-title moret-book">{{ section.settings.title }}</h2>
+			{%- endif -%}
+			{%- if section.settings.description != blank %}
+				<p class="story-description abc-whyte-book">{{ section.settings.description }}</p>
+			{%- endif %}
+		</div>
+			<div class="story-grid-items">
+				{%- for block in section.blocks %}
+					<div
+						class="
+							story-grid-item
+							{% if block.settings.bigger %} bigger{% endif %}
+						"
+						style="
+							--heading-size: {{ block.settings.heading_size }}px;
+							--heading-size-mobile: {{ block.settings.heading_size_mobile }}px;
+							--description-size: {{ block.settings.description_size }}px;
+							--description-size-mobile: {{ block.settings.description_size_mobile }}px;
+						"
+						{{ block.shopify_attributes }}
+					>
+						{%- if block.settings.image != blank %}
+							<div class="story-grid-item-image-holder">
+								<img
+									loading="lazy"
+									class="story-grid-item-image-holder-first rounded-11"
+									src="{{ block.settings.image | image_url: width: 900 }}"
+									alt="{{ block.settings.alt | default: block.settings.image.alt | escape }}"
+									width="{{ block.settings.image.width }}"
+									height="{{ block.settings.image.width | divided_by: block.settings.image.aspect_ratio }}"
+								>
+							</div>
+						{%- endif -%}
+						{%- if block.settings.title != blank or block.settings.description != blank %}
+							<div class="story-content">
+								{%- if block.settings.title != blank %}
+									<h3 class="moret-book block-title" style="--title-color:{{ block.settings.title_color }}">{{ block.settings.title }}</h3>
+								{%- endif -%}
+								{%- if block.settings.description != blank %}
+									<p class="abc-whyte-book block-description" style="--description-color:{{ block.settings.description_color }}">{{ block.settings.description }}</p>
+								{%- endif %}
+							</div>
+						{%- endif %}
+					</div>
+				{%- endfor %}
+			</div>
+	</div>
+</section>
+{% schema %}
+{
+  "name": "Story grid",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "description", "label": "Description" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f2ef" },
+    { "type": "color", "id": "title_color", "label": "Title colour", "default": "#231F20" },
+    { "type": "color", "id": "description_color", "label": "Description colour", "default": "#231F20" },
+    { "type": "range", "id": "title_size", "label": "Title size (desktop)", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "title_size_mobile", "label": "Title size (mobile)", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "description_size", "label": "Description size (desktop)", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "description_size_mobile", "label": "Description size (mobile)", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 18 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Story item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Image alt text" },
+        { "type": "checkbox", "id": "bigger", "label": "Bigger tile", "default": false },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "description", "label": "Description" },
+        { "type": "color", "id": "title_color", "label": "Title colour", "default": "#231F20" },
+        { "type": "color", "id": "description_color", "label": "Description colour", "default": "#231F20" },
+        { "type": "range", "id": "heading_size", "label": "Title size (desktop)", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 22 },
+        { "type": "range", "id": "heading_size_mobile", "label": "Title size (mobile)", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 22 },
+        { "type": "range", "id": "description_size", "label": "Description size (desktop)", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 16 },
+        { "type": "range", "id": "description_size_mobile", "label": "Description size (mobile)", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 16 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Story grid" } ]
+}
+{% endschema %}

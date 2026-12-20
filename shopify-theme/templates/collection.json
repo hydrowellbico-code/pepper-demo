@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "bbc76a1c-5728-47a2-9fab-1a60f75c483c": {
+      "type": "collection-banner",
+      "settings": {
+        "title": "",
+        "title_size": "text-44 text-28-mobile",
+        "background": "#dfe2db",
+        "center_title": true,
+        "ab_class": "a-b-control",
+        "slide_title_color": "var(--color-black)",
+        "slide_title_color_mobile": "var(--color-black)",
+        "titles_inside_desktop": false,
+        "titles_inside_mobile": false,
+        "image_overlay": false
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "styles_comparison_slider_cxRmqJ": {
+      "type": "styles-comparison-slider",
+      "settings": {
+        "title": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "padding_top": 20,
+        "padding_bottom": 36,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 32,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": false,
+        "show_filters": false,
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Size",
+            "group_id": "72748007507"
+          }
+        },
+        "facet_1": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618513491",
+            "display": "Square",
+            "label": "Bra Size",
+            "dynamic_id": "70618611795",
+            "input_name": "70618611795"
+          }
+        },
+        "facet_2": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618415187",
+            "display": "Square",
+            "dynamic_id": "70618677331",
+            "input_name": "70618677331"
+          }
+        },
+        "facet_3": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618480723",
+            "display": "Square",
+            "label": "Bottoms Size",
+            "dynamic_id": "70618710099",
+            "input_name": "70618710099"
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "Product Type",
+            "group_id": "81425170515"
+          }
+        },
+        "facet_4": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "81425039443",
+            "display": "Checkbox",
+            "dynamic_id": "81424711763",
+            "options": "81424711763:Bras\n81424744531:Underwear\n81424908371:Bundle\n138050306131:Lingerie\n81434869843:Leisure\n81424842835:Swim\n127096455251:Lounge Pant\n127096356947:Lounge Robe\n81424875603:Accessories\n145434017875:Gift Card\n173708345427:Built-In Bra Tops"
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "title": "Fabric",
+            "group_id": "91201634387"
+          }
+        },
+        "facet_5": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "91201601619",
+            "display": "Checkbox",
+            "options": "91201273939:Cotton\n91201568851:Smooth\n91201339475:Lace\n145444896851:Embroidery\n153929711699:Ribbed"
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "title": "Bra Style",
+            "group_id": "73738092627"
+          }
+        },
+        "facet_6": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618120275",
+            "display": "Checkbox",
+            "options": "70619267155:Underwire\n70619299923:Wireless\n70618808403:Strapless\n70618775635:T-shirt\n70619234387:Racerback\n70619332691:Leisure\n70619398227:Bundles\n173489225811:Built-In Bra"
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "title": "Lining Level",
+            "group_id": "73738125395"
+          }
+        },
+        "facet_7": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618087507",
+            "display": "Checkbox",
+            "options": "70618906707:Push Up\n70618873939:Lightly Lined\n70618841171:Unlined"
+          }
+        },
+        "group_6": {
+          "type": "group",
+          "settings": {
+            "title": "Underwear Style",
+            "group_id": "145438179411"
+          }
+        },
+        "facet_8": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "138865246291",
+            "display": "Checkbox",
+            "options": "138865082451:Thong\n138865115219:Bikini\n138865147987:Hiphugger\n138865344595:Undies Bundles"
+          }
+        },
+        "group_7": {
+          "type": "group",
+          "settings": {
+            "title": "Colors",
+            "group_id": "72748171347"
+          }
+        },
+        "facet_9": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618054739",
+            "display": "Circle",
+            "dynamic_id": "70618742867",
+            "input_name": "70618742867"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "facet_1",
+        "facet_2",
+        "facet_3",
+        "group_2",
+        "facet_4",
+        "group_3",
+        "facet_5",
+        "group_4",
+        "facet_6",
+        "group_5",
+        "facet_7",
+        "group_6",
+        "facet_8",
+        "group_7",
+        "facet_9"
+      ]
+    },
+    "92330310-9b6a-4c37-ad18-826b191e61ac": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": ""
+      }
+    },
+    "174014201028e59d4c": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "featured_collection_REA9ma": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Check Out Our Best Sellers",
+        "heading_class": "h0 text-56 text-36-mobile",
+        "anchor_id": "collection-featured-bestsellers",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": true,
+        "show_rating": true,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "bbc76a1c-5728-47a2-9fab-1a60f75c483c",
+    "styles_comparison_slider_cxRmqJ",
+    "product-grid",
+    "92330310-9b6a-4c37-ad18-826b191e61ac",
+    "174014201028e59d4c",
+    "featured_collection_REA9ma"
+  ]
+}

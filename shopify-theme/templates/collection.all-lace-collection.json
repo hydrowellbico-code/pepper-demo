@@ -1,0 +1,308 @@
+{
+  "sections": {
+    "product_categories_list_4Ukj3r": {
+      "type": "product-categories-list",
+      "settings": {
+        "title": "",
+        "background": "#f4f2ef",
+        "padding_top": 28,
+        "padding_bottom": 14,
+        "gap": 32,
+        "item_width": 128,
+        "underline_names": false,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 4,
+        "gap_mobile": 18,
+        "image_width_mobile": 92,
+        "hide_mobile": false,
+        "hide_desktop": false,
+        "wrapper_class": ""
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_All_Lace_Tile.jpg",
+            "title": "All Lace",
+            "link": "shopify://collections/lace-collection"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Corded_Lace_Tile.jpg",
+            "title": "Corded Lace",
+            "link": "shopify://collections/corded-lace-collection"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Plume_Lace_Tile.jpg",
+            "title": "Plume Lace",
+            "link": "shopify://collections/plume-lace-collection"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Signature_Lace_Tile.jpg",
+            "title": "Signature Lace",
+            "link": "shopify://collections/signature-lace-collection"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4"
+      ]
+    },
+    "hero_columns_z4c4hT": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#ede4db",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 36,
+        "padding_bottom": 16,
+        "ab_control": false,
+        "text_alignment": "text-center"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "text",
+          "settings": {
+            "text": "FOR AA-B CUPS",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 16,
+            "mobile_size": 16,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_2": {
+          "type": "text",
+          "settings": {
+            "text": "All Lace",
+            "tag": "p",
+            "font": "moret-book",
+            "size": 36,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_3": {
+          "type": "text",
+          "settings": {
+            "text": "From subtle, delicate details to our boldest, spiciest laces. Find your perfect mood.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 14,
+            "mobile_size": 14,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3"
+      ]
+    },
+    "main_collection_product_grid_AmAwmB": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#121212",
+        "padding_top": 8,
+        "padding_bottom": 32,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 32,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": true,
+        "home_label": "Home",
+        "all_link": "shopify://collections/all-products",
+        "all_title": "Shop All",
+        "all_label": "All",
+        "show_filters": true,
+        "filters_heading": "Filters",
+        "show_results_label": "Show Results",
+        "filter_button_label": "Filter dropdown button",
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Size",
+            "group_id": "72748007507"
+          }
+        },
+        "facet_1": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618513491",
+            "display": "Square",
+            "label": "Bra Size",
+            "dynamic_id": "70618611795",
+            "input_name": "70618611795"
+          }
+        },
+        "facet_2": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618415187",
+            "display": "Square",
+            "dynamic_id": "70618677331",
+            "input_name": "70618677331"
+          }
+        },
+        "facet_3": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618480723",
+            "display": "Square",
+            "label": "Bottoms Size",
+            "dynamic_id": "70618710099",
+            "input_name": "70618710099"
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "Product Type",
+            "group_id": "81425170515"
+          }
+        },
+        "facet_4": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "81425039443",
+            "display": "Checkbox",
+            "dynamic_id": "81424711763",
+            "options": "81424711763:Bras\n81424744531:Underwear\n81424908371:Bundle\n138050306131:Lingerie\n81434869843:Leisure\n81424842835:Swim\n127096455251:Lounge Pant\n127096356947:Lounge Robe\n81424875603:Accessories\n145434017875:Gift Card\n173708345427:Built-In Bra Tops"
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "title": "Fabric",
+            "group_id": "91201634387"
+          }
+        },
+        "facet_5": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "91201601619",
+            "display": "Checkbox",
+            "options": "91201273939:Cotton\n91201568851:Smooth\n91201339475:Lace\n145444896851:Embroidery\n153929711699:Ribbed"
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "title": "Bra Style",
+            "group_id": "73738092627"
+          }
+        },
+        "facet_6": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618120275",
+            "display": "Checkbox",
+            "options": "70619267155:Underwire\n70619299923:Wireless\n70618808403:Strapless\n70618775635:T-shirt\n70619234387:Racerback\n70619332691:Leisure\n70619398227:Bundles\n173489225811:Built-In Bra"
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "title": "Lining Level",
+            "group_id": "73738125395"
+          }
+        },
+        "facet_7": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618087507",
+            "display": "Checkbox",
+            "options": "70618906707:Push Up\n70618873939:Lightly Lined\n70618841171:Unlined"
+          }
+        },
+        "group_6": {
+          "type": "group",
+          "settings": {
+            "title": "Underwear Style",
+            "group_id": "145438179411"
+          }
+        },
+        "facet_8": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "138865246291",
+            "display": "Checkbox",
+            "options": "138865082451:Thong\n138865115219:Bikini\n138865147987:Hiphugger\n138865344595:Undies Bundles"
+          }
+        },
+        "group_7": {
+          "type": "group",
+          "settings": {
+            "title": "Colors",
+            "group_id": "72748171347"
+          }
+        },
+        "facet_9": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618054739",
+            "display": "Circle",
+            "dynamic_id": "70618742867",
+            "input_name": "70618742867"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "facet_1",
+        "facet_2",
+        "facet_3",
+        "group_2",
+        "facet_4",
+        "group_3",
+        "facet_5",
+        "group_4",
+        "facet_6",
+        "group_5",
+        "facet_7",
+        "group_6",
+        "facet_8",
+        "group_7",
+        "facet_9"
+      ]
+    },
+    "174014201028e59d4c": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "product_categories_list_4Ukj3r",
+    "hero_columns_z4c4hT",
+    "main_collection_product_grid_AmAwmB",
+    "174014201028e59d4c"
+  ]
+}

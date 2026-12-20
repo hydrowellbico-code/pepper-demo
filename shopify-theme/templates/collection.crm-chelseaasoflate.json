@@ -1,0 +1,476 @@
+{
+  "sections": {
+    "hero_slider_kJFRfA": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "#131712",
+        "container_width": "",
+        "extra_classes": "hero-ab-control",
+        "slider_id": "",
+        "track_homepage_clicks": false
+      },
+      "blocks": {
+        "slide_F8MFke": {
+          "type": "slide",
+          "settings": {
+            "link": "#chelsea-picks",
+            "image_desktop": "shopify://shop_images/Group_10134287_1.jpg",
+            "image_mobile": "shopify://shop_images/JM005097_2.jpg",
+            "overlay_gradient": "",
+            "overlay_opacity": 20,
+            "content_width": "extra-large-page-width",
+            "desktop_content_position": "middle-center",
+            "mobile_content_position": "center",
+            "desktop_content_alignment": "center",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": false,
+            "heading_margin_mobile": 15,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 15,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "Get Dressed with <br class=\"medium-hide large-up-hide\"/> <br class=\"small-hide\"/> <span style=\"text-decoration:underline\">Chelsea Henriquez</span>",
+            "heading_tag": "h2",
+            "heading_classes": "moret-book ls-0",
+            "heading_size_desktop": 70,
+            "heading_size_mobile": 38,
+            "heading_color": "#fafafa",
+            "text_color": "#fafafa",
+            "text_size_desktop": 24,
+            "text_size_mobile": 14,
+            "text_mobile_max_width": 300,
+            "hide_text_mobile": false,
+            "text_classes": "abc-whyte-book lh-10",
+            "text": "We caught up with everyone’s favorite fashion muse, @<span style=\"text-decoration:underline\"><strong>chelseaasoflate</strong></span>, to talk personal style, trying new things, and the first layer she’s particular about.",
+            "custom_button_colors": true,
+            "button_background": "#fafafa",
+            "button_text_color": "#231f20",
+            "button_hover_background": "#c0dc29",
+            "button_hover_text_color": "#231f20",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_F8MFke"
+      ]
+    },
+    "main_text_xyjBry": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 8,
+        "padding_bottom_desktop": 0,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 0,
+        "row_gap_mobile": 10,
+        "heading_alignment": "center",
+        "heading_size_desktop": "60",
+        "heading_color": "#202020",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 38,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "main_text_49JaHr": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 32,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "row_gap_mobile": 10,
+        "heading_alignment": "center",
+        "heading_size_desktop": "60",
+        "heading_color": "#202020",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 38,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<p><a href=\"shopify://products/the-chelsea-bundle\" title=\"The Chelsea Bundle\">The Chelsea Bundle</a></p>",
+        "subheading": "<p>Shop the bundle hand-picked by Chelsea and receive 15% off your purchase!</p>",
+        "anchor_id": "the-chelsea-bundle",
+        "heading_font": "moret-book",
+        "subheading_font": "abc-whyte-book"
+      }
+    },
+    "hero_slider_7MgA9h": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "#131712",
+        "container_width": "",
+        "extra_classes": "hero-ab-control",
+        "slider_id": "",
+        "track_homepage_clicks": false
+      },
+      "blocks": {
+        "slide_WXQ6AV": {
+          "type": "slide",
+          "settings": {
+            "link": "shopify://products/the-chelsea-bundle",
+            "image_desktop": "shopify://shop_images/Chelseas_Bundle_Image_Desktop_V3.jpg",
+            "image_mobile": "shopify://shop_images/Chelseas_Bundle_Image_Mobile_V2.jpg",
+            "overlay_gradient": "",
+            "overlay_opacity": 0,
+            "content_width": "extra-large-page-width",
+            "desktop_content_position": "middle-center",
+            "mobile_content_position": "center",
+            "desktop_content_alignment": "center",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": false,
+            "heading_margin_mobile": 15,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 5,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "",
+            "text_color": "#fafafa",
+            "text_size_desktop": 24,
+            "text_size_mobile": 14,
+            "text_mobile_max_width": 300,
+            "hide_text_mobile": true,
+            "text_classes": "abc-whyte-book lh-10",
+            "text": "",
+            "custom_button_colors": true,
+            "button_background": "#fafafa",
+            "button_text_color": "#231f20",
+            "button_hover_background": "#c0dc29",
+            "button_hover_text_color": "#231f20",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_WXQ6AV"
+      ]
+    },
+    "rich_text_J8MXYD": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 50,
+        "mobile_font_size": 28,
+        "paragraph_font_size": false,
+        "padding_top": 36,
+        "padding_bottom": 18,
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 40
+      },
+      "blocks": {
+        "J8MXYD_0": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP THE BUNDLE",
+            "button_link": "shopify://products/the-chelsea-bundle",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "J8MXYD_0"
+      ]
+    },
+    "icons_grid_pVTctE": {
+      "type": "icons-grid",
+      "settings": {
+        "background": "#ede4db",
+        "padding_top": 40,
+        "padding_bottom": 52
+      },
+      "blocks": {
+        "icon_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/shipping.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Shipping",
+            "description": "On orders $125+"
+          }
+        },
+        "icon_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_d614de28-f4fd-47cb-b529-e2d4f6883a04.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Fast, Easy Shipping",
+            "description": "Track your order"
+          }
+        },
+        "icon_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/returns_2f6988e4-c7d1-4640-862e-40c9471ebd20.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Returns",
+            "description": "Within 30 days of delivery"
+          }
+        },
+        "icon_4": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/payments.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Secured Payments",
+            "description": "Safe browsing and shopping"
+          }
+        }
+      },
+      "block_order": [
+        "icon_1",
+        "icon_2",
+        "icon_3",
+        "icon_4"
+      ]
+    },
+    "product_img_grid_38dMXG": {
+      "type": "product-img-grid",
+      "settings": {
+        "container": "extra-large-page-width",
+        "justify": "center",
+        "max_width": 100,
+        "background": "#f4f2ef",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "text_color": "#231f20",
+        "text_color_mobile": "#231f20"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "cameo-balconette-lift-up-bra-black",
+            "image": "shopify://shop_images/Chelsea_Story_Image_5_3f9593b3-8b91-458f-b372-ec988e018408.jpg",
+            "swatch_products": [
+              "cameo-balconette-lift-up-bra-ecru",
+              "cameo-balconette-lift-up-bra-buff",
+              "cameo-balconette-lift-up-bra-black",
+              "cameo-balconette-lift-up-bra-midnight-leo"
+            ],
+            "ratio": "1.2",
+            "text_align": "text-left",
+            "button_label": "Shop",
+            "text": ""
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "lift-up-bra-buff",
+            "image": "shopify://shop_images/Chelsea_Story_Image_4.jpg",
+            "swatch_products": [
+              "lift-up-bra-midnight-leo",
+              "lift-up-bra-ecru",
+              "lift-up-bra-sand",
+              "lift-up-bra-buff",
+              "lift-up-bra-fawn",
+              "lift-up-bra-espresso",
+              "lift-up-bra-black",
+              "lift-up-bra-sienna-rose"
+            ],
+            "ratio": "1.2",
+            "text_align": "text-left",
+            "button_label": "Shop",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2"
+      ]
+    },
+    "main_text_BB3cAF": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 8,
+        "padding_bottom_desktop": 0,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 0,
+        "row_gap_mobile": 10,
+        "heading_alignment": "center",
+        "heading_size_desktop": "60",
+        "heading_color": "#202020",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 38,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "main_text_ANTihe": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 8,
+        "padding_bottom_desktop": 0,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 0,
+        "row_gap_mobile": 10,
+        "heading_alignment": "center",
+        "heading_size_desktop": "60",
+        "heading_color": "#202020",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 38,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "main_text_c4tgCF": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 32,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "row_gap_mobile": 10,
+        "heading_alignment": "center",
+        "heading_size_desktop": "60",
+        "heading_color": "#202020",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 30,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<h2>Explore all Chelsea's Picks</h2>",
+        "subheading": "",
+        "anchor_id": "chelsea-picks",
+        "heading_font": "moret-book"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "padding_top": 0,
+        "padding_bottom": 44,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 24,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": false,
+        "show_filters": false,
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "hero_slider_kUnYMq": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "#131712",
+        "container_width": "",
+        "extra_classes": "hero-ab-control",
+        "slider_id": "",
+        "track_homepage_clicks": false
+      },
+      "blocks": {
+        "slide_g99yqT": {
+          "type": "slide",
+          "settings": {
+            "link": "shopify://collections/best-sellers-1",
+            "image_desktop": "shopify://shop_images/The_Art_of_Dressing_Editorial_202686_1_1.jpg",
+            "image_mobile": "shopify://shop_images/The_Art_of_Dressing_Editorial_202686_1_2.jpg",
+            "overlay_gradient": "",
+            "overlay_opacity": 20,
+            "content_width": "extra-large-page-width",
+            "desktop_content_position": "middle-center",
+            "mobile_content_position": "center",
+            "desktop_content_alignment": "center",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": false,
+            "heading_margin_mobile": 15,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 5,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "“Very few bras make the cut. And Pepper did.”",
+            "heading_tag": "h2",
+            "heading_classes": "moret-book ls-0",
+            "heading_size_desktop": 70,
+            "heading_size_mobile": 30,
+            "heading_color": "#fafafa",
+            "text_color": "#fafafa",
+            "text_size_desktop": 32,
+            "text_size_mobile": 14,
+            "text_mobile_max_width": 300,
+            "hide_text_mobile": false,
+            "text_classes": "abc-whyte-book lh-10",
+            "text": "<strong> @chelseaasoflate </strong>",
+            "custom_button_colors": true,
+            "button_background": "#fafafa",
+            "button_text_color": "#231f20",
+            "button_hover_background": "#c0dc29",
+            "button_hover_text_color": "#231f20",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_g99yqT"
+      ]
+    }
+  },
+  "order": [
+    "hero_slider_kJFRfA",
+    "main_text_xyjBry",
+    "main_text_49JaHr",
+    "hero_slider_7MgA9h",
+    "rich_text_J8MXYD",
+    "icons_grid_pVTctE",
+    "product_img_grid_38dMXG",
+    "main_text_BB3cAF",
+    "main_text_ANTihe",
+    "main_text_c4tgCF",
+    "product-grid",
+    "hero_slider_kUnYMq"
+  ]
+}

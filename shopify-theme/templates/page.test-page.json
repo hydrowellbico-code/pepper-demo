@@ -1,0 +1,315 @@
+{
+  "sections": {
+    "image_banner_HxYxrJ": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/LiftUpBraPage.png",
+        "image_mobile": "shopify://shop_images/LiftUpBraPageMobile.png",
+        "link": "#shopify-section-template--19976571879507__rich_text_8Nx3eq",
+        "image_overlay_opacity": 20,
+        "mobile_height": 500,
+        "desktop_height": 750,
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": false,
+        "show_text_below": false,
+        "desktop_content_position": "middle-center",
+        "mobile_content_position": "center",
+        "full_width_mobile": false,
+        "color_scheme": "background-1"
+      },
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Push-Up Bras Made For Small Boobs",
+            "font_family": "moret-book",
+            "desktop_font_size": 70,
+            "mobile_font_size": 48,
+            "text_color": "#fafafa"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "font_family": "",
+            "desktop_font_size": 24,
+            "mobile_font_size": 18,
+            "mobile_max_width": 350,
+            "text_color": "#fafafa",
+            "text": "<p>\"There is no cup gap, and this bra gives me actual cleavage.\" - Zoey K</p>"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "font_family": "",
+            "desktop_font_size": 22,
+            "mobile_font_size": 16,
+            "mobile_max_width": 350,
+            "text_color": "#fafafa",
+            "star_count": 5,
+            "text": ""
+          }
+        },
+        "buttons_4": {
+          "type": "buttons",
+          "settings": {
+            "font_family": "abc-whyte-bold",
+            "text_color": "#fafafa",
+            "button_min_width_mobile": 0,
+            "button_min_width_desktop": 210,
+            "button_text_color": "#202020",
+            "button_background_color": "#fafafa",
+            "button_border_color": "#fafafa",
+            "button_text_hover_color": "#202020",
+            "button_background_hover_color": "#ffffff",
+            "button_border_hover_color": "#ffffff",
+            "button_label_2": "",
+            "button_label_1": "SHOP LIFT UP BRA",
+            "button_link_1": "#shopify-section-template--19976571879507__rich_text_8Nx3eq"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2",
+        "text_3",
+        "buttons_4"
+      ]
+    },
+    "rich_text_8Nx3eq": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#fafafa",
+        "desktop_font_size": 16,
+        "mobile_font_size": 14,
+        "paragraph_font_size": true,
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "padding_top_desktop": 8,
+        "padding_bottom_desktop": 8,
+        "background_color": "#202020"
+      },
+      "blocks": {
+        "8Nx3eq_0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>NEW CUSTOMERS GET 15% OFF</p>"
+          }
+        }
+      },
+      "block_order": [
+        "8Nx3eq_0"
+      ]
+    },
+    "main_product_wMLGnC": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_swim_collection": "prow-swim",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "product": "lift-up-bra-buff"
+      },
+      "blocks": {
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36": {
+          "type": "judgeme_badge",
+          "settings": {}
+        },
+        "text_with_icon_shipping": {
+          "type": "text_with_icon",
+          "settings": {}
+        },
+        "text_with_icon_returns": {
+          "type": "text_with_icon",
+          "settings": {
+            "icon": "shopify://shop_images/pepper_box.svg",
+            "text": "Free returns & exchanges.",
+            "link": "https://pepper-bra.myshopify.com/pages/returns-exchanges",
+            "link_title": "Returns Exchanges",
+            "is_returns_message": true
+          }
+        }
+      },
+      "block_order": [
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36",
+        "text_with_icon_shipping",
+        "text_with_icon_returns"
+      ]
+    },
+    "shipping_returns_KNcFtP": {
+      "type": "shipping-returns",
+      "settings": {
+        "background_color": "#f6f4f2",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-08-no-bg_1.png",
+            "title": "Free Shipping Over $125",
+            "text": "<p><a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more.</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        },
+        "returns": {
+          "type": "returns",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-12_1.png",
+            "title": "Free Returns & Exchanges",
+            "text": "<p>Within 30 days with tags attached. <a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns"
+      ]
+    },
+    "1783320610979bfc68": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "judgeme"
+      }
+    },
+    "video_carousel_nmXxVb": {
+      "type": "video-carousel",
+      "settings": {
+        "background_color": "#f6f4f2",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "media_ratio_width": 100,
+        "media_ratio_height": 156,
+        "autoplay": true,
+        "title": "As Seen On You",
+        "title_size_desktop": 48,
+        "title_size_mobile": 38
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/a8845ca126ce4b7aa05127d4e47e451b.HD-1080p-7.2Mbps-79581470.mp4",
+            "username": "@carly_rahmeier",
+            "product": "signature-all-you-bra-ecru"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/7d6929a186fe478c95cbce123df6b2e8.HD-1080p-7.2Mbps-79582628.mp4",
+            "username": "@amandaschweers",
+            "product": "mvp-multiway-strapless-bra-ecru"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/620f4ed75ff84afc82ea94915fa54a1b.HD-1080p-7.2Mbps-79581654.mp4",
+            "username": "@alexaraevitug",
+            "product": "limitless-wirefree-scoop-bra-espresso"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/37cfc93df4ef48fe8cb64256b7a48767.HD-1080p-7.2Mbps-79582323.mp4",
+            "username": "@mollydalton",
+            "product": "cameo-balconette-lift-up-bra-black"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/e82e0c9ba5264a36bbaaa1038c1986ce.HD-1080p-7.2Mbps-79581822.mp4",
+            "username": "@beautylifeeverything",
+            "product": "simply-smooth-t-shirt-bra-ecru"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5"
+      ]
+    },
+    "tabbed_content_FmFEML": {
+      "type": "tabbed-content",
+      "settings": {
+        "background": "#f6f4f2",
+        "background_mobile": "#ffffff",
+        "panel_background": "#ffffff",
+        "heading_color": "#241f21",
+        "tab_active_background": "#f6f4f2",
+        "tab_active_title": "#241f21",
+        "tab_inactive_border": "#f0f0ef",
+        "tab_inactive_title": "#ababa7",
+        "tab_description": "#5d5d5d",
+        "image_height": 480,
+        "padding_top_mobile": 39,
+        "padding_bottom_mobile": 30,
+        "padding_top": 52,
+        "padding_bottom": 40,
+        "heading": "What Makes Pepper Unique",
+        "heading_font": "moret-book",
+        "tab_font": "abc-whyte-book"
+      },
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "Designed to fit you, not fix you",
+            "description": "<p>Our mission is to inspire confidence. Unlike most bra companies, we've spent almost a decade perfecting fit that celebrates AA-B cups.</p>",
+            "image": "shopify://shop_images/3934fcec76b8b6be793e1c085131f005175fc5d8.jpg"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "Community-tested",
+            "description": "<p>Every style is fit tested on real customers to ensure we're designing for you.</p>",
+            "image": "shopify://shop_images/fb3a295d7a7fa7a0fa90b5ba7ce9efbba93ef1bc.jpg"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "title": "Manufactured ethically with love",
+            "description": "<p>We partner with factories that empower women, pay fair wages and give back to communities so you can feel good and look good</p>",
+            "image": "shopify://shop_images/manufacturing.png",
+            "image_alt": "Woman working at a sewing machine in a factory setting"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ]
+    }
+  },
+  "order": [
+    "image_banner_HxYxrJ",
+    "rich_text_8Nx3eq",
+    "main_product_wMLGnC",
+    "shipping_returns_KNcFtP",
+    "1783320610979bfc68",
+    "video_carousel_nmXxVb",
+    "tabbed_content_FmFEML"
+  ]
+}

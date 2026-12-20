@@ -1,0 +1,240 @@
+<link rel="preload" href="{{ 'section-sign-up-banner.css' | asset_url }}" as="style">
+<link rel="stylesheet" href="{{ 'section-sign-up-banner.css' | asset_url }}">
+{%- assign banner_id = 'sign-up-banner-' | append: section.id -%}
+{%- assign form_id = 'sign-up-form-' | append: section.id -%}
+<style>
+	.main-content{
+	  padding-top: 0;
+	  min-height: 100%;
+	}
+	#{{ banner_id }}{
+	  background-color: {{ section.settings.background_color }};
+	}
+	#{{ banner_id }} .content-box-headline,
+	#{{ banner_id }} .content-box-description,
+	#{{ banner_id }} .consent-label > *,
+	#{{ banner_id }} .consent-label a:not(:hover),
+	#{{ banner_id }} .error_message{
+	  color: {{ section.settings.text_color }};
+	}
+	#{{ banner_id }} .container{
+	  justify-content: {{ section.settings.box_position }};
+	}
+	#{{ banner_id }} .consent-label{
+	  text-align: {{ section.settings.consent_alignment }};
+	}
+	#{{ banner_id }} .content-box-headline {
+	  font-size: {{ section.settings.headline_size_mobile }}px;
+	}
+	#{{ banner_id }} .content-box-description {
+	  font-size: {{ section.settings.description_size_mobile }}px;
+	}
+	@media (min-width: 990px){
+	  #{{ banner_id }} .content-box-headline{
+	    font-size: {{ section.settings.headline_size }}px;
+	  }
+	  #{{ banner_id }} .content-box-description {
+	    font-size: {{ section.settings.description_size }}px;
+	  }
+	}
+	@media (min-width: 750px) and (max-width: 989px){
+	  #{{ banner_id }} .content-box-headline {
+	    font-size: {{ section.settings.headline_size_tablet }}px;
+	  }
+	   #{{ banner_id }} .content-box-description {
+	    font-size: {{ section.settings.description_size_tablet }}px;
+	  }
+	}
+	#{{ banner_id }}.advanced .content-box {
+	  background-color: {{ section.settings.box_color_mobile }} !important;
+	}
+	  @media (max-width: 749px) {
+	     #{{ banner_id }} .content-box {
+	        margin: 0;
+	     }
+	  }
+	@media (min-width: 750px){
+	 #{{ banner_id }}.advanced .content-box {
+	    background-color: {{ section.settings.box_color }} !important;
+	    width: {{ section.settings.box_width }}%;
+	    max-width: 100%;
+	 }
+	}
+</style>
+<section
+	id="{{ banner_id }}"
+	class="sign-up-banner advanced"
+>
+	{%- if section.settings.image != blank -%}
+		<div class="media-wrapper medium-hide small-hide">
+			{%- render 'g-picture', image: section.settings.image, breakpoint: 750, desktop_size: '3000x', mobile_size: '500x', lazy: true -%}
+		</div>
+		<div class="media-wrapper large-up-hide">
+			{%- render 'g-picture', image: section.settings.image, mobile_image: section.settings.image_mobile, breakpoint: 750, desktop_size: '3000x', mobile_size: '1500x', lazy: true -%}
+		</div>
+	{%- endif -%}
+	<div class="container page-width">
+		<div class="content-box rounded-11">
+			{%- if section.settings.headline != blank -%}
+				<h1 class="content-box-headline">{{ section.settings.headline }}</h1>
+			{%- endif -%}
+			{%- if section.settings.description != blank -%}
+				<p class="content-box-description">{{ section.settings.description }}</p>
+			{%- endif -%}
+			<form
+				id="{{ form_id }}"
+				class="sign-up-form"
+				action="//manage.kmail-lists.com/subscriptions/subscribe"
+				method="POST"
+				novalidate="novalidate"
+			>
+				<div class="klaviyo_field_group klaviyo_form_actions">
+					<div
+						class="input-group "
+						role="group"
+						aria-label=" form"
+					>
+						<input type="hidden" name="g" value="{{ section.settings.klaviyo_list_id }}">
+						<input type="hidden" name="$fields" value="$consent">
+						<input type="hidden" name="$list_fields" value="$consent">
+						<input type="hidden" name="Country" value="{{ localization.country.iso_code }}">
+						<input
+							type="email"
+							class="input-group__field rounded-11 "
+							value=""
+							placeholder="{{ section.settings.placeholder | escape }}"
+							aria-label="Enter your {{ section.settings.placeholder | escape }} to subscribe."
+							aria-required="true"
+							required
+							autocorrect="off"
+							autocapitalize="off"
+							autocomplete="email"
+							name="email"
+						>
+						<div class="input-group-checkbox">
+								<input
+									class="consent-checkbox"
+									type="checkbox"
+									name="$consent"
+									id="consent-email"
+									value="email"
+										checked
+									required
+								>
+								<label class="consent-label" for="consent-email">
+									{{ section.settings.consent_text }}
+									<a
+										href="{{ section.settings.privacy_link }}"
+										target="_blank"
+										aria-describedby="a11y-new-window-external-message"
+										rel="noopener"
+										>{{ section.settings.privacy_label }}</a
+									>
+									{{ section.settings.consent_and }}
+									<a
+										href="{{ section.settings.terms_link }}"
+										target="_blank"
+										aria-describedby="a11y-new-window-external-message"
+										rel="noopener"
+										>{{ section.settings.terms_label }}</a
+									>.
+								</label>
+						</div>
+						<button
+							type="submit"
+							class="btn btn--secondary"
+							name="commit"
+							aria-label="Splash Form Submit"
+						>
+							{{ section.settings.button_label }}
+						</button>
+					</div>
+				</div>
+				<div class="klaviyo_messages" role="alert" aria-live="assertive" aria-atomic="true">
+					<div class="success_message" style="display:none;">{{ section.settings.success_message }}</div>
+					<div class="error_message" style="display:none;">{{ section.settings.error_message }}</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	$(document).on('submit', '#{{ form_id }}', function (e) {
+		e.preventDefault();
+		var form_email = $('#{{ form_id }} .input-group__field').val();
+		var checkbox = $('#{{ form_id }} .consent-checkbox:checked');
+		if (form_email.length > 0 && checkbox.length > 0) {
+			var settings = {
+				async: true,
+				crossDomain: true,
+				url: 'https://manage.kmail-lists.com/ajax/subscriptions/subscribe',
+				method: 'POST',
+				headers: {
+					'content-type': 'application/x-www-form-urlencoded',
+					'cache-control': 'no-cache',
+				},
+				data: {
+					g: '{{ section.settings.klaviyo_list_id }}',
+					$fields: '$source',
+					email: form_email,
+					$source: 'Email Signup Form',
+				},
+			};
+			$.ajax(settings).done(function (response) {
+				if (response.success == true) {
+					$('#{{ form_id }} .error_message').hide();
+					$('#{{ form_id }} .klaviyo_field_group').hide();
+					$('#{{ form_id }} .success_message').show();
+				} else {
+					$('#{{ form_id }} .error_message').show();
+				}
+			});
+		} else {
+			if (form_email.length == 0) {
+				$('#{{ form_id }} .error_message').text({{ section.settings.error_message | json }});
+				$('#{{ form_id }} .error_message').show();
+			} else if (checkbox.length == 0) {
+				$('#{{ form_id }} .error_message').text({{ section.settings.consent_error | json }});
+				$('#{{ form_id }} .error_message').show();
+			}
+		}
+	});
+</script>
+
+{% schema %}
+{
+  "name": "Email sign-up banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image (mobile)" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Get on the list!" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo list id", "default": "J7V53L" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Email address" },
+    { "type": "textarea", "id": "consent_text", "label": "Consent text" },
+    { "type": "text", "id": "privacy_label", "label": "Privacy link label", "default": "Privacy Policy" },
+    { "type": "url", "id": "privacy_link", "label": "Privacy link" },
+    { "type": "text", "id": "consent_and", "label": "Word between the two links", "default": "and" },
+    { "type": "text", "id": "terms_label", "label": "Terms link label", "default": "Terms of Use" },
+    { "type": "url", "id": "terms_link", "label": "Terms link" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Let's do it" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Stay tuned for what's to come!" },
+    { "type": "text", "id": "error_message", "label": "Invalid email message", "default": "Invalid Email" },
+    { "type": "text", "id": "consent_error", "label": "Consent missing message", "default": "Please check the box if you want to proceed" },
+    { "type": "color", "id": "background_color", "label": "Background color" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231F20" },
+    { "type": "color", "id": "box_color", "label": "Box color (desktop)" },
+    { "type": "color", "id": "box_color_mobile", "label": "Box color (mobile)", "default": "#ffffff" },
+    { "type": "select", "id": "box_position", "label": "Box position", "options": [ { "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" } ], "default": "flex-end" },
+    { "type": "range", "id": "box_width", "min": 30, "max": 100, "step": 1, "unit": "%", "label": "Box width (desktop)", "default": 49 },
+    { "type": "select", "id": "consent_alignment", "label": "Consent text alignment", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ], "default": "center" },
+    { "type": "range", "id": "headline_size", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Headline size (desktop)", "default": 50 },
+    { "type": "range", "id": "headline_size_tablet", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Headline size (tablet)", "default": 40 },
+    { "type": "range", "id": "headline_size_mobile", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Headline size (mobile)", "default": 36 },
+    { "type": "range", "id": "description_size", "min": 10, "max": 30, "step": 1, "unit": "px", "label": "Description size (desktop)", "default": 16 },
+    { "type": "range", "id": "description_size_tablet", "min": 10, "max": 30, "step": 1, "unit": "px", "label": "Description size (tablet)", "default": 14 },
+    { "type": "range", "id": "description_size_mobile", "min": 10, "max": 30, "step": 1, "unit": "px", "label": "Description size (mobile)", "default": 14 }
+  ],
+  "presets": [{ "name": "Email sign-up banner" }]
+}
+{% endschema %}

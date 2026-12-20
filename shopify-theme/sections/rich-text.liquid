@@ -1,0 +1,278 @@
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  {%- if section.settings.background_color != blank %}
+    .section-{{ section.id }}-background {
+      background: {{ section.settings.background_color }}
+    }
+  {% endif %}
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+
+  {% if section.settings.paragraph_font_size %}
+    .rich-text.content-container.section-{{ section.id }}-padding p {
+      font-size: {{ section.settings.mobile_font_size }}px;
+    }
+
+    @media screen and (min-width: 769px) {
+      .rich-text.content-container.section-{{ section.id }}-padding p {
+        font-size: {{ section.settings.desktop_font_size }}px;
+      }
+    }
+  {% endif %}
+{%- endstyle -%}
+
+<div class="isolate {% unless section.settings.full_width %}page-width{% endunless %}">
+  <div
+    class="rich-text content-container{% if section.settings.full_width %} rich-text--full-width content-container--full-width{% endif %} section-{{ section.id }}-padding section-{{ section.id }}-background"
+    style="--text-color: {{ section.settings.text_color }}; --desktop-font-size: {{ section.settings.desktop_font_size }}px; --mobile-font-size: {{ section.settings.mobile_font_size }}px;"
+  >
+    {%- comment -%}content{%- endcomment -%}
+    <div class="rich-text__wrapper rich-text__wrapper--{{ section.settings.desktop_content_position }}{% if section.settings.full_width %} page-width{% endif %}">
+      <div class="rich-text__blocks {{ section.settings.content_alignment }}">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              <h2
+                class="rich-text__heading rte inline-richtext {{ block.settings.heading_size }} {{ block.settings.desktop_size }} {{ block.settings.mobile_size }}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.heading }}
+              </h2>
+            {%- when 'text' -%}
+              <div
+                class="rich-text__text rte"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.text }}
+              </div>
+            {%- when 'button' -%}
+              <div
+                class="rich-text__buttons{% if block.settings.button_label != blank and block.settings.button_label_2 != blank %} rich-text__buttons--multiple{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    {% if block.settings.button_link == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ block.settings.button_link }}"
+                    {% endif %}
+                    class="button{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+                  >
+                    {{- block.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.button_label_2 != blank -%}
+                  <a
+                    {% if block.settings.button_link_2 == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ block.settings.button_link_2 }}"
+                    {% endif %}
+                    class="button{% if block.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"
+                  >
+                    {{- block.settings.button_label_2 | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- when 'text_with_button' -%}
+              <div class="text-button-wrapper {{ block.settings.alignment }} justify-between align-center flex-row flex-col-mobile">
+                {% comment %}text{% endcomment %}
+                <div
+                  class="rich-text__text lh-13 ls-0 rte"
+                  {{ block.shopify_attributes }}
+                >
+                  <p><span class="abc-whyte-bold lh-13 ls-0 {{ block.settings.title_desktop_size }} {{ block.settings.title_mobile_size }}"> {{ block.settings.title }} </span>  <br> <span class="abc-whyte-book {{ block.settings.subtitle_desktop_size }} lh-13 {{ block.settings.subtitle_mobile_size }} ls-0"> {{ block.settings.subtitle }} </span></p>
+                </div>
+                <div
+                  class="rich-text__buttons width-50 justify-end"
+                >
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="button full-width-mobile{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+                    >
+                      {{- block.settings.button_label | escape -}}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "section rich-text-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "label": "Desktop content position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231f20" },
+    { "type": "color", "id": "background_color", "label": "Background color" },
+    { "type": "header", "content": "Font size" },
+    { "type": "range", "id": "desktop_font_size", "label": "Desktop font size", "min": 10, "max": 80, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "mobile_font_size", "label": "Mobile font size", "min": 10, "max": 60, "step": 1, "unit": "px", "default": 22 },
+    { "type": "checkbox", "id": "paragraph_font_size", "label": "Apply font sizes to paragraphs", "default": false },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "label": "Mobile top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_bottom", "label": "Mobile bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Desktop top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Desktop bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 3,
+      "settings": [
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Talk about your brand" },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading style",
+          "options": [
+            { "value": "h0", "label": "H0" },
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "select",
+          "id": "desktop_size",
+          "label": "Desktop font size",
+          "options": [{"value": "text-10", "label": "10px"}, {"value": "text-12", "label": "12px"}, {"value": "text-13", "label": "13px"}, {"value": "text-14", "label": "14px"}, {"value": "text-15", "label": "15px"}, {"value": "text-16", "label": "16px"}, {"value": "text-17", "label": "17px"}, {"value": "text-18", "label": "18px"}, {"value": "text-20", "label": "20px"}, {"value": "text-22", "label": "22px"}, {"value": "text-24", "label": "24px"}, {"value": "text-26", "label": "26px"}, {"value": "text-28", "label": "28px"}, {"value": "text-30", "label": "30px"}, {"value": "text-32", "label": "32px"}, {"value": "text-34", "label": "34px"}, {"value": "text-36", "label": "36px"}, {"value": "text-38", "label": "38px"}, {"value": "text-40", "label": "40px"}, {"value": "text-42", "label": "42px"}, {"value": "text-44", "label": "44px"}, {"value": "text-46", "label": "46px"}, {"value": "text-48", "label": "48px"}, {"value": "text-50", "label": "50px"}, {"value": "text-52", "label": "52px"}, {"value": "text-54", "label": "54px"}, {"value": "text-56", "label": "56px"}, {"value": "text-60", "label": "60px"}, {"value": "text-72", "label": "72px"}],
+          "default": "text-32"
+        },
+        {
+          "type": "select",
+          "id": "mobile_size",
+          "label": "Mobile font size",
+          "options": [{"value": "text-7-mobile", "label": "7px"}, {"value": "text-8-mobile", "label": "8px"}, {"value": "text-10-mobile", "label": "10px"}, {"value": "text-12-mobile", "label": "12px"}, {"value": "text-13-mobile", "label": "13px"}, {"value": "text-14-mobile", "label": "14px"}, {"value": "text-15-mobile", "label": "15px"}, {"value": "text-16-mobile", "label": "16px"}, {"value": "text-18-mobile", "label": "18px"}, {"value": "text-20-mobile", "label": "20px"}, {"value": "text-22-mobile", "label": "22px"}, {"value": "text-24-mobile", "label": "24px"}, {"value": "text-28-mobile", "label": "28px"}, {"value": "text-32-mobile", "label": "32px"}, {"value": "text-36-mobile", "label": "36px"}, {"value": "text-40-mobile", "label": "40px"}],
+          "default": "text-24-mobile"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 3,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share information about your brand with your customers.</p>" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "button_label", "label": "First button label", "default": "Button label" },
+        { "type": "url", "id": "button_link", "label": "First button link" },
+        { "type": "checkbox", "id": "button_style_secondary", "label": "Use outline button style", "default": false },
+        { "type": "text", "id": "button_label_2", "label": "Second button label" },
+        { "type": "url", "id": "button_link_2", "label": "Second button link" },
+        { "type": "checkbox", "id": "button_style_secondary_2", "label": "Use outline button style", "default": false }
+      ]
+    },
+    {
+      "type": "text_with_button",
+      "name": "Text with button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Unsure of your size?" },
+        {
+          "type": "select",
+          "id": "title_desktop_size",
+          "label": "Title desktop font size",
+          "options": [{"value": "text-14", "label": "14px"}, {"value": "text-16", "label": "16px"}, {"value": "text-18", "label": "18px"}, {"value": "text-20", "label": "20px"}, {"value": "text-22", "label": "22px"}, {"value": "text-24", "label": "24px"}, {"value": "text-28", "label": "28px"}, {"value": "text-32", "label": "32px"}, {"value": "text-36", "label": "36px"}, {"value": "text-40", "label": "40px"}, {"value": "text-48", "label": "48px"}],
+          "default": "text-32"
+        },
+        {
+          "type": "select",
+          "id": "title_mobile_size",
+          "label": "Title mobile font size",
+          "options": [{"value": "text-14-mobile", "label": "14px"}, {"value": "text-16-mobile", "label": "16px"}, {"value": "text-18-mobile", "label": "18px"}, {"value": "text-20-mobile", "label": "20px"}, {"value": "text-22-mobile", "label": "22px"}, {"value": "text-24-mobile", "label": "24px"}, {"value": "text-28-mobile", "label": "28px"}, {"value": "text-32-mobile", "label": "32px"}],
+          "default": "text-24-mobile"
+        },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Take this easy quiz and we'll recommend the best size." },
+        {
+          "type": "select",
+          "id": "subtitle_desktop_size",
+          "label": "Subtitle desktop font size",
+          "options": [{"value": "text-14", "label": "14px"}, {"value": "text-16", "label": "16px"}, {"value": "text-18", "label": "18px"}, {"value": "text-20", "label": "20px"}, {"value": "text-22", "label": "22px"}, {"value": "text-24", "label": "24px"}, {"value": "text-28", "label": "28px"}],
+          "default": "text-22"
+        },
+        {
+          "type": "select",
+          "id": "subtitle_mobile_size",
+          "label": "Subtitle mobile font size",
+          "options": [{"value": "text-12-mobile", "label": "12px"}, {"value": "text-14-mobile", "label": "14px"}, {"value": "text-16-mobile", "label": "16px"}, {"value": "text-18-mobile", "label": "18px"}, {"value": "text-20-mobile", "label": "20px"}, {"value": "text-22-mobile", "label": "22px"}],
+          "default": "text-18-mobile"
+        },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Find my size" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "checkbox", "id": "button_style_secondary", "label": "Use outline button style", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [{ "type": "heading" }, { "type": "text" }, { "type": "button" }]
+    }
+  ]
+}
+{% endschema %}

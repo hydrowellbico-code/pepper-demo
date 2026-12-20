@@ -1,0 +1,29 @@
+{%- comment -%}
+  Pepper breadcrumbs (Home > root > parent > current), markup of the original `pepper-breadcrumbs`.
+  Params: class (extra class), root_label, root_title, root_url, parent_label, parent_url, current_label, current_url.
+  Empty label = crumb not printed.
+{%- endcomment -%}
+<div
+	class="pepper-breadcrumbs breadcrumbs text-12 ls-005    {{ class }}"
+	role="navigation"
+	aria-label="Pepper Breadcrumbs"
+>
+	<div>
+		<a href="{{ shop.url }}" title="Home">Home</a>
+	</div>
+	{%- if root_label != blank %}
+		<div>
+				<a href="{{ root_url }}" title="{{ root_title | default: root_label }}">{{ root_label }}</a>
+		</div>
+	{%- endif %}
+	{%- if parent_label != blank %}
+				<div>
+					<a href="{{ parent_url }}" title="{{ parent_label }}">{{ parent_label }}</a>
+				</div>
+	{%- endif %}
+	{%- if current_label != blank %}
+			<div>
+				<a href="{{ current_url }}" title="{{ current_label }}">{{ current_label }}</a>
+			</div>
+	{%- endif %}
+</div>

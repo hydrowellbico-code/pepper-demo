@@ -1,0 +1,289 @@
+{%- comment -%}
+  Product grid answer fetched by assets/subcollection.js: `<collection url>?section_id=api-collection`.
+  The applied filters come from the cart attributes `filter_<filter id>` (written by subcollection.js from the page URL):
+  values of one filter are OR-ed, filters are AND-ed.
+  Collection data used:
+  - collection.metafields.custom.grid_blocks (list of collection_grid_block metaobjects): image / video tiles placed after
+    `position` product cards (fields: position, link, new_tab, css_class, background, image, video_url, video_poster,
+    label + label_position/_font/_size_desktop/_size_mobile/_color/_subtitle_color, text_position, text_reverse,
+    subtitle/title/description + _font/_size_desktop/_size_mobile/_color, description_position,
+    button_label/_font/_size_desktop/_size_mobile/_color/_background)
+  - collection.metafields.custom.featured_block (collection_featured_block metaobject: background, heading, description,
+    link, link_title, button_label) printed after the products
+  - collection.metafields.custom.split_product_colors / custom.card_full_title (booleans, card title / swatches mode)
+  Product data used: custom.filters (filter metaobjects: value, dynamic = Size / Color / Empty), custom.swatch
+  (swatch metaobjects: name, code, file), the "-colors" collection of the product (colour family).
+{%- endcomment -%}
+{%- liquid
+  assign split_colors = collection.metafields.custom.split_product_colors.value
+  assign full_title = collection.metafields.custom.card_full_title.value
+  assign grid_blocks = collection.metafields.custom.grid_blocks.value
+  assign sep = '|~|'
+
+  comment
+    Applied filters (cart attributes filter_<id>)
+  endcomment
+  assign active_filters = ''
+  for attribute in cart.attributes
+    assign attr_key = attribute | first
+    assign attr_value = attribute | last | url_decode
+    if attr_key contains 'filter_' and attr_value != blank
+      assign active_filters = active_filters | append: attr_key | append: '=' | append: attr_value | append: sep
+    endif
+  endfor
+  assign active_filters = active_filters | split: sep
+
+  assign color_html = ''
+  assign size_html = ''
+  assign available_sizes = ''
+  assign defined_filters = ''
+  assign card_count = 0
+-%}
+{%- capture products_html -%}
+{%- for block in grid_blocks -%}
+	{%- if block.position.value == 0 -%}{% render 'api-collection-grid-block', block: block %}{%- endif -%}
+{%- endfor -%}
+{%- for product in collection.products -%}
+	{%- liquid
+		assign show = true
+		assign size_facet = ''
+		assign color_facet = ''
+		assign product_values = ''
+		for f in product.metafields.custom.filters.value
+			assign f_id = f.system.id | split: '/' | last
+			if f.dynamic.value == 'Size'
+				assign size_facet = f_id
+			elsif f.dynamic.value == 'Color'
+				assign color_facet = f_id
+			else
+				assign product_values = product_values | append: sep | append: f.value.value | append: sep
+			endif
+		endfor
+		assign color_value = ''
+		for option in product.options_with_values
+			if option.name == 'Color'
+				assign color_value = option.values.first
+			endif
+		endfor
+		for active in active_filters
+			assign active_id = active | split: '=' | first | remove: 'filter_'
+			assign active_values = active | split: '=' | last | split: ','
+			assign matched = false
+			if active_id == size_facet
+				for v in active_values
+					for variant in product.variants
+						if variant.available and variant.option1 == v
+							assign matched = true
+						endif
+					endfor
+				endfor
+			elsif active_id == color_facet
+				if active_values contains color_value
+					assign matched = true
+				endif
+			else
+				for v in active_values
+					assign needle = sep | append: v | append: sep
+					if product_values contains needle
+						assign matched = true
+					endif
+				endfor
+			endif
+			unless matched
+				assign show = false
+			endunless
+		endfor
+	-%}
+	{%- if show -%}
+		{%- assign card_count = card_count | plus: 1 -%}
+		{%- assign card_index = collection.id | append: card_count -%}
+		{%- liquid
+			if card_count == 1
+				assign lazy = false
+			else
+				assign lazy = true
+			endif
+		-%}
+		{% render 'card-product',
+			card_product: product,
+			section_id: 'api-collection',
+			index: card_index,
+			lazy_load: lazy,
+			show_swatches: true,
+			show_badge: true,
+			show_swim_badge: true,
+			collection_handle: collection.handle,
+			full_title: full_title,
+			split_colors: split_colors
+		%}
+		{%- for block in grid_blocks -%}
+			{%- if block.position.value == card_count -%}{% render 'api-collection-grid-block', block: block %}{%- endif -%}
+		{%- endfor -%}
+		{%- comment -%} Filter data of the product and its colour family {%- endcomment -%}
+		{%- liquid
+			assign family = collection.products
+			assign family_offset = forloop.index0
+			assign family_limit = 1
+			for c in product.collections
+				if c.handle contains '-colors'
+					assign family = collections[c.handle].products
+					assign family_offset = 0
+					assign family_limit = 50
+					break
+				endif
+			endfor
+		-%}
+		{%- for member in family limit: family_limit offset: family_offset -%}
+			{%- liquid
+				assign m_size_facet = ''
+				assign m_color_facet = ''
+				for f in member.metafields.custom.filters.value
+					assign f_id = f.system.id | split: '/' | last
+					if f.dynamic.value == 'Size'
+						assign m_size_facet = f_id
+					elsif f.dynamic.value == 'Color'
+						assign m_color_facet = f_id
+					else
+						assign def = f_id | append: ':' | append: f.value.value
+						assign def_needle = sep | append: def | append: sep
+						unless defined_filters contains def_needle
+							assign defined_filters = defined_filters | append: def_needle
+						endunless
+					endif
+				endfor
+				assign first_option = member.options_with_values.first
+				if m_size_facet != ''
+					assign avail = ''
+					for variant in member.variants
+						if variant.available
+							assign avail_needle = '", "' | append: variant.option1 | append: '", "'
+							assign avail_check = avail | append: '", "'
+							unless avail_check contains avail_needle
+								assign avail = avail | append: '", "' | append: variant.option1
+							endunless
+						endif
+					endfor
+					assign avail = avail | remove_first: '", "'
+					assign available_sizes = available_sizes | append: sep | append: m_size_facet | append: ':["' | append: avail | append: '"]'
+				endif
+			-%}
+			{%- if m_size_facet != '' -%}
+				{%- capture member_sizes -%}
+{%- for value in first_option.values %}
+	<div data-name="{{ m_size_facet }}" data-value="{{ value }}" class="hidden">
+		<input
+			class="facets__checkbox"
+			type="checkbox"
+			name="{{ m_size_facet }}"
+			value="{{ value }}"
+			id="Filter-{{ m_size_facet }}-{{ forloop.index }}"
+			tabindex="-1"
+		>
+		<label
+			for="Filter-{{ m_size_facet }}-{{ forloop.index }}"
+			class="filter-option justify-center text-14 flex-row align-center"
+			tabindex='0'
+		>
+			<span>{{ value }}</span>
+		</label>
+	</div>
+{% endfor -%}
+				{%- endcapture -%}
+				{%- assign size_html = size_html | append: member_sizes -%}
+			{%- endif -%}
+			{%- if m_color_facet != '' -%}
+				{%- liquid
+					assign m_color = ''
+					assign m_color_position = 1
+					for option in member.options_with_values
+						if option.name == 'Color'
+							assign m_color = option.values.first
+							assign m_color_position = option.position
+						endif
+					endfor
+					assign swatch = member.metafields.custom.swatch.value.first
+				-%}
+				{%- capture member_color -%}
+	<color-swatch
+		data-color="{{ m_color }}"
+		data-name="{{ m_color_facet }}"
+	>
+		<input
+			type="checkbox"
+			id="{{ m_color }}"
+			name="{{ m_color_facet }}"
+			value="{{ m_color }}"
+			position="{{ m_color_position }}"
+		>
+		<label class="filter-option" for="{{ m_color }}" title="Color: {{ m_color }}" aria-label="Color: {{ m_color }}">
+			<div class="swatch">
+				<div class="visual">
+					{%- if swatch.file.value != blank %}
+						<span
+							class="color"
+							style="--background: url({{ swatch.file.value | image_url: width: 40, height: 40, crop: 'center' }});"
+						></span>
+					{%- else %}
+						<span
+							class="color"
+							style="--background: {{ swatch.code.value }};"
+						></span>
+					{%- endif %}
+				</div>
+			</div>
+		</label>
+	</color-swatch>
+				{%- endcapture -%}
+				{%- assign color_html = color_html | append: member_color -%}
+			{%- endif -%}
+		{%- endfor -%}
+	{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{ products_html }}
+{%- assign featured = collection.metafields.custom.featured_block.value -%}
+{%- if featured and card_count > 0 -%}
+	<div class="subcollection_featured_block" style="--background: {{ featured.background.value }};">
+		<div class="featured_collection_info_wrapper flex-col justify-center">
+				<a
+					class="featured_collection_heading text-56 text-36-mobile lh-12 moret-book"
+					href="{{ featured.link.value | replace: 'shopify://', '/' }}"
+					title="{{ featured.link_title.value | escape }}"
+				>
+					{{ featured.heading.value }}
+				</a>
+				<div class="featured_collection_description text-22 text-16-mobile lh-15">
+					{{ featured.description.value }}
+				</div>
+				<a class="btn btn__link featured_collection_btn" href="{{ featured.link.value | replace: 'shopify://', '/' }}" title="{{ featured.link_title.value | escape }}">
+					{{ featured.button_label.value }}
+				</a>
+		</div>
+	</div>
+{%- endif -%}
+{%- liquid
+	assign available_sizes = available_sizes | remove_first: sep | split: sep
+	assign defined_filters = defined_filters | split: sep | compact
+	assign defined_list = ''
+	for d in defined_filters
+		if d != ''
+			assign defined_list = defined_list | append: sep | append: d
+		endif
+	endfor
+	assign defined_filters = defined_list | remove_first: sep | split: sep
+-%}
+	<script type="application/json" class="subcollection-data hidden">
+		{
+			"color_filters": {{ color_html | json }},
+			"size_filters": {{ size_html | json }},
+			"available_sizes": {{ available_sizes | json }},
+			"defined_filters": {{ defined_filters | json }}
+		}
+	</script>
+
+{% schema %}
+{
+  "name": "Collection grid (API)",
+  "settings": []
+}
+{% endschema %}

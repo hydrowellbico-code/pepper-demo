@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "81660be5-b0de-4b70-9f9b-0d5dbb420b96": {
+      "type": "sign-up-banner",
+      "settings": {
+        "image": "shopify://shop_images/Evergreen_EmailBG-2.jpg",
+        "headline": "Get on the list!",
+        "description": "You receive email updates on all the good stuff, like new product and limited edition drops, sales and exclusive offers (and some fun surprises along the way).",
+        "klaviyo_list_id": "J7V53L",
+        "placeholder": "Email address",
+        "consent_text": "Yes, I consent to receive emails with promotions and updates from Pepper. I understand I can unsubscribe at any time.",
+        "privacy_label": "Privacy Policy",
+        "privacy_link": "https://pepper-bra.myshopify.com/policies/privacy-policy",
+        "consent_and": "and",
+        "terms_label": "Terms of Use",
+        "terms_link": "https://www.wearpepper.com/19512903/policies/36754698.html",
+        "button_label": "Let's do it",
+        "success_message": "Stay tuned for what's to come!",
+        "error_message": "Invalid Email",
+        "consent_error": "Please check the box if you want to proceed",
+        "background_color": "",
+        "text_color": "#231F20",
+        "box_color_mobile": "#ffffff",
+        "box_color": "",
+        "box_width": 49,
+        "box_position": "flex-end",
+        "consent_alignment": "center",
+        "headline_size_mobile": 36,
+        "description_size_mobile": 14,
+        "headline_size": 50,
+        "description_size": 16,
+        "headline_size_tablet": 40
+      }
+    }
+  },
+  "order": [
+    "81660be5-b0de-4b70-9f9b-0d5dbb420b96"
+  ]
+}

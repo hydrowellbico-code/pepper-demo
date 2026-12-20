@@ -1,0 +1,20 @@
+{%- comment -%}
+  Area G: <picture> with legacy img_url sizes, as printed by the original theme.
+  Params: image (desktop), mobile_image (optional, default image), breakpoint (px, source min-width), desktop_size ('800x'),
+  mobile_size ('600x'), lazy (true → loading="lazy"). width/height = mobile size (square), as on the original.
+{%- endcomment -%}
+{%- liquid
+  assign g_mobile = mobile_image | default: image
+  assign g_width = mobile_size | remove: 'x'
+-%}
+<picture>
+    <source media="(min-width: {{ breakpoint }}px)" srcset="{{ image | img_url: desktop_size }}">
+    <img
+         src="{{ g_mobile | img_url: mobile_size }}"
+         {% if lazy %}loading="lazy"{% endif %}
+         class=""
+         alt="{{ g_mobile.alt | escape }}"
+         width="{{ g_width }}"
+         height="{{ g_width }}"
+         >
+  </picture>

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Colour swatch link of a sibling product (product image grid).
+  Param: swatch_product. Colour from swatch_product.metafields.custom.swatch_image (file) or custom.swatch_color (color);
+  dark colours get the "invert" class; a product on sale gets the sale dot.
+{%- endcomment -%}
+{%- liquid
+  assign color_name = ''
+  for opt in swatch_product.options_with_values
+    assign opt_name = opt.name | downcase
+    if opt_name == 'color' or opt_name == 'colour'
+      assign color_name = swatch_product.selected_or_first_available_variant.options[forloop.index0]
+    endif
+  endfor
+  assign sw_color = swatch_product.metafields.custom.swatch_color.value
+  assign sw_image = swatch_product.metafields.custom.swatch_image.value
+  assign invert = false
+  if sw_image == blank and sw_color != blank
+    assign brightness = sw_color | color_brightness
+    if brightness < 100
+      assign invert = true
+    endif
+  endif
+-%}
+<a href="{{ swatch_product.url }}" aria-label="{{ swatch_product.title | escape }}">
+	<color-swatch>
+		<label title="Color: {{ color_name | escape }}">
+			<div class="swatch">
+				<div class="visual{% if invert %} invert{% endif %}">
+						<span
+							class="color"
+							style="--background: {% if sw_image != blank %}url({{ sw_image | image_url: width: 40, height: 40, crop: 'center' }}){% else %}{{ sw_color }}{% endif %};"
+						></span>
+				</div>
+				{%- if swatch_product.compare_at_price > swatch_product.price %}
+					<span class="sale"></span>
+				{%- endif %}
+			</div>
+		</label>
+	</color-swatch>
+</a>

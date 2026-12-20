@@ -1,0 +1,197 @@
+{%- comment -%}
+  Collection banner: coloured band with the collection title (h1) and an optional slider of category tiles (blocks).
+  Title: section setting "title" or, when empty, collection.title.
+{%- endcomment -%}
+{%- assign title = section.settings.title | default: collection.title -%}
+{%- assign has_slides = section.blocks.size | at_least: 0 -%}
+<style>
+		#shopify-section-{{ section.id }} .collection_banner_content .collection_banner_slider swiper-slide .collection_banner_slide_title{
+			color: {{ section.settings.slide_title_color }};
+		}
+		@media(max-width:749px){
+			#shopify-section-{{ section.id }} .collection_banner_content .collection_banner_slider swiper-slide .collection_banner_slide_title{
+				color: {{ section.settings.slide_title_color_mobile }};
+			}
+		}
+	}
+</style>
+{%- capture header -%}
+            <div class="collection_banner_content_header">
+                <h1 class="
+                    collection_banner_title
+                    {{ section.settings.title_size }}
+                    lh-15
+                    "
+                >{{ title }}</h1>
+            </div>
+{%- endcapture -%}
+{%- if section.blocks.size > 0 -%}
+<div
+	class="
+		collection_banner_holder default-banner template-{{ template.suffix }}
+		       {{ section.settings.ab_class }}
+		 collection_banner_holder_active
+		 collection_banner_holder_slider
+	"
+	style="--background: {{ section.settings.background }};"
+>
+	<div class="collection_banner_wrapper page-width">
+		{{ header }}
+		<div class="collection_banner_content">
+						<div class="swiper-buttons page-width  small-hide">
+							<button type="button" class="slide-button btn-slide-prev" aria-label="Slider previuous">
+								<svg aria-hidden="true" focusable="false" width="14" height="14" role="presentation" class="icon icon-chevron-left" viewBox="0 0 14 14">
+  <path d="M10.129.604a1.125 1.125 0 0 0-1.591 0L3.023 6.12s.049-.049-.003.004l-.082.08c-.439.44-.44 1.153 0 1.592l5.6 5.6a1.125 1.125 0 0 0 1.59-1.59L5.325 7l4.805-4.805c.44-.439.44-1.151 0-1.59z" />
+</svg>
+							</button>
+							<button type="button" class="slide-button btn-slide-next" aria-label="Slider next">
+								<svg aria-hidden="true" focusable="false" width="14" height="14" role="presentation" class="icon icon-chevron-right" viewBox="0 0 14 14">
+  <path d="M3.871.604c.44-.439 1.152-.439 1.591 0l5.515 5.515s-.049-.049.003.004l.082.08c.439.44.44 1.153 0 1.592l-5.6 5.6a1.125 1.125 0 0 1-1.59-1.59L8.675 7 3.87 2.195a1.125 1.125 0 0 1 0-1.59z" />
+</svg>
+							</button>
+						</div>
+						<swiper-container
+							class="collection_banner_slider"
+							init="false"
+                            a11y="false"
+							lazy="false"
+							observer="true"
+							observe-parents="true"
+							watch-slides-visibility="true"
+							watch-slides-progress="true"
+						>
+						{%- for block in section.blocks -%}
+                            {%- liquid
+                              assign pos = ''
+                              if section.settings.titles_inside_desktop
+                                assign pos = pos | append: ' inside-desktop'
+                              endif
+                              if section.settings.titles_inside_mobile
+                                assign pos = pos | append: ' inside-mobile'
+                              endif
+                            -%}
+                            <swiper-slide {{ block.shopify_attributes }}>
+                                <a href="{{ block.settings.link }}" class="collection_banner_slide_holder">
+                                    <div class="collection_banner_slide_image rounded-11">
+										{%- if section.settings.image_overlay %}
+											<div class="image-overlay"></div>
+										{%- endif %}
+                                        {%- if block.settings.image != blank -%}
+                                        {%- render 'collection-banner-picture', image: block.settings.image, image_mobile: block.settings.image_mobile, desktop_size: '900x', mobile_size: '400x', width: 400, height: 400, alt: '' -%}
+                                        {%- endif %}
+                                    </div>
+                                    <div class="collection_banner_slide_title {{ pos }} abc-whyte-book text-18 text-14-mobile" style="--text-color:{{ block.settings.text_color }}">{{ block.settings.title }}</div>
+                                </a>
+                            </swiper-slide>
+						{%- endfor -%}
+						</swiper-container>
+		</div>
+	</div>
+</div>
+	<script
+		defer="defer"
+	>
+//cookies stuff
+function checkACookieExists(cname) {
+	if (document.cookie.split(";").some((item) => item.trim().startsWith(cname + "="))) {
+		return true;
+	}
+
+	return false;
+}
+
+//end cookies stuff
+
+        var swiperEl = document.querySelector('#shopify-section-{{ section.id }} .collection_banner_holder swiper-container');
+        var swiperParams = {
+            autoHeight: false,
+            preloadImages: false,
+            lazy: {
+                loadPrevNext: false
+            },
+            navigation: {
+                enabled: true,
+                nextEl: "#shopify-section-{{ section.id }} .collection_banner_holder .btn-slide-next",
+                prevEl: "#shopify-section-{{ section.id }} .collection_banner_holder .btn-slide-prev",
+            },
+            breakpoints: {
+                319: {
+                    slidesPerView: {{ section.settings.slides_mobile }},
+                    spaceBetween: {{ section.settings.space_mobile }}
+                },
+                /* TABLET */
+                750: {
+                    slidesPerView: {{ section.settings.slides_tablet }},
+                    spaceBetween: {{ section.settings.space_desktop }}
+                },
+                /* DESKTOP */
+                990:{
+                    slidesPerView: {{ section.settings.slides_desktop }},
+                    spaceBetween: {{ section.settings.space_desktop }}
+                }
+            }
+        };
+        Object.assign(swiperEl, swiperParams);
+        swiperEl.initialize();
+
+	</script>
+{%- else -%}
+<div
+	class="
+		collection_banner_holder default-banner template-{{ template.suffix }}
+	"
+	style="--background: {{ section.settings.background }};"
+>
+	<div class="collection_banner_wrapper page-width">
+		<div class="collection_banner_content">
+			{{ header }}
+		</div>
+	</div>
+</div>
+{%- if section.settings.center_title %}
+<style> #shopify-section-{{ section.id }} .collection_banner_holder:not(.collection_banner_holder_active) .collection_banner_content_header {text-align: center;} </style>
+{%- endif -%}
+{%- endif %}
+{% schema %}
+{
+  "name": "Collection banner",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title (empty = collection title)" },
+    { "type": "select", "id": "title_size", "label": "Title size", "default": "text-32 text-24-mobile", "options": [
+      { "value": "text-32 text-24-mobile", "label": "32px / 24px mobile" },
+      { "value": "text-44 text-28-mobile", "label": "44px / 28px mobile" }
+    ] },
+    { "type": "color", "id": "background", "label": "Background", "default": "#E1C6B1" },
+    { "type": "checkbox", "id": "center_title", "label": "Center the title (without slides)", "default": false },
+    { "type": "select", "id": "ab_class", "label": "A/B test group", "default": "a-b-control", "options": [
+      { "value": "a-b-control", "label": "Control" },
+      { "value": "a-b-test", "label": "Test" }
+    ] },
+    { "type": "header", "content": "Slides" },
+    { "type": "text", "id": "slide_title_color", "label": "Slide title colour (desktop)", "default": "var(--color-black)" },
+    { "type": "text", "id": "slide_title_color_mobile", "label": "Slide title colour (mobile)", "default": "var(--color-black)" },
+    { "type": "checkbox", "id": "titles_inside_desktop", "label": "Titles inside the image (desktop)", "default": false },
+    { "type": "checkbox", "id": "titles_inside_mobile", "label": "Titles inside the image (mobile)", "default": false },
+    { "type": "checkbox", "id": "image_overlay", "label": "Dark overlay on images", "default": false },
+    { "type": "text", "id": "slides_mobile", "label": "Slides per view (mobile)", "default": "2.5" },
+    { "type": "text", "id": "slides_tablet", "label": "Slides per view (tablet)", "default": "4.5" },
+    { "type": "text", "id": "slides_desktop", "label": "Slides per view (desktop)", "default": "5.5" },
+    { "type": "range", "id": "space_mobile", "label": "Space between slides (mobile)", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "space_desktop", "label": "Space between slides (tablet/desktop)", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 25 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Category tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "color", "id": "text_color", "label": "Title colour variable (--text-color)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Collection banner" } ]
+}
+{% endschema %}

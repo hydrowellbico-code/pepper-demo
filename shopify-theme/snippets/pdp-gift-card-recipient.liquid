@@ -1,0 +1,145 @@
+{%- comment -%} Gift card "send to a recipient" form (assets/recipient-form.js). Params: product, section {%- endcomment -%}
+<div class="customer"><script src="{{ 'recipient-form.js' | asset_url }}" defer="defer"></script>
+	<recipient-form
+		class="recipient-form"
+		data-section-id="{{ section.id }}"
+		data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+	>
+		<input
+			id="Recipient-checkbox-{{ section.id }}"
+			type="checkbox"
+            class="open-recipient-form-checkbox"
+			name="properties[__shopify_send_gift_card_to_recipient]"
+			disabled
+		>
+		<label class="recipient-checkbox" for="Recipient-checkbox-{{ section.id }}">
+			{{ 'icon-checkmark.svg' | inline_asset_content }}
+{{ 'icon-checkmark.svg' | inline_asset_content }}<span class="text-14">I want to send this as a gift</span>
+		</label>
+		<div
+			class="product-form__recipient-error-message-wrapper"
+			role="alert"
+			
+				hidden
+			
+		>
+			<h2 class="form__message" tabindex="-1" autofocus>{{ 'icon-error.svg' | inline_asset_content }}<span class="error-message">Please adjust the following:</span>
+			</h2>
+
+			<ul></ul>
+		</div>
+		<p
+			id="Recipient-fields-live-region-{{ section.id }}"
+			class="visually-hidden"
+			role="status"
+		></p>
+		<div class="recipient-fields">
+			<div class="recipient-info text-14 abc-whyte-book">
+				We&#39;ll email this gift card directly to the recipient.
+			</div>
+			<div class="recipient-fields__field">
+				<div class="field">
+					<input
+						class="field__input"
+						id="Recipient-email-{{ section.id }}"
+						type="email"
+						placeholder="Recipient email"
+						name="properties[Recipient email]"
+						value=""
+						
+					>
+			
+				</div>
+
+				<div
+					id="RecipientForm-email-error-{{ section.id }}"
+					class="form__message hidden"
+				>{{ 'icon-error.svg' | inline_asset_content }}<span class="error-message"></span>
+				</div>
+			</div>
+
+			<div class="recipient-fields__field">
+				<div class="field">
+					<input
+						class="field__input"
+						autocomplete="name"
+						type="text"
+						id="Recipient-name-{{ section.id }}"
+						name="properties[Recipient name]"
+						placeholder="Recipient name"
+						value=""
+						
+					>
+				</div>
+
+				<div
+					id="RecipientForm-name-error-{{ section.id }}"
+					class="form__message hidden"
+				>{{ 'icon-error.svg' | inline_asset_content }}<span class="error-message"></span>
+				</div>
+			</div>
+
+			<div class="recipient-fields__field"><div class="field">
+					<textarea
+						rows="10"
+						id="Recipient-message-{{ section.id }}"
+						class="text-area field__input"
+						name="properties[Message]"
+						maxlength="200"
+						placeholder="Message"
+						aria-label="Message (optional) 200 characters max"
+						
+					></textarea>
+				</div>
+
+				<label class="form__label text-12 recipient-form-field-label recipient-form-field-label--space-between">
+					<span>200 characters max</span>
+				</label>
+
+				<div
+					id="RecipientForm-message-error-{{ section.id }}"
+					class="form__message hidden"
+				>{{ 'icon-error.svg' | inline_asset_content }}<span class="error-message"></span>
+				</div>
+			</div>
+
+			<div class="recipient-fields__field">
+				<div class="date-info text-14 abc-whyte-book">
+					Choose which date we should send it:
+				</div>
+				<div class="field">
+					<input
+						class="field__input text-body"
+						autocomplete="send_on"
+						type="date"
+						id="Recipient-send-on-{{ section.id }}"
+						name="properties[Send on]"
+						placeholder="YYYY-MM-DD"
+						pattern="\d{4}-\d{2}-\d{2}"
+						value=""
+						
+					>
+				</div>
+
+				<div
+					id="RecipientForm-send_on-error-{{ section.id }}"
+					class="form__message hidden"
+				>{{ 'icon-error.svg' | inline_asset_content }}<span class="error-message"></span>
+				</div>
+			</div>
+		</div>
+		<input
+			type="hidden"
+			name="properties[__shopify_send_gift_card_to_recipient]"
+			value="if_present"
+			id="Recipient-control-{{ section.id }}"
+		>
+		<input
+			type="hidden"
+			name="properties[__shopify_offset]"
+			value=""
+			id="Recipient-timezone-offset-{{ section.id }}"
+			disabled
+		>
+	</recipient-form>
+</div>

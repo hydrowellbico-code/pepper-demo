@@ -1,0 +1,18 @@
+{%- comment -%}
+  Area G: autoplaying muted background video (Shopify-hosted video setting), markup as printed by the original theme.
+  Uses the largest MP4 rendition; poster = preview image (small).
+{%- endcomment -%}
+{%- liquid
+  assign g_src = blank
+  assign g_h = 0
+  for g_source in video.sources
+    if g_source.format == 'mp4' or g_source.mime_type == 'video/mp4'
+      if g_source.height >= g_h
+        assign g_src = g_source.url
+        assign g_h = g_source.height
+      endif
+    endif
+  endfor
+  assign g_poster = video.preview_image | img_url: 'small'
+-%}
+<video playsinline="playsinline" autoplay="autoplay" loop="loop" muted="muted" class="hero-banner-video" preload="metadata" poster="{{ g_poster }}"><source src="{{ g_src }}" type="video/mp4"><img src="{{ g_poster }}" width="{{ video.preview_image.width }}" height="{{ video.preview_image.height }}" alt=""></video>

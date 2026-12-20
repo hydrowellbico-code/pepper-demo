@@ -1,0 +1,137 @@
+{%- comment -%}
+  Product card of the header mega menu (featured collection menus).
+  Accepts: product, section_id, message (text over the image on hover)
+  Description: product tag "header_card_description: …" (else "card_description: …").
+  (else product metafield custom.card_description). Colors count: product metafield custom.colors_count (number).
+{%- endcomment -%}
+{%- liquid
+	assign card_description = ''
+	for tag in product.tags
+		if tag contains 'card_description:'
+			assign tag_name = tag | split: ':' | first | strip
+			assign tag_value = tag | remove_first: tag_name | remove_first: ':' | strip
+			if tag_name == 'header_card_description'
+				assign card_description = tag_value
+				break
+			elsif tag_name == 'card_description' and card_description == ''
+				assign card_description = tag_value
+			endif
+		endif
+	endfor
+	if card_description == ''
+		assign card_description = product.metafields.custom.card_description.value | default: ''
+	endif
+	assign colors_count = product.metafields.custom.colors_count.value
+	assign first_media = product.media[0]
+	assign second_media = product.media[1]
+	assign title_escaped = product.title | escape
+-%}
+<product-card class="card-wrapper product-card-wrapper">
+
+	<a
+		class="grid-view-item__link grid-view-item__image-container full-width-link js-link"
+		data-producttitle="{{ title_escaped }}"
+		href="{{ product.url }}"
+		aria-label="Shop - {{ title_escaped }}"
+		style="display: none;"
+	>
+		<span class="visually-hidden" data-producttitle="{{ title_escaped }}">{{ product.title }}</span>
+	</a>
+	<div class="card" style="--ratio-percent: 100.0%;">
+		<div class="card__inner ratio" style="--ratio-percent: 100.0%;">
+
+<div class="card__media  rounded-11 ">
+					<a
+						class="media a-b-control media--transparent media--hover-effect js-link"
+						href="{{ product.url }}"
+						data-producttitle="{{ title_escaped }}"
+					>
+						{%- if first_media -%}
+						<img
+							src="{{ first_media | image_url: width: 650 }}"
+							alt="{{ first_media.alt | escape }}"
+							loading="lazy"
+							width="360"
+							height="360"
+							class="js-img control-img"
+							data-producttitle="{{ title_escaped }}"
+						>
+						{%- endif -%}
+						{%- if second_media -%}
+<img
+								src="{{ second_media | image_url: width: 650 }}"
+								alt=""
+								loading="lazy"
+								width="360"
+								height="360"
+								class="js-img"
+								data-producttitle="{{ title_escaped }}"
+							>
+						{%- endif -%}</a>
+
+
+
+					<div class="card__badge-secondary abc-whyte-bold text-12 ls-004">
+					</div>
+
+
+<div class="card__message text-28 text-uppercase text-white ls-004" data-card-message="{{ message | escape }}">
+						{{ message }}
+					</div>
+				</div></div>
+
+
+
+		<div class="card__content">
+
+
+			<div class="card__information">
+				<div class="card_product_title_price_wrapper">
+					<h3
+						class="card__heading abc-whyte-bold text-16 lh-12 ls-minus-001 text-no-transform text-14-mobile"
+
+							id="title-{{ section_id }}-{{ product.id }}"
+
+					>
+						<a
+							href="{{ product.url }}"
+							id="CardLink-{{ section_id }}-{{ product.id }}"
+							class="full-unstyled-link js-link"
+							aria-labelledby="CardLink-{{ section_id }}-{{ product.id }} Badge-{{ section_id }}-{{ product.id }}"
+							data-producttitle="{{ title_escaped }}"
+						>
+							{{ product.title | escape }}
+						</a>
+					</h3>
+					<div class="card_product_price_holder abc-whyte-bold text-14-mobile a-b-control">
+						{% render 'header-price', product_id: product.id, price: product.price, compare_at: product.compare_at_price, spaced: true %}
+					</div>
+
+					<div class="price-rating-wrapper a-b-test">
+						<div class="card_product_price_holder_new abc-whyte-bold">
+							{% render 'header-price', product_id: product.id, price: product.price, compare_at: product.compare_at_price, spaced: true %}
+						</div>
+						<div class="rating-wrapper a-b-test"></div>
+					</div>
+				</div>
+
+				<div class="card-information">
+					<div class="rating-wrapper a-b-control"></div>
+
+					{%- if card_description != blank %}
+						<div class="product-card__description abc-whyte-book text-14">
+							{{ card_description }}
+							{% if colors_count != blank %}
+								<p class="info-colors-count-megamenu">{{ colors_count }} colors</p>
+							{% endif %}
+						</div>
+					{%- endif %}
+				</div>
+
+
+
+			</div>
+		</div>
+	</div>
+
+</product-card>

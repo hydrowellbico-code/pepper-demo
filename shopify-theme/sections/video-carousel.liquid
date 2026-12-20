@@ -1,0 +1,130 @@
+{%- style -%}
+	#shopify-section-{{ section.id }} .video-carousel {
+		background-color: {{ section.settings.background_color }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }} .video-carousel__media {
+		aspect-ratio: {{ section.settings.media_ratio_width }} / {{ section.settings.media_ratio_height }};
+	}
+{%- endstyle -%}
+<video-carousel class="video-carousel" id="VideoCarousel-{{ section.id }}" data-autoplay="{{ section.settings.autoplay }}">
+	{%- if section.settings.title != blank %}
+		<div class="video-carousel__header page-width">
+				<h2 class="video-carousel__title" style="--desktop-font-size: {{ section.settings.title_size_desktop }}px; --mobile-font-size: {{ section.settings.title_size_mobile }}px;">
+					{{ section.settings.title | escape }}
+				</h2>
+		</div>
+	{%- endif %}
+	<div>
+		<swiper-container class="video-carousel__swiper" init="false">
+		{%- for block in section.blocks %}
+			{%- assign video = block.settings.video -%}
+			{%- assign product = block.settings.product -%}
+			<swiper-slide class="video-carousel__slide" {{ block.shopify_attributes }}>
+				<div class="video-carousel__card">
+					<div class="video-carousel__media" data-media-type="video">
+						{%- if video != blank %}
+							<video
+								class="video-carousel__video"
+								playsinline
+								muted
+								preload="metadata"
+								{% if video.preview_image != blank %}
+									poster="{{ video.preview_image | image_url: width: 800 }}"
+								{% endif %}
+							>
+								{%- for source in video.sources %}
+									<source src="{{ source.url }}" type="{{ source.mime_type }}">
+								{%- endfor %}
+							</video>
+						{%- endif %}
+						{%- if block.settings.username != blank %}
+							<div class="video-carousel__username">
+									<span>{{ block.settings.username | escape }}</span>
+							</div>
+						{%- endif %}
+							<div class="video-carousel__controls">
+								<button type="button" class="video-carousel__control video-carousel__mute-btn" aria-label="Toggle mute"><svg class="icon icon-volume-off " width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<path d="M8.25 3.75L4.5 6.75H1.5V11.25H4.5L8.25 14.25V3.75Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+	<line x1="16" y1="6.5" x2="12" y2="11.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+	<line x1="12" y1="6.5" x2="16" y2="11.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+<svg class="icon icon-volume-on hidden" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<path d="M8.25 3.75L4.5 6.75H1.5V11.25H4.5L8.25 14.25V3.75Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+	<path d="M14.3 3.7C15.71 5.11 16.5 7.02 16.5 9C16.5 10.98 15.71 12.89 14.3 14.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+	<path d="M11.54 6.46C12.25 7.17 12.65 8.12 12.65 9.11C12.65 10.1 12.25 11.05 11.54 11.76" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+								<button type="button" class="video-carousel__control video-carousel__play-btn" aria-label="Play video"><svg class="icon icon-play " width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<path d="M5.25 3L14.25 9L5.25 15V3Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<svg class="icon icon-pause hidden" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<rect x="4.5" y="3" width="3" height="12" rx="0.5" stroke="currentColor" stroke-width="1.2"/>
+	<rect x="10.5" y="3" width="3" height="12" rx="0.5" stroke="currentColor" stroke-width="1.2"/>
+</svg>
+</button>
+							</div>
+						<div class="video-carousel__gradient"></div>
+						{%- if product != blank %}
+							<div class="video-carousel__product">
+									<a href="{{ product.url }}" class="video-carousel__product-btn">
+										<div class="video-carousel__product-thumb">
+										{%- if product.featured_image != blank %}
+											<img
+												src="{{ product.featured_image | image_url: width: 200 }}"
+												alt="{{ product.title | escape }}"
+												loading="lazy"
+												width="68"
+												height="68"
+											>
+										{%- endif %}
+										</div>
+										<div class="video-carousel__product-details">
+											<span class="video-carousel__product-title">{{ product.title }}</span>
+											<span class="video-carousel__product-price">{{ product.price | money }}</span>
+										</div>
+									</a>
+							</div>
+						{%- endif %}
+					</div>
+				</div>
+			</swiper-slide>
+		{%- endfor %}
+		</swiper-container>
+	</div>
+</video-carousel>
+<script src="{{ 'section-video-carousel.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Video carousel",
+  "tag": "section",
+  "class": "video-carousel-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "As Seen On You" },
+    { "type": "range", "id": "title_size_desktop", "label": "Title size desktop", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "title_size_mobile", "label": "Title size mobile", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 38 },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay videos", "default": true },
+    { "type": "range", "id": "media_ratio_width", "label": "Video ratio width", "min": 50, "max": 200, "step": 2, "default": 100 },
+    { "type": "range", "id": "media_ratio_height", "label": "Video ratio height", "min": 50, "max": 250, "step": 2, "default": 156 },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f6f4f2" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video" },
+        { "type": "text", "id": "username", "label": "Creator handle", "info": "e.g. @carly_rahmeier" },
+        { "type": "product", "id": "product", "label": "Featured product" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Video carousel", "blocks": [ { "type": "video" }, { "type": "video" }, { "type": "video" } ] }
+  ]
+}
+{% endschema %}

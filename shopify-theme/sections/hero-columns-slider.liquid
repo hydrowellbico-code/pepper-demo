@@ -1,0 +1,355 @@
+{%- liquid
+	assign slide_blocks = section.blocks | where: 'type', 'image'
+	assign kit_product = section.settings.product | default: product
+-%}
+<div
+	class="hero-column"
+	style="
+		--background-color: {{ section.settings.background_color }};
+
+		--color: {{ section.settings.text_color }};
+		--direction: {{ section.settings.direction }};
+		--vertical: {{ section.settings.vertical }};
+		--horizontal: {{ section.settings.horizontal }};
+		--top: {{ section.settings.padding_top }}px;
+		--bottom: {{ section.settings.padding_bottom }}px;
+	"
+>
+
+	{%- if slide_blocks.size > 0 %}
+		<div class="img-slider-wrapper">
+			<div class="swiper-buttons medium-hide small-hide ">
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-prev media-swiper-button-prev-{{ section.id }}"
+					aria-label="{{ section.settings.previous_label }}"
+				>
+					{% render 'kit-icon-chevron-left' %}
+				</button>
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-next media-swiper-button-next-{{ section.id }}"
+					aria-label="{{ section.settings.next_label }}"
+				>
+					{% render 'kit-icon-chevron-right' %}
+				</button>
+			</div>
+			<swiper-container
+				events-prefix="gallery-"
+				class="hero-column-swiper-media"
+				pagination="true"
+				navigation="true"
+				navigation-prev-el=".media-swiper-button-prev-{{ section.id }}"
+				navigation-next-el=".media-swiper-button-next-{{ section.id }}"
+				pagination-clickable="true"
+				observe="true"
+				observe-parents="true"
+				resize-observer="true"
+				direction="horizontal"
+				slides-per-view="1"
+				loop="true"
+				init="false"
+                a11y="false"
+			>
+				{% for block in slide_blocks %}
+					{%- assign desktop_image = block.settings.image -%}
+					{%- assign mobile_image = block.settings.mobile_image | default: block.settings.image -%}
+					{%- if desktop_image != blank %}
+					<swiper-slide class="product-image" {{ block.shopify_attributes }}>
+						<picture>
+							<source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 1200 }}">
+							<img
+								class="product-featured-media"
+								src="{{ desktop_image | image_url: width: 1800 }}"
+								alt="{{ block.settings.image_alt | default: desktop_image.alt }}"
+								width="900"
+								height="900"
+							>
+						</picture>
+					</swiper-slide>
+					{%- endif %}
+				{% endfor %}
+			</swiper-container>
+
+		{%- if section.settings.show_discount and kit_product.compare_at_price > kit_product.price %}
+			{%- assign kit_savings = kit_product.compare_at_price | minus: kit_product.price %}
+				<span class="starter-kit__discount text-20 text-16-mobile">{{ section.settings.discount_label }} {% render 'kit-price', price: kit_savings %}</span>
+		{%- endif %}
+
+		</div>
+	{%- endif %}
+
+
+		<div class="column content-container page-width ">
+			{% for block in section.blocks %}
+				{%- if block.type == 'text' and block.settings.text != blank %}
+							<{{ block.settings.tag }}
+						class="text-block {{ block.settings.letter_spacing }} {{ block.settings.font }} "
+						style="
+							--size: {{ block.settings.size }}px;
+							--mobile-size: {{ block.settings.mobile_size }}px;
+							--line-height: {{ block.settings.line_height }};
+							--margin-bottom: {{ block.settings.margin_bottom }}px;
+						"
+						{{ block.shopify_attributes }}
+							>
+              			    	{{ block.settings.text }}
+										</{{ block.settings.tag }}>
+				{%- endif %}
+			{% endfor %}
+		</div>
+
+</div>
+{%- # theme-check-disable ParserBlockingScript -%}
+<script src="{{ 'read-more-text.js' | asset_url }}"></script>
+{%- # theme-check-enable ParserBlockingScript -%}
+
+<script defer>
+	{%- if slide_blocks.size > 0 %}
+		const swiperContainer = document.querySelector('#shopify-section-{{ section.id }} .img-slider-wrapper .hero-column-swiper-media');
+		swiperContainer.initialize();
+	{%- endif %}
+</script>
+
+
+{% schema %}
+{
+	"name": "Hero columns slider",
+	"tag": "section",
+	"settings": [
+		{
+			"type": "header",
+			"content": "Layout"
+		},
+		{
+			"type": "color",
+			"id": "background_color",
+			"label": "Background color",
+			"default": "#f4f2ef"
+		},
+		{
+			"type": "color",
+			"id": "text_color",
+			"label": "Text color",
+			"default": "#231f20"
+		},
+		{
+			"type": "select",
+			"id": "direction",
+			"label": "Image position",
+			"options": [
+				{ "value": "row", "label": "Left" },
+				{ "value": "row-reverse", "label": "Right" }
+			],
+			"default": "row"
+		},
+		{
+			"type": "select",
+			"id": "vertical",
+			"label": "Vertical alignment",
+			"options": [
+				{ "value": "flex-start", "label": "Top" },
+				{ "value": "center", "label": "Center" },
+				{ "value": "flex-end", "label": "Bottom" }
+			],
+			"default": "center"
+		},
+		{
+			"type": "select",
+			"id": "horizontal",
+			"label": "Horizontal alignment",
+			"options": [
+				{ "value": "flex-start", "label": "Left" },
+				{ "value": "center", "label": "Center" },
+				{ "value": "flex-end", "label": "Right" }
+			],
+			"default": "center"
+		},
+		{
+			"type": "range",
+			"id": "padding_top",
+			"label": "Top padding",
+			"min": 0,
+			"max": 100,
+			"step": 2,
+			"unit": "px",
+			"default": 20
+		},
+		{
+			"type": "range",
+			"id": "padding_bottom",
+			"label": "Bottom padding",
+			"min": 0,
+			"max": 100,
+			"step": 2,
+			"unit": "px",
+			"default": 20
+		},
+		{
+			"type": "header",
+			"content": "Bundle savings badge"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_discount",
+			"label": "Show savings badge on the slider",
+			"info": "Savings = compare-at price minus price of the product.",
+			"default": true
+		},
+		{
+			"type": "product",
+			"id": "product",
+			"label": "Product",
+			"info": "Leave empty to use the product of the page."
+		},
+		{
+			"type": "text",
+			"id": "discount_label",
+			"label": "Savings label",
+			"default": "Save"
+		},
+		{
+			"type": "header",
+			"content": "Accessibility"
+		},
+		{
+			"type": "text",
+			"id": "previous_label",
+			"label": "Previous slide button label",
+			"default": "Previous slide"
+		},
+		{
+			"type": "text",
+			"id": "next_label",
+			"label": "Next slide button label",
+			"default": "Next slide"
+		}
+	],
+	"blocks": [
+		{
+			"type": "text",
+			"name": "Text",
+			"settings": [
+				{
+					"type": "inline_richtext",
+					"id": "text",
+					"label": "Text",
+					"default": "Bundle title"
+				},
+				{
+					"type": "select",
+					"id": "tag",
+					"label": "HTML tag",
+					"options": [
+						{ "value": "h1", "label": "Heading 1" },
+						{ "value": "h2", "label": "Heading 2" },
+						{ "value": "h3", "label": "Heading 3" },
+						{ "value": "p", "label": "Paragraph" },
+						{ "value": "div", "label": "Div" }
+					],
+					"default": "p"
+				},
+				{
+					"type": "select",
+					"id": "font",
+					"label": "Font",
+					"options": [
+						{ "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+						{ "value": "abc-whyte-bold", "label": "ABC Whyte Bold" },
+						{ "value": "abc-whyte-medium", "label": "ABC Whyte Medium" }
+					],
+					"default": "abc-whyte-book"
+				},
+				{
+					"type": "select",
+					"id": "letter_spacing",
+					"label": "Letter spacing",
+					"options": [
+						{ "value": "ls-minus-001", "label": "-0.01em" },
+						{ "value": "ls-0", "label": "Normal" }
+					],
+					"default": "ls-minus-001"
+				},
+				{
+					"type": "range",
+					"id": "size",
+					"label": "Font size (desktop)",
+					"min": 10,
+					"max": 80,
+					"step": 1,
+					"unit": "px",
+					"default": 20
+				},
+				{
+					"type": "range",
+					"id": "mobile_size",
+					"label": "Font size (mobile)",
+					"min": 10,
+					"max": 80,
+					"step": 1,
+					"unit": "px",
+					"default": 16
+				},
+				{
+					"type": "select",
+					"id": "line_height",
+					"label": "Line height",
+					"options": [
+						{ "value": "1", "label": "1" },
+						{ "value": "1.1", "label": "1.1" },
+						{ "value": "1.2", "label": "1.2" },
+						{ "value": "1.3", "label": "1.3" },
+						{ "value": "1.4", "label": "1.4" },
+						{ "value": "1.5", "label": "1.5" }
+					],
+					"default": "1.5"
+				},
+				{
+					"type": "range",
+					"id": "margin_bottom",
+					"label": "Bottom margin",
+					"min": 0,
+					"max": 60,
+					"step": 2,
+					"unit": "px",
+					"default": 10
+				}
+			]
+		},
+		{
+			"type": "image",
+			"name": "Slide image",
+			"settings": [
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Image (desktop)"
+				},
+				{
+					"type": "image_picker",
+					"id": "mobile_image",
+					"label": "Image (mobile)",
+					"info": "Defaults to the desktop image."
+				},
+				{
+					"type": "text",
+					"id": "image_alt",
+					"label": "Alt text",
+					"info": "Defaults to the image alt text."
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Hero columns slider",
+			"blocks": [
+				{ "type": "text", "settings": { "tag": "h1", "size": 42, "mobile_size": 32, "line_height": "1.1" } },
+				{ "type": "text", "settings": { "text": "Bundle description" } },
+				{ "type": "image" },
+				{ "type": "image" }
+			]
+		}
+	]
+}
+{% endschema %}

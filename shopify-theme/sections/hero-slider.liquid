@@ -1,0 +1,356 @@
+{%- liquid
+  assign first_slide = section.blocks | first
+  assign ratio_image = first_slide.settings.image_desktop | default: first_slide.settings.image_mobile
+-%}
+<style data-shopify>#shopify-section-{{ section.id }}.hero-slider-section{
+		    background-color: {{ section.settings.background_color }};
+		}
+		@media screen and (max-width: 749px) {
+		  .banner-{{ section.id }}::before,
+		  .banner-{{ section.id }} .banner__media::before,
+		  .banner-{{ section.id }}:not(.banner--mobile-bottom) .banner__content::before {
+		    padding-bottom: 100%;
+		    content: '';
+		    display: block;
+		  }
+		}
+
+		@media screen and (min-width: 750px) {
+		  .banner-{{ section.id }}::before,
+		  .banner-{{ section.id }} .banner__media::before {
+		    padding-bottom: {% if ratio_image != blank %}{{ 1 | divided_by: ratio_image.aspect_ratio | times: 100 }}{% else %}50{% endif %}%;
+		    content: '';
+		    display: block;
+		  }
+		}</style>
+{%- if section.blocks.size > 1 -%}
+	{%- assign slider_tag = 'swiper-container' -%}
+{%- else -%}
+	{%- assign slider_tag = 'div' -%}
+{%- endif %}
+	<{{ slider_tag }}
+		class="hero-slider {{ section.settings.extra_classes }} {{ section.settings.container_width }} "
+		{% if section.blocks.size > 1 %}pagination="true" loop="true"{% endif %}
+			id="{{ section.settings.slider_id }}"
+		{{ section.shopify_attributes }}
+	>
+{%- for block in section.blocks -%}
+	{%- liquid
+		assign s = block.settings
+		assign slide_class = 'block-' | append: block.id
+		assign corner_product = s.corner_product
+		if corner_product != blank and corner_product.handle == null
+			assign corner_product = all_products[corner_product]
+		endif
+	-%}
+
+	<style data-shopify>
+		{% if s.custom_button_colors %}
+			.{{ slide_class }} .banner__buttons .button{
+				background-color: {{ s.button_background }};
+				color: {{ s.button_text_color }};
+			}
+			.{{ slide_class }} .banner__buttons .button:hover {
+				background-color: {{ s.button_hover_background }};
+				color: {{ s.button_hover_text_color }};
+			}
+		{% endif %}
+		.{{ slide_class }} .banner::after {
+		          background: {{ s.overlay_gradient }};
+			opacity: {{ s.overlay_opacity | divided_by: 100.0 }};
+		}
+		.{{ slide_class }} .banner__heading {
+			margin-bottom: {{ s.heading_margin_mobile }}px;
+		}
+		.{{ slide_class }} .banner__text {
+			margin-bottom: {{ s.text_margin_mobile }}px;
+		}
+
+		      .{{ slide_class }} .banner__text.banner__subtext {
+			margin-bottom: {{ s.subtext_margin_mobile }}px;
+		}
+		@media(min-width: 750px){
+			.{{ slide_class }} .banner__heading {
+				margin-bottom: {{ s.heading_margin_desktop }}px;
+			}
+			.{{ slide_class }} .banner__text {
+				margin-bottom: {{ s.text_margin_desktop }}px;
+			}
+		          .{{ slide_class }} .banner__text.banner__subtext {
+		  			margin-bottom: {{ s.subtext_margin_desktop }}px;
+		  		}
+		}
+
+		@media(max-width: 749px){
+			{% unless s.mobile_text_below %}
+				.{{ slide_class }} .banner__content {
+		                position: absolute;
+		                height: 100%;
+				  width: 100%;
+		                width: -webkit-fill-available;
+				}
+		              .{{ slide_class }} .banner__media,
+		              .{{ slide_class }} .banner__media picture{
+		                position: relative !important;
+					}
+		              .{{ slide_class }} .banner__media::before{
+		                content: none;
+		              }
+		         {% endunless %}
+		}
+	</style>
+	<swiper-slide class="{{ slide_class }} {% if corner_product != blank %}slide-with-hover{% endif %}" {{ block.shopify_attributes }}>
+		<div
+			class="banner banner--desktop-transparent banner-{{ section.id }} banner--content-align-{{ s.desktop_content_alignment }} banner--content-align-mobile-{{ s.mobile_content_alignment }} banner--{% if s.mobile_text_below %} banner--mobile-bottom{% endif %}"
+			{% if s.link != blank %}
+				data-hero-link="{{ s.link }}"
+			{% endif %}
+		>
+			<div class="banner__media media media">
+				<div class="desktop-media-wrapper media-wrapper small-hide medium-hide">
+					{% if s.image_desktop != blank %}
+						{% liquid
+							assign desktop_alt = s.image_desktop_alt
+							if desktop_alt == blank
+								assign desktop_alt = s.image_desktop.alt
+							endif
+						%}
+							<img
+								src="{{ s.image_desktop | image_url: width: 1920 }}"
+								alt="{{ desktop_alt | escape }}"
+								width="{{ s.image_desktop.width }}"
+								height="{{ s.image_desktop.height }}"
+							>
+					{% endif %}
+				</div>
+
+				<div class="mobile-media-wrapper media-wrapper large-up-hide">
+					{% assign mobile_image = s.image_mobile | default: s.image_desktop %}
+					{% if mobile_image != blank %}
+						{% liquid
+							assign mobile_alt = s.image_mobile_alt
+							if mobile_alt == blank
+								assign mobile_alt = mobile_image.alt
+							endif
+						%}
+							<img
+								src="{{ mobile_image | image_url: width: 800 }}"
+								alt="{{ mobile_alt | escape }}"
+								width="{{ mobile_image.width }}"
+								height="{{ mobile_image.height }}"
+							>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="banner__content {{ s.content_width }} banner__content--{{ s.desktop_content_position }} banner__content--mobile-{{ s.mobile_content_position }}">
+				<div class="banner__box content-container content-container--full-width-mobile gradient">
+					{% if s.heading.size > 0 %}
+					<{{ s.heading_tag }}
+						class="banner__heading inline-richtext {{ s.heading_classes }}"
+						style=" --desktop-font-size: {{ s.heading_size_desktop }}px; --mobile-font-size: {{ s.heading_size_mobile }}px; --text-color: {{ s.heading_color }};"
+					>
+						{{ s.heading }}
+					</{{ s.heading_tag }}>
+					{% endif %}
+
+					<div
+						class="banner__text {% if s.hide_text_mobile %} small-hide{% endif %}"
+						style="--text-color: {{ s.text_color }}; --desktop-font-size: {{ s.text_size_desktop }}px; --mobile-font-size: {{ s.text_size_mobile }}px; --mobile-max-width: {{ s.text_mobile_max_width }}px;"
+					>
+						<p class="{{ s.text_classes }}">
+							{{ s.text }}
+						</p>
+					</div>
+					{% if s.button_label != blank %}
+						<div
+							class="banner__buttons banner_custom_{{ s.custom_button_colors }}"
+						><a
+									{% if s.link != blank %}
+										href="{{ s.link }}"
+									{% endif %}
+									style="font-family: var({{ s.button_font }});"
+									class="button button--primary hero__btn first_hero_btn {{ s.button_size }} ;"
+								>{{ s.button_label | escape }}</a></div>
+					{% endif %}
+				</div>
+				{% if corner_product != blank %}
+					<div class="corner-block-wrapper pos-{{ s.corner_position }} width-{{ s.corner_width }}">
+						{% render 'm-hero-corner-product', product: corner_product, font_class: s.corner_font_class, button_label: s.corner_button_label %}
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</swiper-slide>
+	{% if s.link != blank %}
+		<style>
+			.{{ slide_class }} .banner{
+			  cursor: pointer;
+			}
+		</style>
+	{% endif %}
+{%- endfor %}
+
+	</{{ slider_tag }}>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		window.igEvents = window.igEvents || [];
+		window.dataLayer = window.dataLayer || [];
+
+		[...document.querySelectorAll('#shopify-section-{{ section.id }} swiper-slide .banner')]?.forEach(
+			(banner, index) => {
+				banner?.addEventListener('click', (e) => {
+					{% if section.settings.track_homepage_clicks %}
+						window.igEvents.push({ event: 'homepageBannerButtonClick' });
+						window.igEvents.push({ event: `homepageBannerSlideClick-${index + 1}` });
+						window.dataLayer.push({ event: 'homepageBannerButtonClick' });
+					{% endif %}
+					const heroLink = banner?.getAttribute('data-hero-link');
+					if (heroLink) {
+						window.location.href = heroLink;
+					}
+				});
+			}
+		);
+	});
+</script>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "tag": "section",
+  "class": "section hero-slider-section",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#131712" },
+    {
+      "type": "select", "id": "container_width", "label": "Slider width",
+      "options": [
+        { "value": "", "label": "Full width" },
+        { "value": "page-width", "label": "Page width" },
+        { "value": "extra-large-page-width", "label": "Extra large page width" }
+      ],
+      "default": ""
+    },
+    { "type": "text", "id": "extra_classes", "label": "Extra CSS classes", "info": "A/B test and layout hooks, e.g. hero-ab-control, hero-ab-test, hero-middle" },
+    { "type": "text", "id": "slider_id", "label": "Slider HTML id" },
+    { "type": "checkbox", "id": "track_homepage_clicks", "label": "Track clicks as homepage banner events", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "header", "content": "Images" },
+        { "type": "image_picker", "id": "image_desktop", "label": "Desktop image" },
+        { "type": "text", "id": "image_desktop_alt", "label": "Desktop image alt text", "info": "Leave empty to use the image's own alt text" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "text", "id": "image_mobile_alt", "label": "Mobile image alt text", "info": "Leave empty to use the image's own alt text" },
+        { "type": "url", "id": "link", "label": "Slide and button link" },
+        { "type": "color_background", "id": "overlay_gradient", "label": "Overlay gradient" },
+        { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 },
+        { "type": "header", "content": "Layout" },
+        {
+          "type": "select", "id": "content_width", "label": "Content width",
+          "options": [
+            { "value": "page-width", "label": "Page width" },
+            { "value": "extra-large-page-width", "label": "Extra large page width" }
+          ],
+          "default": "extra-large-page-width"
+        },
+        {
+          "type": "select", "id": "desktop_content_position", "label": "Desktop content position",
+          "options": [
+            { "value": "top-left", "label": "Top left" }, { "value": "top-center", "label": "Top center" }, { "value": "top-right", "label": "Top right" },
+            { "value": "middle-left", "label": "Middle left" }, { "value": "middle-center", "label": "Middle center" }, { "value": "middle-right", "label": "Middle right" },
+            { "value": "bottom-left", "label": "Bottom left" }, { "value": "bottom-center", "label": "Bottom center" }, { "value": "bottom-right", "label": "Bottom right" }
+          ],
+          "default": "middle-center"
+        },
+        {
+          "type": "select", "id": "desktop_content_alignment", "label": "Desktop text alignment",
+          "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ],
+          "default": "center"
+        },
+        {
+          "type": "select", "id": "mobile_content_position", "label": "Mobile content position",
+          "options": [ { "value": "top", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "bottom", "label": "Bottom" } ],
+          "default": "bottom"
+        },
+        {
+          "type": "select", "id": "mobile_content_alignment", "label": "Mobile text alignment",
+          "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ],
+          "default": "center"
+        },
+        { "type": "checkbox", "id": "mobile_text_below", "label": "Show content below the image on mobile", "default": false },
+        { "type": "header", "content": "Heading" },
+        { "type": "textarea", "id": "heading", "label": "Heading", "info": "Line breaks: <br class='medium-hide large-up-hide'/> (mobile only) or <br class='small-hide'/> (desktop only)" },
+        {
+          "type": "select", "id": "heading_tag", "label": "Heading tag",
+          "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "p", "label": "Paragraph" } ],
+          "default": "h2"
+        },
+        { "type": "text", "id": "heading_classes", "label": "Heading font classes", "default": "moret-book ls-0" },
+        { "type": "range", "id": "heading_size_desktop", "label": "Heading size desktop", "min": 10, "max": 110, "step": 1, "unit": "px", "default": 70 },
+        { "type": "range", "id": "heading_size_mobile", "label": "Heading size mobile", "min": 10, "max": 110, "step": 1, "unit": "px", "default": 40 },
+        { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#fafafa" },
+        { "type": "range", "id": "heading_margin_mobile", "label": "Heading bottom spacing mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 15 },
+        { "type": "range", "id": "heading_margin_desktop", "label": "Heading bottom spacing desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 5 },
+        { "type": "header", "content": "Text" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "text_classes", "label": "Text font classes", "default": "abc-whyte-book lh-10" },
+        { "type": "range", "id": "text_size_desktop", "label": "Text size desktop", "min": 8, "max": 100, "step": 1, "unit": "px", "default": 24 },
+        { "type": "range", "id": "text_size_mobile", "label": "Text size mobile", "min": 8, "max": 100, "step": 1, "unit": "px", "default": 14 },
+        { "type": "range", "id": "text_mobile_max_width", "label": "Text max width mobile", "min": 100, "max": 600, "step": 10, "unit": "px", "default": 300 },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#fafafa" },
+        { "type": "checkbox", "id": "hide_text_mobile", "label": "Hide text on mobile", "default": false },
+        { "type": "range", "id": "text_margin_mobile", "label": "Text bottom spacing mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+        { "type": "range", "id": "text_margin_desktop", "label": "Text bottom spacing desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+        { "type": "range", "id": "subtext_margin_mobile", "label": "Subtext bottom spacing mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+        { "type": "range", "id": "subtext_margin_desktop", "label": "Subtext bottom spacing desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+        { "type": "header", "content": "Button" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        {
+          "type": "select", "id": "button_font", "label": "Button font",
+          "options": [
+            { "value": "--font-family-abc-whyte-bold", "label": "ABC Whyte Bold" },
+            { "value": "--font-family-abc-whyte-book", "label": "ABC Whyte Book" }
+          ],
+          "default": "--font-family-abc-whyte-bold"
+        },
+        {
+          "type": "select", "id": "button_size", "label": "Button size",
+          "options": [ { "value": "small", "label": "Small" }, { "value": "", "label": "Regular" } ],
+          "default": "small"
+        },
+        { "type": "checkbox", "id": "custom_button_colors", "label": "Use custom button colors", "default": true },
+        { "type": "color", "id": "button_background", "label": "Button background", "default": "#fafafa" },
+        { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#231f20" },
+        { "type": "color", "id": "button_hover_background", "label": "Button hover background", "default": "#c0dc29" },
+        { "type": "color", "id": "button_hover_text_color", "label": "Button hover text", "default": "#231f20" },
+        { "type": "header", "content": "Corner product" },
+        { "type": "product", "id": "corner_product", "label": "Product", "info": "Shows its colour swatches, title, rating and price in a corner of the slide" },
+        {
+          "type": "select", "id": "corner_position", "label": "Corner position",
+          "options": [ { "value": "bottom-left", "label": "Bottom left" }, { "value": "bottom-right", "label": "Bottom right" }, { "value": "top-left", "label": "Top left" }, { "value": "top-right", "label": "Top right" } ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "select", "id": "corner_width", "label": "Corner container width",
+          "options": [ { "value": "page-width", "label": "Page width" }, { "value": "extra-large-page-width", "label": "Extra large page width" } ],
+          "default": "extra-large-page-width"
+        },
+        {
+          "type": "select", "id": "corner_font_class", "label": "Corner title and price font",
+          "options": [ { "value": "gt-esti-display", "label": "GT Esti Display" }, { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }, { "value": "abc-whyte-book", "label": "ABC Whyte Book" } ],
+          "default": "abc-whyte-bold"
+        },
+        { "type": "text", "id": "corner_button_label", "label": "Corner button label", "default": "Shop" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Hero slider", "blocks": [ { "type": "slide" } ] }
+  ]
+}
+{% endschema %}

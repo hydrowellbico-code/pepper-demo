@@ -1,0 +1,174 @@
+{%- comment -%}
+  Rivo favourites heart on a product image (the Rivo app fills it client-side). Params: product
+{%- endcomment -%}
+<div class="al-fav al-fav--pdp al-fav--top-right swiper-no-swiping" data-al-fav>
+  <rivo-favorite-button
+    data-product-id="{{ product.id }}"
+    data-al-fav-title="{{ product.title | escape }}"
+    role="button"
+    tabindex="0"
+    aria-pressed="false"
+    rivo-ax-data
+    rivo-ax-cloak
+    rivo-ax-html="$store.icons.heart"
+    rivo-ax-show="$store.rivo_aw_settings?.favorites_enabled && (!$store.rivo_profile_customer || $store.loading_states.global_favorite_buttons)"
+    aria-label="Save {{ product.title | escape }} to favorites"
+  ></rivo-favorite-button>
+</div>
+
+<script>
+  (function () {
+    // Runs once per page, even though the snippet renders once per card.
+    if (window.__alPepperFavInit) { return; }
+    window.__alPepperFavInit = true;
+
+    var FAV = '.al-fav rivo-favorite-button';
+
+    // Keeps aria-pressed and the label in line with Rivo's saved class.
+    function syncOne(btn) {
+      var on = btn.classList.contains('rivo-favorite-active');
+      var title = btn.getAttribute('data-al-fav-title') || 'item';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Remove ' + title + ' from favorites' : 'Save ' + title + ' to favorites');
+    }
+    function syncAll() {
+      var list = document.querySelectorAll(FAV);
+      for (var i = 0; i < list.length; i++) { syncOne(list[i]); }
+    }
+    // Bounded re-checks while Rivo updates the state async. No DOM observers.
+    function syncSoon(btn) {
+      [150, 500, 1200, 2500].forEach(function (ms) {
+        setTimeout(function () { btn ? syncOne(btn) : syncAll(); }, ms);
+      });
+    }
+
+    function init() {
+      try {
+        var widget = document.getElementById('rivo-account-slideout');
+        if (window.RivoProfileAlpine && widget) {
+          window.RivoProfileAlpine.$data(widget).initializeFavoriteButtons();
+          syncSoon();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // Call this after the theme loads new cards (filters, sorting, load more).
+    window.alPepperFavRefresh = init;
+
+    // Bounded poll: Rivo's widget loads async. No DOM observers.
+    var started = Date.now();
+    (function tick() {
+      if (init() || Date.now() - started > 8000) { return; }
+      setTimeout(tick, 200);
+    })();
+
+    document.addEventListener('shopify:section:load', init);
+
+    // Enter / Space toggles the heart like a native button.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') { return; }
+      // Rivo's button handles Enter/Space itself (and prevents default); only act as a fallback.
+      if (e.defaultPrevented) { return; }
+      var btn = e.target.closest && e.target.closest(FAV);
+      if (!btn) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      btn.click();
+    });
+
+    // Re-sync the label after every toggle (mouse, touch or keyboard).
+    // Capture phase: Rivo's button stops the click from bubbling.
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest(FAV);
+      if (btn) { syncSoon(); }
+    }, true);
+
+    // Presses on the heart should not start the PDP slider swipe or zoom.
+    // Only press events are stopped; click still reaches Rivo.
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        if (e.target.closest && e.target.closest('.al-fav')) { e.stopPropagation(); }
+      }, { capture: true, passive: true });
+    });
+  })();
+</script>
+
+<style>
+  /* The image container this renders in becomes the anchor for the corner position. */
+  :has(> .al-fav) { position: relative; }
+
+  /* Product page: one button only, never inside the recommendation carousels. */
+  .al-fav--pdp ~ .al-fav--pdp,
+  .product-recommendations .al-fav--pdp,
+  .related-products .al-fav--pdp,
+  .recently-viewed .al-fav--pdp { display: none !important; }
+
+  .al-fav {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(35, 31, 32, 0.12);
+    transition: transform 0.2s ease;
+  }
+  .al-fav--top-left { right: auto; left: 16px; }
+  .al-fav:hover { transform: scale(1.06); }
+  /* No empty white circle when Rivo hides the button (favorites off). */
+  .al-fav:has(> rivo-favorite-button[style*="display: none"]) { display: none; }
+
+  /* Product cards: smaller circle, tighter to the corner. */
+  .al-fav--card { top: 10px; right: 10px; width: 32px; height: 32px; box-shadow: 0 4px 12px rgba(35, 31, 32, 0.10); }
+  .al-fav--card.al-fav--top-left { right: auto; left: 10px; }
+
+  .al-fav rivo-favorite-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .al-fav rivo-favorite-button[rivo-ax-cloak] { visibility: hidden; }
+
+  /* Visible keyboard focus ring. */
+  .al-fav rivo-favorite-button:focus { outline: none; }
+  .al-fav rivo-favorite-button:focus-visible {
+    outline: 2px solid #231F20;
+    outline-offset: 3px;
+  }
+
+  /* Same heart as the account widget: outline when empty, solid ink when saved. */
+  .al-fav rivo-favorite-button svg { display: none !important; }
+  .al-fav rivo-favorite-button::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff' fill-opacity='0.9' stroke='%23231F20' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .al-fav--card rivo-favorite-button::before { width: 19px; height: 19px; }
+  .al-fav rivo-favorite-button.rivo-favorite-active::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23231F20' stroke='%23231F20' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 749px) {
+    .al-fav { top: 12px; right: 12px; width: 36px; height: 36px; }
+    .al-fav--top-left { right: auto; left: 12px; }
+    .al-fav--card { top: 8px; right: 8px; width: 28px; height: 28px; }
+    .al-fav--card.al-fav--top-left { right: auto; left: 8px; }
+  }
+</style>

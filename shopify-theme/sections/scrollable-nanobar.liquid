@@ -1,0 +1,184 @@
+{%- liquid
+	assign country = localization.country.iso_code
+	assign shipping_block = null
+	for block in section.blocks
+		if block.type == 'shipping'
+			assign codes = block.settings.country_codes | remove: ' ' | upcase | split: ','
+			if block.settings.country_codes == blank or codes contains country
+				assign shipping_block = block
+				break
+			endif
+		endif
+	endfor
+	assign selector = '#shopify-section-' | append: section.id | append: ' .scrollable-nanobar-container'
+-%}
+
+	<div
+		class="scrollable-nanobar-container {{ section.settings.container_class }}"
+		style="--background-color:{{ section.settings.background_color }};--text-color:{{ section.settings.text_color }}"
+	>
+		{% if section.blocks.size > 0 %}
+			<div class="swiper-buttons page-width">
+				<button type="button" class="btn-slide swiper-button-prev" aria-label="Previous slide">
+					<svg width="37" height="71" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<g clip-path="url(#clip0_2344_2)">
+	<path d="M8.71875 0.315237L1.3845 6.80485C1.35356 6.83222 1.32879 6.86585 1.31182 6.90351C1.29486 6.94117 1.28608 6.98201 1.28608 7.02331C1.28608 7.06462 1.29486 7.10545 1.31182 7.14311C1.32879 7.18077 1.35356 7.2144 1.3845 7.24177L8.71875 13.7319" stroke="#897A7E" stroke-linecap="round" stroke-linejoin="round"/>
+	</g>
+	<defs>
+	<clipPath id="clip0_2344_2">
+	<rect width="10" height="14" fill="white" transform="matrix(-1 0 0 -1 10 14)"/>
+	</clipPath>
+	</defs>
+</svg>
+
+				</button>
+				<button type="button" class="btn-slide swiper-button-next" aria-label="Next slide">
+					<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-chevron-right" width="37" height="71" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M1.28125 13.6846L8.6155 7.19499C8.64644 7.16762 8.67121 7.13399 8.68818 7.09633C8.70514 7.05867 8.71392 7.01783 8.71392 6.97653C8.71392 6.93522 8.70514 6.89439 8.68818 6.85673C8.67121 6.81907 8.64644 6.78544 8.6155 6.75807L1.28125 0.267903" stroke="#897A7E" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+			</div>
+			<swiper-container
+				class="scrollable-nanobar"
+				slides-per-view="1"
+				space-between="50"
+				loop="true"
+				autoplay="true"
+				speed="{{ section.settings.speed }}"
+				autoplay-delay="{{ section.settings.autoplay_delay }}"
+				init="false"
+			>
+		{% endif %}
+		{% if shipping_block %}
+			<swiper-slide class="slide-mobile-shipping {% if shipping_block.settings.mobile_only %}mobile-only-slide{% endif %}" {{ shipping_block.shopify_attributes }}>
+				<div class="nanobar-item-wrapper">
+					<a
+						class="nanobar-item  text-14 abc-whyte-book text-center"
+						href="{{ shipping_block.settings.link }}"
+					>
+						{{ shipping_block.settings.text }}
+					</a>
+				</div>
+			</swiper-slide>
+		{% endif %}
+		{%- assign slide_index = 0 -%}
+		{% for block in section.blocks %}
+			{% if block.type == 'message' %}
+				{%- liquid
+					assign only = block.settings.country_codes | remove: ' ' | upcase | split: ','
+					assign excluded = block.settings.excluded_country_codes | remove: ' ' | upcase | split: ','
+					assign show = true
+					if block.settings.country_codes != blank
+						unless only contains country
+							assign show = false
+						endunless
+					endif
+					if block.settings.excluded_country_codes != blank and excluded contains country
+						assign show = false
+					endif
+				-%}
+				{% if show %}
+					{%- assign slide_index = slide_index | plus: 1 -%}
+					<swiper-slide class="slide-{{ slide_index }}{% if block.settings.mobile_only %} mobile-only-slide{% endif %}" {{ block.shopify_attributes }}>
+						<div class="nanobar-item-wrapper">
+							<a
+								class="nanobar-item  text-14 abc-whyte-book text-center"
+								href="{{ block.settings.link }} "
+							>
+								{{ block.settings.text }}
+							</a>
+						</div>
+					</swiper-slide>
+				{% endif %}
+			{% endif %}
+		{% endfor %}
+		{% if section.blocks.size > 0 %}
+			</swiper-container>
+
+			<script>
+				var swiperElement = document.querySelector('{{ selector }} swiper-container');
+				var isDesktop = window.matchMedia('(min-width: 1320px)').matches;
+				if (isDesktop) {
+					var mobileOnlySlides = swiperElement.querySelectorAll('.mobile-only-slide');
+					mobileOnlySlides.forEach(slide => slide.remove());
+				}
+				var remainingSlides = swiperElement.querySelectorAll('swiper-slide').length;
+				var swiperParams = {
+					navigation: {
+						enabled: remainingSlides > 1,
+						nextEl: '{{ selector }} .swiper-button-next',
+						prevEl: '{{ selector }} .swiper-button-prev',
+					},
+					speed: 1500,
+					allowTouchMove: remainingSlides > 1,
+				};
+				if (remainingSlides <= 1) {
+					swiperElement.setAttribute('loop', 'false');
+					swiperElement.setAttribute('autoplay', 'false');
+				}
+				Object.assign(swiperElement, swiperParams);
+				swiperElement.initialize();
+
+				swiperElement.addEventListener('swiperready', function() {
+					var prevBtn = document.querySelector('{{ selector }} .swiper-button-prev');
+					var nextBtn = document.querySelector('{{ selector }} .swiper-button-next');
+					if (prevBtn) prevBtn.removeAttribute('aria-controls');
+					if (nextBtn) nextBtn.removeAttribute('aria-controls');
+				});
+				setTimeout(function() {
+					var prevBtn = document.querySelector('{{ selector }} .swiper-button-prev');
+					var nextBtn = document.querySelector('{{ selector }} .swiper-button-next');
+					if (prevBtn) prevBtn.removeAttribute('aria-controls');
+					if (nextBtn) nextBtn.removeAttribute('aria-controls');
+				}, 100);
+			</script>
+		{% endif %}
+	</div>
+
+{% schema %}
+{
+	"name": "Scrolling announcements",
+	"tag": "div",
+	"class": "scrolling-nanobar-section",
+	"settings": [
+		{ "type": "color", "id": "background_color", "label": "Background color", "default": "#231F20" },
+		{ "type": "color", "id": "text_color", "label": "Text color", "default": "#fafafa" },
+		{ "type": "text", "id": "container_class", "label": "A/B test class", "default": "custom-ab-control", "info": "custom-ab-control (shown) or custom-ab-test (Intelligems test variant)" },
+		{ "type": "number", "id": "speed", "label": "Transition speed (ms)", "default": 1000 },
+		{ "type": "number", "id": "autoplay_delay", "label": "Autoplay delay (ms)", "default": 5000 }
+	],
+	"blocks": [
+		{
+			"type": "shipping",
+			"name": "Shipping message",
+			"settings": [
+				{ "type": "paragraph", "content": "Shown first. The first shipping message whose countries include the visitor's country is used." },
+				{ "type": "text", "id": "country_codes", "label": "Countries (ISO codes, comma separated)", "info": "Empty = every country. Example: US" },
+				{ "type": "text", "id": "text", "label": "Text", "default": "FREE Shipping Over $125 | FREE Returns" },
+				{ "type": "url", "id": "link", "label": "Link" },
+				{ "type": "checkbox", "id": "mobile_only", "label": "Mobile only", "default": false }
+			]
+		},
+		{
+			"type": "message",
+			"name": "Message",
+			"settings": [
+				{ "type": "text", "id": "text", "label": "Text", "default": "Announcement" },
+				{ "type": "url", "id": "link", "label": "Link" },
+				{ "type": "text", "id": "country_codes", "label": "Only in countries (ISO codes)", "info": "Empty = every country" },
+				{ "type": "text", "id": "excluded_country_codes", "label": "Hidden in countries (ISO codes)" },
+				{ "type": "checkbox", "id": "mobile_only", "label": "Mobile only", "default": false }
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Scrolling announcements",
+			"blocks": [
+				{ "type": "shipping" },
+				{ "type": "message" }
+			]
+		}
+	]
+}
+{% endschema %}

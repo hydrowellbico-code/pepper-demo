@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "hero_slider_D6DMyC": {
+      "type": "hero-slider",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "container_width": "extra-large-page-width",
+        "extra_classes": "",
+        "slider_id": "",
+        "track_homepage_clicks": false
+      },
+      "blocks": {
+        "slide_eqDqPr": {
+          "type": "slide",
+          "settings": {
+            "link": "",
+            "image_desktop": "shopify://shop_images/Legal_guarantee_notice.png",
+            "image_mobile": "shopify://shop_images/Legal_guarantee_notice.png",
+            "overlay_gradient": "linear-gradient(180deg, rgba(32, 32, 32, 0), rgba(32, 32, 32, 0.3) 100%)",
+            "overlay_opacity": 0,
+            "content_width": "page-width",
+            "desktop_content_position": "middle-center",
+            "mobile_content_position": "top",
+            "desktop_content_alignment": "center",
+            "mobile_content_alignment": "center",
+            "mobile_text_below": true,
+            "heading_margin_mobile": 5,
+            "text_margin_mobile": 20,
+            "subtext_margin_mobile": 20,
+            "heading_margin_desktop": 5,
+            "text_margin_desktop": 20,
+            "subtext_margin_desktop": 20,
+            "heading": "",
+            "text_color": "#fafafa",
+            "text_size_desktop": 24,
+            "text_size_mobile": 18,
+            "text_mobile_max_width": 350,
+            "hide_text_mobile": false,
+            "text_classes": "abc-whyte-book lh-15",
+            "text": "",
+            "custom_button_colors": false,
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_eqDqPr"
+      ],
+      "custom_css": [
+        "div.banner__media.media::before {display: none !important;}",
+        ".hero-slider {margin: 20px;}"
+      ]
+    },
+    "rich_text_6AfMhG": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#202020",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 23,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 52,
+        "background_color": "#FAFAFA"
+      },
+      "blocks": {
+        "6AfMhG_0": {
+          "type": "button",
+          "settings": {
+            "button_label": "LEARN MORE",
+            "button_link": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_en.htm",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "6AfMhG_0"
+      ]
+    }
+  },
+  "order": [
+    "hero_slider_D6DMyC",
+    "rich_text_6AfMhG"
+  ]
+}

@@ -1,0 +1,83 @@
+{%- comment -%}
+  Bundle form of the product page (section setting "Bundle form (select each item)"): one colour/size picker per
+  component product (product.metafields.custom.bundle_items = list of products), then the add-to-cart button and the
+  Klarna message. assets/pdp-bundles.js adds every selected component variant to the cart.
+  Params: product (the bundle), section, bundle_items (list of products), amount (price in cents for Klarna)
+{%- endcomment -%}
+<pdp-bundle-items
+	data-bundle-title="{{ product.title }}"
+	data-handle="{{ product.handle }}"
+
+>
+	<div class="bundle-items-wrapper flex-col">
+		{%- if section.settings.bundle_headline != blank %}
+			<div class="bundle-items-headline text-14 abc-whyte-bold">
+
+					{{ section.settings.bundle_headline | escape }}
+
+			</div>
+		{%- endif %}
+		{%- for bundle_item in bundle_items %}
+			{% render 'pdp-bundle-item', item: bundle_item, index: forloop.index, section: section %}
+		{%- endfor %}
+	</div>
+
+	<div class="product-form-wrapper">
+		<div class="product-form-container">
+			<product-form
+				class="product-form"
+				data-hide-errors="false"
+				data-section-id="{{ section.id }}"
+			>
+
+
+				<div class="product-form__error-message-wrapper" role="alert" hidden>
+	<span class="product-form__error-message"></span>
+</div>
+
+
+				<form id="product-form-{{ section.id }}" class="form" novalidate data-type="add-to-cart-form">
+					<div class="product-form-controls flex-row no-quantity-selector">
+						<div class="product-form__buttons">
+							<button
+								id="ProductSubmitButton-{{ section.id }}"
+								type="submit"
+								name="add"
+								aria-label="{{ section.settings.add_to_cart_label }}"
+								disabled
+								class="
+									disabled
+									product-form__submit
+									button
+									button--full-width
+									button--primary
+									abc-whyte-bold
+									text-12 btn
+									product-form__cart-submit
+								"
+							>
+								<span data-add-to-cart-text>
+									{{ section.settings.add_to_cart_label }}
+								</span>
+								<span class="button-price">
+									-
+
+	<span class="price-a-b-control">{{ amount | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+
+
+
+
+								</span>
+								{% render 'pdp-spinner' %}
+							</button>
+						</div>
+					</div>
+				</form>
+			</product-form>
+			<div class="product-messages">
+				{% render 'pdp-klarna', product: product, section: section, amount: amount %}
+			</div>
+		</div>
+	</div>
+</pdp-bundle-items>

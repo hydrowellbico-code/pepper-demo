@@ -1,0 +1,95 @@
+{%- comment -%}
+  Shared markup of the "Accordion" (accordion-section) and "Custom accordion" (custom-accordion) sections.
+  Behaviour comes from assets/custom-accordion.js (<custom-accordion> element).
+  Item titles: the word "desktopnewline" is replaced by a desktop-only line break (<br class="small-hide">).
+  Usage: {% render 'pdp-sec-accordion', section: section %}
+{%- endcomment -%}
+<style>
+	#shopify-section-{{ section.id }}{
+		background: {{ section.settings.background_color }};
+	}
+
+	#shopify-section-{{ section.id }} .accordion-wrapper {
+	    padding: {{ section.settings.padding_top }}px 0px {{ section.settings.padding_bottom }}px 0px;
+		}
+
+	@media(max-width: 749px){
+		#shopify-section-{{ section.id }} .accordion-wrapper {
+			padding: {{ section.settings.padding_top_mobile }}px 0px {{ section.settings.padding_bottom_mobile }}px 0px;
+		}
+	}
+</style>
+
+{%- liquid
+  assign title_classes = ''
+  if section.settings.title_bold
+    assign title_classes = title_classes | append: ' abc-whyte-bold'
+  endif
+  if section.settings.title_smaller_width_mobile
+    assign title_classes = title_classes | append: ' smaller-width-mobile'
+  endif
+-%}
+
+<div class="accordion-section-wrapper page-width one-whole {{ section.settings.ab_test_class }}">
+	<div
+		class="fit-guide-accordion-wrapper accordion-wrapper rounded-11"
+	>
+		{%- if section.settings.heading != blank %}
+			<div class="accordion-title-wrapper text-center text-center-mobile">
+
+					<h2 class="accordion-title-wrapper__heading text-48 text-36-mobile">
+						{{ section.settings.heading }}
+					</h2>
+
+
+			</div>
+		{%- endif %}
+		<custom-accordion data-allow-multiple-open="{{ section.settings.allow_multiple_open }}">
+			<div
+				class="accordion"
+
+			>
+				{%- for block in section.blocks %}
+					{%- assign item_size_classes = 'acc-item-desktop-' | append: block.settings.size_desktop | append: ' acc-item-mobile-' | append: block.settings.size_mobile -%}
+					<div
+						class="accordion_item accordion_item_bordered{% if forloop.first and section.settings.first_item_border_top %} accordion_item_bordered_top{% endif %}"
+						style="--custom-padding: {{ section.settings.item_padding }}px;"
+						role="heading"
+						aria-level="2"
+						{{ block.shopify_attributes }}
+					>
+
+							<strong
+								class="accordion-heading accordion-heading-{{ forloop.index }} abc-whyte-book text-24 lh-15 {{ item_size_classes }}"
+								tabindex="0"
+								role="button"
+								aria-expanded="false"
+								aria-label="{{ block.settings.title | escape }}"
+							>
+								<div class="accordion-title-wrapper{{ title_classes }}">{{ block.settings.title | replace: 'desktopnewline', '<br class="small-hide">' }}</div>
+
+								<div class="accordion-icon-holder ">
+									<div class="accordion-icon accordion-icon-open">
+		{% render 'pdp-sec-icon-plus' %}
+	</div>
+									<div class="accordion-icon accordion-icon-close">
+		{% render 'pdp-sec-icon-minus' %}
+	</div>
+								</div>
+							</strong>
+
+						{%- if block.settings.content != blank %}
+							<div
+								class="accordion-more accordion-more-{{ forloop.index }} abc-whyte-book text-16 {{ item_size_classes }}"
+								style="--custom-margin: {{ section.settings.content_margin }}px;"
+							>
+								<div>{{ block.settings.content }}</div>
+							</div>
+						{%- endif %}
+					</div>
+				{%- endfor %}
+			</div>
+		</custom-accordion>
+
+	</div>
+</div>

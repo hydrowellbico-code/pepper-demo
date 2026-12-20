@@ -1,0 +1,173 @@
+<script src="{{ 'stories.js' | asset_url }}" defer="defer"></script>
+{%- style -%}
+	.stories-section-{{ section.id }}-padding {
+	  padding-top: {{ section.settings.padding_top_mobile }}px;
+	  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	  background-color: {{ section.settings.background_color }};
+	}
+	@media screen and (min-width: 750px) {
+	  .stories-section-{{ section.id }}-padding {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	  }
+	}
+{%- endstyle -%}
+<stories-container>
+	<div class="big-width stories-section stories-section-{{ section.id }}-padding {% if section.settings.bigger_style %}bigger-style{% endif %}">
+		{%- if section.settings.heading != blank or section.settings.subheading != blank %}
+			<div class="section-header text-center stories-header">
+				{%- if section.settings.heading != blank %}
+				<h2 class="narrow-title-large text-{{ section.settings.heading_size_desktop }} text-{{ section.settings.heading_size_mobile }}-mobile lh-12 ls-minus-003 text-no-transform">
+					{{ section.settings.heading | escape }}
+				</h2>
+				{%- endif %}
+				{%- if section.settings.subheading != blank %}
+					<div class="stories-sub-header abc-whyte-book text-{{ section.settings.subheading_size_desktop }} text-{{ section.settings.subheading_size_mobile }}-mobile lh-15 ls-minus-001 color-black text-center narrow-title-large">
+						{{ section.settings.subheading }}
+					</div>
+				{%- endif %}
+			</div>
+		{%- endif %}
+			<ul
+				id="stories-grid"
+				class="stories-wrapper grid"
+			>
+	{%- for block in section.blocks %}
+		{%- liquid
+			assign story = block.settings
+			assign image_alt = 'Read the story of: @' | append: story.author
+		-%}
+	<li
+		class="stories-item logo-bar__item grid__item medium-up--one-quarter small--one-half"
+		{{ block.shopify_attributes }}
+	>
+		<a
+			{%- if story.external_link != blank %}
+				href="{{ story.external_link }}" class="cb_modal_open_trigger hover-only"
+				target="_blank"
+			{%- else %}
+				href="#stories-item-modal-{{ forloop.index }}" class="cb_modal_open_trigger"
+			{%- endif %}
+			aria-label="One of the community stories"
+		>
+			{%- if story.external_link != blank %}
+				<div class="hover-item">
+					<p>{{ story.hover_text }}</p>
+				</div>
+			{%- endif %}
+			{%- if story.image != blank %}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ story.image | img_url: '750x' }}">
+    <img
+         src="{{ story.image | img_url: '550x' }}"
+         loading="lazy"
+         class="rounded-11"
+         alt="{{ image_alt | escape }}"
+         width="550"
+         height="{{ 550 | divided_by: story.image.aspect_ratio | round }}"
+         >
+  </picture>
+			{%- endif %}
+		</a>
+		{%- if story.external_link == blank %}
+			<div class="cb_modal_overlay">
+  <div
+    id="stories-item-modal-{{ forloop.index }}"
+    class="stories-modal-wrapper modal_box rounded-11"
+    role="dialog"
+    aria-modal="true"
+    tabindex="1"
+  >
+    <button type="button" class="cb_modal_close_trigger text-link" aria-label="Close modal"></button>
+    <div class="stories-modal modal_inner">
+      <div class="grid">
+        <div class="stories-modal-left grid__item one-half small--one-whole">
+			{%- if story.image != blank %}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ story.image | img_url: '750x' }}">
+    <img
+         src="{{ story.image | img_url: '550x' }}"
+         loading="lazy"
+         class="stories-modal-image rounded-4"
+         alt="{{ image_alt | escape }}"
+         width="550"
+         height="{{ 550 | divided_by: story.image.aspect_ratio | round }}"
+         >
+  </picture>
+			{%- endif %}
+        </div>
+        <div class="stories-modal-right grid__item one-half small--one-whole">
+          {%- if story.author != blank %}
+            <p class="stories-modal-author abc-whyte-bold text-16 text-14-mobile ls-004 text-uppercase">
+              @{{ story.author | escape }}
+            </p>
+          {%- endif %}
+          <div class="stories-modal-text text-18 text-14-mobile lh-14 ls-minus-001">{{ story.text }}</div>
+          {%- if story.button_label != blank %}
+            <a href="{{ story.button_link }}" class="button button--primary abc-whyte-bold">{{ story.button_label | escape }}</a>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+		{%- endif %}
+	</li>
+	{%- endfor %}
+			</ul>
+		{%- if section.settings.button_label != blank -%}
+<div class="button-wrapper flex-row justify-center">
+				<a
+					href="{{ section.settings.button_link }}"
+					class="button button--primary abc-whyte-bold"
+					aria-label="{{ section.settings.heading | escape }} - {{ section.settings.button_label | escape }}"
+				>
+					{{ section.settings.button_label | escape }}
+				</a>
+			</div>
+		{%- endif -%}
+	</div>
+</stories-container>
+
+{% schema %}
+{
+  "name": "Community stories",
+  "tag": "div",
+  "class": "index-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Movement" },
+    { "type": "range", "id": "heading_size_desktop", "label": "Heading size desktop", "min": 12, "max": 80, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size mobile", "min": 12, "max": 80, "step": 2, "unit": "px", "default": 36 },
+    { "type": "richtext", "id": "subheading", "label": "Subheading" },
+    { "type": "range", "id": "subheading_size_desktop", "label": "Subheading size desktop", "min": 10, "max": 40, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "subheading_size_mobile", "label": "Subheading size mobile", "min": 10, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "bigger_style", "label": "Bigger tiles style", "default": false },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "label": "Top padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 55 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 55 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 25 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 25 }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "author", "label": "Instagram handle (without @)" },
+        { "type": "richtext", "id": "text", "label": "Story text (popup)" },
+        { "type": "text", "id": "button_label", "label": "Popup button label", "default": "Shop this Bra" },
+        { "type": "url", "id": "button_link", "label": "Popup button link" },
+        { "type": "url", "id": "external_link", "label": "External link", "info": "When set, the tile opens this link in a new tab instead of the story popup" },
+        { "type": "text", "id": "hover_text", "label": "Hover text (external link tiles)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Community stories", "blocks": [ { "type": "story" }, { "type": "story" }, { "type": "story" }, { "type": "story" } ] }
+  ]
+}
+{% endschema %}

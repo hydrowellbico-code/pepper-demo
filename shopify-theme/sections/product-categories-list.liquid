@@ -1,0 +1,123 @@
+{%- style -%}
+#shopify-section-{{ section.id }}.product-categories-section{
+	    background-color: {{ section.settings.background }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }}.product-categories-section .categories__container{
+		column-gap: {{ section.settings.gap }}px;
+	}
+	#shopify-section-{{ section.id }}.product-categories-section .categories__container .category-link-wrapper{
+		max-width: {{ section.settings.item_width }}px;
+		flex: 1 1 {{ section.settings.item_width }}px;
+	}
+	#shopify-section-{{ section.id }}.product-categories-section .categories__container .category-item-container .category-item-name{
+		{%- if section.settings.underline_names %}
+			border-bottom: 1px dashed;
+		{%- endif %}
+	}
+	 @media(max-width: 989px){
+		#shopify-section-{{ section.id }}.product-categories-section{
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+		#shopify-section-{{ section.id }}.product-categories-section .categories__container{
+			column-gap: {{ section.settings.gap_mobile }}px;
+		}
+		#shopify-section-{{ section.id }}.product-categories-section .categories__container .category-item-container .category-item-img-wrapper img{
+			width: {{ section.settings.image_width_mobile }}px;
+		}
+		{%- if section.settings.hide_mobile %}
+			#shopify-section-{{ section.id }}.product-categories-section{
+			display: none;
+		}
+		{%- endif %}
+	 }
+	 @media(min-width: 990px) and (max-width: 1300px) {
+		#shopify-section-{{ section.id }}.product-categories-section .categories__container{
+			column-gap: calc({{ section.settings.gap }}px / 2);
+		}
+	}
+	@media(min-width:990px){
+		{%- if section.settings.hide_desktop %}
+			#shopify-section-{{ section.id }}.product-categories-section{
+			display: none;
+		}
+		{%- endif %}
+	}
+{%- endstyle %}
+	<div class="title-categories-wrapper {% if section.settings.hide_desktop %}hide-desktop{% endif %} {{ section.settings.wrapper_class }}">
+		{%- if section.settings.title != blank %}
+			<div class="banner-title-wrapper text-32 text-24-mobile moret-book text-center text-left-mobile">
+				{{ section.settings.title }}
+			</div>
+		{%- endif %}
+		<div class="categories_holder">
+			<div class="categories__container">
+				{%- for block in section.blocks -%}
+					{%- assign label = block.settings.link | split: '/' | last | split: '?' | first | replace: '-', ' ' | capitalize %}
+<a class="category-link-wrapper" href="{{ block.settings.link }}" aria-label="{{ label }}" {{ block.shopify_attributes }}>
+							<div class="category-item-container">
+								{%- if block.settings.image != blank %}
+									<div class="category-item-img-wrapper">
+										<img
+											loading="lazy"
+											src="{{ block.settings.image | image_url: width: 300 }} "
+											alt="{{ block.settings.image.alt | escape }}"
+											width="{{ block.settings.image.width }} "
+											height="{{ block.settings.image.height }} "
+										>
+									</div>
+								{%- endif -%}
+								{%- if block.settings.title != blank %}
+									<div class="category-item-name text-15 text-12-mobile abc-whyte-book ls-005 text-center">
+										{{ block.settings.title }}
+									</div>
+								{%- endif %}
+							</div>
+						</a>
+				{%- endfor %}
+			</div>
+		</div>
+	</div>
+{% schema %}
+{
+  "name": "Product categories list",
+  "tag": "section",
+  "class": "product-categories-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f2ef" },
+    { "type": "checkbox", "id": "underline_names", "label": "Dashed underline under names", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "select", "id": "wrapper_class", "label": "Layout variant", "default": "", "options": [
+      { "value": "", "label": "Default" },
+      { "value": "homepage-first", "label": "Homepage (first section)" },
+      { "value": "below_hero", "label": "Below hero" }
+    ] },
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "gap", "label": "Gap between items", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "item_width", "label": "Item width", "min": 48, "max": 300, "step": 4, "unit": "px", "default": 128 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "gap_mobile", "label": "Gap between items", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "image_width_mobile", "label": "Image width", "min": 40, "max": 140, "step": 1, "unit": "px", "default": 92 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Name" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Product categories list" } ]
+}
+{% endschema %}

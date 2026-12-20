@@ -1,0 +1,464 @@
+<link rel="preload" href="{{ 'section-sign-up-banner.css' | asset_url }}" as="style">
+<link rel="stylesheet" href="{{ 'section-sign-up-banner.css' | asset_url }}">
+{%- liquid
+  assign sid = section.id
+  assign country = localization.country.iso_code
+-%}
+<style>
+	.main-content{
+	  padding-top: 0;
+	  min-height: 100%;
+	}
+	#sign-up-banner-{{ sid }}{
+	  background-color: {{ section.settings.background_color }};
+	}
+	#sign-up-banner-{{ sid }} .content-box-headline,
+	#sign-up-banner-{{ sid }} .content-box-description,
+	#sign-up-banner-{{ sid }} .consent-label > *,
+	#sign-up-banner-{{ sid }} .consent-label a:not(:hover),
+	#sign-up-banner-{{ sid }} .error_message,
+	#sign-up-banner-{{ sid }} .skip-step-btn{
+	  color: {{ section.settings.text_color }};
+	}
+
+	#sign-up-banner-{{ sid }} .container{
+	  justify-content: {{ section.settings.content_position }};
+	}
+	#sign-up-banner-{{ sid }} .consent-label{
+	  text-align: {{ section.settings.consent_alignment }};
+	}
+	#sign-up-banner-{{ sid }} .content-box-headline {
+	  font-size: {{ section.settings.headline_size_mobile }}px;
+	}
+	#sign-up-banner-{{ sid }} .content-box-description {
+	  font-size: {{ section.settings.description_size_mobile }}px;
+	}
+	@media (min-width: 990px){
+
+	  #sign-up-banner-{{ sid }} .content-box-headline{
+	    font-size: {{ section.settings.headline_size_desktop }}px;
+	  }
+	  #sign-up-banner-{{ sid }} .content-box-description {
+	    font-size: {{ section.settings.description_size_desktop }}px;
+	  }
+	}
+	@media (min-width: 750px) and (max-width: 989px){
+	  #sign-up-banner-{{ sid }} .content-box-headline {
+	    font-size: {{ section.settings.headline_size_tablet }}px;
+	  }
+	   #sign-up-banner-{{ sid }} .content-box-description {
+	    font-size: {{ section.settings.description_size_tablet }}px;
+	  }
+	}
+
+	#sign-up-banner-{{ sid }}.advanced .content-box {
+	  background-color: rgba(0,0,0,0) !important;
+	}
+
+	{% if section.settings.mobile_no_margin %}
+	  @media (max-width: 749px) {
+	     #sign-up-banner-{{ sid }} .content-box {
+	        margin: 0;
+	     }
+	  }
+	{% endif %}
+
+	@media (min-width: 750px){
+	 #sign-up-banner-{{ sid }}.advanced .content-box {
+	    background-color: {{ section.settings.content_background }} !important;
+	    max-width: {{ section.settings.content_max_width }}px;
+	    width: 100%;
+	 }
+	}
+</style>
+
+	<section
+		id="sign-up-banner-{{ sid }}"
+		class="email-sms-signup-banner sign-up-banner advanced"
+	>
+		<div class="media-wrapper medium-hide small-hide">
+			{% if section.settings.desktop_image != blank %}
+				{%- render 'm-picture-legacy', image: section.settings.desktop_image, desktop_size: section.settings.desktop_image_size, mobile_size: section.settings.desktop_fallback_size, alt: '' -%}
+			{% endif %}
+		</div>
+
+		<div class="media-wrapper large-up-hide">
+			{% if section.settings.mobile_image != blank %}
+				{%- render 'm-picture-legacy', image: section.settings.desktop_image, mobile_image: section.settings.mobile_image, desktop_size: section.settings.desktop_image_size, mobile_size: section.settings.mobile_image_size, alt: '' -%}
+			{% endif %}
+		</div>
+
+		<div class="container page-width container-wrapper{% if section.settings.full_height %} full-height{% endif %} mobile-pos-{{ section.settings.mobile_content_position }}">
+			<div
+				class="content-box rounded-11"
+				style="
+					--spacing-top: {{ section.settings.spacing_top }}px;
+					--spacing-bottom: {{ section.settings.spacing_bottom }}px;
+					--spacing-top-mobile: {{ section.settings.spacing_top_mobile }}px;
+					--spacing-bottom-mobile: {{ section.settings.spacing_bottom_mobile }}px;
+				"
+			>
+				{% if section.settings.email_headline != blank %}
+					<h1 class="content-box-headline email-headline">{{ section.settings.email_headline }}</h1>
+				{% endif %}
+				{% if section.settings.sms_headline != blank %}
+					<h1 class="content-box-headline sms-headline hidden">{{ section.settings.sms_headline }}</h1>
+				{% endif %}
+				{% if section.settings.success_headline != blank %}
+					<h1 class="content-box-headline success-headline hidden">{{ section.settings.success_headline }}</h1>
+				{% endif %}
+				{% if section.settings.email_description != blank %}
+					<p class="content-box-description email-description">{{ section.settings.email_description }}</p>
+				{% endif %}
+				{% if section.settings.sms_description != blank %}
+					<p class="content-box-description sms-description hidden">{{ section.settings.sms_description }}</p>
+				{% endif %}
+				{% if section.settings.success_description != blank %}
+					<p class="content-box-description success-description hidden">{{ section.settings.success_description }}</p>
+				{% endif %}
+
+				<div class="email-sms-forms-wrapper">
+<form
+	id="email-signup-form"
+	class="sign-up-form "
+	action="//manage.kmail-lists.com/subscriptions/subscribe"
+	method="POST"
+>
+	<div class="klaviyo_field_group klaviyo_form_actions">
+		<div
+			class="input-group "
+			role="group"
+		>
+				<input type="hidden" name="g" value="{{ section.settings.email_list_id }}">
+				<input
+					type="email"
+					class="input-group__field rounded-11 email-input "
+					value=""
+					placeholder="{{ section.settings.email_placeholder | escape }}"
+					aria-label="{{ section.settings.email_placeholder | escape }}"
+					aria-required="true"
+					required
+					autocorrect="off"
+					autocapitalize="off"
+					autocomplete="email"
+					name="email"
+				>
+				<div class="input-group-checkbox">
+					<input
+						class="consent-checkbox"
+						type="checkbox"
+						name="$consent"
+						id="consent-email"
+						value="email"
+						{% if section.settings.consent_checked %}
+							checked
+						{% endif %}
+						required
+					>
+					<label class="consent-label" for="consent-email">
+						{{ section.settings.email_consent }}
+					</label>
+				</div>
+				<input type="hidden" name="$fields" value="$consent">
+				<input type="hidden" name="$list_fields" value="$consent">
+			<input type="hidden" name="Country" value="{{ country }}">
+			<button
+				type="submit"
+				class="btn"
+				name="commit"
+				aria-label="Splash Form Submit"
+			>
+				{{ section.settings.button_label }}
+			</button>
+		</div>
+	</div>
+
+	<div class="klaviyo_messages" role="alert" aria-live="assertive" aria-atomic="true">
+		<div class="error_message" style="display:none;">
+			 {{ section.settings.email_error }}
+		</div>
+	</div>
+</form>
+
+	<script
+		type="text/javascript"
+	>
+		if (typeof KlaviyoSubscribe !== 'undefined') {
+			KlaviyoSubscribe.attachToForms('#email-signup-form', {
+				hide_form_on_success: true,
+				custom_success_message: true,
+				extra_properties: {
+					$method_type: 'Klaviyo Form',
+					$method_id: 'embed',
+				},
+				success: () => {
+					var klaviyoEmailValue = document.querySelector('#email-signup-form .email-input').value;
+					{% if section.settings.enable_sms %}
+						const smsFormG = document.querySelector('#sms-signup-form input[name="g"]');
+						smsFormG.insertAdjacentHTML(
+							'afterend',
+							`<input class="hidden" type="email" value=${klaviyoEmailValue} name="email">`
+						);
+						document.querySelector('#sms-signup-form').classList.remove('hidden');
+						document.querySelector('#email-signup-form').classList.add('hidden');
+
+						document.querySelector('.content-box-headline.email-headline')?.classList.add('hidden');
+						document.querySelector('.content-box-headline.email-description')?.classList.add('hidden');
+
+						document.querySelector('.content-box-headline.sms-headline')?.classList.remove('hidden');
+						document.querySelector('.content-box-headline.sms-description')?.classList.remove('hidden');
+						[...document.querySelectorAll('.email-sms-forms-wrapper .success_message')].forEach((el) => {
+							el.textContent = '';
+							el.style.display = 'none';
+						});
+					{% endif %}
+				},
+			});
+		}
+	</script>
+
+					{% if section.settings.enable_sms %}
+<form
+	id="sms-signup-form"
+	class="sign-up-form hidden"
+	action="//manage.kmail-lists.com/subscriptions/subscribe"
+	method="POST"
+>
+	<div class="klaviyo_field_group klaviyo_form_actions">
+		<div
+			class="input-group "
+			role="group"
+		>
+				<input type="hidden" name="g" value="{{ section.settings.sms_list_id }}">
+				<input
+					id="klaviyo_form_phone_number"
+					required
+					type="tel"
+					name="phone_number"
+					value=""
+					class="input-group__field rounded-11 email-input "
+					placeholder="{{ section.settings.sms_placeholder | escape }}"
+				>
+				<div class="input-group-checkbox">
+					<input
+						class="consent-checkbox"
+						type="checkbox"
+						id="consent-phone"
+						name="sms_marketing_opt_in"
+						value="phone_number"
+						{% if section.settings.consent_checked %}
+							checked
+						{% endif %}
+						required
+					>
+					<label class="consent-label" for="consent-phone">
+						{{ section.settings.sms_consent }}
+					</label>
+				</div>
+				<input type="hidden" name="$fields" value="$consent">
+				<input type="hidden" name="$list_fields" value="$consent">
+			<input type="hidden" name="Country" value="{{ country }}">
+			<button
+				type="submit"
+				class="btn"
+				name="commit"
+				aria-label="Splash Form Submit"
+			>
+				{{ section.settings.button_label }}
+			</button>
+		</div>
+	</div>
+
+	{% if section.settings.skip_label != blank %}
+		<button
+			aria-label="Skip this step"
+			class="skip-step-btn underlined-link text-14 text-center abc-whyte-bold ls-01"
+		>
+			{{ section.settings.skip_label }}
+		</button>
+	{% endif %}
+	<div class="klaviyo_messages" role="alert" aria-live="assertive" aria-atomic="true">
+			<div class="success_message" style="display:none;"></div>
+		<div class="error_message" style="display:none;">
+			 {{ section.settings.sms_error }}
+		</div>
+	</div>
+</form>
+
+	<script>
+		const smsForm = document.querySelector('#sms-signup-form');
+		const skipStepBtn = document.querySelector('.skip-step-btn');
+		skipStepBtn.addEventListener('click', () => toggleAlertMessage(true));
+		smsForm.addEventListener('submit', (e) => onSubmitHandler(e));
+		const onSubmitHandler = async (e) => {
+			e.preventDefault();
+			const formData = new FormData(event.target);
+			let currentFormData = Object.fromEntries(formData);
+			await postRequest(currentFormData);
+		};
+		const postRequest = async ({ phone_number, email, g }) => {
+			const validatedPhoneNumber = phone_number.startsWith('+1') ? phone_number : `+1${phone_number}`;
+			const body = {
+				data: {
+					type: 'subscription',
+					attributes: {
+						profile: {
+							data: {
+								type: 'profile',
+								attributes: {
+									subscriptions: {
+										email: {
+											marketing: {
+												consent: 'SUBSCRIBED',
+											},
+										},
+										sms: {
+											marketing: {
+												consent: 'SUBSCRIBED',
+											},
+											transactional: {
+												consent: 'SUBSCRIBED',
+											},
+										},
+									},
+									email,
+									phone_number: validatedPhoneNumber,
+								},
+							},
+						},
+					},
+					relationships: {
+						list: {
+							data: {
+								type: 'list',
+								id: g,
+							},
+						},
+					},
+				},
+			};
+			const url = 'https://a.klaviyo.com/client/subscriptions?company_id={{ section.settings.klaviyo_company_id }}';
+			const options = {
+				method: 'POST',
+				headers: { revision: '2025-01-15', 'content-type': 'application/vnd.api+json' },
+				body: JSON.stringify(body),
+			};
+			try {
+				const response = await fetch(url, options);
+
+				const text = await response.text();
+				const json = text ? JSON.parse(text) : {};
+
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+					toggleAlertMessage(false);
+				}
+				toggleAlertMessage(true);
+			} catch (error) {
+				console.error('Error:', error);
+				toggleAlertMessage(false);
+			}
+		};
+		const toggleAlertMessage = (success = false) => {
+			const successMessage = document.querySelector('.email-sms-forms-wrapper .final_success_message');
+			const successBtn = document.querySelector('.email-sms-forms-wrapper .success_btn_wrapper')
+			const errorMessage = smsForm.querySelector('.error_message');
+			if (!success) errorMessage.style.display = 'block';
+			else {
+				[...document.querySelectorAll('.content-box-description')].forEach((el) => el.classList.add('hidden'));
+				[...document.querySelectorAll('.content-box-headline')].forEach((el) => el.classList.add('hidden'));
+				document.querySelector('.content-box-headline.success-headline')?.classList.remove('hidden');
+				document.querySelector('.content-box-description.success-description')?.classList.remove('hidden');
+				successMessage?.classList?.remove('hidden');
+				successBtn?.classList?.remove('hidden');
+				smsForm.style.display = 'none';
+			}
+		};
+	</script>
+					{% endif %}
+					{% if section.settings.success_button_label != blank %}
+						<a
+							class="button success_btn_wrapper hidden"
+							href="{{ section.settings.success_button_link }}"
+						>
+							{{ section.settings.success_button_label | escape }}
+						</a>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% schema %}
+{
+  "name": "Email + SMS sign up",
+  "tag": "div",
+  "class": "email-sms-sign-up-banner",
+  "settings": [
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+    { "type": "text", "id": "desktop_image_size", "label": "Desktop image size", "default": "1920x" },
+    { "type": "text", "id": "desktop_fallback_size", "label": "Desktop image fallback size", "default": "500x" },
+    { "type": "text", "id": "mobile_image_size", "label": "Mobile image size", "default": "989x" },
+    { "type": "header", "content": "Texts" },
+    { "type": "text", "id": "email_headline", "label": "Email step headline", "default": "Sign up" },
+    { "type": "textarea", "id": "email_description", "label": "Email step description" },
+    { "type": "text", "id": "sms_headline", "label": "SMS step headline" },
+    { "type": "textarea", "id": "sms_description", "label": "SMS step description" },
+    { "type": "text", "id": "success_headline", "label": "Success headline" },
+    { "type": "textarea", "id": "success_description", "label": "Success description" },
+    { "type": "text", "id": "success_button_label", "label": "Success button label" },
+    { "type": "url", "id": "success_button_link", "label": "Success button link" },
+    { "type": "header", "content": "Klaviyo forms" },
+    { "type": "text", "id": "klaviyo_company_id", "label": "Klaviyo company ID", "default": "HDsh8C" },
+    { "type": "text", "id": "email_list_id", "label": "Email list ID" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Email Address" },
+    { "type": "richtext", "id": "email_consent", "label": "Email consent text" },
+    { "type": "text", "id": "email_error", "label": "Email error message", "default": "Invalid email address" },
+    { "type": "checkbox", "id": "enable_sms", "label": "Show SMS step after email", "default": true },
+    { "type": "text", "id": "sms_list_id", "label": "SMS list ID" },
+    { "type": "text", "id": "sms_placeholder", "label": "Phone placeholder", "default": "+14445556666" },
+    { "type": "richtext", "id": "sms_consent", "label": "SMS consent text" },
+    { "type": "text", "id": "sms_error", "label": "SMS error message", "default": "Invalid Phone Number" },
+    { "type": "text", "id": "skip_label", "label": "Skip step label", "default": "SKIP THIS STEP" },
+    { "type": "checkbox", "id": "consent_checked", "label": "Consent checkboxes checked by default", "default": true },
+    { "type": "text", "id": "button_label", "label": "Submit button label", "default": "Sign up" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#231f20" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "content_background", "label": "Desktop content box background" },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select", "id": "content_position", "label": "Desktop content position",
+      "options": [{ "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }],
+      "default": "center"
+    },
+    {
+      "type": "select", "id": "mobile_content_position", "label": "Mobile content position",
+      "options": [{ "value": "top", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "bottom", "label": "Bottom" }],
+      "default": "top"
+    },
+    {
+      "type": "select", "id": "consent_alignment", "label": "Consent text alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "full_height", "label": "Full height", "default": true },
+    { "type": "checkbox", "id": "mobile_no_margin", "label": "Remove content box margin on mobile", "default": true },
+    { "type": "range", "id": "content_max_width", "label": "Desktop content max width", "min": 300, "max": 1000, "step": 10, "unit": "px", "default": 580 },
+    { "type": "range", "id": "spacing_top", "label": "Desktop top spacing", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "spacing_bottom", "label": "Desktop bottom spacing", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "spacing_top_mobile", "label": "Mobile top spacing", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "spacing_bottom_mobile", "label": "Mobile bottom spacing", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "header", "content": "Font sizes" },
+    { "type": "range", "id": "headline_size_desktop", "label": "Headline desktop", "min": 16, "max": 96, "step": 1, "unit": "px", "default": 54 },
+    { "type": "range", "id": "headline_size_tablet", "label": "Headline tablet", "min": 16, "max": 96, "step": 1, "unit": "px", "default": 46 },
+    { "type": "range", "id": "headline_size_mobile", "label": "Headline mobile", "min": 16, "max": 96, "step": 1, "unit": "px", "default": 46 },
+    { "type": "range", "id": "description_size_desktop", "label": "Description desktop", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "description_size_tablet", "label": "Description tablet", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "description_size_mobile", "label": "Description mobile", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18 }
+  ],
+  "presets": [{ "name": "Email + SMS sign up" }]
+}
+{% endschema %}

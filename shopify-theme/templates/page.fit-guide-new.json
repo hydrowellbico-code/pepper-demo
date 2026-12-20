@@ -1,0 +1,524 @@
+{
+  "sections": {
+    "fit_guide_hero_3gJHcT": {
+      "type": "fit-guide-hero",
+      "settings": {
+        "image": "shopify://shop_images/Pepper_Fit_Guide_Main_Image_Mobile.jpg",
+        "image_mobile": "shopify://shop_images/Pepper_Fit_Guide_Main_Image_Mobile.jpg",
+        "heading": "The Pepper Size <br>&amp; Fit Guide",
+        "old_heading": "The Pepper <br>Fit Guide",
+        "subheading": "Online shopping is tricky — especially when it comes to bras. So we made this quick guide to help you find your perfect Pepper fit. It’ll only take a sec, and will probably save you a return later.",
+        "background_color": "#fafafa",
+        "text_color": "#ffffff",
+        "logo_text_size": 10,
+        "heading_size": 56,
+        "subheading_size": 22,
+        "heading_size_mobile": 42,
+        "subheading_size_mobile": 16,
+        "padding_top": 88,
+        "padding_bottom": 44,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "buttons_UJYX3k": {
+      "type": "buttons",
+      "settings": {
+        "sticky": true,
+        "desktop_alignment": "center",
+        "mobile_alignment": "left",
+        "font": "abc-whyte-book",
+        "font_size": "text-14",
+        "margin_top": 24,
+        "padding_bottom": 0,
+        "button_padding_vertical": 8,
+        "button_padding_horizontal": 16,
+        "margin_top_mobile": 24,
+        "padding_bottom_mobile": 0,
+        "button_padding_vertical_mobile": 6,
+        "button_padding_horizontal_mobile": 10
+      },
+      "blocks": {
+        "button_1": {
+          "type": "button",
+          "settings": {
+            "label": "The Pepper Fit",
+            "link": "#the-pepper-fit"
+          }
+        },
+        "button_2": {
+          "type": "button",
+          "settings": {
+            "label": "How to Measure",
+            "link": "#how-to-measure"
+          }
+        },
+        "button_3": {
+          "type": "button",
+          "settings": {
+            "label": "Size Calculator",
+            "link": "#size-calculator"
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "label": "Size Charts",
+            "link": "#size-charts"
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "label": "Size Quiz",
+            "link": "#size-quiz"
+          }
+        },
+        "button_6": {
+          "type": "button",
+          "settings": {
+            "label": "FAQs",
+            "link": "#faqs"
+          }
+        }
+      },
+      "block_order": [
+        "button_1",
+        "button_2",
+        "button_3",
+        "button_4",
+        "button_5",
+        "button_6"
+      ]
+    },
+    "before_after_section_new_JEAaVk": {
+      "type": "before-after-section-new",
+      "settings": {
+        "anchor_id": "the-pepper-fit",
+        "heading": "Bras, The Pepper Way",
+        "subheading": "Your old bras don’t fit because they weren’t made for you. <br> Pepper bras are.",
+        "image_before": "shopify://shop_images/Regular_Bras_Pepper_Comparisson_2.jpg",
+        "image_after": "shopify://shop_images/Regular_Bras_Pepper_Comparisson.jpg",
+        "before_text": "Pepper bra",
+        "after_text": "Regular bra",
+        "header_margin": true,
+        "background_color": "#fafafa",
+        "heading_size": 48,
+        "subheading_size": 18,
+        "heading_size_mobile": 36,
+        "subheading_size_mobile": 16,
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 27
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_new1.png",
+            "text": "Shallower cups designed to sit closer to your chest"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_new2.png",
+            "text": "Signature mesh lifts from the bottom up for a flattering fit"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_new3.png",
+            "text": "Underwires with optimized curve so they never hurt — or, no wires at all"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_new4.png",
+            "text": "Sleek band so your bra never rides up again"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
+    },
+    "main_text_Lf86Xy": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#fafafa",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 68,
+        "row_gap_desktop": 36,
+        "padding_top_mobile": 44,
+        "padding_bottom_mobile": 40,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "56",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "22",
+        "heading_size_mobile": 48,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<p>How Do I Measure?</p>",
+        "subheading": "<p>Before you start, put on a lightly lined bra — no push-ups or compression sports bras — and grab a soft measuring tape. </p><p>If you don’t have a measuring tape, it’s no big deal. A string and a ruler work too.</p>",
+        "anchor_id": "how-to-measure",
+        "heading_font": "moret-book",
+        "subheading_font": "abc-whyte-book"
+      }
+    },
+    "image_chart_text_badge_9HyatT": {
+      "type": "image-chart-text-badge",
+      "settings": {
+        "background_color": "#fafafa",
+        "heading_size": 40,
+        "heading_size_mobile": 24,
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "step_label": "Step",
+            "text": "<ul><li>Measure around your ribcage, just beneath your bust. Make sure your measuring tape is parallel to the floor and straight around your back.</li><li>Exhale, and take your measurement.</li><li>Enter the measurement down below, where it says “Underbust Size.”</li></ul>",
+            "text_size": 18,
+            "text_size_mobile": 14,
+            "image": "shopify://shop_images/elenamudd_pepper_measuring2741_1.png"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "step_label": "Step",
+            "text": "<ul><li>Now, measure around the fullest part of your bust. Just like step one, keep the tape parallel to the floor and straight around your back.</li><li>Make sure the tape is comfortably snug, but not too tight.</li><li>Enter this measurement below your ribcage measurement, where it says \"Bust Size.” Then, click “Get My Size.”</li></ul>",
+            "text_size": 18,
+            "text_size_mobile": 14,
+            "image": "shopify://shop_images/Mask_group_second_measure.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2"
+      ]
+    },
+    "calculate_pepper_size_t3zKWW": {
+      "type": "calculate-pepper-size",
+      "settings": {
+        "anchor_id": "size-calculator",
+        "heading": "Calculate Your <br> Pepper Size",
+        "calculator_heading": "Enter your measurements to calculate your size",
+        "inch_label": "IN",
+        "cm_label": "CM",
+        "step_1_label": "Step 1",
+        "step_2_label": "Step 2",
+        "step_3_label": "Step 3",
+        "band_placeholder_inch": "Underbust Size (Ex 30)",
+        "bust_placeholder_inch": "Bust Size (Ex 34.5)",
+        "band_placeholder_cm": "Underbust Size (Ex 63)",
+        "bust_placeholder_cm": "Bust Size (Ex 73)",
+        "button_label": "GET MY SIZE",
+        "result_title": "<p>Your Pepper size is:</p>",
+        "shop_link": "shopify://collections/bras",
+        "shop_label": "Shop Bras",
+        "error_message": "<p>We currently do not offer this size. Please double check your measurements or reach out to our fit experts at <a href=\"mailto:pepsquad@wearpepper.com\" title=\"mailto:pepsquad@wearpepper.com\"><strong>pepsquad@wearpepper.com</strong></a><br> </br></p>",
+        "background_color": "#f4f2ef",
+        "padding_top": 60,
+        "padding_bottom": 72,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 36,
+        "heading_size": 56,
+        "heading_size_mobile": 36
+      }
+    },
+    "main_text_Eejxr9": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#fafafa",
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 56,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "56",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 48,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<p>Size Charts</p>",
+        "subheading": "",
+        "anchor_id": "size-charts",
+        "heading_font": "moret-book"
+      }
+    },
+    "bra_sizing_new_4THKCF": {
+      "type": "bra-sizing-new",
+      "settings": {
+        "title": "Bras",
+        "chart_title": "Bust",
+        "left_title": "Under bust",
+        "row_title": "Under Bust",
+        "inch_label": "IN",
+        "cm_label": "CM",
+        "table_inch": "|30-32”|32-33”|33-34”|34-35.5”|35.5-37.5”|37.5-40”|40-41\"\n25-26”|30A<b>XXS</b>|30B<b>XXS</b>|||||\n 27-28” |32AA<b>XS</b>|32A<b>XS</b>|32B<b>XS</b>||||\n29-30”||34AA<b>S</b>|34A<b>S</b>|34B<b>S</b>|||\n31-32”|||36AA<b>M</b>|36A<b>M</b>|36B<b>M</b>||\n33-34”||||38AA<b>L</b>|38A<b>L</b>|38B<b>L</b>|\n35-36”|||||40AA<b>XL</b>|40A<b>XL</b>|40B<b>XL</b>",
+        "table_cm": "|76-80cm|81-84cm|84-87cm|87-90cm|90-96cm|96-101cm|101-104cm|104-108cm\n58-62cm |30AA|||||||\n63-67cm|30A<b>XXS</b>|30B<b>XXS</b>||||||\n68-72cm|32AA<b>XS</b>|32A<b>XS</b>|32B<b>XS</b>|||||\n73-77cm||34AA<b>S</b>|34A<b>S</b>|34B<b>S</b>||||\n 78-82cm |||36AA<b>M</b>|36A<b>M</b>|36B<b>M</b>|||\n83-87cm ||||38AA<b>L</b>|38A<b>L</b>|38B<b>L</b>||\n88-92cm|||||40AA<b>XL</b>|40A<b>XL</b>|40B<b>XL</b>|\n93-97cm||||||42AA|42A|42B",
+        "border_top": true,
+        "border_bottom": true,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 45,
+        "padding_bottom_mobile": 45
+      }
+    },
+    "underwear_sizing_new_V3nn3N": {
+      "type": "underwear-sizing-new",
+      "settings": {
+        "title": "Bottoms",
+        "chart_title": "↓ Pepper Bottoms Size ↓",
+        "left_title": "Under bust",
+        "row_title": "",
+        "inch_label": "IN",
+        "cm_label": "CM",
+        "table_inch": "|XXS|XS|S|M|L|XL\nPANT SIZE|00-0|0-2|2-4|6-8|10-12|14\nWaist|22-23”|24-25”|26-28”|29-31”|32-34”|34-36”\nHip|32-33”|34-35”|36-38”|39-41”|42-44”|44-47”",
+        "table_cm": "|XXS|XS|S|M|L|XL\nPANT SIZE|00-0|0-2|2-4|6-8|10-12|14\nWaist|56-59cm|61-64cm|65-72cm|72-80cm|80-86cm|86-92cm\nHip|81-84cm|86-90cm|91-97cm|98-105cm|105-112cm|112-119cm",
+        "border_top": false,
+        "border_bottom": true,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 45,
+        "padding_bottom_mobile": 45
+      }
+    },
+    "international_sizes_new_h3XKYP": {
+      "type": "international-sizes-new",
+      "settings": {
+        "title": "International",
+        "table": "US|Alpha|UK|EU|AUS|FR|ITLY|JP\n30A|XXS|30A|65A|8A|80A|0A|65B\n30B|XXS|30B|65B|8B|80B|0B|65C\n32AA|XS|32AA|70AA|10AA|85AA|1AA|70A\n32A|XS|32A|70A|10A|85A|1A|70B\n32B|XS|32B|70B|10B|85B|1B|70C\n34AA|S|34AA|75AA|12AA|90AA|2AA|75A\n34A|S|34A|75A|12A|90A|2A|75B\n34B|S|34B|75B|12B|90B|2B|75C\n36AA|M|36AA|80AA|14AA|95AA|3AA|80A\n36A|M|36A|80A|14A|95A|3A|80B\n36B|M|36B|80B|14B|95B|3B|80C\n38AA|L|38AA|85AA|16AA|100AA|4AA|85A\n38A|L|38A|85A|16A|100A|4A|85B\n38B|L|38B|85B|16B|100B|4B|85C\n40AA|XL|40AA|90AA|18AA|105AA|5AA|90A\n40A|XL|40A|90A|18A|105A|5A|90B",
+        "border_top": false,
+        "border_bottom": true,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 45,
+        "padding_bottom_mobile": 45
+      }
+    },
+    "empty_section_J88a9m": {
+      "type": "empty-section",
+      "settings": {
+        "anchor_id": "size-quiz",
+        "background_color": "#fafafa",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60
+      }
+    },
+    "main_text_YnpLKj": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#fafafa",
+        "padding_top_desktop": 56,
+        "padding_bottom_desktop": 60,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 48,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "48",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 36,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<p>Size FAQs</p>",
+        "subheading": "",
+        "anchor_id": "faqs",
+        "heading_font": "moret-book"
+      }
+    },
+    "custom_accordion_DphEMY": {
+      "type": "custom-accordion",
+      "settings": {
+        "heading": "",
+        "allow_multiple_open": true,
+        "title_bold": true,
+        "title_smaller_width_mobile": true,
+        "first_item_border_top": true,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#fafafa",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 45,
+        "ab_test_class": "control-group"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "My measurements say I should order a size that’sdesktopnewline different than what I’m used to. Is that right?",
+            "content": "<p>Yes! Sizing differs from brand to brand, and here at Pepper we’ve redesigned our sizing from the seams up. We recommend you trust your Pepper size calculated from your measurements to start.</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "What should I do if I’m in between sizes?",
+            "content": "<p>This can also vary a little based on the specific style you’re looking at. Feel free to contact our team if we can help with specific advice!</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "What are sister sizes, and why do they matter?",
+            "content": "<p>Sister sizes are groups of bra-size equivalents that are related by cup volume, regardless of the band size and cup letter. For example, a 36A and a 38AA are technically the same size because the cup volume is the same. However, a 36A and a 38A are not equivalent sizes as the 36A cups will be smaller in volume. </p><p></p><p><br>The best way to use sister sizes is if your cup size feels good, but the band doesn’t. For example, if you’re a 36A, but the band feels too tight, you might like the 38AA better. Or, if the 36A band is too loose, then you might prefer the fit of a 34B.</br></p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "What size of swimwear should I get?",
+            "content": "<p>Our swimwear will have the same perfect Pepper fit you know &amp; love, so we recommend the same size as your fav Pepper bra + underwear. If you're new to Pepper, you can check out our <a href=\"https://www.wearpepper.com/pages/fit-guide\">​​​​​​<span style=\"text-decoration:underline\">Fit Guide</span></a> and take our handy <a href=\"https://www.wearpepper.com/pages/size-quiz\"><span style=\"text-decoration:underline\">Size Quiz</span></a> for size recommendations. </p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "title": "I’m breastfeeding/postpartum. Any tips?",
+            "content": "<p>We recommend choosing styles that are soft, pliable and less structured for growing and changing bodies. Some of our favorites are: <a href=\"/products/supima-cotton-wirefree-bra-heather-grey\" title=\"Supima® Cotton Wirefree Bra Heather Grey\">Supima® Cotton Wirefree Bra</a>, <a href=\"/products/limitless-wirefree-scoop-bra-black\" title=\"Limitless Wirefree Scoop Bra Black\">Limitless Wirefree Bra</a> or <a href=\"/products/feelgood-wirefree-tshirt-bra-black\" title=\"FeelGood Wirefree T-Shirt Bra Black\">FeelGood Wirefree Bra</a>. All of these styles will allow for some cup size fluctuations, so we recommend ordering the size that fits your ribcage measurement the best.</p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "title": "My breasts are asymmetric (one is larger than thedesktopnewline other). What should I do?",
+            "content": "<p>Any breast shape can be asymmetrical, it's natural and common to be varying in size or placement. We recommend choosing the size that best fits your larger breast. Or, if there is a 2-cup size difference (or more), we recommend taking the average. </p><p></p><p><br>Also, adjust your straps! Sounds simple enough but play around with the length for optimal comfort and to help your bra hug your smaller side.</br></p><p></p><p></p><p>In terms of styles, we’ve found that bras with removable cups or light padding work best. Some of our favorites are: <a href=\"/products/supima-cotton-wirefree-bra-heather-grey\" title=\"Supima® Cotton Wirefree Bra Heather Grey\">Supima® Cotton Wirefree Bra</a>, <a href=\"/products/limitless-wirefree-scoop-bra-black\" title=\"Limitless Wirefree Scoop Bra Black\">Limitless Wirefree Bra</a> or <a href=\"/products/feelgood-wirefree-tshirt-bra-black\" title=\"FeelGood Wirefree T-Shirt Bra Black\">FeelGood Wirefree Bra</a>. </p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "title": "I’ve had or am having a surgery. Any tips?desktopnewline (mastectomy, explants, etc)",
+            "content": "<p>Breasts go through a lot of changes after a surgery. We recommend choosing styles that are soft, pliable, and less structured for evolving bodies, and styles without wires for more comfortable post-surgery healing.</p><p></p><p></p><p>Our favorite styles for healing breasts: <a href=\"/products/supima-cotton-wirefree-bra-heather-grey\" title=\"Supima® Cotton Wirefree Bra Heather Grey\">Supima® Cotton Wirefree Bra</a>, <a href=\"/products/limitless-wirefree-scoop-bra-black\" title=\"Limitless Wirefree Scoop Bra Black\">Limitless Wirefree Bra</a> or <a href=\"/products/feelgood-wirefree-tshirt-bra-black\" title=\"FeelGood Wirefree T-Shirt Bra Black\">FeelGood Wirefree Bra</a>. </p>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_8": {
+          "type": "item",
+          "settings": {
+            "title": "How is my bra supposed to fit? How should it feel?",
+            "content": "<p>Sizing isn't an exact science and can vary across different brands. While you might be one size in one brand you might be a different one in Pepper. How can you tell if your bra fits properly? Let's check each part of the bra:</p><ul><li><strong>Band</strong>: The band should feel snug and comfortable on the loosest set of hooks. This allows you to move to the inner hooks to tighten as the band stretches with wear. The band should also be parallel to the floor and not ride up or shift with movement.</li><li><strong>Cups</strong>: The cups should lay flush against your breast tissue without any cup spillage or cup gapping.</li><li><strong>Underwire</strong> (if applicable): The underwire should lay comfortably under the breast tissue and follow the root of your breast without digging into the sides of the breast tissue or into the underarm area. The underwire shouldn't lay on top of your breast tissue or sit below your rib cage either.</li><li><strong>Bra straps</strong>: The bra straps stay in place without slipping or digging in. You should tighten the bra straps so they fit snug and comfortably on your shoulders.</li></ul>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_9": {
+          "type": "item",
+          "settings": {
+            "title": "I got my bra, but it doesn’t fit. What size should Idesktopnewline order next?",
+            "content": "<ul><li><strong>The band fits, but your cups are too big: </strong>Keep the same band size but go down a cup size. For example: If the 32A feels too big in the cups but the band fits perfectly, try the 32AA.</li><li><strong>The band fits, but the cups are too small: </strong>Keep the same band size but go up a cup size. For example: If the 32A feels too small in the cups but the band fits perfectly, try the 32B.</li><li><strong>The band is too big, but the cups fit perfectly: </strong>Go down a band size, and up a cup letter. For example: If the 32A is too big in the band but the cups fit perfectly, try the 30B.</li><li><strong>The band is too small, but the cups fit perfectly: </strong>Go up a band size, and down a cup letter. For example: if the 32A is too small in the band but the cups fit perfectly, try the 34AA.</li><li><strong>Both the band and cups are too small: </strong>Go up a bra size. For example: If the 32A was too small in both the band and cups, try the 34A.</li><li><strong>Both the band and cups are too big: </strong>Go down a bra size. For example: If the 32A was too big in both the band and cups, try the 30A.</li></ul>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        },
+        "item_10": {
+          "type": "item",
+          "settings": {
+            "title": "What’s the best way to care for my bras?",
+            "content": "<p>As with any undergarment, we recommend taking the extra loving step to help them last:</p><ul><li><strong>Hand Wash</strong>: Washing with cold water and mild detergent by hand can help your Pepper item maintain its shape and quality the longest.</li><li><strong>Use a </strong><a href=\"https://www.wearpepper.com/collections/all-products/products/laundry-bag\"><span style=\"text-decoration:underline\"><strong>Laundry Bag</strong></span></a>: When you can't hand wash, our laundry bags provide protection for your delicates from rough zippers and snags while in the laundry machine. Don't forget to tuck in the zipper before throwing it in the wash, remove any removable pads, and always use cold water.</li><li><strong>Air dry</strong>: Skip the dryer and lay your bra flat or on a rack. The harsh heat from the dryers can deform and wrinkle your bra.</li><li><strong>Switch it out</strong>: Wearing the same bra everyday puts a lot of stress on that garment. Having several bras in rotation reduces daily wear and tear (and gives you more colors to choose from!</li></ul>",
+            "size_desktop": "medium",
+            "size_mobile": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7",
+        "item_8",
+        "item_9",
+        "item_10"
+      ]
+    },
+    "text_with_button_tjt7Rf": {
+      "type": "text-with-button",
+      "settings": {
+        "background_color": "#fafafa",
+        "padding_top": 40,
+        "padding_bottom": 100,
+        "heading_size": 48,
+        "subheading_size": 22,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 72,
+        "heading_size_mobile": 36,
+        "subheading_size_mobile": 18,
+        "heading": "Contact Us",
+        "subheading": "<p>Still have questions? Reach out to talk to our customer service specialists. Email at <a href=\"mailto:pepsquad@wearpepper.com\" title=\"mailto:pepsquad@wearpepper.com\">pepsquad@wearpepper.com</a></p>",
+        "button_label": "EMAIL US",
+        "heading_font": "moret-book",
+        "subheading_font": "abc-whyte-book",
+        "button_link": "mailto:pepsquad@wearpepper.com"
+      }
+    }
+  },
+  "order": [
+    "fit_guide_hero_3gJHcT",
+    "buttons_UJYX3k",
+    "before_after_section_new_JEAaVk",
+    "main_text_Lf86Xy",
+    "image_chart_text_badge_9HyatT",
+    "calculate_pepper_size_t3zKWW",
+    "main_text_Eejxr9",
+    "bra_sizing_new_4THKCF",
+    "underwear_sizing_new_V3nn3N",
+    "international_sizes_new_h3XKYP",
+    "empty_section_J88a9m",
+    "main_text_YnpLKj",
+    "custom_accordion_DphEMY",
+    "text_with_button_tjt7Rf"
+  ]
+}

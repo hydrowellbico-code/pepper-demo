@@ -1,0 +1,430 @@
+{
+  "sections": {
+    "hero_columns_CpJQBD": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "ab_control": false,
+        "text_alignment": "",
+        "show_savings": true,
+        "savings_label": "Save"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/CopyofSST_GROUP_BLACK_BUFF_ECRU_6.25_1227.jpg",
+            "alt": ""
+          }
+        },
+        "block_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SST_NSHH_BUFF_6.25_0056_r3.jpg",
+            "alt": "Simply Smooth T-Shirt Bra in Buff"
+          }
+        },
+        "block_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SST_NST_ECRU_6.25_0826_r3.jpg",
+            "alt": "Simply Smooth T-Shirt Bra in Ecru"
+          }
+        },
+        "block_4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SST_NSHH_BLACK_6.25_0303_r3_bc3738c1-2f4a-4ef8-98f8-39e7cc78ae8d.jpg",
+            "alt": "Black underwire bra with thin shoulder straps and seamed cups, shown on model from chest and shoulders."
+          }
+        },
+        "block_5": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SIMPLY_SMOOTH_T-SHIRT_BRA_BUFF.jpg",
+            "alt": "Beige t-shirt bra with seamless design, cashmere-soft interior, lightly lined cups, and plush stretchy wings."
+          }
+        },
+        "block_6": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SIMPLYSMOOTHT-SHIRTBRABUFF.jpg",
+            "alt": "Buff t-shirt bra worn on model showing back smoothing construction and no-dig elastic band details."
+          }
+        },
+        "block_7": {
+          "type": "text",
+          "settings": {
+            "text": "Simply Smooth T-Shirt Bra Trio Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_8": {
+          "type": "text",
+          "settings": {
+            "text": "Three of our smoothest bras in three versatile shades of your choice, ready to wear right out of the box.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6",
+        "block_7",
+        "block_8"
+      ]
+    },
+    "starter_kit_config_wffHPd": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Simply Smooth T-Shirt Bra Trio Bundle",
+        "details": "<p>The easiest way to shop our latest innovation so you can refresh your top drawer in just one click.<br/><br/>Fits true to size. We recommend your usual bra size. Unsure about size? Take our<a href=\"/pages/size-quiz\" title=\"Size Quiz\">Size Quiz</a>.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-buff",
+            "collections": [
+              "simply-smooth-t-shirt-bra-colors-2"
+            ],
+            "title": "Simply Smooth T-Shirt Bra",
+            "description": "This lightly lined style is made to disappear under everything and feel JUST like you"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-buff",
+            "collections": [
+              "simply-smooth-t-shirt-bra-colors-3"
+            ],
+            "title": "Simply Smooth T-Shirt Bra",
+            "description": "This lightly lined style is made to disappear under everything and feel JUST like you"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-buff",
+            "collections": [
+              "simply-smooth-t-shirt-bra-colors-4"
+            ],
+            "title": "Simply Smooth T-Shirt Bra",
+            "description": "This lightly lined style is made to disappear under everything and feel JUST like you"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231F20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_zFTweJ": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SimplySmoothT-ShirtBraBuff5_6a0b2f41-f8d4-49d0-8fd1-cd4e37e1ef03.jpg",
+        "image_alt": "Buff-colored t-shirt bra with smooth finish worn under white t-shirt on model against pink background.",
+        "image_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "3 <a href=\"shopify://products/simply-smooth-t-shirt-bra-buff\" title=\"Simply Smooth T-Shirt Bra Buff\">Simply Smooth T-Shirt Bras</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A daily essential you’ll want in threes and proves simple isn’t ordinary — in our case, it’s actually kind of revolutionary.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_RWhxkR": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231F20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "RWhxkR_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "RWhxkR_0"
+      ]
+    },
+    "image_with_text_mQ6cE4": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/NoShowThongEcru1.jpg",
+        "image_alt": "Ecru thong with smooth fabric and minimal coverage, shown on model from waist to mid-thigh.",
+        "image_link": "shopify://products/no-show-thong-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/no-show-thong-ecru\" title=\"No Show Thong Ecru\">Simply Smooth No Show Thong</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Simply Smooth No Show Thong is your secret to a completely invisible fit. Designed to put a stop to panty lines, these ultra-light, seamless undies lay flat for all-day comfort.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/no-show-thong-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_kxCC6V": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/NoShowHiphuggerBuff1.jpg",
+        "image_alt": "Beige seamless hiphugger brief with smooth waistband and leg openings worn on model.",
+        "image_link": "shopify://products/no-show-hiphugger-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "no-show-hiphugger-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/no-show-hiphugger-buff\" title=\"No Show Hiphugger Buff\">Simply Smooth No Show Hiphugger</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted with luxurious microfabrication, these undies keep their shape wash after wash. The premium bonded waist finish creates a soft, velvet-like feel that stays put without ever squeezing or cutting in.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/no-show-hiphugger-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "hero_columns_CpJQBD",
+    "starter_kit_config_wffHPd",
+    "rich_text_GwAra6",
+    "image_with_text_zFTweJ",
+    "rich_text_RWhxkR",
+    "image_with_text_mQ6cE4",
+    "image_with_text_kxCC6V",
+    "172362335479896873"
+  ]
+}

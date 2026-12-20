@@ -1,0 +1,104 @@
+{%- liquid
+  assign sid = section.id
+  assign products_limit = section.settings.products_to_show
+-%}
+{%- if section.settings.show_swatches -%}
+	<script src="{{ 'product-swatches.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- style -%}
+	.section-{{ sid }}-padding {
+	  padding-top: {{ section.settings.padding_top_mobile }}px;
+	  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	}
+	@media screen and (min-width: 750px) {
+	  .section-{{ sid }}-padding {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	  }
+	}
+{%- endstyle -%}
+<div
+	class="isolate"
+		id="{{ section.settings.anchor_id }}"
+>
+	<div class="collection section-{{ sid }}-padding">
+		<div class="collection__title title-wrapper title-wrapper--no-top-margin page-width"><h2 class="title inline-richtext {{ section.settings.heading_class }} title-center">
+					{{ section.settings.title }}
+				</h2></div>
+		<div class="featured-collection-carrousel page-width">
+			<swiper-container
+				class="js-products"
+				slides-per-view="{{ section.settings.slides_desktop }}"
+				space-between="20"
+				pagination="true"
+				pagination-clickable="true"
+				navigation="false"
+				observer="true"
+				observe-parents="true"
+			>
+				{%- for product in section.settings.collection.products limit: products_limit -%}
+					{%- assign card_index = forloop.index | append: sid -%}
+					<swiper-slide id="Slide-{{ sid }}-{{ forloop.index }}" lazy="true">
+						{% render 'card-product',
+							card_product: product,
+							section_id: sid,
+							index: card_index,
+							lazy_load: true,
+							show_swatches: section.settings.show_swatches,
+							swatches_class: 'swatches-width-big',
+							show_rating: section.settings.show_rating,
+							show_description: section.settings.show_description
+						%}
+					</swiper-slide>
+				{%- endfor -%}</swiper-container>
+		</div>
+	</div></div>
+<script>
+	Object.assign(document.querySelector('#shopify-section-{{ sid }} swiper-container'), {
+	  enabled: false,
+	  breakpoints: {
+	    200: {
+	      slidesPerView: {{ section.settings.slides_mobile }},
+	      enabled: false
+	    },
+	    750: {
+	      slidesPerView: {{ section.settings.slides_desktop }},
+	      enabled: false
+	    },
+	  },
+	});
+	document.querySelector('#shopify-section-{{ sid }} swiper-container')?.initialize();
+</script>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "section featured-collection-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Featured collection" },
+    { "type": "select", "id": "heading_class", "label": "Heading style", "options": [
+      { "value": "h0 text-56 text-36-mobile", "label": "Large" },
+      { "value": "h1 text-32 text-24-mobile", "label": "Small" },
+      { "value": "h2", "label": "Medium" }
+    ], "default": "h2" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor id" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Maximum products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "select", "id": "slides_desktop", "label": "Products per row on desktop", "options": [
+      { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" }
+    ], "default": "4" },
+    { "type": "select", "id": "slides_mobile", "label": "Products visible on mobile", "options": [
+      { "value": "1.5", "label": "1.5" }, { "value": "2", "label": "2" }
+    ], "default": "2" },
+    { "type": "checkbox", "id": "show_swatches", "label": "Show color swatches", "default": false },
+    { "type": "checkbox", "id": "show_rating", "label": "Show product rating", "default": false },
+    { "type": "checkbox", "id": "show_description", "label": "Show card description", "info": "From the product tag card_description: …", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 27 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 27 }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

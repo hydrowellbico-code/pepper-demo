@@ -1,0 +1,420 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Best Of You Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Three lightly lined styles that celebrate your shape, your comfort, your confidence. Simply Smooth is sleek, gap-free, and unapologetically effortless. MVP Strapless holds its ground—no slips, no reshaping. Signature All You brings luxe lace and a plunge that celebrates your shape, exactly as it is.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BestofYouBundleImageV2.jpg",
+            "image_alt": "Three bras stacked vertically: black lace underwire bra on top, beige underwire bra in middle, and beige underwire bra at bot"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PDP4_1.png",
+            "image_alt": "Signature All You Bra in Black"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elenamudd_Sand_MVP_2487.jpg",
+            "image_alt": "Baylee is 5'8\" and wears 32A"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SimplySmoothT-ShirtBraBuff1.jpg",
+            "image_alt": "Buff-colored smooth t-shirt bra with underwire, thin straps, and seamless cups on model."
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize your bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Best Of You Bundle",
+        "details": "<p>Customize your colors, with these classics that prove comfort and confidence come from bras made to fit you—not change you.<br/><br/>Unsure about size? Take our<a href=\"/pages/size-quiz\" title=\"Size Quiz\">Size Quiz</a>.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "collections": [
+              "signature-all-you-bra-colors"
+            ],
+            "title": "Signature All You Bra",
+            "description": "An ultra-flattering; everyday underwire plunge contour bra"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "mvp-multiway-strapless-bra-ecru",
+            "collections": [
+              "mvp-strapless-bra-colors"
+            ],
+            "title": "MVP Multiway Strapless Bra",
+            "description": "A strapless bra with lightly lined balconette cups for a reliable, snug fit. No slips, ever"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-ecru",
+            "collections": [
+              "simply-smooth-t-shirt-bra-colors"
+            ],
+            "title": "Simply Smooth T-Shirt Bra",
+            "description": "Made to disappear under everything and feel JUST like you"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_Etyhjd": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SimplySmoothT-ShirtBraBuff1.jpg",
+        "image_alt": "Buff-colored smooth t-shirt bra with underwire, thin straps, and seamless cups on model.",
+        "image_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/simply-smooth-t-shirt-bra-buff\" title=\"https://www.wearpepper.com/products/simply-smooth-t-shirt-bra-buff\">Simply Smooth T-Shirt Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"This is seriously the most comfortable bra I've worn to date, including non-underwire bras. I love the shape it gives me and I just forget I'm wearing it all day.\" - Shannon</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Designed to celebrate your authentic shape, this bra provides a flattering, smooth, natural shape under shirts and looks great from every angle.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "image_with_text_UPnAye": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/MVPStraplessBraBlack1.jpg",
+        "image_alt": "Black strapless bra with curved cups and horizontal elastic band worn on upper torso.",
+        "image_link": "shopify://products/mvp-multiway-strapless-bra-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "mvp-multiway-strapless-bra-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/mvp-multiway-strapless-bra-fawn\" title=\"MVP Multiway Strapless Bra Fawn\">MVP Strapless Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"By far the most effective and comfortable strapless. Never falls down like every other strapless I've owned... Also no gap in the cup. I sometimes wear it even when I don't need strapless, just because it's comfy.\" - Rio</em></p><p></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A strapless bra that actually stays up. The MVP features flexible underwire for added support, lightly lined balconette cups, and a body-hugging fit for a smooth look under tops. It comes with straps, too. </p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/mvp-multiway-strapless-bra-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "image_with_text_TRT7VP": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/Signature_All_You_Bra_Ecru_Pepper.jpg",
+        "image_alt": "Ecru bra with textured fabric, lace trim, and thin shoulder straps on model.",
+        "image_link": "shopify://products/signature-all-you-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/signature-all-you-bra-ecru\" title=\"Signature All You Bra Ecru\">Signature All You Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"Our Signature All You Bra is my favorite lightly lined bra for daily luxury and sophistication\" - Jaclyn</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>An ultra-flattering, everyday underwire plunge bra. Designed with contour cups for a natural support and finally deliver on the promise of a gap-free fit</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/signature-all-you-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_Etyhjd",
+    "image_with_text_UPnAye",
+    "image_with_text_TRT7VP",
+    "172362335479896873"
+  ]
+}

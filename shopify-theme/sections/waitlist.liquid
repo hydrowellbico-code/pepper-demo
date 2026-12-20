@@ -1,0 +1,107 @@
+{% render 'pdp-sec-waitlist', section: section, product: product %}
+
+{% schema %}
+{
+  "name": "Waitlist",
+  "tag": "div",
+  "class": "waitlist js-waitlist",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Klaviyo back in stock"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_company_id",
+      "label": "Klaviyo public API key (company ID)",
+      "default": "HDsh8C"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo list ID",
+      "default": "J7V53L"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_revision",
+      "label": "Klaviyo API revision",
+      "default": "2024-06-15"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tell me when it's back in stock"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Sorry this item is currently sold out. These sizes are going very fast so make sure you’re signed up to be the first in line to get it!"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "email_aria_label",
+      "label": "Email field accessible label",
+      "default": "Enter your email address to know then it's back in stock."
+    },
+    {
+      "type": "richtext",
+      "id": "consent_text",
+      "label": "Marketing consent text",
+      "default": "<p>Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "consent_checked",
+      "label": "Consent checked by default",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "HOLD MY PLACE IN LINE"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Your notification has been registered."
+    },
+    {
+      "type": "text",
+      "id": "error_message",
+      "label": "Error message",
+      "default": "An error occured, try again!"
+    },
+    {
+      "type": "text",
+      "id": "privacy_note",
+      "label": "Privacy note",
+      "default": "*We respect your privacy and won't share your email with anyone else."
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Waitlist"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1021 @@
+{%- comment -%}
+  Product page main section (Pepper's customised Dawn "main-product").
+  Product data used (see the metafield list in the theme documentation):
+    custom.headline (rich text), custom.backup_option (text: colour removed from the title when there is no Color option),
+    custom.breadcrumb_collection (collection), custom.colors_collection (collection), custom.fabrications (list of
+    "fabrication" metaobjects), custom.fabric_selector (boolean), custom.utm_media (list of images),
+    custom.size_chart ("size_chart" metaobject), custom.fit_tips (rich text), custom.limited_time_offer (rich text),
+    custom.hide_returns_message (boolean), custom.bundle_upsell (product), custom.accordion_items (list of
+    "pdp_accordion_item" metaobjects), judgeme.badge (Judge.me preview badge HTML).
+  Tags: "Subtitle: …" (not printed here), final sale tag, quantity selector tag, buy:N for:X (bundle offers).
+{%- endcomment -%}
+{%- liquid
+	assign template_product = product
+	if section.settings.product != blank
+		assign product = section.settings.product
+	endif
+	assign current_variant = product.selected_or_first_available_variant
+	if product_form_id == blank
+		assign product_form_id = 'product-form-' | append: section.id
+	endif
+	assign color_value = ''
+	for option in product.options_with_values
+		assign option_name_down = option.name | downcase
+		if option_name_down == 'color'
+			assign color_value = option.values | first
+		endif
+	endfor
+	if color_value == blank and product.metafields.custom.backup_option != blank
+		assign color_value = product.metafields.custom.backup_option.value
+	endif
+	if color_value != blank
+		assign display_title = product.title | remove: color_value
+	else
+		assign display_title = product.title
+	endif
+	assign is_final_sale = false
+	if section.settings.final_sale_tag != blank and product.tags contains section.settings.final_sale_tag
+		assign is_final_sale = true
+	endif
+	assign show_quantity = false
+	assign quantity_types = section.settings.quantity_types | split: ','
+	for quantity_type in quantity_types
+		assign quantity_type_stripped = quantity_type | strip
+		if product.type == quantity_type_stripped
+			assign show_quantity = true
+		endif
+	endfor
+	if section.settings.quantity_tag != blank and product.tags contains section.settings.quantity_tag
+		assign show_quantity = true
+	endif
+	if section.settings.no_quantity_tag != blank and product.tags contains section.settings.no_quantity_tag
+		assign show_quantity = false
+	endif
+	assign buy_x_tag = false
+	for tag in product.tags
+		if tag contains 'buy:' and tag contains 'for:'
+			assign buy_x_tag = true
+		endif
+	endfor
+	assign has_color_option = false
+	for option in product.options_with_values
+		assign option_name_down = option.name | downcase
+		if option_name_down == 'color'
+			assign has_color_option = true
+		endif
+	endfor
+	assign swatch_mode = 'default'
+	if template.suffix == 'bundle'
+		assign swatch_mode = 'bundle'
+	elsif has_color_option == false and product.has_only_default_variant == false and product.options_with_values.first.name != 'Color'
+		assign swatch_mode = 'no_color'
+	endif
+	assign show_swatches = true
+	if product.gift_card? or product.has_only_default_variant
+		assign show_swatches = false
+	endif
+	assign bundle_form_items = product.metafields.custom.bundle_items.value
+	assign show_bundle_form = false
+	if section.settings.bundle_form and bundle_form_items != blank
+		assign show_bundle_form = true
+	endif
+	assign show_swim_badge = false
+	if section.settings.swim_badge_type != blank and product.type contains section.settings.swim_badge_type
+		assign show_swim_badge = true
+	endif
+-%}
+<section
+	id="MainProduct-{{ section.id }}"
+	class="main-product-section page-width section-{{ section.id }}-padding"
+	data-hide-reviews-section="{% if section.settings.hide_reviews_section %}true{% endif %}"
+	data-section="{{ section.id }}"
+>
+	{%- style -%}.main-product-section.section-{{ section.id }}-padding {
+		  padding-top: {{ section.settings.padding_top }}px;
+		  padding-bottom: {{ section.settings.padding_bottom }}px;
+		}
+		@media (max-width:989px){
+			.main-product-section.section-{{ section.id }}-padding {
+			    padding-top: {{ section.settings.padding_top_mobile }}px;
+				padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+			}
+		}{%- endstyle -%}
+	<script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
+	<script src="{{ 'product-swatches.js' | asset_url }}" defer="defer"></script>
+	<script src="{{ 'underwear-sizing.js' | asset_url }}" defer="defer"></script>
+	<div class="product product-- product-wrapper-{{ localization.country.iso_code }} product-type-{{ product.type }}">
+		<div class="mobile-top-wrapper large-up-hide">
+			{%- if template.name == 'product' %}{% render 'pdp-breadcrumbs', product: product, section: section, class: '' %}{% endif -%}
+			<div class="product__title product-single__meta">
+				<h1 class="abc-whyte-bold text-18">
+					{{ display_title }}
+				</h1>
+			</div>
+			<div class="price-rating-badge-wrapper">
+				<div
+					class="price-wrapper{% if product.gift_card? %} gift-card stealth{% endif %} no-js-hidden product__price-variant-single-main"
+					{%- if product.gift_card? %}
+						data-gift-cart="true"
+					{%- endif %}
+					id="price-{{ section.id }}"
+					role="status"
+				>
+					{%- render 'pdp-price', product: product, variant: current_variant -%}
+					{%- for block in section.blocks -%}
+						{%- case block.type -%}
+							{%- when '@app' -%}
+								{% render block %}
+							{%- when 'judgeme_badge' -%}
+								{% render 'pdp-judgeme-badge', product: product, block: block, suffix: '' %}
+						{%- endcase -%}
+					{%- endfor -%}
+				</div>
+				{%- render 'pdp-xfory-badge', product: product -%}
+			</div>
+			{%- if show_swim_badge %}
+				{% render 'pdp-swim-badge', label: section.settings.swim_badge_label %}
+			{%- endif %}
+			<div class="product-headline">
+				{%- if product.metafields.custom.headline != blank %}
+					<span class="abc-whyte-book text-14 headline-content">
+						{{ product.metafields.custom.headline | metafield_tag }}
+					</span>
+				{%- endif %}
+			</div>
+		</div>
+		<div class="product__media-wrapper">
+			{%- liquid
+				assign discount_badge = ''
+				if product.type == section.settings.bundle_badge_type and current_variant.compare_at_price > current_variant.price and template.suffix != 'bundle'
+					assign discount_badge = section.settings.bundle_badge_label
+				endif
+			-%}
+			{% render 'pdp-media-gallery', product: product, section: section, show_favorites: section.settings.show_favorites, discount_badge: discount_badge %}
+		</div>
+		<div class="product__info-wrapper">
+			<product-info
+				id="ProductInfo-{{ section.id }}"
+				data-section="{{ section.id }}"
+				data-url="{{ product.url }}"
+				class="product__info-container product-{{ template.suffix }} product__column-sticky"
+			>
+				{%- if template.name == 'product' %}{% render 'pdp-breadcrumbs', product: product, section: section, class: 'small-hide medium-hide' %}{% endif -%}
+				<div class="product__title small-hide medium-hide product-single__meta" >
+					<h1 class="abc-whyte-bold text-24 text-18-mobile">
+						{{ display_title }}
+					</h1>
+				</div>
+				<div class="price-rating-badge-wrapper small-hide medium-hide">
+					<div
+						class="price-wrapper{% if product.gift_card? %} gift-card stealth{% endif %} no-js-hidden product__price-variant-single-main a-b-test"
+						{%- if product.gift_card? %}
+							data-gift-cart="true"
+						{%- endif %}
+						id="price-{{ section.id }}"
+						role="status"
+					>
+						{%- render 'pdp-price', product: product, variant: current_variant -%}
+						{%- for block in section.blocks -%}
+							{%- case block.type -%}
+								{%- when '@app' -%}
+									{% render block %}
+								{%- when 'judgeme_badge' -%}
+									{% render 'pdp-judgeme-badge', product: product, block: block, suffix: '-1' %}
+							{%- endcase -%}
+						{%- endfor -%}
+					</div>
+					{%- render 'pdp-xfory-badge', product: product -%}
+				</div>
+				{%- if show_swim_badge %}
+					{% render 'pdp-swim-badge', label: section.settings.swim_badge_label %}
+				{%- endif %}
+				<div class="product-headline small-hide medium-hide">
+					{%- if product.metafields.custom.headline != blank %}
+						<span class="abc-whyte-book text-14 headline-content">
+							{{ product.metafields.custom.headline | metafield_tag }}
+						</span>
+					{%- endif %}
+				</div>
+				{%- if show_bundle_form %}
+					{% render 'pdp-bundle-items', product: product, section: section, bundle_items: bundle_form_items, amount: current_variant.price %}
+<script src="{{ 'pdp-bundles.js' | asset_url }}" defer="defer"></script>
+				{%- else %}
+				{%- if product.has_only_default_variant == false or show_swatches %}
+				<variant-radios
+					id="variant-radios-{{ section.id }}"
+					class="no-js-hidden init"
+					data-section="{{ section.id }}"
+					data-url="{{ product.url }}"
+				>
+					{%- if show_swatches -%}
+						{% render 'pdp-swatches', product: product, section: section, mode: swatch_mode %}
+					{%- endif -%}
+					{% render 'pdp-option-fieldsets', product: product, section: section, display_title: display_title %}
+					<script type="application/json" id="variants-json">
+						{{ product.variants | json }}
+					</script>
+				</variant-radios>
+				{%- endif %}
+				{%- if product.gift_card? and is_final_sale %}
+<input id="line_item_prop_final_sale" type="hidden" name="properties[Final Sale]" value="{{ section.settings.final_sale_property }}" >
+				{%- endif %}
+				<div class="pdp-model-size-wrapper">
+					{%- assign media_alts = product.media | map: 'alt' | uniq -%}
+					{%- for media_alt in media_alts -%}
+						{%- assign alt_parts = media_alt | split: ',' -%}
+						{%- for part in alt_parts -%}
+							{%- assign part_text = part | strip -%}
+							{%- if part_text != blank %}
+					<div class="model-size-item abc-whyte-book text-14 lh-15">
+						{{ part_text }}
+					</div>
+							{%- endif -%}
+						{%- endfor -%}
+					{%- endfor %}
+				</div>
+				<div class="product-form-container" >
+					<div class="fit-tips abc-whyte-book text-12">
+						{%- if product.metafields.custom.fit_tips != blank %}
+						<div class="fit-tips-content">
+							{{ product.metafields.custom.fit_tips | metafield_tag }}
+						</div>
+						{%- endif %}
+					</div>
+					<div
+						class="limited-time-offer-banner text-14 text-12-mobile lh-12"
+						style="--background:{{ section.settings.offer_background }};--text-color:{{ section.settings.offer_text_color }}"
+					>
+						{%- if product.metafields.custom.limited_time_offer != blank %}
+						<div class="limited-time-offer-content">
+							{{ product.metafields.custom.limited_time_offer | metafield_tag }}
+						</div>
+						{%- endif %}
+					</div>
+					<product-form
+						class="product-form"
+						data-hide-errors="{% if product.gift_card? %}true{% else %}false{% endif %}"
+						data-section-id="{{ section.id }}"
+					>
+						<div class="product-form__error-message-wrapper" role="alert" hidden>
+	<span class="product-form__error-message"></span>
+</div>
+						{%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+			{%- if product.gift_card? -%}
+				{% render 'pdp-gift-card-recipient', product: product, section: section %}
+			{%- endif %}
+			<input
+				type="hidden"
+				name="id"value="{% if product.has_only_default_variant %}{{ current_variant.id }}{% endif %}"
+				{% unless product.has_only_default_variant %}disabled{% endunless %}
+				class="product-variant-id"
+			>
+			<div class="product__text-with-icon-list wrapper-{{ localization.country.iso_code }}">
+				{%- unless is_final_sale -%}
+					{%- for block in section.blocks -%}
+						{%- if block.type == 'text_with_icon' -%}
+							{%- if block.settings.is_returns_message and product.metafields.custom.hide_returns_message.value == true or block.settings.is_returns_message and template.name != 'product' -%}
+								{%- continue -%}
+							{%- endif %}
+							<div class="product__text-with-icon text-12" {{ block.shopify_attributes }}>
+								{%- if block.settings.icon != blank %}
+									<img
+										loading="lazy"
+										src="{{ block.settings.icon | image_url: width: 50 }}"
+										alt=""
+										width="25"
+										height="25"
+									>
+								{%- endif %}
+								{%- if block.settings.text != blank %}
+									<p class="product__text" >{% if block.settings.link != blank %}<a href="{{ block.settings.link }}" target="_blank" title="{{ block.settings.link_title }}">{{ block.settings.text }}</a>{% else %}{{ block.settings.text }}{% endif %}</p>
+								{%- endif %}
+							</div>
+						{%- endif -%}
+					{%- endfor -%}
+				{%- endunless %}
+			</div>
+			<div class="final-sale-message-holder">
+				{%- if is_final_sale %}
+				<div class="final-sale-message text-14"><strong class="abc-whyte-bold">{{ section.settings.final_sale_title }}</strong> {{ section.settings.final_sale_text }} <a class="underline" href="{{ section.settings.final_sale_link }}">{{ section.settings.final_sale_link_label }}</a></div>
+				{%- endif %}
+</div>
+			<div class="line-item-properties hidden">
+				{%- if product.gift_card? %}
+		<input id="gift_card_info" type="hidden" name="properties[Gift card]" value="{{ section.settings.gift_card_property }}">
+				{%- elsif is_final_sale %}
+<input id="line_item_prop_final_sale" type="hidden" name="properties[Final Sale]" value="{{ section.settings.final_sale_property }}" >
+				{%- endif %}
+				{%- assign bundle_items = product.metafields.custom.bundle_items.value %}
+				{%- if bundle_items != blank and template.suffix != 'bundle' %}
+					{%- assign bundle_ids = '' %}
+					{%- for bundle_item in bundle_items %}
+						{%- assign bundle_ids = bundle_ids | append: bundle_item.id | append: ',' %}
+					{%- endfor %}
+			<input type="hidden" name="properties[_from_shopify_bundle]" value="true">
+		<input type="hidden" name="properties[_shopify_bundle_handle]" value="{{ product.handle }}">
+		<input type="hidden" name="properties[_set_bundle_title]" value="{{ product.title }}">
+		<input type="hidden" name="properties[_bundle_items_ids]" value="{{ bundle_ids | remove_last: ',' }}">
+				{%- endif %}
+			</div>
+			{%- for tag in product.tags -%}
+				{%- if tag contains 'button_note:' %}
+				<div class="button-note text-12 color-dark-grey">{{ tag | remove_first: 'button_note:' | strip }}.</div>
+				{%- endif -%}
+			{%- endfor %}
+			<div class="product-form-controls flex-row {% unless show_quantity %}no-quantity-selector{% endunless %}">
+				<div id="Quantity-Form-{{ section.id }}" class="product-form__quantity">
+				{%- if show_quantity %}
+					{%- if buy_x_tag %}
+    <p class="text-buy-x-for-y abc-whyte-bold text-14 lh-15 color-black">{{ section.settings.buy_x_text }}</p>
+					{%- endif %}
+<quantity-input class="quantity abc-whyte-book text-14 rounded-11" data-url="{{ product.url }}" data-section="{{ section.id }}">
+		<button class="quantity__button no-js-hidden" name="minus" type="button">
+			<span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}</span>
+			{% render 'pdp-icon-minus' %}
+		</button>
+		<input
+			class="quantity__input"
+			type="number"
+			name="quantity"
+			id="Quantity-{{ section.id }}"
+			data-cart-quantity=""
+			data-min="{{ current_variant.quantity_rule.min }}"
+			min="{{ current_variant.quantity_rule.min }}"
+			step="{{ current_variant.quantity_rule.increment }}"
+			value="{{ current_variant.quantity_rule.min }}"
+			form="{{ product_form_id }}"
+			aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+ 		>
+		<button class="quantity__button no-js-hidden" name="plus" type="button">
+			<span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: product.title | escape }}</span>
+			{% render 'pdp-icon-plus' %}
+		</button>
+		</quantity-input>
+				{%- endif %}
+				</div>
+				<div class="product-form__buttons">
+	<div class="atc-wrapper ab-control">
+	<button
+		id="ProductSubmitButton-{{ section.id }}"
+		type="submit"
+		name="add"
+		aria-label="{{ section.settings.add_to_cart_label }}"
+    class="
+			product-form__submit
+			button
+			button--full-width
+			button--primary
+			abc-whyte-bold
+			text-12 btn
+			product-form__cart-submit
+		"
+		{% unless product.available %}
+			disabled
+		{% endunless %}
+	>
+		<span data-add-to-cart-text>{% if product.available %}{{ section.settings.add_to_cart_label }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+</span>
+		<span data-product-id="{{ product.id }}" class="igPrice button-price {% if product.gift_card? %} gift-card stealth{% endif %}">
+			-
+	<span class="price-a-b-control">{{ current_variant.price | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+		</span>
+		{% render 'pdp-spinner' %}
+	</button>
+	</div>
+	<div class="atc-wrapper ab-test">
+	<button
+		id="ProductSubmitButton-select-size-{{ section.id }}"
+		type="submit"
+		name="add"
+		data-select-size-test
+		aria-label="{{ section.settings.select_size_label }}"
+    class="
+			product-form__submit
+			button
+			button--full-width
+			button--primary
+			abc-whyte-bold
+			text-12 btn
+			product-form__cart-submit
+			{% if product.available %} needs-size{% endif %}
+		"
+		{% if product.available %}
+			aria-disabled="true"
+		{% else %}
+			disabled
+		{% endif %}
+	>
+		<span data-add-to-cart-text>{% if product.available %}{{ section.settings.select_size_label }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+</span>
+		<span data-product-id="{{ product.id }}" class="igPrice button-price {% if product.gift_card? %} gift-card stealth{% endif %}">
+			-
+	<span class="price-a-b-control">{{ current_variant.price | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+		</span>
+		{% render 'pdp-spinner' %}
+	</button>
+	</div>
+						<div class="waitlist-wrapper">
+							<p class="waitlist-text abc-whyte-bold center">
+									{{ section.settings.waitlist_text }}
+							</p>
+							<modal-opener class="no-js-hidden cb_BISModal_trigger" data-modal="#waitlist-modal">
+								<button type="button" class="button button--third button--full-width">
+										{{ section.settings.waitlist_button }}
+								</button>
+							</modal-opener>
+						</div>
+				</div>
+			</div>
+						{%- endform -%}
+					</product-form>
+	<div class="product-messages">
+		<div class="buy-save-msg-wrapper">
+			{%- if buy_x_tag and show_quantity %}
+			<p class="text-buy-x-for-y abc-whyte-bold text-14 lh-15 color-black">{{ section.settings.buy_x_text }}</p>
+			{%- endif %}
+			{% render 'pdp-klarna', product: product, section: section, amount: current_variant.price %}
+		</div>
+	</div>
+	<script src="{{ 'upsell-product-bundle.js' | asset_url }}" defer="defer"></script>
+	{%- if section.settings.rebuy_widget_id != blank %}
+	<div class="pdp-rebuy-upsells-wrapper">
+		<div data-rebuy-id="{{ section.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>{% render 'pdp-rebuy-skeleton', widget_id: section.settings.rebuy_widget_id %}
+	</div>
+	{%- endif %}
+	<div class="product-upsells">
+		{%- assign upsell_card = product.metafields.custom.bundle_upsell.value %}
+		{%- if upsell_card != blank %}
+			{% render 'pdp-bundle-upsell', card: upsell_card, section: section %}
+		{%- endif %}
+	</div>
+				</div>
+				{%- endif %}
+				{%- liquid
+					assign accordion_items = product.metafields.custom.accordion_items.value
+					assign first_item = accordion_items | first
+					assign lead_item = false
+					if first_item != blank and first_item.before_description.value == true
+						assign lead_item = true
+					endif
+					assign number = 0
+				-%}
+				{%- if product.gift_card? or show_bundle_form %}
+				<div class="product__description rte quick-add-hidden" >
+					{{ product.description }}
+				</div>
+				{%- else %}
+				<div class="accordion-wrapper product_accordion">
+					<custom-accordion data-allow-multiple-open="false">
+						{%- if lead_item -%}
+							{%- assign number = number | plus: 1 -%}
+							{% render 'pdp-accordion-item', title: first_item.title.value, number: number, initial_index: 1, open: true, item: first_item, padding: section.settings.accordion_padding, margin: section.settings.accordion_margin %}
+							{% render 'pdp-accordion-item', title: section.settings.description_title, number: '', initial_index: 0, open: false, body: product.description, padding: section.settings.accordion_padding, margin: section.settings.accordion_margin %}
+						{%- else -%}
+							{%- assign number = number | plus: 1 -%}
+							{% render 'pdp-accordion-item', title: section.settings.description_title, number: number, initial_index: 1, open: true, body: product.description, padding: section.settings.accordion_padding, margin: section.settings.accordion_margin %}
+						{%- endif -%}
+						{%- for item in accordion_items -%}
+							{%- if forloop.first and lead_item -%}{%- continue -%}{%- endif -%}
+							{%- assign number = number | plus: 1 -%}
+							{% render 'pdp-accordion-item', title: item.title.value, number: number, initial_index: 1, open: false, item: item, padding: section.settings.accordion_padding, margin: section.settings.accordion_margin %}
+						{%- endfor -%}
+					</custom-accordion>
+				</div>
+				{%- endif %}
+			</product-info>
+		</div>
+	</div>
+	<script src="{{ 'sticky-add-to-cart.js' | asset_url }}" defer="defer"></script>
+<sticky-add-to-cart
+	class="
+		sticky-add-to-cart
+		sticky-add-wrapper-{{ localization.country.iso_code }}
+		invisible
+		additional-header
+		product_page_fixed_bottom
+	">
+	<div class="sticky-container">
+		<div class="details">
+			<h2 class="abc-whyte-bold text-no-transform text-24 ls-minus-003 lh-12">{{ display_title }}</h2>
+			{%- if template_product -%}{%- render 'pdp-price', product: product, variant: current_variant, price_class: 'price--large' -%}{%- else -%}{%- render 'pdp-price', product: template_product, variant: nil, price_class: 'price--large' -%}{%- endif -%}
+		</div>
+		<div class="controls">
+			<div class="js-message text-14 text-center small-hide medium-hide"></div>
+				<div class="free-shipping-text-mobile ab-control text-14 text-center large-up-hide">
+					{{ section.settings.sticky_shipping_text }}
+				</div>
+				<div class="free-shipping-text-mobile ab-test text-14 text-center large-up-hide">
+					{{ section.settings.sticky_shipping_text_test }}
+				</div>
+			<a
+				href="#ProductInfo-{{ section.id }}"
+				class="button button--full-width button--primary"
+			>
+				<span>
+					{{ section.settings.sticky_button_label }}
+				</span>
+			</a>
+		</div>
+	</div>
+</sticky-add-to-cart>
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			function isIE() {
+				const ua = window.navigator.userAgent;
+				const msie = ua.indexOf('MSIE ');
+				const trident = ua.indexOf('Trident/');
+
+				return msie > 0 || trident > 0;
+			}
+
+			if (!isIE()) return;
+			const hiddenInput = document.querySelector('#{{ product_form_id }} input[name="id"]');
+			const noScriptInputWrapper = document.createElement('div');
+			const variantSwitcher =
+				document.querySelector('variant-radios[data-section="{{ section.id }}"]') ||
+				document.querySelector('variant-selects[data-section="{{ section.id }}"]');
+			noScriptInputWrapper.innerHTML = document.querySelector(
+				'.product-form__noscript-wrapper-{{ section.id }}'
+			).textContent;
+			variantSwitcher.outerHTML = noScriptInputWrapper.outerHTML;
+
+			document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function (event) {
+				hiddenInput.value = event.currentTarget.value;
+			});
+		});
+	</script>{% render 'pdp-json-ld', product: product, section: section %}
+</section>
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Only when this section is added to a page (product pages use their own product)."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "default": 24,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_reviews_section",
+      "label": "Hide reviews section",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_favorites",
+      "label": "Show favourites heart on images",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "utm_sources",
+      "label": "UTM sources (alternate gallery)",
+      "default": "utm_source=facebook,utm_medium=fb-paid-social,utm_source=tiktok,utm_medium=paid-social",
+      "info": "Visitors with these UTM parameters see the product.metafields.custom.utm_media images."
+    },
+    {
+      "type": "header",
+      "content": "Breadcrumbs"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_all_label",
+      "label": "\"All\" link label",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_all_title",
+      "label": "\"All\" link title",
+      "default": "Shop All"
+    },
+    {
+      "type": "url",
+      "id": "breadcrumb_all_link",
+      "label": "\"All\" link",
+      "info": "Empty = /collections/all-products"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_swim_tag",
+      "label": "Swim products tag",
+      "default": "Prow Swim 2026"
+    },
+    {
+      "type": "collection",
+      "id": "breadcrumb_swim_collection",
+      "label": "Swim collection"
+    },
+    {
+      "type": "header",
+      "content": "Swim badge"
+    },
+    {
+      "type": "text",
+      "id": "swim_badge_type",
+      "label": "Show for product types containing",
+      "default": "Swim"
+    },
+    {
+      "type": "text",
+      "id": "swim_badge_label",
+      "label": "Badge label",
+      "default": "Swim"
+    },
+    {
+      "type": "header",
+      "content": "Colour swatches"
+    },
+    {
+      "type": "text",
+      "id": "fabric_label",
+      "label": "Fabric selector label",
+      "default": "Fabric:"
+    },
+    {
+      "type": "checkbox",
+      "id": "split_core_limited",
+      "label": "Split core / limited colours",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "split_sale",
+      "label": "Split sale colours",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "promo_collection_handle",
+      "label": "Promo collection handle"
+    },
+    {
+      "type": "text",
+      "id": "sale_split_tags",
+      "label": "Sale split tags",
+      "default": "Labor Day Sale 2026"
+    },
+    {
+      "type": "text",
+      "id": "sale_split_label_sale",
+      "label": "Sale colours label",
+      "default": "Labor Day Sale Colors"
+    },
+    {
+      "type": "text",
+      "id": "sale_split_label_rest",
+      "label": "Other colours label",
+      "default": "Additional Colors"
+    },
+    {
+      "type": "header",
+      "content": "Limited time offer"
+    },
+    {
+      "type": "color",
+      "id": "offer_background",
+      "label": "Banner background",
+      "default": "#e0ecf0"
+    },
+    {
+      "type": "color",
+      "id": "offer_text_color",
+      "label": "Banner text",
+      "default": "#202020"
+    },
+    {
+      "type": "header",
+      "content": "Final sale"
+    },
+    {
+      "type": "text",
+      "id": "final_sale_tag",
+      "label": "Final sale tag",
+      "default": "final_sale"
+    },
+    {
+      "type": "text",
+      "id": "final_sale_title",
+      "label": "Title",
+      "default": "Final Sale."
+    },
+    {
+      "type": "text",
+      "id": "final_sale_text",
+      "label": "Text",
+      "default": "This item is not eligible for return or exchange."
+    },
+    {
+      "type": "text",
+      "id": "final_sale_link_label",
+      "label": "Link label",
+      "default": "Learn more"
+    },
+    {
+      "type": "text",
+      "id": "final_sale_link",
+      "label": "Link",
+      "default": " https://www.wearpepper.com/pages/faq?a=Can-I-return-or-exchange-an-item-that-is-Final-Sale---id--7pDC0ib6QueLK78jWv8wKw"
+    },
+    {
+      "type": "text",
+      "id": "final_sale_property",
+      "label": "Cart line property value",
+      "default": "Not eligible for return or exchange."
+    },
+    {
+      "type": "text",
+      "id": "gift_card_property",
+      "label": "Gift card line property value",
+      "default": "value excluded from free shipping minimum"
+    },
+    {
+      "type": "header",
+      "content": "Quantity"
+    },
+    {
+      "type": "text",
+      "id": "quantity_types",
+      "label": "Show quantity for product types",
+      "default": "Underwear,Accessories,Stockings"
+    },
+    {
+      "type": "text",
+      "id": "quantity_tag",
+      "label": "Always show quantity tag",
+      "default": "show_quantity_selector"
+    },
+    {
+      "type": "text",
+      "id": "no_quantity_tag",
+      "label": "Never show quantity tag",
+      "default": "Prow Swim 2026"
+    },
+    {
+      "type": "text",
+      "id": "buy_x_text",
+      "label": "Multi-buy message",
+      "default": "Add  & save!"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "select_size_label",
+      "label": "Select size label",
+      "default": "Select a size"
+    },
+    {
+      "type": "text",
+      "id": "waitlist_text",
+      "label": "Waitlist text",
+      "default": "This item is on 🔥! Sign up for back in stock emails."
+    },
+    {
+      "type": "text",
+      "id": "waitlist_button",
+      "label": "Waitlist button",
+      "default": "Join The Waitlist"
+    },
+    {
+      "type": "header",
+      "content": "Klarna"
+    },
+    {
+      "type": "text",
+      "id": "klarna_message_before",
+      "label": "Message",
+      "default": "or 4 interest free payments of"
+    },
+    {
+      "type": "text",
+      "id": "klarna_message_after",
+      "label": "Message end",
+      "default": "with"
+    },
+    {
+      "type": "text",
+      "id": "klarna_modal_pricing",
+      "label": "Modal pricing",
+      "default": "4 interest free payments of"
+    },
+    {
+      "type": "text",
+      "id": "klarna_modal_headline",
+      "label": "Modal headline",
+      "default": "Buy what you love and split the cost. It's easy and interest-free."
+    },
+    {
+      "type": "richtext",
+      "id": "klarna_modal_content",
+      "label": "Modal text",
+      "default": "<p>See payment <a href=\"https://cdn.klarna.com/1.0/shared/content/legal/terms/0/en_us/sliceitinx\" target=\"_blank\">terms</a>. A highter initial payment may be required for some consumers. CA residents: Loans made or arranged pursuant to a California Finance Lenders Law license.</p>"
+    },
+    {
+      "type": "text",
+      "id": "klarna_modal_close",
+      "label": "Modal close button",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Upsells"
+    },
+    {
+      "type": "text",
+      "id": "rebuy_widget_id",
+      "label": "Rebuy widget ID",
+      "default": "284944"
+    },
+    {
+      "type": "text",
+      "id": "bundle_upsell_badge",
+      "label": "Bundle badge (before %)",
+      "default": "BUNDLE & SAVE"
+    },
+    {
+      "type": "text",
+      "id": "bundle_badge_type",
+      "label": "Bundle saving badge: product type",
+      "default": "Bundle"
+    },
+    {
+      "type": "text",
+      "id": "bundle_badge_label",
+      "label": "Bundle saving badge label",
+      "default": "Save"
+    },
+    {
+      "type": "checkbox",
+      "id": "bundle_form",
+      "label": "Bundle form (select each item)",
+      "info": "Products with the custom.bundle_items metafield (list of products) show one colour/size picker per item.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bundle_headline",
+      "label": "Bundle form headline",
+      "default": "Select Sizes & Colors"
+    },
+    {
+      "type": "header",
+      "content": "Accordion"
+    },
+    {
+      "type": "text",
+      "id": "description_title",
+      "label": "Description title",
+      "default": "Description"
+    },
+    {
+      "type": "range",
+      "id": "accordion_padding",
+      "label": "Heading padding",
+      "default": 10,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "accordion_margin",
+      "label": "Content margin",
+      "default": 20,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Sticky add to cart"
+    },
+    {
+      "type": "richtext",
+      "id": "sticky_shipping_text",
+      "label": "Shipping text",
+      "default": "<p>FREE Shipping Over $125 | FREE Returns</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "sticky_shipping_text_test",
+      "label": "Shipping text (A/B test)",
+      "default": "<p>FREE Shipping Over $125 | FREE Returns</p>"
+    },
+    {
+      "type": "text",
+      "id": "sticky_button_label",
+      "label": "Button label",
+      "default": "Add to cart"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "judgeme_badge",
+      "name": "Judge.me badge",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Prints the Judge.me preview badge stored in the product metafield judgeme.badge (Judge.me manual installation)."
+        }
+      ]
+    },
+    {
+      "type": "text_with_icon",
+      "name": "Text with icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Link title"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_returns_message",
+          "label": "Returns message",
+          "default": false,
+          "info": "Hidden on products whose metafield custom.hide_returns_message is true."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,85 @@
+{%- style -%}
+#shopify-section-{{ section.id }}.how-it-works-section{
+	    background-color: {{ section.settings.background_color | default: 'rgba(0,0,0,0)' }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }}.how-it-works-section .title__wrapper,
+	#shopify-section-{{ section.id }}.how-it-works-section .rows__container .row-info-wrapper p{
+		color: {{ section.settings.text_color }};
+	}
+	 @media(max-width: 989px){
+		#shopify-section-{{ section.id }}.how-it-works-section{
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+	 }
+{%- endstyle -%}
+<div class="how-it-works-container page-width">
+	{%- if section.settings.button_label != blank -%}
+		<a class="button apply-btn large-up-hide" href="{{ section.settings.button_link }}">
+			{{ section.settings.button_label }}
+		</a>
+	{%- endif -%}
+	<div class="left__wrapper">
+		{%- if section.settings.title != blank -%}
+			<h2 class="title__wrapper text-48 text-40-mobile text-center-mobile">
+				{{ section.settings.title }}
+			</h2>
+		{%- endif -%}
+		<div class="rows__container">
+			{%- for block in section.blocks -%}
+				<div class="row-wrapper" {{ block.shopify_attributes }}>
+					<div class="row-title-wrapper moret-book text-24 text-center-mobile">
+							{{ block.settings.title }}
+						</div>
+					<div class="row-info-wrapper text-18 abc-whyte-book text-center-mobile">{{ block.settings.text }}</div>
+				</div>
+			{%- endfor -%}
+		</div>
+		{%- if section.settings.button_label != blank -%}
+			<a class="button apply-btn small-hide medium-hide" href="{{ section.settings.button_link }}">
+				{{ section.settings.button_label }}
+			</a>
+		{%- endif -%}
+	</div>
+	<div class="right__wrapper">
+		{%- if section.settings.image != blank -%}
+			<div class="featured-media-wrapper">
+				{%- render 'g-picture', image: section.settings.image, mobile_image: section.settings.image_mobile, breakpoint: 990, desktop_size: '800x', mobile_size: '600x', lazy: false -%}
+			</div>
+		{%- endif -%}
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Creator program steps",
+  "tag": "section",
+  "class": "how-it-works-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "APPLY" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, below 990px)" },
+    { "type": "color", "id": "background_color", "label": "Background color" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231F20" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Top padding (desktop)", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Bottom padding (desktop)", "default": 42 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Top padding (mobile)", "default": 18 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Bottom padding (mobile)", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Number / title" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Creator program steps" }]
+}
+{% endschema %}

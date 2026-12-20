@@ -1,0 +1,171 @@
+<script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+	assign performed = false
+	if predictive_search.performed
+		assign performed = true
+	endif
+-%}
+<predictive-search>
+	<div class="predictive-search-overlay js-search-drawer-close">{{ section.settings.overlay_text }}</div>
+	<div class="predictive-search-drawer" tabindex="-1">
+		<div class="predictive-search-container">
+			<form action="{{ routes.search_url }}" method="get" role="search">
+				<div class="fields">
+					<button aria-label="search" type="submit" class="search-icon-button">{% render 'header-icon-search' %}</button>
+					<input
+						id="Search"
+						class="abc-whyte-bold"
+						type="search"
+						placeholder="{{ section.settings.placeholder | escape }}"
+						name="q"
+						value="{{ search.terms | escape }}"
+						role="combobox"
+						aria-expanded="false"
+						aria-owns="predictive-search-results"
+						aria-controls="predictive-search-results"
+						aria-haspopup="listbox"
+						aria-autocomplete="list"
+					>
+					<input name="options[prefix]" type="hidden" value="last">
+					<button aria-label="close" type="button" class="btn--link js-search-drawer-close header-close-search-btn">
+						{% render 'header-icon-close' %}
+					</button>
+				</div>
+				<hr>
+				<div id="predictive-search">
+					<div id="predictive-search-results">
+						<div class="search-results-container">
+							<div id="filters" class="hide">
+                {% if section.settings.excluded_collections != blank %}
+                <div data-filter-type="collection">{{ section.settings.excluded_collections }}</div>
+                {% endif %}
+                {% if section.settings.excluded_pages != blank %}
+                <div data-filter-type="page">{{ section.settings.excluded_pages }}</div>
+                {% endif %}
+              </div>
+							<div class="empty-results-mobile hide">
+							{%- if performed %}
+        <p>
+            {{ section.settings.no_results_text }}  <strong class="abc-whyte-bold">{{ predictive_search.terms | escape }}</strong>
+        </p>
+         <button class="btn empty-search-button abc-whyte-bold">{{ section.settings.view_all_text }}
+                “{{ predictive_search.terms | escape }}”
+        </button>
+        {% if section.settings.mobile_message != blank %}
+          <p class='mobile-message'>{{ section.settings.mobile_message }}</p>
+        {% endif %}
+							{%- else %}
+    <p>{{ section.settings.start_typing_text }}</p>
+							{%- endif %}
+</div>
+							<div class="search-sidebar">
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'heading' %}
+                <h3 class="abc-whyte-bold" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h3>
+            {%- when 'link' -%}
+              {%- if block.settings.link != blank %}
+  <a href="{{ block.settings.link }}"
+      aria-label="Navigate to {{ block.settings.link_type }}: {{ block.settings.title }}"
+      data-type="{{ block.settings.link_type }}"
+    class="search-category"
+    {{ block.shopify_attributes }}
+  >
+    <span class="category-title">{{ block.settings.title }}</span>
+  </a>
+              {%- endif -%}
+        {%- endcase -%}
+    {%- endfor %}
+</div>
+							<div class="search-results">
+								{%- if performed %}
+  <h3 class="predictive-search-products-title abc-whyte-bold">{{ section.settings.products_heading | escape }}</h3><div class="predictive-search-products" role="listbox" aria-labelledby="predictive-search-products">
+	{%- for product in predictive_search.resources.products -%}
+		{%- liquid
+			assign description = ''
+			for tag in product.tags
+				if tag contains 'card_description:'
+					assign tag_name = tag | split: ':' | first
+					if tag_name == 'card_description'
+						assign description = tag | remove_first: 'card_description:'
+						break
+					endif
+				endif
+			endfor
+		-%}
+        <a href="{{ product.url }}" class="search-card">
+          <div class="image-wrapper rounded-11" style="overflow: hidden;">
+            {%- if product.featured_media %}
+            {{ product.featured_media | image_url: width: 250 | image_tag: widths: '250', width: 250, height: 250, loading: 'lazy' }}
+            {%- endif %}
+          </div>
+          <div class="content-wrapper">
+            <div class="product-title abc-whyte-bold">{{ product.title | escape }}</div>
+            <div class="product-price abc-whyte-bold">
+	{% render 'header-price', product_id: product.id, price: product.price, compare_at: product.compare_at_price %}
+            </div>
+            <div class="product-description">{{ description }}</div>
+          </div>
+        </a>
+	{%- endfor -%}
+  </div>
+								{%- else %}
+  <h3 class="predictive-search-products-title abc-whyte-bold">{{ section.settings.products_heading | escape }}</h3>
+    <p>{{ section.settings.start_typing_text }}</p>
+								{%- endif %}
+							</div>
+						</div>
+						{%- if performed %}
+<button class="btn search-button abc-whyte-bold">{{ section.settings.view_all_text }}
+                “{{ predictive_search.terms | escape }}”
+            </button>
+						{%- endif %}
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</predictive-search>
+{% schema %}
+{
+	"name": "Search drawer",
+	"tag": "div",
+	"class": "search-drawer closed",
+	"settings": [
+		{ "type": "text", "id": "placeholder", "label": "Search field placeholder", "default": "Search" },
+		{ "type": "text", "id": "overlay_text", "label": "Overlay text (hidden)", "default": "[U+200F]" },
+		{ "type": "text", "id": "start_typing_text", "label": "Empty search text", "default": "Start typing for search results" },
+		{ "type": "text", "id": "products_heading", "label": "Products heading", "default": "Products" },
+		{ "type": "text", "id": "no_results_text", "label": "No results text", "default": "Sorry, nothing found for" },
+		{ "type": "text", "id": "view_all_text", "label": "View all button", "default": "View All" },
+		{ "type": "text", "id": "mobile_message", "label": "Mobile no-results message", "default": "Check out some of these popular searches:" },
+		{ "type": "textarea", "id": "excluded_collections", "label": "Hidden collections (keywords)", "info": "Collections whose title contains one of these comma separated words are not suggested." },
+		{ "type": "textarea", "id": "excluded_pages", "label": "Hidden pages (keywords)", "info": "Pages whose title contains one of these comma separated words are not suggested." }
+	],
+	"blocks": [
+		{
+			"type": "heading",
+			"name": "Heading",
+			"settings": [
+				{ "type": "text", "id": "heading", "label": "Heading", "default": "Popular searches" }
+			]
+		},
+		{
+			"type": "link",
+			"name": "Link",
+			"settings": [
+				{ "type": "text", "id": "title", "label": "Title", "default": "Underwire bra" },
+				{ "type": "url", "id": "link", "label": "Link" },
+				{
+					"type": "select", "id": "link_type", "label": "Link type", "default": "collection",
+					"options": [
+						{ "value": "collection", "label": "Collection" },
+						{ "value": "page", "label": "Page" },
+						{ "value": "product", "label": "Product" }
+					]
+				}
+			]
+		}
+	]
+}
+{% endschema %}

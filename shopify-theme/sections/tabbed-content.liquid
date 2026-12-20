@@ -1,0 +1,131 @@
+{%- style -%}
+	#shopify-section-{{ section.id }} {
+		--tc-background: {{ section.settings.background }};
+		--tc-background-mobile: {{ section.settings.background_mobile }};
+		--tc-panel-bg: {{ section.settings.panel_background }};
+		--tc-heading-color: {{ section.settings.heading_color }};
+		--tc-tab-active-bg: {{ section.settings.tab_active_background }};
+		--tc-tab-active-title: {{ section.settings.tab_active_title }};
+		--tc-tab-inactive-border: {{ section.settings.tab_inactive_border }};
+		--tc-tab-inactive-title: {{ section.settings.tab_inactive_title }};
+		--tc-tab-description: {{ section.settings.tab_description }};
+		--tc-image-height: {{ section.settings.image_height }}px;
+	}
+	.section-{{ section.id }}-padding {
+		padding-top: {{ section.settings.padding_top_mobile }}px;
+		padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	}
+	@media screen and (min-width: 750px) {
+		.section-{{ section.id }}-padding {
+			padding-top: {{ section.settings.padding_top }}px;
+			padding-bottom: {{ section.settings.padding_bottom }}px;
+		}
+	}
+{%- endstyle -%}
+<tabbed-content class="tabbed-content">
+	<div class="page-width section-{{ section.id }}-padding">
+		<div class="tabbed-content__layout">
+			<div class="tabbed-content__content">
+				{%- if section.settings.heading != blank -%}<h2 class="tabbed-content__heading {{ section.settings.heading_font }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+				<div class="tabbed-content__tabs" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+					{%- for block in section.blocks -%}
+						<div
+							class="tabbed-content__tab{% if forloop.first %} tabbed-content__tab--active{% endif %}"
+							role="tab"
+							tabindex="0"
+							aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+							aria-controls="tabbed-content-panel-{{ section.id }}"
+							data-tab-index="{{ forloop.index0 }}"
+							{{ block.shopify_attributes }}
+						>
+							<h3 class="tabbed-content__tab-title {{ section.settings.tab_font }}">{{ block.settings.title | escape }}</h3>
+							<div class="tabbed-content__description {{ section.settings.tab_font }}">
+								{{ block.settings.description }}
+							</div>
+						</div>
+					{%- endfor -%}
+				</div>
+			</div>
+			<div
+				class="tabbed-content__image-panel"
+				id="tabbed-content-panel-{{ section.id }}"
+				role="tabpanel"
+			>
+				{%- for block in section.blocks -%}
+					{%- liquid
+						assign desktop_image = block.settings.image
+						assign mobile_image = block.settings.image_mobile | default: block.settings.image
+						assign image_alt = block.settings.image_alt
+						if image_alt == blank
+							assign image_alt = mobile_image.alt
+						endif
+					-%}
+					<div
+						class="tabbed-content__image{% if forloop.first %} tabbed-content__image--active{% endif %}"
+						data-tab-image="{{ forloop.index0 }}"
+					>
+					{%- if mobile_image != blank %}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ desktop_image | default: mobile_image | img_url: '800x' }}">
+    <img
+         src="{{ mobile_image | img_url: '500x' }}"
+         loading="lazy"
+         class=""
+         alt="{{ image_alt | escape }}"
+         width="500"
+         height="{{ 500 | divided_by: mobile_image.aspect_ratio | round }}"
+         >
+  </picture>
+					{%- endif %}
+</div>
+				{%- endfor -%}
+			</div>
+		</div>
+	</div>
+</tabbed-content>
+<script src="{{ 'section-tabbed-content.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Tabbed content",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Makes Pepper Unique" },
+    { "type": "text", "id": "heading_font", "label": "Heading font class", "default": "moret-book" },
+    { "type": "text", "id": "tab_font", "label": "Tab font class", "default": "abc-whyte-book" },
+    { "type": "range", "id": "image_height", "label": "Image height", "min": 200, "max": 800, "step": 10, "unit": "px", "default": 480 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f6f4f2" },
+    { "type": "color", "id": "background_mobile", "label": "Background mobile", "default": "#ffffff" },
+    { "type": "color", "id": "panel_background", "label": "Panel background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#241f21" },
+    { "type": "color", "id": "tab_active_background", "label": "Active tab background", "default": "#f6f4f2" },
+    { "type": "color", "id": "tab_active_title", "label": "Active tab title", "default": "#241f21" },
+    { "type": "color", "id": "tab_inactive_border", "label": "Inactive tab border", "default": "#f0f0ef" },
+    { "type": "color", "id": "tab_inactive_title", "label": "Inactive tab title", "default": "#ababa7" },
+    { "type": "color", "id": "tab_description", "label": "Tab description", "default": "#5d5d5d" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "label": "Top padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 52 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding desktop", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 39 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "description", "label": "Description" },
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)", "info": "Leave empty to use the desktop image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Leave empty to use the image's own alt text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Tabbed content", "blocks": [ { "type": "tab" }, { "type": "tab" }, { "type": "tab" } ] }
+  ]
+}
+{% endschema %}

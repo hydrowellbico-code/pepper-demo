@@ -1,0 +1,511 @@
+{
+  "current": {
+    "logo_width": 90,
+    "color_schemes": {
+      "background-1": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#231f20",
+          "button": "#231f20",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#231f20",
+          "shadow": "#231f20"
+        }
+      },
+      "background-2": {
+        "settings": {
+          "background": "#f3f3f3",
+          "background_gradient": "",
+          "text": "#231f20",
+          "button": "#231f20",
+          "button_label": "#f3f3f3",
+          "secondary_button_label": "#231f20",
+          "shadow": "#231f20"
+        }
+      },
+      "inverse": {
+        "settings": {
+          "background": "#242833",
+          "background_gradient": "",
+          "text": "#fafafa",
+          "button": "#ffffff",
+          "button_label": "#231f20",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#231f20"
+        }
+      },
+      "accent-1": {
+        "settings": {
+          "background": "#231f20",
+          "background_gradient": "",
+          "text": "#fafafa",
+          "button": "#ffffff",
+          "button_label": "#231f20",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#231f20"
+        }
+      },
+      "accent-2": {
+        "settings": {
+          "background": "#bfcdc1",
+          "background_gradient": "",
+          "text": "#231f20",
+          "button": "#ffffff",
+          "button_label": "#231f20",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#231f20"
+        }
+      },
+      "scheme-24c51c77-d8cc-4dce-9fdf-79b981e246e7": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#231f20",
+          "button": "#231f20",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#231f20",
+          "shadow": "#231f20"
+        }
+      },
+      "scheme-83d134de-fc7f-45f8-b101-62199cf52f04": {
+        "settings": {
+          "background": "#F4F2EF",
+          "background_gradient": "",
+          "text": "#231f20",
+          "button": "#231f20",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#231f20",
+          "shadow": "#231f20"
+        }
+      }
+    },
+    "type_header_font": "assistant_n4",
+    "heading_scale": 100,
+    "type_body_font": "assistant_n4",
+    "body_scale": 100,
+    "page_width": 1200,
+    "spacing_sections": 0,
+    "spacing_grid_horizontal": 8,
+    "spacing_grid_vertical": 8,
+    "animations_reveal_on_scroll": false,
+    "animations_hover_elements": "default",
+    "buttons_border_thickness": 1,
+    "buttons_border_opacity": 100,
+    "buttons_radius": 0,
+    "buttons_shadow_opacity": 0,
+    "buttons_shadow_horizontal_offset": 0,
+    "buttons_shadow_vertical_offset": 4,
+    "buttons_shadow_blur": 5,
+    "variant_pills_border_thickness": 1,
+    "variant_pills_border_opacity": 55,
+    "variant_pills_radius": 40,
+    "variant_pills_shadow_opacity": 0,
+    "variant_pills_shadow_horizontal_offset": 0,
+    "variant_pills_shadow_vertical_offset": 4,
+    "variant_pills_shadow_blur": 5,
+    "inputs_border_thickness": 1,
+    "inputs_border_opacity": 55,
+    "inputs_radius": 0,
+    "inputs_shadow_opacity": 0,
+    "inputs_shadow_horizontal_offset": 0,
+    "inputs_shadow_vertical_offset": 4,
+    "inputs_shadow_blur": 5,
+    "card_style": "standard",
+    "card_image_padding": 0,
+    "card_text_alignment": "left",
+    "card_color_scheme": "background-1",
+    "card_border_thickness": 0,
+    "card_border_opacity": 10,
+    "card_corner_radius": 12,
+    "card_shadow_opacity": 0,
+    "card_shadow_horizontal_offset": 0,
+    "card_shadow_vertical_offset": 4,
+    "card_shadow_blur": 5,
+    "collection_card_style": "standard",
+    "collection_card_image_padding": 0,
+    "collection_card_text_alignment": "left",
+    "collection_card_color_scheme": "background-1",
+    "collection_card_border_thickness": 0,
+    "collection_card_border_opacity": 10,
+    "collection_card_corner_radius": 0,
+    "collection_card_shadow_opacity": 0,
+    "collection_card_shadow_horizontal_offset": 0,
+    "collection_card_shadow_vertical_offset": 4,
+    "collection_card_shadow_blur": 5,
+    "blog_card_style": "standard",
+    "blog_card_image_padding": 0,
+    "blog_card_text_alignment": "left",
+    "blog_card_color_scheme": "background-1",
+    "blog_card_border_thickness": 0,
+    "blog_card_border_opacity": 10,
+    "blog_card_corner_radius": 0,
+    "blog_card_shadow_opacity": 0,
+    "blog_card_shadow_horizontal_offset": 0,
+    "blog_card_shadow_vertical_offset": 4,
+    "blog_card_shadow_blur": 5,
+    "text_boxes_border_thickness": 0,
+    "text_boxes_border_opacity": 10,
+    "text_boxes_radius": 0,
+    "text_boxes_shadow_opacity": 0,
+    "text_boxes_shadow_horizontal_offset": 0,
+    "text_boxes_shadow_vertical_offset": 4,
+    "text_boxes_shadow_blur": 5,
+    "media_border_thickness": 1,
+    "media_border_opacity": 5,
+    "media_radius": 12,
+    "media_shadow_opacity": 0,
+    "media_shadow_horizontal_offset": 0,
+    "media_shadow_vertical_offset": 4,
+    "media_shadow_blur": 5,
+    "popup_border_thickness": 1,
+    "popup_border_opacity": 10,
+    "popup_corner_radius": 0,
+    "popup_shadow_opacity": 5,
+    "popup_shadow_horizontal_offset": 0,
+    "popup_shadow_vertical_offset": 4,
+    "popup_shadow_blur": 5,
+    "drawer_border_thickness": 1,
+    "drawer_border_opacity": 10,
+    "drawer_shadow_opacity": 0,
+    "drawer_shadow_horizontal_offset": 0,
+    "drawer_shadow_vertical_offset": 4,
+    "drawer_shadow_blur": 5,
+    "badge_position": "bottom left",
+    "badge_corner_radius": 40,
+    "sale_badge_color_scheme": "accent-2",
+    "sold_out_badge_color_scheme": "inverse",
+    "social_facebook_link": "https://www.facebook.com/wearpepper",
+    "social_instagram_link": "https://www.instagram.com/wearpepper/",
+    "social_tiktok_link": "https://www.tiktok.com/@wearpepper",
+    "social_pinterest_link": "https://www.pinterest.com/wearpepper/",
+    "predictive_search_enabled": true,
+    "predictive_search_show_vendor": false,
+    "predictive_search_show_price": true,
+    "currency_code_enabled": false,
+    "cart_type": "drawer",
+    "show_vendor": false,
+    "show_cart_note": false,
+    "favicon": "shopify://shop_images/Pepper_Favicon_v2.jpg",
+    "discount_buy_for_label": "Mix & Match {X} for {Y}",
+    "discount_buy_save_label": "Buy {X}, Save {Y}",
+    "discount_starter_kit": 15,
+    "discount_buy_x_for_y": 10,
+    "discount_buy_x_save_y": 10,
+    "discount_buy_x_save_y_intl": 7,
+    "bundle_discount_labels": "cotton-string-thong-custom-3-pack: 21% OFF\ncotton-string-thong-custom-5-pack: 21% OFF\njaclyn-s-favorites-custom-pack: 15% OFF\nlifted-loved-custom-pack: 15% OFF\npepper-icons-bundle: 20% OFF\nsimply-smooth-t-shirt-bra-trio-3-pack: 15% OFF\nsupima-cotton-lift-up-bra-trio-bundle: 15% OFF\nthe-classic-all-you-bra-trio-3-pack: 15% OFF\nthe-lift-up-bra-trio-3-pack: 15% OFF\nthe-limitless-wirefree-bra-trio-3-pack: 15% OFF\nthe-wirefree-custom-pack:",
+    "sections": {
+      "search-drawer": {
+        "type": "search-drawer",
+        "settings": {
+          "placeholder": "Search",
+          "overlay_text": "[U+200F]",
+          "excluded_collections": "test, loop, colors, testcolors, copy, dev, pair, related, upsell, hidden, LTE New Arrivals, Customers Also Bought, Cart Products, Misc, excluded, marketing, campaign, developer, subcategory, paraiso, pair it with, black friday, sale, includes, splash, ugc, homepage, sub cat, swim gwp",
+          "excluded_pages": "dev, test, copy, pair, splash, ugc, teaser, sign up, early access, canada, get $20 off, limited edition, 20, /the-best-t-shirt-bra-for-small-boobs-new, developer"
+        },
+        "blocks": {
+          "heading_1": {
+            "type": "heading",
+            "settings": {
+              "heading": "Popular searches"
+            }
+          },
+          "link_2": {
+            "type": "link",
+            "settings": {
+              "title": "Underwire bra",
+              "link": "/collections/underwire",
+              "link_type": "collection"
+            }
+          },
+          "link_3": {
+            "type": "link",
+            "settings": {
+              "title": "T-shirt Bra",
+              "link": "/collections/t-shirt",
+              "link_type": "collection"
+            }
+          },
+          "link_4": {
+            "type": "link",
+            "settings": {
+              "title": "Push up bra",
+              "link": "/collections/push-up-bras",
+              "link_type": "collection"
+            }
+          },
+          "link_5": {
+            "type": "link",
+            "settings": {
+              "title": "Strapless Bra",
+              "link": "/collections/strapless",
+              "link_type": "collection"
+            }
+          },
+          "heading_6": {
+            "type": "heading",
+            "settings": {
+              "heading": "Here to help"
+            }
+          },
+          "link_7": {
+            "type": "link",
+            "settings": {
+              "title": "Size & Fit Guide",
+              "link": "https://www.wearpepper.com/pages/fit-guide-new",
+              "link_type": "page"
+            }
+          },
+          "link_8": {
+            "type": "link",
+            "settings": {
+              "title": "Shipping & Delivery",
+              "link": "https://www.wearpepper.com/pages/faq?a=What-shipping-methods-do-you-offer---id--AE9S5L5dQxik7qBcvsMpQw",
+              "link_type": "page"
+            }
+          },
+          "link_9": {
+            "type": "link",
+            "settings": {
+              "title": "Returns & Exchanges",
+              "link": "https://www.wearpepper.com/pages/returns-exchanges",
+              "link_type": "page"
+            }
+          },
+          "link_10": {
+            "type": "link",
+            "settings": {
+              "title": "Contact Us",
+              "link": "https://www.wearpepper.com/pages/faq?hcUrl=%2Fen-US%2Fcontact",
+              "link_type": "page"
+            }
+          }
+        },
+        "block_order": [
+          "heading_1",
+          "link_2",
+          "link_3",
+          "link_4",
+          "link_5",
+          "heading_6",
+          "link_7",
+          "link_8",
+          "link_9",
+          "link_10"
+        ]
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "free_shipping_threshold": 125,
+          "free_shipping_thresholds": "AU:150\nAT:165\nBE:165\nCA:130\nCZ:3960\nDK:1225\nFR:160\nDE:160\nHK:1335\nIE:160\nIL:645\nIT:160\nJP:25210\nMX:2930\nNL:165\nNZ:285\nNO:1875\nSA:660\nSG:205\nKR:233830\nES:160\nSE:1915\nCH:155\nAE:645\nGB:80",
+          "empty_text": "Looks like your cart is empty. Let's fill it.",
+          "empty_button_text": "Shop our bestsellers",
+          "empty_button_link": "shopify://collections/best-sellers-1",
+          "tooltip_image": "shopify://shop_images/PepperPerks_Black_2_400x.png",
+          "tooltip_text": "<p>Earn rewards on every purchase, plus unlock exclusive perks. 100 points = $5 USD reward! </p><p><a href=\"/account/login\"><strong>Join now for FREE</strong></a>.</p>",
+          "klarna_content": "<p>See payment <a href=\"https://cdn.klarna.com/1.0/shared/content/legal/terms/0/en_us/sliceitinx\" target=\"_blank\">terms</a>. A highter initial payment may be required for some consumers. CA residents: Loans made or arranged pursuant to a California Finance Lenders Law license.</p>"
+        }
+      }
+    },
+    "content_for_index": []
+  },
+  "presets": {
+    "Default": {
+      "logo_width": 90,
+      "color_schemes": {
+        "background-1": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#231f20",
+            "button": "#231f20",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#231f20",
+            "shadow": "#231f20"
+          }
+        },
+        "background-2": {
+          "settings": {
+            "background": "#f3f3f3",
+            "background_gradient": "",
+            "text": "#231f20",
+            "button": "#231f20",
+            "button_label": "#f3f3f3",
+            "secondary_button_label": "#231f20",
+            "shadow": "#231f20"
+          }
+        },
+        "inverse": {
+          "settings": {
+            "background": "#242833",
+            "background_gradient": "",
+            "text": "#fafafa",
+            "button": "#ffffff",
+            "button_label": "#231f20",
+            "secondary_button_label": "#ffffff",
+            "shadow": "#231f20"
+          }
+        },
+        "accent-1": {
+          "settings": {
+            "background": "#231f20",
+            "background_gradient": "",
+            "text": "#fafafa",
+            "button": "#ffffff",
+            "button_label": "#231f20",
+            "secondary_button_label": "#ffffff",
+            "shadow": "#231f20"
+          }
+        },
+        "accent-2": {
+          "settings": {
+            "background": "#bfcdc1",
+            "background_gradient": "",
+            "text": "#231f20",
+            "button": "#ffffff",
+            "button_label": "#231f20",
+            "secondary_button_label": "#ffffff",
+            "shadow": "#231f20"
+          }
+        },
+        "scheme-24c51c77-d8cc-4dce-9fdf-79b981e246e7": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#231f20",
+            "button": "#231f20",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#231f20",
+            "shadow": "#231f20"
+          }
+        },
+        "scheme-83d134de-fc7f-45f8-b101-62199cf52f04": {
+          "settings": {
+            "background": "#F4F2EF",
+            "background_gradient": "",
+            "text": "#231f20",
+            "button": "#231f20",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#231f20",
+            "shadow": "#231f20"
+          }
+        }
+      },
+      "type_header_font": "assistant_n4",
+      "heading_scale": 100,
+      "type_body_font": "assistant_n4",
+      "body_scale": 100,
+      "page_width": 1200,
+      "spacing_sections": 0,
+      "spacing_grid_horizontal": 8,
+      "spacing_grid_vertical": 8,
+      "animations_reveal_on_scroll": false,
+      "animations_hover_elements": "default",
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 0,
+      "buttons_shadow_opacity": 0,
+      "buttons_shadow_horizontal_offset": 0,
+      "buttons_shadow_vertical_offset": 4,
+      "buttons_shadow_blur": 5,
+      "variant_pills_border_thickness": 1,
+      "variant_pills_border_opacity": 55,
+      "variant_pills_radius": 40,
+      "variant_pills_shadow_opacity": 0,
+      "variant_pills_shadow_horizontal_offset": 0,
+      "variant_pills_shadow_vertical_offset": 4,
+      "variant_pills_shadow_blur": 5,
+      "inputs_border_thickness": 1,
+      "inputs_border_opacity": 55,
+      "inputs_radius": 0,
+      "inputs_shadow_opacity": 0,
+      "inputs_shadow_horizontal_offset": 0,
+      "inputs_shadow_vertical_offset": 4,
+      "inputs_shadow_blur": 5,
+      "card_style": "standard",
+      "card_image_padding": 0,
+      "card_text_alignment": "left",
+      "card_color_scheme": "background-1",
+      "card_border_thickness": 0,
+      "card_border_opacity": 10,
+      "card_corner_radius": 12,
+      "card_shadow_opacity": 0,
+      "card_shadow_horizontal_offset": 0,
+      "card_shadow_vertical_offset": 4,
+      "card_shadow_blur": 5,
+      "collection_card_style": "standard",
+      "collection_card_image_padding": 0,
+      "collection_card_text_alignment": "left",
+      "collection_card_color_scheme": "background-1",
+      "collection_card_border_thickness": 0,
+      "collection_card_border_opacity": 10,
+      "collection_card_corner_radius": 0,
+      "collection_card_shadow_opacity": 0,
+      "collection_card_shadow_horizontal_offset": 0,
+      "collection_card_shadow_vertical_offset": 4,
+      "collection_card_shadow_blur": 5,
+      "blog_card_style": "standard",
+      "blog_card_image_padding": 0,
+      "blog_card_text_alignment": "left",
+      "blog_card_color_scheme": "background-1",
+      "blog_card_border_thickness": 0,
+      "blog_card_border_opacity": 10,
+      "blog_card_corner_radius": 0,
+      "blog_card_shadow_opacity": 0,
+      "blog_card_shadow_horizontal_offset": 0,
+      "blog_card_shadow_vertical_offset": 4,
+      "blog_card_shadow_blur": 5,
+      "text_boxes_border_thickness": 0,
+      "text_boxes_border_opacity": 10,
+      "text_boxes_radius": 0,
+      "text_boxes_shadow_opacity": 0,
+      "text_boxes_shadow_horizontal_offset": 0,
+      "text_boxes_shadow_vertical_offset": 4,
+      "text_boxes_shadow_blur": 5,
+      "media_border_thickness": 1,
+      "media_border_opacity": 5,
+      "media_radius": 12,
+      "media_shadow_opacity": 0,
+      "media_shadow_horizontal_offset": 0,
+      "media_shadow_vertical_offset": 4,
+      "media_shadow_blur": 5,
+      "popup_border_thickness": 1,
+      "popup_border_opacity": 10,
+      "popup_corner_radius": 0,
+      "popup_shadow_opacity": 5,
+      "popup_shadow_horizontal_offset": 0,
+      "popup_shadow_vertical_offset": 4,
+      "popup_shadow_blur": 5,
+      "drawer_border_thickness": 1,
+      "drawer_border_opacity": 10,
+      "drawer_shadow_opacity": 0,
+      "drawer_shadow_horizontal_offset": 0,
+      "drawer_shadow_vertical_offset": 4,
+      "drawer_shadow_blur": 5,
+      "badge_position": "bottom left",
+      "badge_corner_radius": 40,
+      "sale_badge_color_scheme": "accent-2",
+      "sold_out_badge_color_scheme": "inverse",
+      "social_facebook_link": "https://www.facebook.com/wearpepper",
+      "social_instagram_link": "https://www.instagram.com/wearpepper/",
+      "social_tiktok_link": "https://www.tiktok.com/@wearpepper",
+      "social_pinterest_link": "https://www.pinterest.com/wearpepper/",
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": false,
+      "predictive_search_show_price": true,
+      "currency_code_enabled": false,
+      "cart_type": "drawer",
+      "show_vendor": false,
+      "show_cart_note": false,
+      "favicon": "shopify://shop_images/Pepper_Favicon_v2.jpg",
+      "discount_buy_for_label": "Mix & Match {X} for {Y}",
+      "discount_buy_save_label": "Buy {X}, Save {Y}",
+      "discount_starter_kit": 15,
+      "discount_buy_x_for_y": 10,
+      "discount_buy_x_save_y": 10,
+      "discount_buy_x_save_y_intl": 7,
+      "bundle_discount_labels": "cotton-string-thong-custom-3-pack: 21% OFF\ncotton-string-thong-custom-5-pack: 21% OFF\njaclyn-s-favorites-custom-pack: 15% OFF\nlifted-loved-custom-pack: 15% OFF\npepper-icons-bundle: 20% OFF\nsimply-smooth-t-shirt-bra-trio-3-pack: 15% OFF\nsupima-cotton-lift-up-bra-trio-bundle: 15% OFF\nthe-classic-all-you-bra-trio-3-pack: 15% OFF\nthe-lift-up-bra-trio-3-pack: 15% OFF\nthe-limitless-wirefree-bra-trio-3-pack: 15% OFF\nthe-wirefree-custom-pack:"
+    }
+  }
+}

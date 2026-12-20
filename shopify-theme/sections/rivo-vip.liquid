@@ -1,0 +1,724 @@
+<style>#al-vip-{{ section.id }} {
+    --al-bg: {{ section.settings.al_bg }};
+    --al-text: {{ section.settings.al_text }};
+    --al-card-bg: {{ section.settings.al_card_bg }};
+    --al-card-line: {{ section.settings.al_card_line }};
+    --al-number: {{ section.settings.al_number }};
+    --al-heading-font: {{ section.settings.al_heading_font }};
+    --al-heading-weight: {{ section.settings.al_heading_weight }};
+    --al-em-font: {{ section.settings.al_em_font }};
+    --al-body-font: {{ section.settings.al_body_font }};
+    --al-body-weight: {{ section.settings.al_body_weight }};
+    --al-bold-font: {{ section.settings.al_bold_font }};
+    --al-bold-weight: {{ section.settings.al_bold_weight }};
+    --al-title-size: {{ section.settings.al_title_size }};
+    --al-sub-size: {{ section.settings.al_sub_size }};
+    --al-tier-size: {{ section.settings.al_tier_size }};
+    --al-perk-size: {{ section.settings.al_perk_size }};
+    --al-card-max: {{ section.settings.al_card_max }};
+    --al-band: {{ section.settings.al_band }};
+    --al-gap: {{ section.settings.al_gap }};
+    --al-head-gap: {{ section.settings.al_head_gap }};
+    --al-pad-top: {{ section.settings.al_pad_top }};
+    --al-pad-bottom: {{ section.settings.al_pad_bottom }};
+    --al-t1: {{ section.settings.al_t1 }};
+    --al-t2: {{ section.settings.al_t2 }};
+    --al-t3: {{ section.settings.al_t3 }};
+    --al-t4: {{ section.settings.al_t4 }};
+  }
+  @media (min-width: 750px) {
+    #al-vip-{{ section.id }} {
+      --al-title-size: {{ section.settings.al_title_size_desktop }};
+      --al-gap: {{ section.settings.al_gap_desktop }};
+      --al-head-gap: {{ section.settings.al_head_gap_desktop }};
+      --al-pad-top: {{ section.settings.al_pad_top_desktop }};
+      --al-pad-bottom: {{ section.settings.al_pad_bottom_desktop }};
+    }
+  }
+
+  /* Reveal gate. */
+  #al-vip-{{ section.id }} { opacity: 0; animation: al-reveal-{{ section.id }} .01s linear 1.5s forwards; }
+  #al-vip-{{ section.id }}.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-{{ section.id }} { to { opacity: 1; } }
+
+  #al-vip-{{ section.id }} {
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-vip-{{ section.id }} .al-container { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+
+  /* Width chain. */
+  #al-vip-{{ section.id }} :is(.rivo-lp-section, .rivo-content-wrapper, .rivo-lp-content, .rivo-vip-tier-container) {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+    box-sizing: border-box;
+  }
+
+  #al-vip-{{ section.id }} .al-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    text-align: center;
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-text);
+  }
+  #al-vip-{{ section.id }} .rivo-lp-section-title {
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    text-align: center;
+    color: var(--al-text);
+  }
+  #al-vip-{{ section.id }} .rivo-lp-section-title :is(em, i) { font-family: var(--al-em-font); font-style: italic; font-weight: var(--al-heading-weight); }
+  #al-vip-{{ section.id }} .rivo-lp-section-subtitle {
+    max-width: 1080px;
+    margin: 20px auto 0;
+    font-family: var(--al-body-font);
+    font-size: var(--al-sub-size);
+    line-height: 1.6;
+    text-align: center;
+    color: var(--al-text);
+  }
+
+  /* Rivo's table stays live for Alpine, just out of sight. */
+  #al-vip-{{ section.id }}.al--built :is(table.rivo-vip-tier-table, #rivo-vip-tiers table, [class*="tier-table"], [class*="tier-column"]):not(.al-vip-cards *) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    pointer-events: none;
+  }
+
+  #al-vip-{{ section.id }} .al-vip-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--al-gap);
+    width: 100%;
+    max-width: calc(var(--al-cols, 3) * var(--al-card-max) + (var(--al-cols, 3) - 1) * var(--al-gap));
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+    /* --al-pull is measured: the empty space Rivo leaves under its header. */
+    margin-top: calc(var(--al-head-gap) - var(--al-pull, 0px));
+  }
+  @media (min-width: 750px) {
+    #al-vip-{{ section.id }} .al-vip-cards { grid-template-columns: repeat(var(--al-cols, 3), minmax(0, 1fr)); }
+  }
+
+  /* Card: white box, ink border, tier colour line on top. */
+  #al-vip-{{ section.id }} .al-vip-card {
+    --al-tier: {{ section.settings.al_tier }};
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 36px) clamp(32px, 3.4vw, 44px);
+    background: var(--al-card-bg);
+    border: 1px solid var(--al-card-line);
+    border-top: var(--al-band) solid var(--al-tier);
+    text-align: left;
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-vip-{{ section.id }} .al-vip-card--t2 { --al-tier: {{ section.settings.al_tier_2 }}; }
+  #al-vip-{{ section.id }} .al-vip-card--t3 { --al-tier: {{ section.settings.al_tier_3 }}; }
+  #al-vip-{{ section.id }} .al-vip-card--t4 { --al-tier: {{ section.settings.al_tier_4 }}; }
+
+  #al-vip-{{ section.id }} .al-vip-badge {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    padding: 7px 12px;
+    background: var(--al-text);
+    color: var(--al-card-bg);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  #al-vip-{{ section.id }} .al-vip-num {
+    font-family: var(--al-em-font);
+    font-style: italic;
+    font-weight: var(--al-heading-weight);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--al-number);
+  }
+  #al-vip-{{ section.id }} .al-vip-name {
+    margin: 8px 0 0;
+    color: inherit;
+    text-align: left;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-tier-size);
+    line-height: 1.05;
+  }
+  /* Solid peppers: one more per tier, filled with the tier colour. */
+  #al-vip-{{ section.id }} .al-vip-peppers { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-top: 28px; }
+  #al-vip-{{ section.id }} .al-vip-peppers svg { display: block; width: 24px; height: 44px; }
+  #al-vip-{{ section.id }} .al-vip-peppers .al-vip-pepper-body { fill: var(--al-tier); }
+  #al-vip-{{ section.id }} .al-vip-peppers .al-vip-pepper-stem { fill: none; stroke: var(--al-text); stroke-width: 2; stroke-linecap: round; }/* Threshold as a small caps label, earn rate as the headline perk. */
+  #al-vip-{{ section.id }} .al-vip-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  #al-vip-{{ section.id }} .al-vip-threshold {
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  #al-vip-{{ section.id }} .al-vip-lead {
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: calc(var(--al-perk-size) + 8px);
+    line-height: 1.2;
+  }
+  /* Themes hide empty divs, so the line is a border on the list. */
+  #al-vip-{{ section.id }} .al-vip-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--al-card-line);
+    list-style: none;
+    font-size: var(--al-perk-size);
+    line-height: 1.4;
+  }
+  #al-vip-{{ section.id }} .al-vip-perks li { position: relative; margin: 0; padding: 0 0 0 28px; line-height: 1.4; }
+  #al-vip-{{ section.id }} .al-vip-perks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .3em;
+    width: 16px;
+    height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23231F20' stroke-width='1.4'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Member progress Rivo renders; restyled to match. */
+  #al-vip-{{ section.id }} .rivo-vip-tier-progress-container {
+    max-width: calc(var(--al-cols, 3) * var(--al-card-max) + (var(--al-cols, 3) - 1) * var(--al-gap));
+    margin: 24px auto 0;
+    padding: 24px 28px;
+    background: var(--al-card-bg);
+    border: 1px solid var(--al-card-line);
+    border-radius: 0;
+    font-family: var(--al-body-font);
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-vip-{{ section.id }} .rivo-vip-tier-progress-description-title { font-family: var(--al-heading-font); font-weight: var(--al-heading-weight); font-size: 26px; }
+  #al-vip-{{ section.id }} .rivo-account-progress-container { background: #E2DDD7; height: 8px; border-radius: 0; }
+  #al-vip-{{ section.id }} .rivo-account-progress-bar { background: var(--al-text); height: 8px; border-radius: 0; }
+  #al-vip-{{ section.id }} .rivo-th-tier-image { display: none; }
+</style>
+
+<section id="al-vip-{{ section.id }}" class="al-vip">
+  <span id="vip-tiers"></span>
+  <div class="al-container">{%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
+</div>
+</section>
+
+<script type="application/json" id="al-vip-cfg-{{ section.id }}">
+  {
+    "eyebrow": {{ section.settings.eyebrow | json }},
+    "yourTier": {{ section.settings.your_tier | json }},
+    "order": {{ section.settings.order | json }},
+    "leadFirst": {{ section.settings.lead_first }},
+    "sentence": {{ section.settings.sentence }}
+  }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-vip-{{ section.id }}');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-vip-cfg-{{ section.id }}').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  function first(scope, list) {
+    for (var i = 0; i < list.length; i++) {
+      var el = null;
+      try { el = scope.querySelector(list[i]); } catch (e) { el = null; }
+      if (el) { return el; }
+    }
+    return null;
+  }
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (text) { el.textContent = text; }
+    return el;
+  }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  var ALLOWED = ['b', 'strong', 'em', 'i', 'span', 'br'];
+  // Alpine prints copy via x-text, so typed tags arrive as literal text.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector(ALLOWED.join(','))) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  // Blank, dash, N/A or a cross means the tier doesn't have it.
+  function included(v) { return v && !/^(-|–|—|n\/a|no|x|✗|✕|×)$/i.test(v); }
+  function isCheck(v) { return /^(yes|✓|✔|included|true)$/i.test(v); }
+
+  function readTiers(table) {
+    var heads = Array.prototype.filter.call(table.querySelectorAll('[class*="rivo-tier-column-"]'), function (c) {
+      return c.closest('thead') && first(c, ['.rivo-th-tier-name']);
+    });
+    var tiers = heads.map(function (h) {
+      var col = (h.className.match(/rivo-tier-column-(\d+)/) || [])[1];
+      return { col: col, name: txt(first(h, ['.rivo-th-tier-name'])), threshold: txt(first(h, ['.rivo-th-tier-threshold'])), perks: [] };
+    });
+    var names = Array.prototype.map.call(table.querySelectorAll('td.rivo-vip-tier-table-row-perk-name'), txt);
+    tiers.forEach(function (t) {
+      var vals = Array.prototype.map.call(table.querySelectorAll('td.rivo-vip-tier-table-row-perk-value.rivo-tier-column-' + t.col), txt);
+      names.forEach(function (n, i) { t.perks.push({ name: n, value: vals[i] || '' }); });
+    });
+    return tiers.filter(function (t) { return t.name; });
+  }
+
+  function currentTier() {
+    try {
+      var c = window.Alpine && window.Alpine.store && window.Alpine.store('customer');
+      return c && c.current_vip_tier_info && c.current_vip_tier_info.tier ? c.current_vip_tier_info.tier.name : '';
+    } catch (e) { return ''; }
+  }
+
+  // First word capped, the rest lower; all-caps words like USD and VIP stay as is.
+  function sentence(s) {
+    var seen = false;
+    return String(s).split(' ').map(function (w) {
+      if (!w) { return w; }
+      if (/^[A-Z0-9$%]{2,}$/.test(w) || /\d/.test(w)) { seen = true; return w; }
+      if (!seen) { seen = true; return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+      return w.toLowerCase();
+    }).join(' ');
+  }
+
+  function perkLine(p) {
+    var line = isCheck(p.value) ? p.name : (cfg.order === 'name_value' ? p.name + ' ' + p.value : p.value + ' ' + p.name);
+    return cfg.sentence ? sentence(line) : line;
+  }
+
+  function pepper() {
+    var s = document.createElementNS(SVG, 'svg');
+    s.setAttribute('viewBox', '0 0 24 40');
+    s.setAttribute('aria-hidden', 'true');
+    var stem = document.createElementNS(SVG, 'path');
+    stem.setAttribute('class', 'al-vip-pepper-stem');
+    stem.setAttribute('d', 'M13 2v6');
+    var body = document.createElementNS(SVG, 'path');
+    body.setAttribute('class', 'al-vip-pepper-body');
+    body.setAttribute('d', 'M7 9h12c1 0 2 1 2 2 0 12-5 24-12 27-1 0-2-1-1-2 2-5 1-14-1-20-1-3-1-7 0-7z');
+    s.appendChild(stem);
+    s.appendChild(body);
+    return s;
+  }
+
+  function build(tiers) {
+    var wrap = make('div', 'al-vip-cards');
+    wrap.style.setProperty('--al-cols', String(Math.min(tiers.length, 4)));
+    var mine = currentTier();
+    tiers.forEach(function (t, i) {
+      var card = make('div', 'al-vip-card al-vip-card--t' + Math.min(i + 1, 4));
+      if (mine && mine === t.name && cfg.yourTier) { card.appendChild(make('span', 'al-vip-badge', cfg.yourTier)); }
+      card.appendChild(make('span', 'al-vip-num', (i < 9 ? '0' : '') + (i + 1)));
+      var tierName = make('h3', 'al-vip-name', t.name);
+      titleCase(tierName);
+      card.appendChild(tierName);
+
+      var peppers = make('div', 'al-vip-peppers');
+      for (var n = 0; n <= Math.min(i, 3); n++) { peppers.appendChild(pepper()); }
+      card.appendChild(peppers);
+
+      var perks = t.perks.filter(function (p) { return included(p.value); });
+      var meta = make('div', 'al-vip-meta');
+      if (t.threshold) { meta.appendChild(make('span', 'al-vip-threshold', t.threshold)); }
+      if (cfg.leadFirst && perks.length) { meta.appendChild(make('span', 'al-vip-lead', perkLine(perks.shift()))); }
+      if (meta.children.length) { card.appendChild(meta); }
+
+      if (perks.length) {
+        var list = make('ul', 'al-vip-perks');
+        perks.forEach(function (p) { list.appendChild(make('li', '', perkLine(p))); });
+        card.appendChild(list);
+      }
+      wrap.appendChild(card);
+    });
+    return wrap;
+  }
+
+  var lastSig = '';
+  function apply() {
+    var table = first(root, ['table.rivo-vip-tier-table', '#rivo-vip-tiers table', 'table']);
+    var title = first(root, ['.rivo-lp-section-title']);
+    if (title) {
+      renderInline(title);
+      if (cfg.eyebrow && !root.querySelector('.al-eyebrow')) {
+        title.parentNode.insertBefore(make('span', 'al-eyebrow', cfg.eyebrow), title);
+      }
+    }
+    if (!table) { return false; }
+    var tiers = readTiers(table);
+    if (!tiers.length) { return false; }
+
+    var sig = JSON.stringify(tiers) + currentTier();
+    if (sig !== lastSig) {
+      lastSig = sig;
+      // Cards sit in our container, outside Rivo's width-capped wrappers.
+      var host = root.querySelector('.al-container') || root;
+      var old = root.querySelector('.al-vip-cards');
+      if (old) { old.parentNode.removeChild(old); }
+      host.appendChild(build(tiers));
+      root.classList.add('al--built');
+    }
+    tighten();
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Rivo keeps padding and an empty table box under its header. Measure the real
+  // bottom of the header text and pull the cards up to sit head-gap below it.
+  function tighten() {
+    var wrap = root.querySelector('.al-vip-cards');
+    if (!wrap) { return; }
+    var bottom = 0;
+    Array.prototype.forEach.call(root.querySelectorAll('.al-container *'), function (el) {
+      if (wrap.contains(el) || el.closest('table')) { return; }
+      var own = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!own) { return; }
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > bottom) { bottom = r.bottom; }
+    });
+    if (!bottom) { return; }
+    var cs = getComputedStyle(wrap);
+    var head = parseFloat(cs.getPropertyValue('--al-head-gap')) || 0;
+    var pull = parseFloat(wrap.style.getPropertyValue('--al-pull')) || 0;
+    var extra = wrap.getBoundingClientRect().top - bottom - head;
+    var next = Math.max(0, Math.round(pull + extra));
+    if (Math.abs(next - pull) > 1) { wrap.style.setProperty('--al-pull', next + 'px'); }
+  }
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(tighten, 150); });
+
+  // Bounded poll; keeps checking briefly so late member data lands.
+  var started = Date.now();
+  (function tick() {
+    var ok = apply();
+    if (Date.now() - started > 8000) { root.classList.add('is-ready'); return; }
+    setTimeout(tick, ok ? 600 : 150);
+  })();
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { lastSig = ''; apply(); }
+  });
+})();
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Rivo VIP tiers",
+  "class": "al-vip-section",
+  "settings": [
+    {
+      "id": "al_bg",
+      "type": "color",
+      "label": "--al-bg",
+      "default": "#f4f2ef"
+    },
+    {
+      "id": "al_text",
+      "type": "color",
+      "label": "--al-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_card_bg",
+      "type": "color",
+      "label": "--al-card-bg",
+      "default": "#ffffff"
+    },
+    {
+      "id": "al_card_line",
+      "type": "color",
+      "label": "--al-card-line",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_number",
+      "type": "color",
+      "label": "--al-number",
+      "default": "#d34227"
+    },
+    {
+      "id": "al_heading_font",
+      "type": "text",
+      "label": "--al-heading-font",
+      "default": "'Canela-Light', Georgia, serif"
+    },
+    {
+      "id": "al_heading_weight",
+      "type": "text",
+      "label": "--al-heading-weight",
+      "default": "300"
+    },
+    {
+      "id": "al_em_font",
+      "type": "text",
+      "label": "--al-em-font",
+      "default": "'Canela-LightItalic', Georgia, serif"
+    },
+    {
+      "id": "al_body_font",
+      "type": "text",
+      "label": "--al-body-font",
+      "default": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_body_weight",
+      "type": "text",
+      "label": "--al-body-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_bold_font",
+      "type": "text",
+      "label": "--al-bold-font",
+      "default": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_bold_weight",
+      "type": "text",
+      "label": "--al-bold-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_title_size",
+      "type": "text",
+      "label": "--al-title-size",
+      "default": "40px"
+    },
+    {
+      "id": "al_sub_size",
+      "type": "text",
+      "label": "--al-sub-size",
+      "default": "19px"
+    },
+    {
+      "id": "al_tier_size",
+      "type": "text",
+      "label": "--al-tier-size",
+      "default": "36px"
+    },
+    {
+      "id": "al_perk_size",
+      "type": "text",
+      "label": "--al-perk-size",
+      "default": "16px"
+    },
+    {
+      "id": "al_card_max",
+      "type": "text",
+      "label": "--al-card-max",
+      "default": "360px"
+    },
+    {
+      "id": "al_band",
+      "type": "text",
+      "label": "--al-band",
+      "default": "6px"
+    },
+    {
+      "id": "al_gap",
+      "type": "text",
+      "label": "--al-gap",
+      "default": "12px"
+    },
+    {
+      "id": "al_head_gap",
+      "type": "text",
+      "label": "--al-head-gap",
+      "default": "32px"
+    },
+    {
+      "id": "al_pad_top",
+      "type": "text",
+      "label": "--al-pad-top",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_bottom",
+      "type": "text",
+      "label": "--al-pad-bottom",
+      "default": "56px"
+    },
+    {
+      "id": "al_t1",
+      "type": "color",
+      "label": "--al-t1",
+      "default": "#eda898"
+    },
+    {
+      "id": "al_t2",
+      "type": "color",
+      "label": "--al-t2",
+      "default": "#b4432d"
+    },
+    {
+      "id": "al_t3",
+      "type": "color",
+      "label": "--al-t3",
+      "default": "#7f2c2d"
+    },
+    {
+      "id": "al_t4",
+      "type": "color",
+      "label": "--al-t4",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_title_size_desktop",
+      "type": "text",
+      "label": "--al-title-size (desktop ≥750px)",
+      "default": "64px"
+    },
+    {
+      "id": "al_gap_desktop",
+      "type": "text",
+      "label": "--al-gap (desktop ≥750px)",
+      "default": "16px"
+    },
+    {
+      "id": "al_head_gap_desktop",
+      "type": "text",
+      "label": "--al-head-gap (desktop ≥750px)",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_top_desktop",
+      "type": "text",
+      "label": "--al-pad-top (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "al_pad_bottom_desktop",
+      "type": "text",
+      "label": "--al-pad-bottom (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "al_tier",
+      "type": "text",
+      "label": "--al-tier",
+      "default": "var(--al-t1)"
+    },
+    {
+      "id": "al_tier_2",
+      "type": "text",
+      "label": "--al-tier",
+      "default": "var(--al-t2)"
+    },
+    {
+      "id": "al_tier_3",
+      "type": "text",
+      "label": "--al-tier",
+      "default": "var(--al-t3)"
+    },
+    {
+      "id": "al_tier_4",
+      "type": "text",
+      "label": "--al-tier",
+      "default": "var(--al-t4)"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "id": "your_tier",
+      "type": "text",
+      "label": "Your tier",
+      "default": "Your tier"
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "label": "Order",
+      "default": "value_name"
+    },
+    {
+      "id": "lead_first",
+      "type": "checkbox",
+      "label": "Lead first",
+      "default": true
+    },
+    {
+      "id": "sentence",
+      "type": "checkbox",
+      "label": "Sentence",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo VIP tiers"
+    }
+  ]
+}
+{% endschema %}

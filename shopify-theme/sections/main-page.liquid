@@ -1,0 +1,100 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+.section-{{ section.id }}-padding {
+	  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+	  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+	}
+
+	@media screen and (min-width: 750px) {
+	  .section-{{ section.id }}-padding {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	  }
+	}
+{%- endstyle -%}
+<div class="page-width section-{{ section.id }}-padding">
+	<div class="page-wrapper">
+		<div class="page-wrapper__page-item">
+			{%- unless section.settings.hide_title -%}
+			<div class="page-item__section-header text-center">
+				<h1 class="section-header__title text-32">
+					{{ page.title | escape }}
+				</h1>
+			</div>
+			{%- endunless %}
+			<div class="rte">
+				{{ page.content }}
+			</div>
+			{%- comment -%}
+				App / embed slot: Gorgias Help Center (FAQ), Social Snowball, Osano DSAR… On the original these embeds are
+				pasted in the page content (Pages > content > HTML); an app block or a "Custom Liquid" block here prints them
+				right after the page content instead.
+			{%- endcomment -%}
+			{%- for block in section.blocks -%}
+				{%- case block.type -%}
+					{%- when '@app' -%}
+						{% render block %}
+					{%- when 'custom_liquid' -%}
+						<div class="rte" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+				{%- endcase -%}
+			{%- endfor -%}
+		</div>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_title",
+      "label": "Hide page title",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section padding (mobile = 75%)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Embed / Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Embed code",
+          "info": "e.g. FAQ page: Gorgias Help Center loader <script defer src=\"https://help-center.gorgias.help/api/help-centers/loader.js?v=2\" data-gorgias-loader-help-center data-gorgias-help-center-uid=\"59tn0o5x\"></script>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

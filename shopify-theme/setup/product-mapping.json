@@ -1,0 +1,2456 @@
+{
+ "_about": "Pepper (wearpepper.com) product -> Cherries store product (tag underwear-us) used by the store copy of the PEPPER theme (shopify-theme-store, theme 212415316307). Pepper sells one product per colour; the Cherries products carry the colours as variants, so every colour handle of a Pepper family maps to the same Cherries product. kind: match = same style, nearest = closest style (no exact equivalent), no_match = no equivalent product on the store (placed with the nearest accessory only in accessory/all/gift collections, never a Pepper product).",
+ "pairs": [
+  {
+   "pepper_family": "Corded Lace Corset Top",
+   "pepper_handles": [
+    "lace-corset-top-black",
+    "lace-corset-top-ecru"
+   ],
+   "user_handle": "lace-mesh-corset-top",
+   "reason": "lace corset top (Black, Ecru)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Chelsea Bundle",
+   "pepper_handles": [
+    "the-chelsea-bundle"
+   ],
+   "user_handle": "the-stylist-s-picks-bundle",
+   "reason": "NEAREST: curated (influencer) bundle",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Garter Belt",
+   "pepper_handles": [
+    "plume-lace-garter-belt-black",
+    "plume-lace-garter-belt-ruby"
+   ],
+   "user_handle": "scalloped-lace-garter-belt",
+   "reason": "NEAREST: lace garter belt",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Fall Occasions Bundle",
+   "pepper_handles": [
+    "fall-occasions-bundle"
+   ],
+   "user_handle": "the-corset-lovers-bundle",
+   "reason": "NEAREST: occasion lingerie bundle",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Lift Up Bra Duo",
+   "pepper_handles": [
+    "lift-up-bra-duo-midnight-leo-black",
+    "lift-up-bra-duo-midnight-leo-buff"
+   ],
+   "user_handle": "natural-push-up-bra-trio",
+   "reason": "NEAREST: push-up bra multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Cameo Balconette Lift Up Bra Duo",
+   "pepper_handles": [
+    "cameo-balconette-lift-up-bra-duo-midnight-leo-buff",
+    "cameo-balconette-lift-up-bra-duo-midnight-leo-black"
+   ],
+   "user_handle": "balconette-push-up-bra-trio",
+   "reason": "NEAREST: balconette multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Thong 5 Pack",
+   "pepper_handles": [
+    "simply-smooth-no-show-thong-5-pack-midnight-leo-black",
+    "simply-smooth-no-show-thong-5-pack-midnight-leo-espresso-black-buff-ecru",
+    "simply-smooth-no-show-thong-5-pack-buff",
+    "simply-smooth-no-show-thong-5-pack-black",
+    "simply-smooth-no-show-thong-5-pack-terra-mesa-black-buff-ecru",
+    "no-show-thong-custom-5-pack"
+   ],
+   "user_handle": "seamless-no-line-thong-5-pack",
+   "reason": "no-show thong 5-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Thong 3 Pack",
+   "pepper_handles": [
+    "simply-smooth-no-show-thong-3-pack-midnight-leo-buff-black",
+    "simply-smooth-no-show-thong-3-pack-midnight-leo-espresso-black",
+    "simply-smooth-no-show-thong-3-pack-mesa-terra-black",
+    "simply-smooth-no-show-thong-3-pack-buff-1",
+    "simply-smooth-no-show-thong-3-pack-mesa-buff-black",
+    "simply-smooth-no-show-thong-3-pack-terra-buff-black",
+    "simply-smooth-no-show-thong-3-pack-black",
+    "no-show-thong-custom-3-pack"
+   ],
+   "user_handle": "seamless-no-line-thong-3-pack",
+   "reason": "no-show thong 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Thong",
+   "pepper_handles": [
+    "simply-smooth-no-show-thong-midnight-leo",
+    "simply-smooth-no-show-thong-mesa",
+    "simply-smooth-no-show-thong-terra",
+    "simply-smooth-no-show-thong-tigris",
+    "simply-smooth-no-show-thong-powder-blue",
+    "simply-smooth-no-show-thong-espresso",
+    "simply-smooth-no-show-thong-cherie",
+    "no-show-thong-ecru",
+    "no-show-thong-fawn",
+    "no-show-thong-buff",
+    "no-show-thong-black"
+   ],
+   "user_handle": "seamless-no-line-thong",
+   "reason": "no-show thong = seamless no-line thong, same shades",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lift Up Bra",
+   "pepper_handles": [
+    "lift-up-bra-midnight-leo",
+    "lift-up-bra-sienna-rose",
+    "lift-up-bra-espresso",
+    "lift-up-bra-fawn",
+    "lift-up-bra-sand",
+    "lift-up-bra-buff",
+    "lift-up-bra-ecru",
+    "lift-up-bra-black"
+   ],
+   "user_handle": "natural-push-up-bra",
+   "reason": "signature underwire push-up bra, 8 shades incl. Sienna Rose/Espresso/Fawn",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lift Up Bra & Plume Lace Bikini Bundle",
+   "pepper_handles": [
+    "lift-up-bra-plume-lace-bikini-bundle"
+   ],
+   "user_handle": "all-over-lace-push-up-bra-lace-brief-set",
+   "reason": "push-up bra + lace bikini set",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Plume Lace Bikini",
+   "pepper_handles": [
+    "plume-lace-bikini-midnight-leo"
+   ],
+   "user_handle": "stretch-lace-bikini-brief",
+   "reason": "NEAREST: lace bikini brief (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace String Thong",
+   "pepper_handles": [
+    "plume-lace-string-thong-ruby",
+    "plume-lace-string-thong-black"
+   ],
+   "user_handle": "delicate-lace-string-thong",
+   "reason": "NEAREST: lace string thong (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Unlined Demi Bra",
+   "pepper_handles": [
+    "plume-lace-unlined-demi-bra-ruby"
+   ],
+   "user_handle": "scalloped-lace-unlined-demi-bra",
+   "reason": "NEAREST: unlined lace demi bra (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Cameo Balconette Lift Up Bra",
+   "pepper_handles": [
+    "cameo-balconette-lift-up-bra-midnight-leo",
+    "cameo-balconette-lift-up-bra-ecru",
+    "cameo-balconette-lift-up-bra-buff",
+    "cameo-balconette-lift-up-bra-black"
+   ],
+   "user_handle": "balconette-push-up-bra",
+   "reason": "balconette push-up bra (Black, Buff, Ecru)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Plume Lace Corset Top",
+   "pepper_handles": [
+    "plume-lace-corset-top-black"
+   ],
+   "user_handle": "lace-mesh-corset-top",
+   "reason": "NEAREST: lace corset top",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Supima Cotton String Thong 5 Pack",
+   "pepper_handles": [
+    "supima-cotton-string-thong-5-pack-heather-grey",
+    "supima-cotton-string-thong-5-pack-white",
+    "supima-cotton-string-thong-5-pack-black-heather-grey-white-lilas-la-vie",
+    "supima-cotton-string-thong-5-pack-black-heather-grey-white",
+    "supima-cotton-string-thong-5-pack-black",
+    "cotton-string-thong-custom-5-pack"
+   ],
+   "user_handle": "soft-cotton-string-thong-5-pack",
+   "reason": "cotton string thong 5-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Bikini 5 Pack",
+   "pepper_handles": [
+    "supima-cotton-bikini-5-pack-white",
+    "supima-cotton-bikini-5-pack-black-heather-grey-white-lilas-la-vie",
+    "supima-cotton-bikini-5-pack-black-heather-grey-white",
+    "supima-cotton-bikini-5-pack-heather-grey",
+    "supima-cotton-bikini-5-pack-black",
+    "cotton-bikini-custom-5-pack"
+   ],
+   "user_handle": "soft-cotton-bikini-brief-5-pack",
+   "reason": "cotton bikini 5-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Pepper Petals 3 Pack",
+   "pepper_handles": [
+    "pepper-petals-3-pack-fawn",
+    "pepper-petals-3-pack-buff",
+    "pepper-petals-3-pack-ecru"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Signature Unlined Demi Bra",
+   "pepper_handles": [
+    "signature-unlined-demi-bra-blush-trim",
+    "signature-unlined-demi-bra-black"
+   ],
+   "user_handle": "scalloped-lace-unlined-demi-bra",
+   "reason": "unlined lace demi bra (Black)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Lift Up Bra",
+   "pepper_handles": [
+    "lace-lift-up-bra-buff"
+   ],
+   "user_handle": "lace-trim-push-up-bra",
+   "reason": "lace push-up bra (Buff)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Racerback Lift Up Bra",
+   "pepper_handles": [
+    "lace-racerback-lift-up-bra-rosette",
+    "lace-racerback-lift-up-bra-ecru",
+    "lace-racerback-lift-up-bra-sand",
+    "lace-racerback-lift-up-bra-black"
+   ],
+   "user_handle": "lace-racerback-push-up-bra",
+   "reason": "lace racerback push-up (Black, Ecru, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth T-Shirt Bra",
+   "pepper_handles": [
+    "simply-smooth-t-shirt-bra-fawn",
+    "simply-smooth-t-shirt-bra-terra",
+    "simply-smooth-t-shirt-bra-buff",
+    "simply-smooth-t-shirt-bra-ecru",
+    "simply-smooth-t-shirt-bra-black"
+   ],
+   "user_handle": "seamless-t-shirt-bra",
+   "reason": "smooth seamless t-shirt bra (Black, Buff, Ecru, Fawn)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lifted & Loved Bundle",
+   "pepper_handles": [
+    "lifted-loved-custom-pack"
+   ],
+   "user_handle": "the-lift-lovers-bundle",
+   "reason": "push-up lovers bra bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Lift Up Bra Duo",
+   "pepper_handles": [
+    "supima-cotton-lift-up-bra-duo-white",
+    "supima-cotton-lift-up-bra-duo-white-heather-grey",
+    "supima-cotton-lift-up-bra-duo-black-white",
+    "supima-cotton-lift-up-bra-duo-black-heather-grey",
+    "supima-cotton-lift-up-bra-duo-heather-grey",
+    "supima-cotton-lift-up-bra-duo-black"
+   ],
+   "user_handle": "cotton-push-up-bra-duo",
+   "reason": "cotton push-up 2-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Wirefree Bra Duo",
+   "pepper_handles": [
+    "supima-cotton-wirefree-bra-duo-black-heather-grey",
+    "supima-cotton-wirefree-bra-duo-heather-grey",
+    "supima-cotton-wirefree-bra-duo-black"
+   ],
+   "user_handle": "cotton-wirefree-bra-duo",
+   "reason": "cotton wirefree 2-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Bikini 3 Pack",
+   "pepper_handles": [
+    "supima-cotton-bikini-3-pack-white",
+    "supima-cotton-bikini-3-pack-black",
+    "supima-cotton-bikini-3-pack-heather-grey",
+    "supima-cotton-bikini-3-pack-lilas-heather-grey-black",
+    "supima-cotton-bikini-3-pack-heather-grey-white-black",
+    "cotton-bikini-custom-3-pack"
+   ],
+   "user_handle": "soft-cotton-bikini-brief-3-pack",
+   "reason": "cotton bikini 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton String Thong 3 Pack",
+   "pepper_handles": [
+    "supima-cotton-string-thong-3-pack-white",
+    "supima-cotton-string-thong-3-pack-heather-grey",
+    "supima-cotton-string-thong-3-pack-black",
+    "supima-cotton-string-thong-3-pack-lilas-heather-grey-black",
+    "supima-cotton-string-thong-3-pack-heather-grey-white-black",
+    "cotton-string-thong-custom-3-pack"
+   ],
+   "user_handle": "soft-cotton-string-thong-3-pack",
+   "reason": "cotton string thong 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Hiphugger 3 Pack",
+   "pepper_handles": [
+    "simply-smooth-no-show-hiphugger-3-pack-mesa-terra-black",
+    "simply-smooth-no-show-hiphugger-3-pack-black",
+    "simply-smooth-no-show-hiphugger-3-pack-buff",
+    "simply-smooth-no-show-hiphugger-3-pack-mesa-buff-black",
+    "simply-smooth-no-show-hiphugger-3-pack-terra-buff-black",
+    "no-show-hiphugger-custom-3-pack"
+   ],
+   "user_handle": "seamless-no-line-hipster-3-pack",
+   "reason": "no-show hiphugger 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Hiphugger 5 Pack",
+   "pepper_handles": [
+    "simply-smooth-no-show-hiphugger-5-pack-black",
+    "simply-smooth-no-show-hiphugger-5-pack-buff",
+    "simply-smooth-no-show-hiphugger-5-pack-terra-mesa-black-buff-ecru",
+    "no-show-hiphugger-custom-5-pack"
+   ],
+   "user_handle": "seamless-no-line-hipster-5-pack",
+   "reason": "no-show hiphugger 5-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Two-Hook Pepper Bra Extenders 3 Pack",
+   "pepper_handles": [
+    "two-hook-pepper-bra-extenders-3-pack-black",
+    "two-hook-pepper-bra-extenders-3-pack-ecru",
+    "two-hook-pepper-bra-extenders-3-pack-buff"
+   ],
+   "user_handle": "ribbed-crew-sock",
+   "reason": "NO MATCH (bra extenders) -> nearest small accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Simply Smooth T-Shirt Bra Duo",
+   "pepper_handles": [
+    "simply-smooth-t-shirt-bra-duo-buff-black",
+    "simply-smooth-t-shirt-bra-duo-terra-black",
+    "simply-smooth-t-shirt-bra-duo-terra-buff"
+   ],
+   "user_handle": "seamless-t-shirt-bra-trio",
+   "reason": "NEAREST: t-shirt bra multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Simply Smooth No Show Hiphugger",
+   "pepper_handles": [
+    "simply-smooth-no-show-hiphugger-mesa",
+    "simply-smooth-no-show-hiphugger-terra",
+    "simply-smooth-no-show-hiphugger-tigris",
+    "simply-smooth-no-show-hiphugger-espresso",
+    "no-show-hiphugger-scarlet",
+    "simply-smooth-no-show-hiphugger-cherie",
+    "no-show-hiphugger-ecru",
+    "no-show-hiphugger-fawn",
+    "no-show-hiphugger-buff",
+    "no-show-hiphugger-black"
+   ],
+   "user_handle": "seamless-no-line-hipster",
+   "reason": "no-show hiphugger = seamless no-line hipster, same shades",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Laundry Bag",
+   "pepper_handles": [
+    "laundry-bag"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (lingerie laundry bag) -> nearest care accessory: satin sleep & travel set",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Nippies Skin Adhesive Reusable Nipple Covers",
+   "pepper_handles": [
+    "nippies-skin-adhesive-reusable-nipple-covers-cocoa",
+    "nippies-skin-adhesive-reusable-nipple-covers-creme"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Nippies Lift Adhesive Nipple Covers",
+   "pepper_handles": [
+    "nippies-lift-adhesive-nipple-covers-cocoa",
+    "nippies-lift-adhesive-nipple-covers-creme"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Triangle Bikini Top",
+   "pepper_handles": [
+    "triangle-bikini-top-riviera",
+    "triangle-bikini-top-zest",
+    "triangle-bikini-top-tigris",
+    "triangle-bikini-top-parasol-azure-white",
+    "triangle-bikini-top-gingham",
+    "triangle-bikini-top-black",
+    "triangle-bikini-top-isla",
+    "triangle-bikini-top-cabana-riviera-white"
+   ],
+   "user_handle": "padded-triangle-bikini-top",
+   "reason": "triangle bikini top; same prints (Riviera, Gingham, Isla, Parasol, Cabana)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Limitless Wirefree Bra Trio Bundle",
+   "pepper_handles": [
+    "the-limitless-wirefree-bra-trio-3-pack"
+   ],
+   "user_handle": "stretch-scoop-bralette-trio",
+   "reason": "scoop bralette 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Classic All You Bra Trio Bundle",
+   "pepper_handles": [
+    "the-classic-all-you-bra-trio-3-pack"
+   ],
+   "user_handle": "everyday-contour-bra-trio",
+   "reason": "everyday contour bra 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The All Over Lace Lift Up Bra & Corded Lace String Thong Bundle",
+   "pepper_handles": [
+    "the-all-over-lace-lift-up-bra-lace-string-thong-bundle"
+   ],
+   "user_handle": "all-over-lace-push-up-bra-string-thong-set",
+   "reason": "all-over lace bra + string thong set",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Wirefree Bra & Cotton Lounge Short Set",
+   "pepper_handles": [
+    "supima-cotton-wirefree-bra-cotton-lounge-short-set"
+   ],
+   "user_handle": "cotton-wirefree-bra-lounge-short-set",
+   "reason": "cotton wirefree bra + lounge short set",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature Lace Bikini 3 Pack",
+   "pepper_handles": [
+    "signature-lace-bikini-3-pack"
+   ],
+   "user_handle": "scalloped-lace-bikini-brief-3-pack",
+   "reason": "lace bikini 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature All You Bra Trio Bundle",
+   "pepper_handles": [
+    "signature-all-you-bra-trio-bundle"
+   ],
+   "user_handle": "deep-v-contour-bra-trio",
+   "reason": "deep-V contour bra 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lift Up Capsule Bundle",
+   "pepper_handles": [
+    "lift-up-capsule-bundle"
+   ],
+   "user_handle": "the-lift-lovers-bundle",
+   "reason": "push-up capsule bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Racerback Lift Up Bra Trio Bundle",
+   "pepper_handles": [
+    "lace-racerback-lift-up-bra-trio-bundle"
+   ],
+   "user_handle": "lace-racerback-push-up-bra-trio",
+   "reason": "lace racerback 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Effortless Lace Bikini 5 Pack",
+   "pepper_handles": [
+    "effortless-lace-bikini-5-pack"
+   ],
+   "user_handle": "stretch-lace-bikini-brief-5-pack",
+   "reason": "stretch lace bikini 5-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Effortless Lace Bikini 3 Pack",
+   "pepper_handles": [
+    "effortless-lace-bikini-3-pack"
+   ],
+   "user_handle": "stretch-lace-bikini-brief-3-pack",
+   "reason": "stretch lace bikini 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Cameo Balconette Lift Up Bra Trio Bundle",
+   "pepper_handles": [
+    "cameo-balconette-lift-up-bra-trio-bundle"
+   ],
+   "user_handle": "balconette-push-up-bra-trio",
+   "reason": "balconette bra 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Plunge Halter Top",
+   "pepper_handles": [
+    "plunge-halter-top-black",
+    "plunge-halter-top-zest"
+   ],
+   "user_handle": "contour-plunge-halter-top",
+   "reason": "plunge halter top (Zest)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Zero-G Lift Up Bodysuit",
+   "pepper_handles": [
+    "zero-g-lift-up-bodysuit-zest",
+    "zero-g-lift-up-bodysuit-espresso",
+    "zero-g-lift-up-bodysuit-black"
+   ],
+   "user_handle": "wireless-push-up-bodysuit",
+   "reason": "wirefree push-up bodysuit (Black, Espresso)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Plunge Bikini Top",
+   "pepper_handles": [
+    "plunge-bikini-top-tigris"
+   ],
+   "user_handle": "halter-plunge-bikini-top",
+   "reason": "plunge bikini top (Tigris)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Maxi Sarong",
+   "pepper_handles": [
+    "maxi-sarong-skirt-tigris"
+   ],
+   "user_handle": "crochet-maxi-sarong-skirt",
+   "reason": "maxi sarong cover-up",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Classic Bikini",
+   "pepper_handles": [
+    "classic-bikini-tigris",
+    "classic-bikini-monstera",
+    "classic-bikini-parasol-azure-white",
+    "classic-bikini-gingham",
+    "classic-bikini-cabana-riviera-white",
+    "classic-bikini-isla",
+    "classic-bikini-black"
+   ],
+   "user_handle": "classic-swim-bikini-bottom",
+   "reason": "classic bikini bottom; same prints",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Cheeky String Bikini",
+   "pepper_handles": [
+    "cheeky-string-bikini-tigris",
+    "cheeky-string-bikini-zest",
+    "cheeky-string-bikini-parasol-azure-white",
+    "cheeky-string-bikini-cabana-riviera-white",
+    "cheeky-string-bikini-black",
+    "cheeky-string-bikini-riviera"
+   ],
+   "user_handle": "tie-side-cheeky-bikini-bottom",
+   "reason": "cheeky string bikini bottom; same prints",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Cami Bra & Cotton Lounge Short Set",
+   "pepper_handles": [
+    "supima-cotton-cami-bra-cotton-lounge-short-set"
+   ],
+   "user_handle": "cotton-shelf-bra-cami-lounge-short-set",
+   "reason": "cotton cami + lounge short set",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Cotton Lounge Short",
+   "pepper_handles": [
+    "cotton-lounge-short-la-vie",
+    "cotton-lounge-short-lilas"
+   ],
+   "user_handle": "cotton-poplin-lounge-short",
+   "reason": "cotton lounge short (La Vie, Lilas Stripe)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Bikini",
+   "pepper_handles": [
+    "supima-cotton-bikini-lilas",
+    "supima-cotton-bikini-la-vie",
+    "supima-cotton-bikini-powder-blue-stripe",
+    "supima-cotton-bikini-heather-grey",
+    "supima-cotton-bikini-black",
+    "supima-cotton-bikini-white"
+   ],
+   "user_handle": "soft-cotton-bikini-brief",
+   "reason": "cotton bikini brief (Heather Grey, La Vie)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton String Thong",
+   "pepper_handles": [
+    "supima-cotton-string-thong-lilas",
+    "supima-cotton-string-thong-la-vie",
+    "supima-cotton-string-thong-powder-blue-stripe",
+    "supima-cotton-string-thong-white",
+    "supima-cotton-string-thong-ballet",
+    "supima-cotton-string-thong-heather-grey",
+    "supima-cotton-string-thong-black"
+   ],
+   "user_handle": "soft-cotton-string-thong",
+   "reason": "cotton string thong (Heather Grey, White)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Lift Up Bra",
+   "pepper_handles": [
+    "supima-cotton-lift-up-bra-lilas",
+    "supima-cotton-lift-up-bra-heather-grey",
+    "supima-cotton-lift-up-bra-black",
+    "supima-cotton-lift-up-bra-white"
+   ],
+   "user_handle": "cotton-push-up-bra",
+   "reason": "cotton push-up (Black, Heather Grey, Lilas, White)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature Lace Bikini",
+   "pepper_handles": [
+    "signature-lace-bikini-la-vie",
+    "signature-lace-bikini-blush-trim",
+    "signature-lace-bikini-sand",
+    "signature-lace-bikini-ecru",
+    "signature-lace-bikini-black"
+   ],
+   "user_handle": "scalloped-lace-bikini-brief",
+   "reason": "lace bikini; same 5 shades incl. Blush Trim / La Vie",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature All You Bra",
+   "pepper_handles": [
+    "signature-all-you-bra-la-vie",
+    "signature-all-you-bra-ecru",
+    "signature-all-you-bra-sand",
+    "signature-all-you-bra-black"
+   ],
+   "user_handle": "deep-v-contour-bra",
+   "reason": "contour plunge bra; same 4 shades (Black, Ecru, La Vie, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Cami Bra",
+   "pepper_handles": [
+    "supima-cotton-cami-bra-lilas",
+    "supima-cotton-cami-bra-la-vie"
+   ],
+   "user_handle": "cotton-shelf-bra-cami",
+   "reason": "cotton cami bra (La Vie, Lilas)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lift Up One Piece",
+   "pepper_handles": [
+    "lift-up-one-piece-gingham",
+    "lift-up-one-piece-black"
+   ],
+   "user_handle": "plunge-push-up-one-piece-swimsuit",
+   "reason": "push-up one-piece (Gingham)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lift Up Bikini Top",
+   "pepper_handles": [
+    "lift-up-bikini-top-parasol-azure-white",
+    "lift-up-bikini-top-gingham",
+    "lift-up-bikini-top-isla",
+    "lift-up-bikini-top-cabana-riviera-white"
+   ],
+   "user_handle": "plunge-push-up-bikini-top",
+   "reason": "push-up bikini top; same prints",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Corded Lace Lift Up Corset Top",
+   "pepper_handles": [
+    "lace-lift-up-corset",
+    "lace-lift-up-corset-black"
+   ],
+   "user_handle": "corded-lace-push-up-corset-top",
+   "reason": "corded lace push-up corset (Black, Scarlet Two-Tone)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Wirefree Bra Trio Bundle",
+   "pepper_handles": [
+    "supima-cotton-wirefree-bra-trio-bundle"
+   ],
+   "user_handle": "cotton-wirefree-bra-trio",
+   "reason": "cotton wirefree 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Smooth Fine Lace Thong",
+   "pepper_handles": [
+    "smooth-fine-lace-thong-sand"
+   ],
+   "user_handle": "fine-lace-panel-thong",
+   "reason": "fine lace panel thong (Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "High Waisted Bikini",
+   "pepper_handles": [
+    "high-waisted-bikini-black",
+    "high-waisted-bikini-riviera"
+   ],
+   "user_handle": "high-rise-swim-bikini-bottom",
+   "reason": "high-waisted bikini bottom (Black, Riviera)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Swim Mini Skirt",
+   "pepper_handles": [
+    "swim-mini-skirt-black"
+   ],
+   "user_handle": "ruched-swim-mini-skirt",
+   "reason": "swim mini skirt",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Hair Scrunchie",
+   "pepper_handles": [
+    "hair-scrunchie-isla",
+    "hair-scrunchie-cabana-riviera-white"
+   ],
+   "user_handle": "swim-fabric-scrunchie",
+   "reason": "swim-print scrunchie (Isla, Cabana)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Soleil Shirt",
+   "pepper_handles": [
+    "soleil-shirt-white"
+   ],
+   "user_handle": "oversized-beach-button-down",
+   "reason": "beach shirt cover-up (White)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Maxi Sarong Skirt",
+   "pepper_handles": [
+    "maxi-sarong-skirt-black"
+   ],
+   "user_handle": "crochet-maxi-sarong-skirt",
+   "reason": "maxi sarong skirt (Black)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Smooth Mosaic Lace Thong",
+   "pepper_handles": [
+    "smooth-mosaic-lace-thong-sand"
+   ],
+   "user_handle": "mosaic-lace-panel-thong",
+   "reason": "mosaic lace panel thong (Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature Lace Garter Belt",
+   "pepper_handles": [
+    "signature-lace-garter-bisou",
+    "signature-lace-garter-ecru",
+    "signature-lace-garter-black"
+   ],
+   "user_handle": "scalloped-lace-garter-belt",
+   "reason": "lace garter belt (Bisou, Ecru, Black)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Effortless Lace Bikini",
+   "pepper_handles": [
+    "effortless-lace-bikini-cherie",
+    "effortless-lace-bikini-rosette",
+    "effortless-lace-bikini-sand",
+    "effortless-lace-bikini-black"
+   ],
+   "user_handle": "stretch-lace-bikini-brief",
+   "reason": "stretch lace bikini (Black, Cherie, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Effortless Lace Thong",
+   "pepper_handles": [
+    "effortless-lace-thong-sand",
+    "effortless-lace-thong-black"
+   ],
+   "user_handle": "stretch-lace-thong",
+   "reason": "stretch lace thong (Black, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Effortless Lace Teddy",
+   "pepper_handles": [
+    "effortless-lace-teddy-cherie",
+    "effortless-lace-teddy-black"
+   ],
+   "user_handle": "stretch-lace-balconette-teddy",
+   "reason": "stretch lace teddy (Black, Cherie)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "All Over Lace Lift Up Bra",
+   "pepper_handles": [
+    "all-over-lace-lift-up-bra-cherie",
+    "all-over-lace-lift-up-bra-ecru",
+    "all-over-lace-lift-up-bra-sand",
+    "all-over-lace-lift-up-bra-black"
+   ],
+   "user_handle": "all-over-lace-push-up-bra",
+   "reason": "all-over lace push-up (Black, Cherie, Ecru, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Embroidery Lift Up Bra",
+   "pepper_handles": [
+    "embroidery-lift-up-bra-cherie-embroidery"
+   ],
+   "user_handle": "floral-embroidered-push-up-bra",
+   "reason": "embroidered push-up (Cherie Embroidery)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Embroidery Unlined Demi Bra",
+   "pepper_handles": [
+    "embroidery-unlined-demi-bra-cherie-embroidery"
+   ],
+   "user_handle": "floral-embroidered-sheer-demi-bra",
+   "reason": "embroidered unlined demi (Cherie Embroidery)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Zip Up Jacket",
+   "pepper_handles": [
+    "zip-up-jacket-cherie",
+    "zip-up-jacket-black"
+   ],
+   "user_handle": "sculpt-mock-neck-zip-jacket",
+   "reason": "zip-up jacket (Black, Cherie)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Sculpting Legging",
+   "pepper_handles": [
+    "sculpting-legging-cherie",
+    "sculpting-legging-black"
+   ],
+   "user_handle": "sculpt-high-waist-legging",
+   "reason": "sculpting legging (Black, Cherie, Olive)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Embroidery Garter Belt",
+   "pepper_handles": [
+    "embroidery-garter-belt-ecru"
+   ],
+   "user_handle": "floral-embroidered-garter-belt",
+   "reason": "embroidered garter belt (Ecru)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Lift Up Bra Trio Bundle",
+   "pepper_handles": [
+    "supima-cotton-lift-up-bra-trio-bundle"
+   ],
+   "user_handle": "cotton-push-up-bra-trio",
+   "reason": "cotton push-up 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Simply Smooth T-Shirt Bra Trio Bundle",
+   "pepper_handles": [
+    "simply-smooth-t-shirt-bra-trio-3-pack"
+   ],
+   "user_handle": "seamless-t-shirt-bra-trio",
+   "reason": "t-shirt bra 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Lift Up Babydoll Set",
+   "pepper_handles": [
+    "lace-lift-up-babydoll-black"
+   ],
+   "user_handle": "lace-push-up-babydoll-set",
+   "reason": "lace push-up babydoll set",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Long Sleeve Top",
+   "pepper_handles": [
+    "lace-long-sleeve-top-black"
+   ],
+   "user_handle": "stretch-lace-mock-neck-top",
+   "reason": "stretch lace top (Black)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Embroidery Lift Up Teddy",
+   "pepper_handles": [
+    "embroidery-lift-up-teddy-black"
+   ],
+   "user_handle": "floral-embroidered-push-up-teddy",
+   "reason": "embroidered push-up teddy",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Satin Travel Set",
+   "pepper_handles": [
+    "satin-travel-set-ballet"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "satin travel set (Ballet)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Supima Cotton Wirefree Bra",
+   "pepper_handles": [
+    "supima-cotton-wirefree-bra-black",
+    "supima-cotton-wirefree-bra-heather-grey"
+   ],
+   "user_handle": "cotton-wirefree-bra",
+   "reason": "cotton wirefree bra (Black, Heather Grey)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Best of You Bundle",
+   "pepper_handles": [
+    "best-of-you-custom-pack"
+   ],
+   "user_handle": "the-everyday-trio-bundle",
+   "reason": "custom 3-bra bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Sculpting Shrug",
+   "pepper_handles": [
+    "sculpting-shrug-olive"
+   ],
+   "user_handle": "sculpt-mock-neck-zip-jacket",
+   "reason": "NEAREST: sculpt layering top (no shrug)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Sculpting Headband",
+   "pepper_handles": [
+    "sculpting-headband"
+   ],
+   "user_handle": "sculpt-knit-headband",
+   "reason": "sculpt headband",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Wave Wirefree Bra",
+   "pepper_handles": [
+    "sculpting-contour-bra-black"
+   ],
+   "user_handle": "wavy-hem-wirefree-bra",
+   "reason": "wavy-edge wirefree bra (Black)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Wirefree Bra Bundle",
+   "pepper_handles": [
+    "the-wirefree-custom-pack"
+   ],
+   "user_handle": "the-wireless-comfort-bundle",
+   "reason": "wirefree bra bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Jaclyn's Favorites Bundle",
+   "pepper_handles": [
+    "jaclyn-s-favorites-custom-pack"
+   ],
+   "user_handle": "the-stylist-s-picks-bundle",
+   "reason": "curated favourites bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Lift Up Bra Trio Bundle",
+   "pepper_handles": [
+    "the-lift-up-bra-trio-3-pack"
+   ],
+   "user_handle": "natural-push-up-bra-trio",
+   "reason": "push-up bra 3-pack",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Smooth Lace Lift Up Bra",
+   "pepper_handles": [
+    "smooth-lace-lift-up-bra-buff-two-tone",
+    "smooth-lace-lift-up-bra-black-two-tone"
+   ],
+   "user_handle": "two-tone-lace-push-up-bra",
+   "reason": "two-tone lace push-up (Black/Buff Two-Tone)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Lace Lift Up Teddy",
+   "pepper_handles": [
+    "lace-lift-up-teddy-black",
+    "lace-lift-up-teddy-ecru"
+   ],
+   "user_handle": "fine-lace-push-up-teddy",
+   "reason": "lace push-up teddy (Black, Ecru)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Zero-G Wirefree Lift Up Bra",
+   "pepper_handles": [
+    "zero-g-wirefree-lift-up-bra-espresso",
+    "zero-g-wirefree-lift-up-bra-sand",
+    "zero-g-wirefree-lift-up-bra-fawn",
+    "zero-g-wirefree-lift-up-bra-ecru",
+    "zero-g-wirefree-lift-up-bra-buff",
+    "zero-g-wirefree-lift-up-bra-black"
+   ],
+   "user_handle": "wireless-push-up-bra",
+   "reason": "wirefree push-up bra; same 6 shades (Black, Buff, Ecru, Espresso, Fawn, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Racerback Lift Up Bra",
+   "pepper_handles": [
+    "racerback-lift-up-bra-marbled-sky",
+    "racerback-lift-up-bra-sienna-rose",
+    "racerback-lift-up-bra-ecru",
+    "racerback-lift-up-bra-buff",
+    "racerback-lift-up-bra-fawn",
+    "racerback-lift-up-bra-black"
+   ],
+   "user_handle": "racerback-push-up-bra",
+   "reason": "racerback push-up; same 6 shades incl. Marbled Sky",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Signature Lace Thong",
+   "pepper_handles": [
+    "signature-lace-thong-black",
+    "signature-lace-thong-ecru"
+   ],
+   "user_handle": "scalloped-lace-thong",
+   "reason": "lace thong (Black, Ecru)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Corded Lace String Thong",
+   "pepper_handles": [
+    "lace-string-thong-ecru",
+    "lace-string-thong-black",
+    "lace-string-thong-sand"
+   ],
+   "user_handle": "delicate-lace-string-thong",
+   "reason": "lace string thong (Black, Ecru, Sand)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "The Pepper Icons Bundle",
+   "pepper_handles": [
+    "pepper-icons-bundle"
+   ],
+   "user_handle": "the-signature-icons-bundle",
+   "reason": "brand \"icons\" bra bundle",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "MVP Multiway Strapless Bra",
+   "pepper_handles": [
+    "mvp-multiway-strapless-bra-sienna-rose",
+    "mvp-multiway-strapless-bra-espresso",
+    "mvp-multiway-strapless-bra-fawn",
+    "mvp-multiway-strapless-bra-sand",
+    "mvp-multiway-strapless-bra-buff",
+    "mvp-multiway-strapless-bra-ecru",
+    "mvp-multiway-strapless-bra-black"
+   ],
+   "user_handle": "convertible-strapless-bra",
+   "reason": "multiway/convertible strapless bra; same shade range",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "MeMoi Thigh High Stockings",
+   "pepper_handles": [
+    "memoi-thigh-high-stockings-nude"
+   ],
+   "user_handle": "sheer-thigh-high-stockings",
+   "reason": "thigh-high stockings (Nude)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Limitless Wirefree Scoop Bra",
+   "pepper_handles": [
+    "limitless-wirefree-scoop-bra-buff",
+    "limitless-wirefree-scoop-bra-espresso",
+    "limitless-wirefree-scoop-bra-ecru",
+    "limitless-wirefree-scoop-bra-black"
+   ],
+   "user_handle": "stretch-scoop-bralette",
+   "reason": "wirefree scoop bralette, XS-XL sizing",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Classic All You Bra",
+   "pepper_handles": [
+    "classic-all-you-bra-ecru",
+    "classic-all-you-bra-buff",
+    "classic-all-you-bra-black"
+   ],
+   "user_handle": "everyday-contour-bra",
+   "reason": "everyday contour bra (Black/Buff)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "Demi T-Shirt Bra",
+   "pepper_handles": [
+    "demi-t-shirt-bra-buff"
+   ],
+   "user_handle": "low-cut-demi-t-shirt-bra",
+   "reason": "demi t-shirt bra (Buff)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "FeelGood Wirefree T-Shirt Bra",
+   "pepper_handles": [
+    "feelgood-wirefree-t-shirt-bra-white-smoke",
+    "feelgood-wirefree-t-shirt-bra-buff",
+    "feelgood-wirefree-tshirt-bra-black"
+   ],
+   "user_handle": "comfort-wirefree-t-shirt-bra",
+   "reason": "wirefree t-shirt bra (Black, Buff)",
+   "kind": "match"
+  },
+  {
+   "pepper_family": "E-Gift Card",
+   "pepper_handles": [
+    "gift-card"
+   ],
+   "user_handle": null,
+   "reason": "NO MATCH: the store has no gift-card product; placement removed",
+   "kind": "no_match"
+  }
+ ],
+ "pepper_items_without_equivalent": [
+  {
+   "pepper_family": "The Chelsea Bundle",
+   "pepper_handles": [
+    "the-chelsea-bundle"
+   ],
+   "user_handle": "the-stylist-s-picks-bundle",
+   "reason": "NEAREST: curated (influencer) bundle",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Garter Belt",
+   "pepper_handles": [
+    "plume-lace-garter-belt-black",
+    "plume-lace-garter-belt-ruby"
+   ],
+   "user_handle": "scalloped-lace-garter-belt",
+   "reason": "NEAREST: lace garter belt",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Fall Occasions Bundle",
+   "pepper_handles": [
+    "fall-occasions-bundle"
+   ],
+   "user_handle": "the-corset-lovers-bundle",
+   "reason": "NEAREST: occasion lingerie bundle",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Lift Up Bra Duo",
+   "pepper_handles": [
+    "lift-up-bra-duo-midnight-leo-black",
+    "lift-up-bra-duo-midnight-leo-buff"
+   ],
+   "user_handle": "natural-push-up-bra-trio",
+   "reason": "NEAREST: push-up bra multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Cameo Balconette Lift Up Bra Duo",
+   "pepper_handles": [
+    "cameo-balconette-lift-up-bra-duo-midnight-leo-buff",
+    "cameo-balconette-lift-up-bra-duo-midnight-leo-black"
+   ],
+   "user_handle": "balconette-push-up-bra-trio",
+   "reason": "NEAREST: balconette multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Bikini",
+   "pepper_handles": [
+    "plume-lace-bikini-midnight-leo"
+   ],
+   "user_handle": "stretch-lace-bikini-brief",
+   "reason": "NEAREST: lace bikini brief (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace String Thong",
+   "pepper_handles": [
+    "plume-lace-string-thong-ruby",
+    "plume-lace-string-thong-black"
+   ],
+   "user_handle": "delicate-lace-string-thong",
+   "reason": "NEAREST: lace string thong (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Unlined Demi Bra",
+   "pepper_handles": [
+    "plume-lace-unlined-demi-bra-ruby"
+   ],
+   "user_handle": "scalloped-lace-unlined-demi-bra",
+   "reason": "NEAREST: unlined lace demi bra (no plume-lace version)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Plume Lace Corset Top",
+   "pepper_handles": [
+    "plume-lace-corset-top-black"
+   ],
+   "user_handle": "lace-mesh-corset-top",
+   "reason": "NEAREST: lace corset top",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Pepper Petals 3 Pack",
+   "pepper_handles": [
+    "pepper-petals-3-pack-fawn",
+    "pepper-petals-3-pack-buff",
+    "pepper-petals-3-pack-ecru"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Two-Hook Pepper Bra Extenders 3 Pack",
+   "pepper_handles": [
+    "two-hook-pepper-bra-extenders-3-pack-black",
+    "two-hook-pepper-bra-extenders-3-pack-ecru",
+    "two-hook-pepper-bra-extenders-3-pack-buff"
+   ],
+   "user_handle": "ribbed-crew-sock",
+   "reason": "NO MATCH (bra extenders) -> nearest small accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Simply Smooth T-Shirt Bra Duo",
+   "pepper_handles": [
+    "simply-smooth-t-shirt-bra-duo-buff-black",
+    "simply-smooth-t-shirt-bra-duo-terra-black",
+    "simply-smooth-t-shirt-bra-duo-terra-buff"
+   ],
+   "user_handle": "seamless-t-shirt-bra-trio",
+   "reason": "NEAREST: t-shirt bra multipack (no duo)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "Laundry Bag",
+   "pepper_handles": [
+    "laundry-bag"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (lingerie laundry bag) -> nearest care accessory: satin sleep & travel set",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Nippies Skin Adhesive Reusable Nipple Covers",
+   "pepper_handles": [
+    "nippies-skin-adhesive-reusable-nipple-covers-cocoa",
+    "nippies-skin-adhesive-reusable-nipple-covers-creme"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Nippies Lift Adhesive Nipple Covers",
+   "pepper_handles": [
+    "nippies-lift-adhesive-nipple-covers-cocoa",
+    "nippies-lift-adhesive-nipple-covers-creme"
+   ],
+   "user_handle": "satin-sleep-travel-set",
+   "reason": "NO MATCH (nipple covers) -> nearest accessory",
+   "kind": "no_match"
+  },
+  {
+   "pepper_family": "Sculpting Shrug",
+   "pepper_handles": [
+    "sculpting-shrug-olive"
+   ],
+   "user_handle": "sculpt-mock-neck-zip-jacket",
+   "reason": "NEAREST: sculpt layering top (no shrug)",
+   "kind": "nearest"
+  },
+  {
+   "pepper_family": "E-Gift Card",
+   "pepper_handles": [
+    "gift-card"
+   ],
+   "user_handle": null,
+   "reason": "NO MATCH: the store has no gift-card product; placement removed",
+   "kind": "no_match"
+  }
+ ],
+ "user_products_not_placed_by_pepper_mapping": [
+  "volume-strapless-push-up-bra",
+  "cotton-poplin-lounge-pant",
+  "floral-embroidered-push-up-corset",
+  "floral-embroidered-string-thong",
+  "smooth-lace-bikini-brief",
+  "soft-lace-back-thong",
+  "beach-cover-up-short",
+  "balconette-push-up-bra-no-line-hipster-set",
+  "balconette-push-up-bra-no-line-thong-set",
+  "stretch-lace-thong-3-pack",
+  "stretch-lace-thong-5-pack",
+  "floral-embroidered-push-up-bra-thong-set",
+  "floral-embroidered-demi-bra-thong-set",
+  "plunge-bikini-beach-shirt-3-piece-set",
+  "plunge-bikini-beach-short-3-piece-set",
+  "plunge-push-up-bikini-set",
+  "one-piece-swimsuit-crochet-sarong-set",
+  "the-summer-strapless-bundle",
+  "cotton-wirefree-bra-bikini-brief-set",
+  "all-over-lace-push-up-bra-lace-thong-set",
+  "classic-swim-3-piece-set",
+  "sculpt-studio-3-piece-set",
+  "lace-racerback-push-up-bra-thong-set",
+  "poolside-4-piece-swim-set",
+  "beach-cover-up-2-piece-set",
+  "sunkissed-swim-3-piece-set",
+  "sunny-days-4-piece-swim-set",
+  "triangle-bikini-high-rise-bottom-set",
+  "triangle-bikini-tie-side-bottom-set"
+ ],
+ "user_products_appended_to_category_collections": {
+  "pep-bras": [
+   "volume-strapless-push-up-bra",
+   "lace-trim-push-up-bra",
+   "two-tone-lace-push-up-bra"
+  ],
+  "pep-underwear": [
+   "floral-embroidered-string-thong",
+   "smooth-lace-bikini-brief",
+   "soft-lace-back-thong"
+  ],
+  "pep-bundles": [
+   "balconette-push-up-bra-no-line-hipster-set",
+   "balconette-push-up-bra-no-line-thong-set",
+   "stretch-lace-thong-3-pack",
+   "stretch-lace-thong-5-pack",
+   "floral-embroidered-push-up-bra-thong-set",
+   "floral-embroidered-demi-bra-thong-set",
+   "plunge-bikini-beach-shirt-3-piece-set",
+   "plunge-bikini-beach-short-3-piece-set",
+   "plunge-push-up-bikini-set",
+   "one-piece-swimsuit-crochet-sarong-set",
+   "the-summer-strapless-bundle",
+   "cotton-wirefree-bra-bikini-brief-set",
+   "all-over-lace-push-up-bra-lace-thong-set",
+   "classic-swim-3-piece-set",
+   "sculpt-studio-3-piece-set",
+   "lace-racerback-push-up-bra-thong-set",
+   "poolside-4-piece-swim-set",
+   "beach-cover-up-2-piece-set",
+   "sunkissed-swim-3-piece-set",
+   "sunny-days-4-piece-swim-set",
+   "triangle-bikini-high-rise-bottom-set",
+   "triangle-bikini-tie-side-bottom-set"
+  ],
+  "pep-lingerie": [
+   "floral-embroidered-push-up-corset",
+   "wireless-push-up-bodysuit"
+  ]
+ },
+ "collections": {
+  "pep-all-products": {
+   "pepper_handle": "all-products",
+   "template": "shop-all",
+   "products": [
+    "natural-push-up-bra",
+    "lace-mesh-corset-top",
+    "wireless-push-up-bra",
+    "convertible-strapless-bra",
+    "cotton-push-up-bra",
+    "balconette-push-up-bra",
+    "cotton-wirefree-bra",
+    "scalloped-lace-unlined-demi-bra",
+    "deep-v-contour-bra",
+    "seamless-t-shirt-bra",
+    "all-over-lace-push-up-bra",
+    "racerback-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "wavy-hem-wirefree-bra",
+    "stretch-scoop-bralette",
+    "everyday-contour-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "stretch-lace-bikini-brief",
+    "scalloped-lace-garter-belt",
+    "delicate-lace-string-thong",
+    "contour-plunge-halter-top",
+    "stretch-lace-balconette-teddy",
+    "wireless-push-up-bodysuit",
+    "sculpt-high-waist-legging",
+    "cotton-wirefree-bra-trio",
+    "cotton-shelf-bra-cami",
+    "deep-v-contour-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "balconette-push-up-bra-trio",
+    "sculpt-mock-neck-zip-jacket",
+    "corded-lace-push-up-corset-top",
+    "floral-embroidered-push-up-teddy",
+    "stretch-lace-mock-neck-top",
+    "lace-push-up-babydoll-set",
+    "lace-trim-push-up-bra",
+    "low-cut-demi-t-shirt-bra",
+    "halter-plunge-bikini-top",
+    "plunge-push-up-bikini-top",
+    "classic-swim-bikini-bottom",
+    "padded-triangle-bikini-top",
+    "tie-side-cheeky-bikini-bottom",
+    "plunge-push-up-one-piece-swimsuit",
+    "swim-fabric-scrunchie",
+    "ruched-swim-mini-skirt",
+    "crochet-maxi-sarong-skirt",
+    "oversized-beach-button-down",
+    "seamless-no-line-thong",
+    "seamless-no-line-hipster",
+    "scalloped-lace-thong",
+    "scalloped-lace-bikini-brief",
+    "soft-cotton-string-thong",
+    "soft-cotton-bikini-brief",
+    "floral-embroidered-garter-belt",
+    "fine-lace-panel-thong",
+    "mosaic-lace-panel-thong",
+    "the-lift-lovers-bundle",
+    "the-stylist-s-picks-bundle",
+    "the-wireless-comfort-bundle",
+    "cotton-push-up-bra-duo",
+    "cotton-wirefree-bra-duo",
+    "the-everyday-trio-bundle",
+    "the-signature-icons-bundle",
+    "natural-push-up-bra-trio",
+    "stretch-scoop-bralette-trio",
+    "everyday-contour-bra-trio",
+    "seamless-t-shirt-bra-trio",
+    "cotton-push-up-bra-trio",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "stretch-lace-bikini-brief-3-pack",
+    "stretch-lace-bikini-brief-5-pack",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "soft-cotton-string-thong-5-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-hipster-3-pack",
+    "seamless-no-line-thong-5-pack",
+    "seamless-no-line-hipster-5-pack",
+    "sculpt-knit-headband",
+    "satin-sleep-travel-set",
+    "ribbed-crew-sock",
+    "volume-strapless-push-up-bra",
+    "cotton-poplin-lounge-pant",
+    "cotton-poplin-lounge-short",
+    "stretch-lace-thong",
+    "floral-embroidered-push-up-bra",
+    "floral-embroidered-push-up-corset",
+    "floral-embroidered-string-thong",
+    "floral-embroidered-sheer-demi-bra",
+    "high-rise-swim-bikini-bottom",
+    "fine-lace-push-up-teddy",
+    "sheer-thigh-high-stockings",
+    "smooth-lace-bikini-brief",
+    "two-tone-lace-push-up-bra",
+    "soft-lace-back-thong",
+    "beach-cover-up-short",
+    "balconette-push-up-bra-no-line-hipster-set",
+    "balconette-push-up-bra-no-line-thong-set",
+    "stretch-lace-thong-3-pack",
+    "stretch-lace-thong-5-pack",
+    "floral-embroidered-push-up-bra-thong-set",
+    "floral-embroidered-demi-bra-thong-set",
+    "plunge-bikini-beach-shirt-3-piece-set",
+    "plunge-bikini-beach-short-3-piece-set",
+    "plunge-push-up-bikini-set",
+    "one-piece-swimsuit-crochet-sarong-set",
+    "scalloped-lace-bikini-brief-3-pack",
+    "the-summer-strapless-bundle",
+    "cotton-shelf-bra-cami-lounge-short-set"
+   ]
+  },
+  "pep-prow-swim": {
+   "pepper_handle": "prow-swim",
+   "template": "prow-swim-test",
+   "products": [
+    "padded-triangle-bikini-top",
+    "tie-side-cheeky-bikini-bottom",
+    "plunge-push-up-bikini-top",
+    "classic-swim-bikini-bottom",
+    "plunge-push-up-one-piece-swimsuit",
+    "crochet-maxi-sarong-skirt",
+    "ruched-swim-mini-skirt",
+    "swim-fabric-scrunchie",
+    "halter-plunge-bikini-top",
+    "high-rise-swim-bikini-bottom",
+    "oversized-beach-button-down"
+   ]
+  },
+  "pep-bras": {
+   "pepper_handle": "bras",
+   "template": "bras",
+   "products": [
+    "natural-push-up-bra",
+    "seamless-t-shirt-bra",
+    "wireless-push-up-bra",
+    "deep-v-contour-bra",
+    "balconette-push-up-bra",
+    "stretch-scoop-bralette",
+    "scalloped-lace-unlined-demi-bra",
+    "convertible-strapless-bra",
+    "cotton-push-up-bra",
+    "racerback-push-up-bra",
+    "cotton-wirefree-bra",
+    "wavy-hem-wirefree-bra",
+    "lace-racerback-push-up-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "all-over-lace-push-up-bra",
+    "floral-embroidered-push-up-bra",
+    "floral-embroidered-sheer-demi-bra",
+    "everyday-contour-bra",
+    "low-cut-demi-t-shirt-bra",
+    "cotton-shelf-bra-cami",
+    "the-lift-lovers-bundle",
+    "the-corset-lovers-bundle",
+    "the-stylist-s-picks-bundle",
+    "the-wireless-comfort-bundle",
+    "seamless-t-shirt-bra-trio",
+    "cotton-push-up-bra-duo",
+    "natural-push-up-bra-trio",
+    "cotton-wirefree-bra-duo",
+    "deep-v-contour-bra-trio",
+    "balconette-push-up-bra-trio",
+    "cotton-push-up-bra-trio",
+    "cotton-wirefree-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "the-everyday-trio-bundle",
+    "the-signature-icons-bundle",
+    "stretch-scoop-bralette-trio",
+    "everyday-contour-bra-trio",
+    "volume-strapless-push-up-bra",
+    "lace-trim-push-up-bra",
+    "two-tone-lace-push-up-bra"
+   ]
+  },
+  "pep-underwear": {
+   "pepper_handle": "underwear",
+   "template": "underwear",
+   "products": [
+    "stretch-lace-bikini-brief",
+    "seamless-no-line-thong",
+    "delicate-lace-string-thong",
+    "seamless-no-line-hipster",
+    "soft-cotton-bikini-brief",
+    "soft-cotton-string-thong",
+    "scalloped-lace-bikini-brief",
+    "scalloped-lace-thong",
+    "stretch-lace-thong",
+    "mosaic-lace-panel-thong",
+    "fine-lace-panel-thong",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-hipster-3-pack",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "stretch-lace-bikini-brief-3-pack",
+    "seamless-no-line-thong-5-pack",
+    "seamless-no-line-hipster-5-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "soft-cotton-string-thong-5-pack",
+    "stretch-lace-bikini-brief-5-pack",
+    "floral-embroidered-string-thong",
+    "smooth-lace-bikini-brief",
+    "soft-lace-back-thong"
+   ]
+  },
+  "pep-bundles": {
+   "pepper_handle": "bundles",
+   "template": "bra-subcategory-sets",
+   "products": [
+    "the-corset-lovers-bundle",
+    "the-lift-lovers-bundle",
+    "the-stylist-s-picks-bundle",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "the-wireless-comfort-bundle",
+    "the-everyday-trio-bundle",
+    "the-signature-icons-bundle",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "natural-push-up-bra-trio",
+    "seamless-t-shirt-bra-trio",
+    "cotton-push-up-bra-duo",
+    "cotton-wirefree-bra-duo",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-hipster-5-pack",
+    "seamless-no-line-hipster-3-pack",
+    "balconette-push-up-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "deep-v-contour-bra-trio",
+    "scalloped-lace-bikini-brief-3-pack",
+    "stretch-scoop-bralette-trio",
+    "cotton-wirefree-bra-trio",
+    "cotton-push-up-bra-trio",
+    "everyday-contour-bra-trio",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "soft-cotton-string-thong-5-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "stretch-lace-bikini-brief-3-pack",
+    "stretch-lace-bikini-brief-5-pack",
+    "seamless-no-line-thong-5-pack",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set",
+    "balconette-push-up-bra-no-line-hipster-set",
+    "balconette-push-up-bra-no-line-thong-set",
+    "stretch-lace-thong-3-pack",
+    "stretch-lace-thong-5-pack",
+    "floral-embroidered-push-up-bra-thong-set",
+    "floral-embroidered-demi-bra-thong-set",
+    "plunge-bikini-beach-shirt-3-piece-set",
+    "plunge-bikini-beach-short-3-piece-set",
+    "plunge-push-up-bikini-set",
+    "one-piece-swimsuit-crochet-sarong-set",
+    "the-summer-strapless-bundle",
+    "cotton-wirefree-bra-bikini-brief-set",
+    "all-over-lace-push-up-bra-lace-thong-set",
+    "classic-swim-3-piece-set",
+    "sculpt-studio-3-piece-set",
+    "lace-racerback-push-up-bra-thong-set",
+    "poolside-4-piece-swim-set",
+    "beach-cover-up-2-piece-set",
+    "sunkissed-swim-3-piece-set",
+    "sunny-days-4-piece-swim-set",
+    "triangle-bikini-high-rise-bottom-set",
+    "triangle-bikini-tie-side-bottom-set"
+   ]
+  },
+  "pep-lingerie": {
+   "pepper_handle": "lingerie",
+   "template": "lingerie",
+   "products": [
+    "scalloped-lace-unlined-demi-bra",
+    "lace-mesh-corset-top",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "scalloped-lace-garter-belt",
+    "all-over-lace-push-up-bra",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "fine-lace-push-up-teddy",
+    "stretch-lace-balconette-teddy",
+    "lace-push-up-babydoll-set",
+    "corded-lace-push-up-corset-top",
+    "delicate-lace-string-thong",
+    "deep-v-contour-bra",
+    "floral-embroidered-push-up-teddy",
+    "scalloped-lace-thong",
+    "floral-embroidered-push-up-bra",
+    "floral-embroidered-sheer-demi-bra",
+    "lace-racerback-push-up-bra",
+    "sheer-thigh-high-stockings",
+    "scalloped-lace-bikini-brief",
+    "stretch-lace-bikini-brief",
+    "stretch-lace-mock-neck-top",
+    "stretch-lace-bikini-brief-3-pack",
+    "lace-racerback-push-up-bra-trio",
+    "floral-embroidered-garter-belt",
+    "floral-embroidered-push-up-corset",
+    "wireless-push-up-bodysuit"
+   ]
+  },
+  "pep-accessories": {
+   "pepper_handle": "accessories",
+   "template": "bra-subcategory",
+   "products": [
+    "satin-sleep-travel-set",
+    "ribbed-crew-sock",
+    "swim-fabric-scrunchie",
+    "sculpt-knit-headband"
+   ]
+  },
+  "pep-the-lounge-shop": {
+   "pepper_handle": "the-lounge-shop",
+   "template": "the-lounge-shop",
+   "products": [
+    "cotton-shelf-bra-cami",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set",
+    "cotton-poplin-lounge-short",
+    "cotton-push-up-bra",
+    "soft-cotton-bikini-brief",
+    "cotton-wirefree-bra",
+    "soft-cotton-string-thong",
+    "soft-cotton-string-thong-3-pack",
+    "cotton-wirefree-bra-duo",
+    "soft-cotton-bikini-brief-3-pack",
+    "satin-sleep-travel-set"
+   ]
+  },
+  "pep-gift-shop": {
+   "pepper_handle": "gift-shop",
+   "template": "gift-shop",
+   "products": [
+    "scalloped-lace-unlined-demi-bra",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "scalloped-lace-garter-belt",
+    "natural-push-up-bra",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "deep-v-contour-bra",
+    "lace-mesh-corset-top",
+    "delicate-lace-string-thong",
+    "stretch-lace-bikini-brief",
+    "fine-lace-push-up-teddy",
+    "wavy-hem-wirefree-bra",
+    "sculpt-mock-neck-zip-jacket",
+    "sculpt-high-waist-legging",
+    "cotton-shelf-bra-cami",
+    "cotton-poplin-lounge-short",
+    "seamless-no-line-thong",
+    "seamless-no-line-hipster",
+    "satin-sleep-travel-set",
+    "corded-lace-push-up-corset-top",
+    "lace-push-up-babydoll-set",
+    "stretch-lace-balconette-teddy",
+    "lace-racerback-push-up-bra",
+    "floral-embroidered-push-up-teddy",
+    "stretch-scoop-bralette",
+    "wireless-push-up-bra",
+    "cotton-wirefree-bra",
+    "cotton-wirefree-bra-duo",
+    "balconette-push-up-bra",
+    "convertible-strapless-bra",
+    "all-over-lace-push-up-bra",
+    "the-lift-lovers-bundle",
+    "the-wireless-comfort-bundle",
+    "everyday-contour-bra",
+    "cotton-push-up-bra",
+    "cotton-push-up-bra-duo",
+    "soft-cotton-string-thong-3-pack",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-thong-5-pack",
+    "seamless-no-line-hipster-5-pack",
+    "deep-v-contour-bra-trio",
+    "scalloped-lace-bikini-brief-3-pack"
+   ]
+  },
+  "pep-fall-occasions-edit": {
+   "pepper_handle": "fall-occasions-edit",
+   "template": "fall-occasions-edit",
+   "products": [
+    "natural-push-up-bra",
+    "scalloped-lace-unlined-demi-bra",
+    "balconette-push-up-bra",
+    "the-corset-lovers-bundle",
+    "lace-mesh-corset-top",
+    "deep-v-contour-bra",
+    "all-over-lace-push-up-bra",
+    "convertible-strapless-bra",
+    "scalloped-lace-garter-belt",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "stretch-lace-bikini-brief",
+    "wireless-push-up-bra",
+    "stretch-lace-balconette-teddy",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "corded-lace-push-up-corset-top",
+    "delicate-lace-string-thong",
+    "lace-racerback-push-up-bra",
+    "fine-lace-push-up-teddy",
+    "natural-push-up-bra-trio",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-thong",
+    "scalloped-lace-bikini-brief",
+    "scalloped-lace-thong",
+    "floral-embroidered-push-up-teddy",
+    "wireless-push-up-bodysuit"
+   ]
+  },
+  "pep-best-sellers-1": {
+   "pepper_handle": "best-sellers-1",
+   "template": "bestsellers",
+   "products": [
+    "natural-push-up-bra",
+    "deep-v-contour-bra",
+    "seamless-t-shirt-bra",
+    "convertible-strapless-bra",
+    "balconette-push-up-bra",
+    "stretch-scoop-bralette",
+    "racerback-push-up-bra",
+    "wireless-push-up-bra",
+    "cotton-push-up-bra",
+    "cotton-wirefree-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "lace-racerback-push-up-bra",
+    "wavy-hem-wirefree-bra",
+    "the-stylist-s-picks-bundle",
+    "the-lift-lovers-bundle",
+    "the-wireless-comfort-bundle",
+    "the-signature-icons-bundle",
+    "the-everyday-trio-bundle",
+    "lace-mesh-corset-top",
+    "fine-lace-push-up-teddy",
+    "corded-lace-push-up-corset-top",
+    "seamless-no-line-hipster",
+    "seamless-no-line-thong",
+    "soft-cotton-string-thong",
+    "soft-cotton-bikini-brief"
+   ]
+  },
+  "pep-underwire": {
+   "pepper_handle": "underwire",
+   "template": "bra-subcategory",
+   "products": [
+    "natural-push-up-bra",
+    "balconette-push-up-bra",
+    "deep-v-contour-bra",
+    "scalloped-lace-unlined-demi-bra",
+    "seamless-t-shirt-bra",
+    "convertible-strapless-bra",
+    "racerback-push-up-bra",
+    "all-over-lace-push-up-bra",
+    "cotton-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "low-cut-demi-t-shirt-bra",
+    "everyday-contour-bra",
+    "lace-mesh-corset-top",
+    "fine-lace-push-up-teddy",
+    "floral-embroidered-push-up-bra",
+    "floral-embroidered-sheer-demi-bra",
+    "the-everyday-trio-bundle",
+    "the-corset-lovers-bundle",
+    "natural-push-up-bra-trio",
+    "seamless-t-shirt-bra-trio",
+    "balconette-push-up-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "cotton-push-up-bra-trio",
+    "everyday-contour-bra-trio",
+    "cotton-push-up-bra-duo"
+   ]
+  },
+  "pep-t-shirt": {
+   "pepper_handle": "t-shirt",
+   "template": "bra-subcategory",
+   "products": [
+    "seamless-t-shirt-bra",
+    "low-cut-demi-t-shirt-bra",
+    "racerback-push-up-bra",
+    "stretch-scoop-bralette",
+    "cotton-wirefree-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "cotton-push-up-bra",
+    "natural-push-up-bra",
+    "wireless-push-up-bra",
+    "everyday-contour-bra",
+    "seamless-t-shirt-bra-trio",
+    "cotton-wirefree-bra-duo",
+    "everyday-contour-bra-trio",
+    "stretch-scoop-bralette-trio",
+    "natural-push-up-bra-trio",
+    "cotton-wirefree-bra-trio",
+    "lace-racerback-push-up-bra-trio"
+   ]
+  },
+  "pep-push-up-bras": {
+   "pepper_handle": "push-up-bras",
+   "template": "bra-subcategory",
+   "products": [
+    "natural-push-up-bra",
+    "wireless-push-up-bra",
+    "cotton-push-up-bra",
+    "balconette-push-up-bra",
+    "racerback-push-up-bra",
+    "all-over-lace-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "the-lift-lovers-bundle",
+    "cotton-push-up-bra-duo",
+    "balconette-push-up-bra-trio",
+    "cotton-push-up-bra-trio",
+    "natural-push-up-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "floral-embroidered-push-up-bra"
+   ]
+  },
+  "pep-strapless": {
+   "pepper_handle": "strapless",
+   "template": "bra-subcategory",
+   "products": [
+    "convertible-strapless-bra"
+   ]
+  },
+  "pep-wirefree": {
+   "pepper_handle": "wirefree",
+   "template": "bra-subcategory",
+   "products": [
+    "wireless-push-up-bra",
+    "cotton-wirefree-bra",
+    "stretch-scoop-bralette",
+    "wavy-hem-wirefree-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "wireless-push-up-bodysuit",
+    "cotton-shelf-bra-cami",
+    "cotton-wirefree-bra-duo",
+    "the-wireless-comfort-bundle",
+    "stretch-scoop-bralette-trio",
+    "cotton-wirefree-bra-trio",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set"
+   ]
+  },
+  "pep-lightly-lined": {
+   "pepper_handle": "lightly-lined",
+   "template": "bra-subcategory",
+   "products": [
+    "deep-v-contour-bra",
+    "seamless-t-shirt-bra",
+    "convertible-strapless-bra",
+    "stretch-scoop-bralette",
+    "cotton-wirefree-bra",
+    "wavy-hem-wirefree-bra",
+    "everyday-contour-bra",
+    "comfort-wirefree-t-shirt-bra",
+    "low-cut-demi-t-shirt-bra",
+    "cotton-wirefree-bra-duo",
+    "cotton-wirefree-bra-trio",
+    "the-everyday-trio-bundle",
+    "seamless-t-shirt-bra-trio",
+    "stretch-scoop-bralette-trio",
+    "everyday-contour-bra-trio",
+    "cotton-shelf-bra-cami",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set"
+   ]
+  },
+  "pep-homepage-best-sellers": {
+   "pepper_handle": "homepage-best-sellers",
+   "template": null,
+   "products": [
+    "natural-push-up-bra",
+    "scalloped-lace-unlined-demi-bra",
+    "stretch-lace-bikini-brief",
+    "lace-mesh-corset-top"
+   ]
+  },
+  "pep-all-over-lace-lift-up-bra-colours": {
+   "pepper_handle": "all-over-lace-lift-up-bra-colors",
+   "template": null,
+   "products": [
+    "all-over-lace-push-up-bra"
+   ]
+  },
+  "pep-bundles-sets": {
+   "pepper_handle": "bundles-sets",
+   "template": null,
+   "products": [
+    "the-corset-lovers-bundle",
+    "the-lift-lovers-bundle",
+    "the-stylist-s-picks-bundle",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "the-wireless-comfort-bundle",
+    "the-everyday-trio-bundle",
+    "the-signature-icons-bundle",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "natural-push-up-bra-trio",
+    "seamless-t-shirt-bra-trio",
+    "cotton-push-up-bra-duo",
+    "cotton-wirefree-bra-duo",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-hipster-5-pack",
+    "seamless-no-line-hipster-3-pack",
+    "balconette-push-up-bra-trio",
+    "lace-racerback-push-up-bra-trio",
+    "deep-v-contour-bra-trio",
+    "scalloped-lace-bikini-brief-3-pack",
+    "stretch-scoop-bralette-trio",
+    "cotton-wirefree-bra-trio",
+    "cotton-push-up-bra-trio",
+    "everyday-contour-bra-trio",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "soft-cotton-string-thong-5-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "stretch-lace-bikini-brief-3-pack",
+    "stretch-lace-bikini-brief-5-pack",
+    "seamless-no-line-thong-5-pack",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set",
+    "balconette-push-up-bra-no-line-hipster-set",
+    "balconette-push-up-bra-no-line-thong-set",
+    "stretch-lace-thong-3-pack",
+    "stretch-lace-thong-5-pack",
+    "floral-embroidered-push-up-bra-thong-set",
+    "floral-embroidered-demi-bra-thong-set",
+    "plunge-bikini-beach-shirt-3-piece-set",
+    "plunge-bikini-beach-short-3-piece-set",
+    "plunge-push-up-bikini-set",
+    "one-piece-swimsuit-crochet-sarong-set",
+    "the-summer-strapless-bundle",
+    "cotton-wirefree-bra-bikini-brief-set",
+    "all-over-lace-push-up-bra-lace-thong-set",
+    "classic-swim-3-piece-set",
+    "sculpt-studio-3-piece-set",
+    "lace-racerback-push-up-bra-thong-set",
+    "poolside-4-piece-swim-set",
+    "beach-cover-up-2-piece-set",
+    "sunkissed-swim-3-piece-set",
+    "sunny-days-4-piece-swim-set",
+    "triangle-bikini-high-rise-bottom-set",
+    "triangle-bikini-tie-side-bottom-set"
+   ]
+  },
+  "pep-supima-cotton-collection": {
+   "pepper_handle": "supima-cotton-collection",
+   "template": "bra-subcategory",
+   "products": [
+    "cotton-push-up-bra",
+    "cotton-wirefree-bra",
+    "soft-cotton-bikini-brief",
+    "cotton-push-up-bra-trio",
+    "soft-cotton-string-thong",
+    "soft-cotton-bikini-brief-3-pack",
+    "cotton-push-up-bra-duo",
+    "soft-cotton-string-thong-3-pack",
+    "cotton-wirefree-bra-duo",
+    "cotton-shelf-bra-cami",
+    "cotton-shelf-bra-cami-lounge-short-set",
+    "cotton-wirefree-bra-lounge-short-set",
+    "cotton-wirefree-bra-trio",
+    "soft-cotton-bikini-brief-5-pack",
+    "soft-cotton-string-thong-5-pack"
+   ]
+  },
+  "pep-athlux": {
+   "pepper_handle": "athlux",
+   "template": null,
+   "products": [
+    "sculpt-high-waist-legging",
+    "sculpt-mock-neck-zip-jacket",
+    "sculpt-knit-headband",
+    "sculpt-studio-3-piece-set"
+   ]
+  },
+  "pep-swim-tops": {
+   "pepper_handle": "swim-tops",
+   "template": "swim-tops",
+   "products": [
+    "halter-plunge-bikini-top",
+    "padded-triangle-bikini-top",
+    "plunge-push-up-bikini-top",
+    "plunge-push-up-one-piece-swimsuit"
+   ]
+  },
+  "pep-swim-bottoms": {
+   "pepper_handle": "swim-bottoms",
+   "template": "swim-bottoms",
+   "products": [
+    "classic-swim-bikini-bottom",
+    "high-rise-swim-bikini-bottom",
+    "tie-side-cheeky-bikini-bottom",
+    "ruched-swim-mini-skirt",
+    "crochet-maxi-sarong-skirt"
+   ]
+  },
+  "pep-swim-cover-ups": {
+   "pepper_handle": "swim-cover-ups",
+   "template": "bra-subcategory",
+   "products": [
+    "ruched-swim-mini-skirt",
+    "crochet-maxi-sarong-skirt",
+    "oversized-beach-button-down"
+   ]
+  },
+  "pep-swim-sets-accessories": {
+   "pepper_handle": "swim-sets-accessories",
+   "template": "bra-subcategory",
+   "products": [
+    "ruched-swim-mini-skirt",
+    "crochet-maxi-sarong-skirt",
+    "oversized-beach-button-down",
+    "swim-fabric-scrunchie"
+   ]
+  },
+  "pep-racerback": {
+   "pepper_handle": "racerback",
+   "template": "bra-subcategory",
+   "products": [
+    "racerback-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "lace-racerback-push-up-bra-trio"
+   ]
+  },
+  "pep-bikini": {
+   "pepper_handle": "bikini",
+   "template": "underwear-subcategory",
+   "products": [
+    "stretch-lace-bikini-brief",
+    "soft-cotton-bikini-brief",
+    "scalloped-lace-bikini-brief",
+    "scalloped-lace-bikini-brief-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "stretch-lace-bikini-brief-3-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "stretch-lace-bikini-brief-5-pack"
+   ]
+  },
+  "pep-thong": {
+   "pepper_handle": "thong",
+   "template": "underwear-subcategory",
+   "products": [
+    "seamless-no-line-thong",
+    "delicate-lace-string-thong",
+    "soft-cotton-string-thong",
+    "scalloped-lace-thong",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-thong-5-pack",
+    "soft-cotton-string-thong-3-pack",
+    "stretch-lace-thong",
+    "fine-lace-panel-thong",
+    "mosaic-lace-panel-thong",
+    "soft-cotton-string-thong-5-pack"
+   ]
+  },
+  "pep-hiphugger": {
+   "pepper_handle": "hiphugger",
+   "template": "underwear-subcategory",
+   "products": [
+    "seamless-no-line-hipster",
+    "seamless-no-line-hipster-3-pack",
+    "seamless-no-line-hipster-5-pack"
+   ]
+  },
+  "pep-cotton-underwear": {
+   "pepper_handle": "cotton-underwear",
+   "template": "bra-subcategory",
+   "products": [
+    "soft-cotton-bikini-brief",
+    "soft-cotton-string-thong",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "soft-cotton-string-thong-5-pack",
+    "soft-cotton-bikini-brief-5-pack"
+   ]
+  },
+  "pep-lace-underwear": {
+   "pepper_handle": "lace-underwear",
+   "template": "bra-subcategory",
+   "products": [
+    "scalloped-lace-bikini-brief",
+    "stretch-lace-thong",
+    "scalloped-lace-thong",
+    "stretch-lace-bikini-brief",
+    "stretch-lace-bikini-brief-5-pack",
+    "delicate-lace-string-thong",
+    "stretch-lace-bikini-brief-3-pack",
+    "mosaic-lace-panel-thong",
+    "fine-lace-panel-thong",
+    "lace-push-up-babydoll-set"
+   ]
+  },
+  "pep-no-show-underwear-collection": {
+   "pepper_handle": "no-show-underwear-collection",
+   "template": "bra-subcategory",
+   "products": [
+    "seamless-no-line-hipster",
+    "seamless-no-line-thong",
+    "seamless-no-line-hipster-3-pack",
+    "seamless-no-line-hipster-5-pack",
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-thong-5-pack"
+   ]
+  },
+  "pep-sale": {
+   "pepper_handle": "sale",
+   "template": "sale",
+   "products": [
+    "cotton-shelf-bra-cami",
+    "cotton-poplin-lounge-short",
+    "contour-plunge-halter-top",
+    "wireless-push-up-bodysuit",
+    "convertible-strapless-bra",
+    "two-tone-lace-push-up-bra",
+    "stretch-lace-balconette-teddy",
+    "corded-lace-push-up-corset-top",
+    "plunge-push-up-bikini-top",
+    "classic-swim-bikini-bottom",
+    "padded-triangle-bikini-top",
+    "tie-side-cheeky-bikini-bottom",
+    "plunge-push-up-one-piece-swimsuit",
+    "sculpt-high-waist-legging",
+    "sculpt-mock-neck-zip-jacket",
+    "all-over-lace-push-up-bra",
+    "racerback-push-up-bra",
+    "seamless-no-line-hipster",
+    "soft-cotton-string-thong",
+    "fine-lace-panel-thong",
+    "mosaic-lace-panel-thong",
+    "floral-embroidered-garter-belt",
+    "scalloped-lace-garter-belt",
+    "oversized-beach-button-down",
+    "crochet-maxi-sarong-skirt",
+    "halter-plunge-bikini-top",
+    "high-rise-swim-bikini-bottom",
+    "ruched-swim-mini-skirt"
+   ]
+  },
+  "pep-new-arrivals": {
+   "pepper_handle": "new-arrivals",
+   "template": "new-arrivals",
+   "products": [
+    "natural-push-up-bra",
+    "scalloped-lace-unlined-demi-bra",
+    "lace-mesh-corset-top",
+    "balconette-push-up-bra",
+    "the-corset-lovers-bundle",
+    "stretch-lace-bikini-brief",
+    "seamless-no-line-thong",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "scalloped-lace-garter-belt",
+    "delicate-lace-string-thong",
+    "balconette-push-up-bra-trio",
+    "natural-push-up-bra-trio",
+    "seamless-no-line-thong-5-pack",
+    "seamless-no-line-thong-3-pack",
+    "seamless-t-shirt-bra",
+    "seamless-no-line-hipster",
+    "seamless-t-shirt-bra-trio",
+    "seamless-no-line-hipster-3-pack",
+    "seamless-no-line-hipster-5-pack",
+    "contour-plunge-halter-top"
+   ]
+  },
+  "pep-bra-style-guide": {
+   "pepper_handle": "bra-style-guide",
+   "template": "bra-style-guide",
+   "products": [
+    "balconette-push-up-bra",
+    "balconette-push-up-bra-trio",
+    "seamless-t-shirt-bra",
+    "seamless-t-shirt-bra-trio",
+    "racerback-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "convertible-strapless-bra",
+    "deep-v-contour-bra",
+    "deep-v-contour-bra-trio",
+    "natural-push-up-bra",
+    "cotton-push-up-bra"
+   ]
+  },
+  "pep-unlined-bras": {
+   "pepper_handle": "unlined-bras",
+   "template": "bra-subcategory",
+   "products": [
+    "scalloped-lace-unlined-demi-bra",
+    "floral-embroidered-sheer-demi-bra"
+   ]
+  },
+  "pep-undies-bundles": {
+   "pepper_handle": "undies-bundles",
+   "template": "underwear-subcategory",
+   "products": [
+    "seamless-no-line-thong-3-pack",
+    "seamless-no-line-hipster-3-pack",
+    "soft-cotton-string-thong-3-pack",
+    "soft-cotton-bikini-brief-3-pack",
+    "seamless-no-line-thong-5-pack",
+    "seamless-no-line-hipster-5-pack",
+    "stretch-lace-bikini-brief-5-pack",
+    "soft-cotton-string-thong-5-pack",
+    "soft-cotton-bikini-brief-5-pack",
+    "stretch-lace-bikini-brief-3-pack",
+    "scalloped-lace-bikini-brief-3-pack"
+   ]
+  },
+  "pep-lingerie-matching-sets": {
+   "pepper_handle": "lingerie-matching-sets",
+   "template": "bra-subcategory",
+   "products": [
+    "lace-mesh-corset-top",
+    "delicate-lace-string-thong",
+    "scalloped-lace-unlined-demi-bra",
+    "all-over-lace-push-up-bra-lace-brief-set",
+    "all-over-lace-push-up-bra",
+    "stretch-lace-bikini-brief",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "lace-push-up-babydoll-set",
+    "fine-lace-push-up-teddy",
+    "scalloped-lace-thong",
+    "scalloped-lace-garter-belt",
+    "sheer-thigh-high-stockings",
+    "deep-v-contour-bra",
+    "scalloped-lace-bikini-brief",
+    "floral-embroidered-garter-belt",
+    "lace-racerback-push-up-bra",
+    "floral-embroidered-sheer-demi-bra",
+    "floral-embroidered-push-up-bra"
+   ]
+  },
+  "pep-teddies-and-bodysuits": {
+   "pepper_handle": "teddies-and-bodysuits",
+   "template": "bra-subcategory",
+   "products": [
+    "lace-mesh-corset-top",
+    "floral-embroidered-push-up-teddy",
+    "corded-lace-push-up-corset-top",
+    "fine-lace-push-up-teddy",
+    "stretch-lace-balconette-teddy",
+    "lace-push-up-babydoll-set"
+   ]
+  },
+  "pep-bridal-collection": {
+   "pepper_handle": "bridal-collection",
+   "template": "bridal-collection",
+   "products": [
+    "natural-push-up-bra",
+    "balconette-push-up-bra",
+    "convertible-strapless-bra",
+    "deep-v-contour-bra",
+    "scalloped-lace-thong",
+    "scalloped-lace-bikini-brief",
+    "lace-mesh-corset-top",
+    "delicate-lace-string-thong",
+    "all-over-lace-push-up-bra",
+    "lace-racerback-push-up-bra",
+    "all-over-lace-push-up-bra-string-thong-set",
+    "fine-lace-push-up-teddy",
+    "stretch-lace-bikini-brief",
+    "stretch-lace-thong",
+    "scalloped-lace-garter-belt",
+    "sheer-thigh-high-stockings",
+    "seamless-no-line-thong",
+    "everyday-contour-bra",
+    "wireless-push-up-bra",
+    "seamless-t-shirt-bra",
+    "seamless-no-line-hipster",
+    "racerback-push-up-bra",
+    "satin-sleep-travel-set",
+    "cotton-push-up-bra",
+    "soft-cotton-string-thong",
+    "soft-cotton-bikini-brief",
+    "floral-embroidered-garter-belt"
+   ]
+  },
+  "pep-built-in-bra-tops-bodysuits": {
+   "pepper_handle": "built-in-bra-tops-bodysuits",
+   "template": "bra-subcategory",
+   "products": [
+    "wireless-push-up-bodysuit",
+    "contour-plunge-halter-top",
+    "cotton-shelf-bra-cami",
+    "cotton-shelf-bra-cami-lounge-short-set"
+   ]
+  },
+  "pep-leisure": {
+   "pepper_handle": "leisure",
+   "template": "leisure",
+   "products": [
+    "wavy-hem-wirefree-bra",
+    "sculpt-high-waist-legging",
+    "sculpt-mock-neck-zip-jacket",
+    "sculpt-knit-headband",
+    "seamless-no-line-hipster",
+    "seamless-no-line-thong"
+   ]
+  },
+  "pep-lingerie-bras": {
+   "pepper_handle": "lingerie-bras",
+   "template": "bra-subcategory",
+   "products": [
+    "scalloped-lace-unlined-demi-bra",
+    "all-over-lace-push-up-bra",
+    "deep-v-contour-bra",
+    "floral-embroidered-push-up-bra",
+    "floral-embroidered-sheer-demi-bra"
+   ]
+  },
+  "pep-panties": {
+   "pepper_handle": "panties",
+   "template": null,
+   "products": [
+    "stretch-lace-bikini-brief",
+    "delicate-lace-string-thong",
+    "scalloped-lace-thong",
+    "scalloped-lace-bikini-brief",
+    "scalloped-lace-garter-belt"
+   ]
+  },
+  "pep-garter-belts-and-accessories": {
+   "pepper_handle": "garter-belts-and-accessories",
+   "template": "bra-subcategory",
+   "products": [
+    "scalloped-lace-garter-belt",
+    "floral-embroidered-garter-belt",
+    "sheer-thigh-high-stockings",
+    "satin-sleep-travel-set"
+   ]
+  }
+ }
+}

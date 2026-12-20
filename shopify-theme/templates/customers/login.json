@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-login",
+      "settings": {
+        "login_title": "Log in",
+        "recover_title": "Reset your password",
+        "email_label": "Email",
+        "password_label": "Password",
+        "login_button": "Login",
+        "forgot_password": "Forgot your password?",
+        "recover_text": "We will send you an email to reset your password",
+        "recover_submit": "Submit",
+        "recover_cancel": "Cancel",
+        "register_title": "Create account",
+        "first_name_label": "First name",
+        "last_name_label": "Last name",
+        "consent_text": "<p>Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "register_button": "Create Account",
+        "referral_return_to": "/pages/refer-a-friend",
+        "klaviyo_list_id": "J7V53L",
+        "newsletter_placeholder": "Email Address",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

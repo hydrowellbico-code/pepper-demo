@@ -1,0 +1,154 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_swim_collection": "prow-swim",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36": {
+          "type": "judgeme_badge",
+          "settings": {}
+        },
+        "text_with_icon_shipping": {
+          "type": "text_with_icon",
+          "settings": {}
+        },
+        "text_with_icon_returns": {
+          "type": "text_with_icon",
+          "settings": {
+            "icon": "shopify://shop_images/pepper_box.svg",
+            "text": "Free returns & exchanges.",
+            "link": "https://pepper-bra.myshopify.com/pages/returns-exchanges",
+            "link_title": "Returns Exchanges",
+            "is_returns_message": true
+          }
+        }
+      },
+      "block_order": [
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36",
+        "text_with_icon_shipping",
+        "text_with_icon_returns"
+      ]
+    },
+    "style_comparison_3BkGmP": {
+      "type": "style-comparison",
+      "settings": {}
+    },
+    "1786958357f1818c1d": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "custom_accordion_iAbeXD": {
+      "type": "custom-accordion",
+      "settings": {
+        "heading": "FAQ's",
+        "allow_multiple_open": false,
+        "title_bold": false,
+        "title_smaller_width_mobile": false,
+        "first_item_border_top": false,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#f9f8f4",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what bra size to get?",
+            "content": "<p>We've specially designed every part of our bras to perfectly fit AA, A, B cups so it will fit differently (better!) than your other bras. To find your perfect fit, check out our Fit Guide<a href=\"https://www.wearpepper.com/pages/fit-guide\"><span style=\"text-decoration:underline\">here</span> </a>or email our fit specialists at pepsquad@wearpepper.com. We also offer easy returns so feel free to order a few sizes to try on at home!</p>",
+            "size_desktop": "large",
+            "size_mobile": "large"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "How padded are your bras?",
+            "content": "<p>Our bras are all about celebrating<em>your</em>body just the way it is! Whether you’re vibing with a natural feel or craving that perfect lift, we’ve got you covered. From unlined to lifted, you’ll find the perfect match for your mood! Just check out the description section to see how much padding each style has.</p>",
+            "size_desktop": "large",
+            "size_mobile": "large"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what underwear size to get?",
+            "content": "<p>Our underwear fit true to size! Here’s the scoop: If you base it on your pant size your size will be XXS (00-0), XS (0-2), S (2-4), M (6-8), L (10-12), and XL (14) or you can check out our<a href=\"https://www.wearpepper.com/pages/fit-guide\"> <span style=\"text-decoration:underline\">fit guide </span></a>to find your perfect match and get the best fit!</p>",
+            "size_desktop": "large",
+            "size_mobile": "large"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "shipping_returns_qgFzRz": {
+      "type": "shipping-returns",
+      "settings": {
+        "background_color": "#f9f8f4",
+        "padding_top": 0,
+        "padding_bottom": 55,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-08-no-bg_1.png",
+            "title": "Free Shipping Over $125",
+            "text": "<p><a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more.</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        },
+        "returns": {
+          "type": "returns",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-12_1.png",
+            "title": "Free Returns & Exchanges",
+            "text": "<p>Within 30 days with tags attached. <a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns"
+      ]
+    },
+    "169754106812472328": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "judgeme"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "style_comparison_3BkGmP",
+    "1786958357f1818c1d",
+    "custom_accordion_iAbeXD",
+    "shipping_returns_qgFzRz",
+    "169754106812472328"
+  ]
+}

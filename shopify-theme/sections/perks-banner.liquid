@@ -1,0 +1,79 @@
+<style>
+	#shopify-section-{{ section.id }} {
+	    background-color: {{ section.settings.background_color }};
+	}
+
+	#shopify-section-{{ section.id }} .perks_banner_text,
+    #shopify-section-{{ section.id }} .perks_banner_title {
+        color: {{ section.settings.text_color }};
+	}
+</style>
+<div class="page-width">
+    <div class="perks_banner_holder">
+        {% if section.settings.image != blank %}
+            <div class="perks_banner_image">
+                {%- assign image_mobile = section.settings.image_mobile | default: section.settings.image -%}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ section.settings.image | img_url: '400x' }}">
+    <img
+         src="{{ image_mobile | img_url: '400x' }}"
+         loading="lazy"
+         class=""
+         alt="{{ section.settings.image_alt | default: section.settings.image.alt | escape }}"
+         width="400"
+         height="400"
+         >
+  </picture>
+            </div>
+        {% endif %}
+
+        {% if section.settings.title != blank %}
+            <h2 class="perks_banner_title text-{{ section.settings.title_desktop_font_size }} text-{{ section.settings.title_mobile_font_size }}-mobile">
+                {{ section.settings.title }}
+            </h2>
+        {% endif %}
+
+        {% if section.settings.show_separator %}
+            <div class="perks_banner_seperator"></div>
+        {% endif %}
+
+        {% if section.settings.text != blank %}
+            <div class="perks_banner_text">
+                {{ section.settings.text }}
+            </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+            <a
+                href="{{ section.settings.button_link }}"
+                class="perks_banner_btn button button--primary"
+            >
+                {{ section.settings.button_label | escape }}
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Perks banner",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#e1c6b1" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231f20" },
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)", "info": "Leave empty to use the desktop image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Unlock Rewards" },
+    { "type": "range", "id": "title_desktop_font_size", "min": 10, "max": 100, "step": 1, "unit": "px", "label": "Title font size (desktop)", "default": 26 },
+    { "type": "range", "id": "title_mobile_font_size", "min": 10, "max": 100, "step": 1, "unit": "px", "label": "Title font size (mobile)", "default": 36 },
+    { "type": "checkbox", "id": "show_separator", "label": "Show separator", "default": true },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Earn points for every purchase, plus get exclusive access to sales and more.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign Up Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [
+    { "name": "Perks banner" }
+  ]
+}
+{% endschema %}

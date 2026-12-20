@@ -1,0 +1,168 @@
+{%- comment -%}
+  Product page gallery: thumbnails + swiper-element slider (assets/media-gallery.js).
+  A second "utm" gallery (product.metafields.custom.utm_media, list of images) is shown instead of the standard one to
+  visitors coming from the paid-social UTM sources listed in the section setting "UTM sources".
+  Params: product, section, show_favorites (boolean), discount_badge (label of the bundle saving badge, blank = none)
+{%- endcomment -%}
+{%- liquid
+	assign utm_media = product.metafields.custom.utm_media.value
+	assign has_utm = false
+	if utm_media != blank and section.settings.utm_sources != blank
+		assign has_utm = true
+	endif
+-%}
+<script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
+<media-gallery
+	class="product-media-gallery"
+	id="MediaGallery-{{ section.id }}"
+	role="region"
+	aria-label="Gallery Viewer"
+	data-url="{{ product.url }}"
+	{%- if has_utm %}
+		data-utm="{{ section.settings.utm_sources }}"
+	{%- endif %}
+>
+	<div
+		id="GalleryStatus-{{ section.id }}"
+		class="visually-hidden"
+		role="status"
+	></div>
+	<div class="gallery-container">
+    <div class="product-thumbnails standart hidden product__column-sticky">
+		{%- for media in product.media %}
+    <button class="product-thumbnail-image rounded-2 " data-media-id="{{ media.id }}"{% if forloop.first %} aria-current="true"{% endif %} data-index="{{ forloop.index0 }}">
+      <img
+        {% if forloop.first %}
+          loading="eager"
+        {% else %}
+          loading="lazy"
+        {% endif %}
+        src="{{ media.preview_image | image_url: width: 150 }}"
+        alt="{{ media.alt }}"
+        width="100"
+        height="100"
+      />
+    </button>
+		{%- endfor %}
+		</div>
+		{%- if has_utm %}
+			<div class="product-thumbnails utm hidden product__column-sticky">
+			{%- for image in utm_media %}
+		<button class="product-thumbnail-image rounded-2 " data-media-id="{{ image.id }}"{% if forloop.first %} aria-current="true"{% endif %} data-index="{{ forloop.index0 }}">
+		  <img
+			{%- unless forloop.first %}
+			  loading="lazy"
+			{%- endunless %}
+			src="{{ image | image_url: width: 150 }}"
+			alt="{{ image.alt }}"
+			width="100"
+			height="100"
+		  />
+		</button>
+			{%- endfor %}
+			</div>
+		{%- endif %}
+		<div class="swiper-holder skeleton">
+			<div class="swiper-buttons medium-hide small-hide ">
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-prev"
+					aria-label="Previous slide"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="8" height="16" viewBox="0 0 8 16" fill="none">
+	<path d="M7.18652 0.592773L0.900023 7.425C0.873504 7.45382 0.852271 7.48922 0.837729 7.52887C0.823186 7.56852 0.815665 7.61151 0.815665 7.655C0.815665 7.69848 0.823186 7.74147 0.837729 7.78112C0.852271 7.82077 0.873504 7.85618 0.900023 7.88499L7.18652 14.7178" stroke="#202020" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-next"
+					aria-label="Next slide"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="8" height="16" viewBox="0 0 8 16" fill="none">
+	<path d="M0.813477 15.4072L7.09998 8.575C7.1265 8.54618 7.14773 8.51078 7.16227 8.47113C7.17681 8.43148 7.18433 8.38849 7.18433 8.345C7.18433 8.30152 7.17681 8.25853 7.16227 8.21888C7.14773 8.17923 7.1265 8.14382 7.09998 8.11501L0.813476 1.28217" stroke="#202020" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+			</div>
+			<swiper-container
+				events-prefix="gallery-"
+				class="product-images standart hidden"
+				pagination="true"
+				navigation="true"
+				pagination-clickable="true"
+				observe="true"
+				observe-parents="true"
+				resize-observer="true"
+				direction="horizontal"
+				slides-per-view="1"
+				loop="true"
+				init="false"
+                a11y="false"
+			>
+		{%- for media in product.media %}
+    <swiper-slide class="product-image " data-media-id="{{ media.id }}">
+			{%- if show_favorites %}
+			{% render 'pdp-fav-button', product: product %}
+			{%- endif %}
+			<picture>
+				<source media="(max-width: 749px)" srcset="{{ media.preview_image | image_url: width: 1200 }}" />
+				<img
+					class="product-featured-media"
+					{% if forloop.first %}
+             loading="eager"
+					{% else %}
+					  loading="lazy"
+					{% endif %}
+					src="{{ media.preview_image | image_url: width: 1800 }}"
+					alt="{{ media.alt }}"
+					width="900"
+					height="900"
+				  />
+			  </picture>
+    </swiper-slide>
+		{%- endfor %}
+  </swiper-container>
+			{%- if has_utm %}
+				<swiper-container
+					events-prefix="gallery-"
+					class="product-images utm hidden"
+					pagination="true"
+					navigation="true"
+					pagination-clickable="true"
+					observe="true"
+					observe-parents="true"
+					resize-observer="true"
+					direction="horizontal"
+					slides-per-view="1"
+					loop="true"
+					init="false"
+				>
+				{%- for image in utm_media %}
+		<swiper-slide class="product-image " data-media-id="{{ image.id }}">
+		  <picture>
+			<source media="(max-width: 749px)" srcset="{{ image | image_url: width: 1200 }}" />
+			<img
+				class="product-featured-media"
+				{% unless forloop.first %}
+				  loading="lazy"
+				{% endunless %}
+				src="{{ image | image_url: width: 1800 }}"
+				alt="{{ image.alt }}"
+				width="900"
+				height="900"
+			  />
+		  </picture>
+		</swiper-slide>
+				{%- endfor %}
+  </swiper-container>
+			{%- endif %}
+			{%- if discount_badge != blank %}
+				{%- assign badge_variant = product.selected_or_first_available_variant %}
+				{%- assign badge_saving = badge_variant.compare_at_price | minus: badge_variant.price %}
+	<span class="bundle-kit__discount_badge text-20 text-16-mobile">
+		{{ discount_badge }} {% render 'pdp-ab-price-inner', amount: badge_saving %}
+	</span>
+			{%- endif %}
+		</div>
+	</div>
+</media-gallery>
+<script src="{{ 'video-player.js' | asset_url }}" defer="defer"></script>

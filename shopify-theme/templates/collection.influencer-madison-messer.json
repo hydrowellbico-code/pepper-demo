@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "hero_columns_YAqayw": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#ede4db",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 10,
+        "ab_control": true,
+        "text_alignment": "text-center",
+        "image": "shopify://shop_images/Madison_Messer_LP_V2.jpg"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "text",
+          "settings": {
+            "text": "USE CODE MADISON20",
+            "tag": "p",
+            "font": "abc-whyte-bold",
+            "size": 18,
+            "mobile_size": 16,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_2": {
+          "type": "text",
+          "settings": {
+            "text": "Madison's Picks",
+            "tag": "p",
+            "font": "moret-book",
+            "size": 46,
+            "mobile_size": 36,
+            "line_height": "1.1",
+            "margin_bottom": 20
+          }
+        },
+        "block_3": {
+          "type": "text",
+          "settings": {
+            "text": "\"The comfort, the fit, and aesthetic are all 10/10.\"",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 18,
+            "mobile_size": 16,
+            "line_height": "1.2",
+            "margin_bottom": 14
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3"
+      ]
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "padding_top": 20,
+        "padding_bottom": 0,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 0,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": false,
+        "show_filters": false,
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "before_after_compare_NaCpxb": {
+      "type": "before-after-compare",
+      "settings": {
+        "title": "See the Pepper Difference",
+        "image_before": "shopify://shop_images/after.png",
+        "image_after": "shopify://shop_images/before.png",
+        "before_label": "Pepper",
+        "after_label": "Traditional Bras",
+        "slider_desc_left": "Uncomfortable and unflattering styles that don't make you feel at your best",
+        "slider_desc_right": "Modern, comfortable, versatile styles that celebrate small chests as they are",
+        "col1_header": "PEPPER",
+        "col2_header": "Traditional Bra",
+        "col1_description": "Modern, comfortable, versatile styles that celebrate small chests as they are",
+        "col2_description": "Uncomfortable and unflattering styles that don't make you feel at your best",
+        "switch_mobile": true,
+        "background": "#f6f4f2",
+        "col1_bg": "#676767",
+        "col1_color": "#ffffff",
+        "col2_bg": "#d7d7d6",
+        "col2_color": "#241f21",
+        "content_padding_top": 40,
+        "check_color": "#DEB49C",
+        "cross_color": "#ABABA7",
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "padding_top_mobile": 23,
+        "padding_bottom_mobile": 23
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Flattering fit",
+            "col2_text": "Cup gaps"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Authentic lift & shape",
+            "col2_text": "Unnatural padding"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Comfortable",
+            "col2_text": "Bulky, poking"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Designed just for AA-B cups",
+            "col2_text": "Made for industry standard 36C"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
+    "icons_grid_pVTctE": {
+      "type": "icons-grid",
+      "settings": {
+        "background": "#ede4db",
+        "padding_top": 40,
+        "padding_bottom": 52
+      },
+      "blocks": {
+        "icon_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/shipping.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Shipping",
+            "description": "On orders $125+"
+          }
+        },
+        "icon_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_d614de28-f4fd-47cb-b529-e2d4f6883a04.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Fast, Easy Shipping",
+            "description": "Track your order"
+          }
+        },
+        "icon_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/returns_2f6988e4-c7d1-4640-862e-40c9471ebd20.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Returns",
+            "description": "Within 30 days of delivery"
+          }
+        },
+        "icon_4": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/payments.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Secured Payments",
+            "description": "Safe browsing and shopping"
+          }
+        }
+      },
+      "block_order": [
+        "icon_1",
+        "icon_2",
+        "icon_3",
+        "icon_4"
+      ]
+    },
+    "92330310-9b6a-4c37-ad18-826b191e61ac": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": ""
+      }
+    },
+    "featured_collection_tFtG3r": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop Our Bestsellers",
+        "heading_class": "h1 text-32 text-24-mobile",
+        "anchor_id": "",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": false,
+        "show_rating": false,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero_columns_YAqayw",
+    "product-grid",
+    "before_after_compare_NaCpxb",
+    "icons_grid_pVTctE",
+    "92330310-9b6a-4c37-ad18-826b191e61ac",
+    "featured_collection_tFtG3r"
+  ]
+}

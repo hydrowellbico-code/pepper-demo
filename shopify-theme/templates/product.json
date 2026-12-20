@@ -1,0 +1,425 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "breadcrumb_swim_collection": "prow-swim",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36": {
+          "type": "judgeme_badge",
+          "settings": {}
+        },
+        "text_with_icon_shipping": {
+          "type": "text_with_icon",
+          "settings": {}
+        },
+        "text_with_icon_returns": {
+          "type": "text_with_icon",
+          "settings": {
+            "icon": "shopify://shop_images/pepper_box.svg",
+            "text": "Free returns & exchanges.",
+            "link": "https://pepper-bra.myshopify.com/pages/returns-exchanges",
+            "link_title": "Returns Exchanges",
+            "is_returns_message": true
+          }
+        }
+      },
+      "block_order": [
+        "5220b0a3-fcc4-4270-870e-735f3d89ce36",
+        "text_with_icon_shipping",
+        "text_with_icon_returns"
+      ]
+    },
+    "b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f": {
+      "type": "product-model-images",
+      "settings": {
+        "heading": "See The Fit In Other Sizes",
+        "background_color": "#f9f8f4",
+        "text_color": "#202020",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "slides_per_view_mobile": "1.8",
+        "slides_per_view_desktop": 3,
+        "space_between": 37,
+        "ab_test_class": "control-group"
+      }
+    },
+    "cotton_pepper_fit_kKfHWn": {
+      "type": "cotton-pepper-fit",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top": 96,
+        "padding_bottom": 42,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 36,
+        "ab_test_class": "ab-first"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "product_tag": "Supima® Cotton Collection",
+            "product_type": "Bra",
+            "title": "Supima® Cotton Collection",
+            "description": "Supreme quality, supreme comfort, Supima® Cotton.",
+            "image": "shopify://shop_images/SupimaCottonPDPFeature.png",
+            "image_mobile": "shopify://shop_images/SupimaCottonPDPFeature.png",
+            "row_1_title": "FIT:",
+            "row_1_text": "The iconic Pepper fit just got even more comfortable.",
+            "row_2_title": "FABRIC:",
+            "row_2_text": "Natural Blend of Modal and Supima® Cotton. Soft, breathable, and luxurious.",
+            "row_3_title": "VALUE:",
+            "row_3_text": "Our comfiest fabric at our most comfortable price point.",
+            "row_4_title": "",
+            "row_4_text": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "product_tag": "Supima® Cotton Collection",
+            "product_type": "Underwear",
+            "title": "Supima® Cotton Collection",
+            "description": "Life’s hard. Your underwear should be soft.",
+            "image": "shopify://shop_images/SupimaCottonUndiesPDPFeature.png",
+            "image_mobile": "shopify://shop_images/SupimaCottonUndiesPDPFeature.png",
+            "row_1_title": "FIT:",
+            "row_1_text": "The iconic Pepper fit is now available in underwear. Like wearing a whisper.",
+            "row_2_title": "FABRIC:",
+            "row_2_text": "Natural Blend of Modal and Supima® Cotton. Soft, breathable, and luxurious.",
+            "row_3_title": "VALUE:",
+            "row_3_text": "Our comfiest fabric at our most comfortable price point.",
+            "row_4_title": "",
+            "row_4_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ]
+    },
+    "styles_comparison_slider_ezftmj": {
+      "type": "styles-comparison-slider",
+      "settings": {
+        "ab_test": false,
+        "slides_mobile": "1.8",
+        "slides_desktop": "3",
+        "space_between": 10,
+        "padding_top": 42,
+        "padding_bottom": 42,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 36
+      }
+    },
+    "1786958357f1818c1d": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "cotton_pepper_fit_bfdhUL": {
+      "type": "cotton-pepper-fit",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top": 42,
+        "padding_bottom": 42,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 36,
+        "ab_test_class": "ab-second"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "product_tag": "Supima® Cotton Collection",
+            "product_type": "Bra",
+            "title": "Supima® Cotton Collection",
+            "description": "Supreme quality, supreme comfort, Supima® Cotton.",
+            "image": "shopify://shop_images/SupimaCottonPDPFeature.png",
+            "image_mobile": "shopify://shop_images/SupimaCottonPDPFeature.png",
+            "row_1_title": "FIT:",
+            "row_1_text": "The iconic Pepper fit just got even more comfortable.",
+            "row_2_title": "FABRIC:",
+            "row_2_text": "Natural Blend of Modal and Supima® Cotton. Soft, breathable, and luxurious.",
+            "row_3_title": "VALUE:",
+            "row_3_text": "Our comfiest fabric at our most comfortable price point.",
+            "row_4_title": "",
+            "row_4_text": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "product_tag": "Supima® Cotton Collection",
+            "product_type": "Underwear",
+            "title": "Supima® Cotton Collection",
+            "description": "Life’s hard. Your underwear should be soft.",
+            "image": "shopify://shop_images/SupimaCottonUndiesPDPFeature.png",
+            "image_mobile": "shopify://shop_images/SupimaCottonUndiesPDPFeature.png",
+            "row_1_title": "FIT:",
+            "row_1_text": "The iconic Pepper fit is now available in underwear. Like wearing a whisper.",
+            "row_2_title": "FABRIC:",
+            "row_2_text": "Natural Blend of Modal and Supima® Cotton. Soft, breathable, and luxurious.",
+            "row_3_title": "VALUE:",
+            "row_3_text": "Our comfiest fabric at our most comfortable price point.",
+            "row_4_title": "",
+            "row_4_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ]
+    },
+    "88d611c4-6793-430c-b008-50d75719a05b": {
+      "type": "accordion-section",
+      "settings": {
+        "heading": "FAQs",
+        "allow_multiple_open": false,
+        "title_bold": false,
+        "title_smaller_width_mobile": false,
+        "first_item_border_top": false,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#f9f8f4",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "content": "<p>We've specially designed every part of our bras to perfectly fit AA, A, B cups so it will fit differently (better!) than your other bras. To find your perfect fit, check out our Fit Guide <a href=\"https://www.wearpepper.com/pages/fit-guide\"><span style=\"text-decoration:underline\">here</span> </a>or email our fit specialists at pepsquad@wearpepper.com. We also offer easy returns so feel free to order a few sizes to try on at home.</p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Where are your bras manufactured?",
+            "content": "<p>Pepper bras and underwear are made with so much love and care in Colombia and Sri Lanka. Our factory supports amazing female heads of households—most of them single moms—by offering fair wages, benefits, and skill-building programs. Empowering women, one bra at a time. <a href=\"https://pepper-bra.myshopify.com/pages/sustainability\"><span style=\"text-decoration:underline\">Read more about how we’re keeping it sustainable and socially responsible</span></a>.</p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "How padded are your bras?",
+            "content": "<p>Our bras are all about celebrating <em>your</em> body just the way it is. Whether you’re vibing with a natural feel or craving that perfect lift, we’ve got you covered. From unlined to lifted, you’ll find the perfect match for your mood. Just check out the description section to see how much padding each style has.</p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "shipping_returns_UXXARY": {
+      "type": "shipping-returns",
+      "settings": {
+        "background_color": "#f9f8f4",
+        "padding_top": 0,
+        "padding_bottom": 55,
+        "ab_test_class": "ab-second-control"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-08-no-bg_1.png",
+            "title": "Free Shipping Over $125",
+            "text": "<p><a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more.</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        },
+        "returns": {
+          "type": "returns",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-12_1.png",
+            "title": "Free Returns & Exchanges",
+            "text": "<p>Within 30 days with tags attached. <a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns"
+      ]
+    },
+    "169754106812472328": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": true,
+        "loader": "judgeme"
+      }
+    },
+    "custom_accordion_zji8QG": {
+      "type": "custom-accordion",
+      "settings": {
+        "heading": "FAQs",
+        "allow_multiple_open": false,
+        "title_bold": false,
+        "title_smaller_width_mobile": false,
+        "first_item_border_top": false,
+        "item_padding": 24,
+        "content_margin": 16,
+        "background_color": "#f4f5c6",
+        "padding_top": 55,
+        "padding_bottom": 55,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "ab_test_class": "ab-second-test"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "content": "<p>We've specially designed every part of our bras to perfectly fit AA, A, B cups so it will fit differently (better!) than your other bras. To find your perfect fit, check out our <a href=\"https://www.wearpepper.com/pages/fit-guide\">Fit Guide here </a>or email our fit specialists at pepsquad@wearpepper.com. We also offer easy returns so feel free to order a few sizes to try on at home!</p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Where are your bras manufactured?",
+            "content": "<p>Pepper bras are ethically and sustainably manufactured with love in Colombia. Our socially responsible factory employs female heads of households who are single mothers, pays fair wages with benefits, and offers skill-based training programs. <a href=\"https://pepper-bra.myshopify.com/pages/sustainability\" target=\"_blank\">Read more about our sustainability.</a></p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "How padded are your bras?",
+            "content": "<p>Our bras are meant to celebrate your body exactly as it is. Pepper bras feature lightly lined cups with just enough nip coverage that provide oomph without the oof.</p>",
+            "size_desktop": "large",
+            "size_mobile": "medium"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "shipping_returns_Yzade4": {
+      "type": "shipping-returns",
+      "settings": {
+        "background_color": "#f4f5c6",
+        "padding_top": 0,
+        "padding_bottom": 55,
+        "ab_test_class": "ab-second-test"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-08-no-bg_1.png",
+            "title": "Free Shipping Over $125",
+            "text": "<p><a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more.</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        },
+        "returns": {
+          "type": "returns",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Stickers-master-1-12_1.png",
+            "title": "Free Returns & Exchanges",
+            "text": "<p>Within 30 days with tags attached. <a href=\"https://www.wearpepper.com/pages/returns-exchanges\">Learn more</a></p>",
+            "background_color": "#ffffff",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns"
+      ]
+    },
+    "3b9ecd18-2b04-400b-85ed-d32f70ee2e9e": {
+      "type": "waitlist-modal",
+      "settings": {
+        "klaviyo_company_id": "HDsh8C",
+        "klaviyo_list_id": "J7V53L",
+        "klaviyo_revision": "2024-06-15",
+        "heading": "Tell me when it's back in stock",
+        "text": "Sorry this item is currently sold out. These sizes are going very fast so make sure you’re signed up to be the first in line to get it!",
+        "email_placeholder": "Email address",
+        "email_aria_label": "Enter your email address to know then it's back in stock.",
+        "consent_text": "<p>Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "consent_checked": true,
+        "button_label": "HOLD MY PLACE IN LINE",
+        "success_message": "Your notification has been registered.",
+        "error_message": "An error occured, try again!",
+        "privacy_note": "*We respect your privacy and won't share your email with anyone else."
+      }
+    },
+    "1715688690d62d4895": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "175270250023af1f00": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "auto"
+      }
+    },
+    "1793839172c561cefb": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "auto"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f",
+    "cotton_pepper_fit_kKfHWn",
+    "styles_comparison_slider_ezftmj",
+    "1786958357f1818c1d",
+    "cotton_pepper_fit_bfdhUL",
+    "88d611c4-6793-430c-b008-50d75719a05b",
+    "shipping_returns_UXXARY",
+    "169754106812472328",
+    "custom_accordion_zji8QG",
+    "shipping_returns_Yzade4",
+    "3b9ecd18-2b04-400b-85ed-d32f70ee2e9e",
+    "1715688690d62d4895",
+    "175270250023af1f00",
+    "1793839172c561cefb"
+  ]
+}

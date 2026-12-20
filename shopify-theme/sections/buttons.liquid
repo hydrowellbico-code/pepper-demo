@@ -1,0 +1,97 @@
+<script src="{{ 'buttons-to-sections.js' | asset_url }}" defer="defer"></script>
+{%- style -%}
+#shopify-section-{{ section.id }} .buttons__container{
+		margin-top:  {{ section.settings.margin_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	#shopify-section-{{ section.id }} .buttons__container .button__wrapper{
+		padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+	}
+
+	@media  (max-width: 989px){
+		#shopify-section-{{ section.id }} .buttons__container{
+			margin-top: {{ section.settings.margin_top_mobile }}px;;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+		#shopify-section-{{ section.id }} .buttons__container .button__wrapper{
+		padding: {{ section.settings.button_padding_vertical_mobile }}px {{ section.settings.button_padding_horizontal_mobile }}px;
+	}
+	}
+{%- endstyle -%}
+	<div
+		class="
+			buttons__container
+			page-width
+			{% if section.settings.sticky %}  sticky {% endif %}
+			  desktop-align-{{ section.settings.desktop_alignment }}
+			  mobile-align-{{ section.settings.mobile_alignment }}
+		"
+	>
+		{% for block in section.blocks %}
+			{% if block.settings.label != blank %}
+				<a
+					class="button__wrapper {{ section.settings.font }} {{ section.settings.font_size }}"
+					href="{{ block.settings.link }}"
+					{{ block.shopify_attributes }}
+				>
+					{{ block.settings.label | escape }}
+				</a>
+			{% endif %}
+		{% endfor %}
+	</div>
+
+{% schema %}
+{
+  "name": "Buttons (anchor links)",
+  "tag": "section",
+  "class": "buttons-section-container",
+  "settings": [
+    { "type": "checkbox", "id": "sticky", "label": "Sticky", "default": true },
+    {
+      "type": "select", "id": "desktop_alignment", "label": "Desktop alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "center"
+    },
+    {
+      "type": "select", "id": "mobile_alignment", "label": "Mobile alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }],
+      "default": "left"
+    },
+    {
+      "type": "select", "id": "font", "label": "Font",
+      "options": [
+        { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+        { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" },
+        { "value": "moret-book", "label": "Moret Book" }
+      ],
+      "default": "abc-whyte-book"
+    },
+    {
+      "type": "select", "id": "font_size", "label": "Font size",
+      "options": [{"value": "text-12", "label": "12px"}, {"value": "text-13", "label": "13px"}, {"value": "text-14", "label": "14px"}, {"value": "text-15", "label": "15px"}, {"value": "text-16", "label": "16px"}, {"value": "text-18", "label": "18px"}, {"value": "text-20", "label": "20px"}],
+      "default": "text-14"
+    },
+    { "type": "header", "content": "Desktop spacing" },
+    { "type": "range", "id": "margin_top", "label": "Top margin", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "button_padding_vertical", "label": "Button vertical padding", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "button_padding_horizontal", "label": "Button horizontal padding", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 16 },
+    { "type": "header", "content": "Mobile spacing" },
+    { "type": "range", "id": "margin_top_mobile", "label": "Top margin", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "button_padding_vertical_mobile", "label": "Button vertical padding", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "button_padding_horizontal_mobile", "label": "Button horizontal padding", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 10 }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Button" },
+        { "type": "text", "id": "link", "label": "Link (e.g. #section-anchor)", "default": "#" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Buttons (anchor links)", "blocks": [{ "type": "button" }, { "type": "button" }] }]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- comment -%}
+  <picture> with a desktop source (>=750px) and a mobile <img>, legacy img_url sizes as the original.
+  Params: image (desktop), image_mobile (fallback: image), desktop_size ('900x'), mobile_size ('400x'), width, height, class, alt
+{%- endcomment -%}
+{%- assign img_m = image_mobile | default: image -%}
+  <picture>
+    <source media="(min-width: 750px)" srcset="{{ image | img_url: desktop_size }}">
+    <img
+         src="{{ img_m | img_url: mobile_size }}"
+         class="{{ class }}"
+         alt="{{ alt | default: img_m.alt | escape }}"
+         width="{{ width }}"
+         height="{{ height }}"
+         >
+  </picture>

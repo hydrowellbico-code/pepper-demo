@@ -1,0 +1,368 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo": "shopify://shop_images/Pepper_Logo_2400x356_cc6c5a1a-de0f-481f-a427-fad7346f5dee.png",
+        "logo_width": 115,
+        "newsletter_heading": "Stay in touch",
+        "klaviyo_list_id": "J7V53L",
+        "email_placeholder": "Email Address",
+        "email_aria_label": "Enter your Email Address to subscribe to our newsletter.",
+        "consent_checked": true,
+        "consent_text": "Yes, I consent to receive emails from Pepper. I can unsubscribe at any time by clicking the link at the bottom of our emails. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\" target=\"_blank\">Privacy Policy</a> and <a href=\"https://www.wearpepper.com/19512903/policies/36754698.html\">Terms of Use</a>.",
+        "success_message": "Check your inbox for love notes ♥",
+        "klaviyo_success_message": "Check your inbox for love notes <3",
+        "copyright_name": "Pepper Body Inc.",
+        "copyright_suffix": "All Rights Reserved.",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "menu_1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": {
+            "heading": "About us",
+            "menu": "footer-about-us"
+          }
+        },
+        "menu_3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Here to help",
+            "menu": "footer-here-to-help"
+          }
+        },
+        "social_instagram": {
+          "type": "social",
+          "settings": {
+            "platform": "instagram",
+            "link": "https://www.instagram.com/wearpepper/"
+          }
+        },
+        "social_tiktok": {
+          "type": "social",
+          "settings": {
+            "platform": "tiktok",
+            "link": "https://www.tiktok.com/@wearpepper"
+          }
+        },
+        "social_youtube": {
+          "type": "social",
+          "settings": {
+            "platform": "youtube",
+            "link": "https://www.youtube.com/@wearpepper"
+          }
+        },
+        "social_facebook": {
+          "type": "social",
+          "settings": {
+            "platform": "facebook",
+            "link": "http://www.facebook.com/wearpepper"
+          }
+        },
+        "social_pinterest": {
+          "type": "social",
+          "settings": {
+            "platform": "pinterest",
+            "link": "https://www.pinterest.com/wearpepper/"
+          }
+        },
+        "legal_1": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Privacy Policy",
+            "separator_tag": false,
+            "hide_on_mobile": false,
+            "link": "https://pepper-bra.myshopify.com/policies/privacy-policy",
+            "link_title": "https://pepper-bra.myshopify.com/policies/privacy-policy"
+          }
+        },
+        "legal_2": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Terms of Use",
+            "separator_tag": false,
+            "hide_on_mobile": false,
+            "link": "/pages/terms-of-use",
+            "link_title": "Terms of use"
+          }
+        },
+        "legal_3": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Accessibility",
+            "separator_tag": false,
+            "hide_on_mobile": false,
+            "link": "/pages/accessibility",
+            "link_title": "/pages/accessibility"
+          }
+        },
+        "legal_4": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Cookie Policy",
+            "separator_tag": false,
+            "hide_on_mobile": false,
+            "link": "/pages/cookies-policy",
+            "link_title": "/pages/cookies-policy"
+          }
+        },
+        "legal_5": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Cookie Preferences",
+            "separator_tag": true,
+            "hide_on_mobile": false,
+            "onclick": "Osano.cm.showDrawer(`osano-cm-dom-info-dialog-open`)"
+          }
+        },
+        "legal_6": {
+          "type": "legal_link",
+          "settings": {
+            "text": "Do Not Share/Sell My Information",
+            "separator_tag": true,
+            "hide_on_mobile": true,
+            "onclick": "Osano.cm.showDoNotSell()"
+          }
+        },
+        "flag_au": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AU",
+            "flag": "shopify://shop_images/au.svg"
+          }
+        },
+        "flag_at": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AT",
+            "flag": "shopify://shop_images/austria.png"
+          }
+        },
+        "flag_be": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "BE",
+            "flag": "shopify://shop_images/belgium.png"
+          }
+        },
+        "flag_ca": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CA",
+            "flag": "shopify://shop_images/ca.svg"
+          }
+        },
+        "flag_cz": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CZ",
+            "flag": "shopify://shop_images/Flags-CZ-Czech-Republic-Flag.png"
+          }
+        },
+        "flag_dk": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "DK",
+            "flag": "shopify://shop_images/denmark.png"
+          }
+        },
+        "flag_fr": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "FR",
+            "flag": "shopify://shop_images/france_1.png"
+          }
+        },
+        "flag_de": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "DE",
+            "flag": "shopify://shop_images/Flag-Germany_copy.jpg"
+          }
+        },
+        "flag_hk": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "HK",
+            "flag": "shopify://shop_images/hongkong.png"
+          }
+        },
+        "flag_ie": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IE",
+            "flag": "shopify://shop_images/ireland_1.png"
+          }
+        },
+        "flag_il": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IL",
+            "flag": "shopify://shop_images/Flag-Israel.jpg"
+          }
+        },
+        "flag_it": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "IT",
+            "flag": "shopify://shop_images/italy.png"
+          }
+        },
+        "flag_jp": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "JP",
+            "flag": "shopify://shop_images/Flag-Japan.jpg"
+          }
+        },
+        "flag_mx": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "MX",
+            "flag": "shopify://shop_images/flag.png"
+          }
+        },
+        "flag_nl": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NL",
+            "flag": "shopify://shop_images/netherlands.png"
+          }
+        },
+        "flag_nz": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NZ",
+            "flag": "shopify://shop_images/nzflag_copy.jpg"
+          }
+        },
+        "flag_no": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "NO",
+            "flag": "shopify://shop_images/norway.png"
+          }
+        },
+        "flag_sa": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SA",
+            "flag": "shopify://shop_images/Flag-Saudi-Arabia.jpg"
+          }
+        },
+        "flag_sg": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SG",
+            "flag": "shopify://shop_images/singapore.png"
+          }
+        },
+        "flag_kr": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "KR",
+            "flag": "shopify://shop_images/Flag-South-Korea.jpg"
+          }
+        },
+        "flag_es": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "ES",
+            "flag": "shopify://shop_images/flag_1.png"
+          }
+        },
+        "flag_se": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "SE",
+            "flag": "shopify://shop_images/sweden.png"
+          }
+        },
+        "flag_ch": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "CH",
+            "flag": "shopify://shop_images/switzerland.png"
+          }
+        },
+        "flag_ae": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "AE",
+            "flag": "shopify://shop_images/Flag-United-Arab-Emirates.jpg"
+          }
+        },
+        "flag_gb": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "GB",
+            "flag": "shopify://shop_images/gb.svg"
+          }
+        },
+        "flag_us": {
+          "type": "country_flag",
+          "settings": {
+            "country_code": "US",
+            "flag": "shopify://shop_images/us.svg"
+          }
+        }
+      },
+      "block_order": [
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "social_instagram",
+        "social_tiktok",
+        "social_youtube",
+        "social_facebook",
+        "social_pinterest",
+        "legal_1",
+        "legal_2",
+        "legal_3",
+        "legal_4",
+        "legal_5",
+        "legal_6",
+        "flag_au",
+        "flag_at",
+        "flag_be",
+        "flag_ca",
+        "flag_cz",
+        "flag_dk",
+        "flag_fr",
+        "flag_de",
+        "flag_hk",
+        "flag_ie",
+        "flag_il",
+        "flag_it",
+        "flag_jp",
+        "flag_mx",
+        "flag_nl",
+        "flag_nz",
+        "flag_no",
+        "flag_sa",
+        "flag_sg",
+        "flag_kr",
+        "flag_es",
+        "flag_se",
+        "flag_ch",
+        "flag_ae",
+        "flag_gb",
+        "flag_us"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

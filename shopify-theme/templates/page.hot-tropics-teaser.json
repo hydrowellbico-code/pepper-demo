@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "email_sms_sign_up_banner_Giczj6": {
+      "type": "email-sms-sign-up-banner",
+      "settings": {
+        "background_color": "#231F20",
+        "text_color": "#ffffff",
+        "content_position": "center",
+        "consent_alignment": "left",
+        "headline_size_mobile": 46,
+        "description_size_mobile": 18,
+        "headline_size_desktop": 54,
+        "description_size_desktop": 20,
+        "headline_size_tablet": 46,
+        "description_size_tablet": 18,
+        "mobile_no_margin": true,
+        "content_max_width": 580,
+        "desktop_image": "shopify://shop_images/Hot_Tropics_Teaser_Background_Image.jpg",
+        "desktop_image_size": "1920x",
+        "desktop_fallback_size": "500x",
+        "mobile_image": "shopify://shop_images/Hot_Tropics_Teaser_Background_Image_Mobile.jpg",
+        "mobile_image_size": "989x",
+        "full_height": true,
+        "mobile_content_position": "top",
+        "spacing_top": 20,
+        "spacing_bottom": 20,
+        "spacing_top_mobile": 20,
+        "spacing_bottom_mobile": 20,
+        "email_headline": "Things are about to heat up...",
+        "email_description": "Sign up to shop our new Hot Tropics collection, before it drops.",
+        "sms_headline": "Things are about to heat up...",
+        "sms_description": "Sign up to shop our new Hot Tropics collection, before it drops.",
+        "success_headline": "You're In",
+        "success_description": "Success! You'll be among the first to shop.\n\nWhile you wait...",
+        "email_list_id": "TRf59H",
+        "email_placeholder": "Email Address",
+        "email_consent": "<p>Yes, I consent to receive emails with promotions and updates from Pepper. I understand I can unsubscribe at any time. <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\">Privacy Policy </a>and <a href=\"/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "email_error": "Invalid email address",
+        "button_label": "join the waitlist",
+        "consent_checked": true,
+        "enable_sms": true,
+        "sms_list_id": "UJK8QS",
+        "sms_placeholder": "+14445556666",
+        "sms_consent": "<p>By submitting this form and signing up for texts, you consent to receive marketing text messages (e.g. promos, cart reminders) from Pepper at the number provided, including messages sent by autodialer. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Unsubscribe at any time by replying STOP or clicking the unsubscribe link (where available). <a href=\"https://pepper-bra.myshopify.com/policies/privacy-policy\">Privacy Policy </a>and <a href=\"/19512903/policies/36754698.html\">Terms of Use</a>.</p>",
+        "sms_error": "Invalid Phone Number",
+        "skip_label": "SKIP THIS STEP",
+        "klaviyo_company_id": "HDsh8C",
+        "success_button_label": "SHOP NEW ARRIVALS",
+        "success_button_link": "shopify://collections/new-arrivals"
+      }
+    }
+  },
+  "order": [
+    "email_sms_sign_up_banner_Giczj6"
+  ]
+}

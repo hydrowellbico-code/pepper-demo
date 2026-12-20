@@ -1,0 +1,537 @@
+<style>#al-earn-{{ section.id }} {
+    --al-bg: {{ section.settings.al_bg }};
+    --al-text: {{ section.settings.al_text }};
+    --al-tile-bg: {{ section.settings.al_tile_bg }};
+    --al-tile-line: {{ section.settings.al_tile_line }};
+    --al-tile-hover-bg: {{ section.settings.al_tile_hover_bg }};
+    --al-tile-hover-text: {{ section.settings.al_tile_hover_text }};
+    --al-heading-font: {{ section.settings.al_heading_font }};
+    --al-heading-weight: {{ section.settings.al_heading_weight }};
+    --al-em-font: {{ section.settings.al_em_font }};
+    --al-body-font: {{ section.settings.al_body_font }};
+    --al-body-weight: {{ section.settings.al_body_weight }};
+    --al-bold-font: {{ section.settings.al_bold_font }};
+    --al-bold-weight: {{ section.settings.al_bold_weight }};
+    --al-title-size: {{ section.settings.al_title_size }};
+    --al-sub-size: {{ section.settings.al_sub_size }};
+    --al-action-size: {{ section.settings.al_action_size }};
+    --al-points-size: {{ section.settings.al_points_size }};
+    --al-icon-size: {{ section.settings.al_icon_size }};
+    --al-cols: {{ section.settings.al_cols }};
+    --al-gap: {{ section.settings.al_gap }};
+    --al-tile-h: {{ section.settings.al_tile_h }};
+    --al-head-gap: {{ section.settings.al_head_gap }};
+    --al-pad-top: {{ section.settings.al_pad_top }};
+    --al-pad-bottom: {{ section.settings.al_pad_bottom }};
+  }
+  @media (min-width: 750px) {
+    #al-earn-{{ section.id }} {
+      --al-title-size: {{ section.settings.al_title_size_desktop }};
+      --al-action-size: {{ section.settings.al_action_size_desktop }};
+      --al-icon-size: {{ section.settings.al_icon_size_desktop }};
+      --al-cols: {{ section.settings.al_cols_desktop }};
+      --al-gap: {{ section.settings.al_gap_desktop }};
+      --al-tile-h: {{ section.settings.al_tile_h_desktop }};
+      --al-head-gap: {{ section.settings.al_head_gap_desktop }};
+      --al-pad-top: {{ section.settings.al_pad_top_desktop }};
+      --al-pad-bottom: {{ section.settings.al_pad_bottom_desktop }};
+    }
+  }
+
+  /* Reveal gate. */
+  #al-earn-{{ section.id }} { opacity: 0; animation: al-reveal-{{ section.id }} .01s linear 1.5s forwards; }
+  #al-earn-{{ section.id }}.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-{{ section.id }} { to { opacity: 1; } }
+
+  #al-earn-{{ section.id }} {
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-earn-{{ section.id }} .al-container { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+
+  /* Width chain. */
+  #al-earn-{{ section.id }} #rivo-ways-to-earn,
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-lp-section,
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-content-wrapper,
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-lp-content {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn { padding-top: 0; padding-bottom: 0; }
+
+  /* Header: centered. */
+  #al-earn-{{ section.id }} .al-eyebrow {
+    display: block;
+    margin: 0 0 12px;
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-text);
+    text-align: center;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-lp-section-title {
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--al-text);
+    text-align: center;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-lp-section-title :is(em, i) {
+    font-family: var(--al-em-font);
+    font-style: italic;
+    font-weight: var(--al-heading-weight);
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-lp-section-subtitle {
+    max-width: 1080px;
+    margin: 20px auto 0;
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-sub-size);
+    line-height: 1.6;
+    color: var(--al-text);
+    text-align: center;
+  }
+
+  /* Equal boxes; works whether Rivo ships the container as grid or flex. */
+  #al-earn-{{ section.id }} #rivo-ways-to-earn :is(.rivo-lp-cards-container, .rivo-points-purchases, .rivo-points-rewards) {
+    grid-template-columns: repeat(var(--al-cols), minmax(0, 1fr));
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--al-gap);
+    width: 100%;
+    max-width: 100%;
+    margin: var(--al-head-gap) 0 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex: 0 0 calc((100% - (var(--al-cols) - 1) * var(--al-gap)) / var(--al-cols));
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    height: var(--al-tile-h);
+    margin: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    /* Rivo pads cards !important for its arrow. */
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    background: var(--al-tile-bg);
+    border: 1px solid var(--al-tile-line);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    text-align: center;
+    color: var(--al-text);
+    box-sizing: border-box;
+    transition: background .2s ease, color .2s ease;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card:not(.rivo-no-click):not(.completed):is(:hover, :focus-visible) { background: var(--al-tile-hover-bg); color: var(--al-tile-hover-text); }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card:is(.rivo-no-click, .completed) { cursor: default; }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card.completed { opacity: .5; }
+
+  /* Brand icons are complete visuals; size only. */
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card-icon {
+    flex-shrink: 0;
+    width: var(--al-icon-size);
+    height: var(--al-icon-size);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card-icon :is(img, svg) { width: 100%; height: 100%; max-width: 100%; object-fit: contain; }#al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0;
+    text-align: center;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card-title {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-action-size);
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-transform: none;
+    color: inherit;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+  #al-earn-{{ section.id }} #rivo-ways-to-earn .rivo-card-description {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-points-size);
+    line-height: 1.4;
+    text-align: center;
+    color: inherit;
+    overflow-wrap: break-word;
+  }
+
+  /* Alpine toggles these; never display or margin. */
+  #al-earn-{{ section.id }} #rivo-ways-to-earn :is(.rivo-arrow-icon, .rivo-completed) {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .rivo-modal-button.rivo-success-button::before {
+    background-color: #fff !important;
+  }
+</style>
+
+<section id="al-earn-{{ section.id }}" class="al-earn">
+  <span id="ways-to-earn"></span>
+  <div class="al-container">{%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
+</div>
+</section>
+
+<script type="application/json" id="al-earn-cfg-{{ section.id }}">
+  { "eyebrow": {{ section.settings.eyebrow | json }} }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-earn-{{ section.id }}');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-earn-cfg-{{ section.id }}').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+
+  function first(scope, list) {
+    for (var i = 0; i < list.length; i++) {
+      var el = null;
+      try { el = scope.querySelector(list[i]); } catch (e) { el = null; }
+      if (el) { return el; }
+    }
+    return null;
+  }
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  var ALLOWED = ['b', 'strong', 'em', 'i', 'span', 'br'];
+  // Alpine prints copy via x-text, so typed tags arrive as literal text.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector(ALLOWED.join(','))) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  function apply() {
+    var block = first(root, ['#rivo-ways-to-earn']);
+    var title = block && first(block, ['.rivo-lp-section-title']);
+    var cards = block && first(block, ['.rivo-lp-cards-container']);
+    if (!title || !cards || !txt(title)) { return false; }
+
+    renderInline(title);
+
+    if (cfg.eyebrow && !block.querySelector('.al-eyebrow')) {
+      var eb = document.createElement('span');
+      eb.className = 'al-eyebrow';
+      eb.textContent = cfg.eyebrow;
+      title.parentNode.insertBefore(eb, title);
+    }
+
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Bounded poll: Rivo's DOM arrives async.
+  var started = Date.now();
+  (function tick() {
+    if (apply() || Date.now() - started > 8000) { root.classList.add('is-ready'); return; }
+    setTimeout(tick, 150);
+  })();
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { apply(); }
+  });
+})();
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Rivo ways to earn",
+  "class": "al-earn-section",
+  "settings": [
+    {
+      "id": "al_bg",
+      "type": "color",
+      "label": "--al-bg",
+      "default": "#f4f2ef"
+    },
+    {
+      "id": "al_text",
+      "type": "color",
+      "label": "--al-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_tile_bg",
+      "type": "color",
+      "label": "--al-tile-bg",
+      "default": "#ffffff"
+    },
+    {
+      "id": "al_tile_line",
+      "type": "color",
+      "label": "--al-tile-line",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_tile_hover_bg",
+      "type": "color",
+      "label": "--al-tile-hover-bg",
+      "default": "#eef0b8"
+    },
+    {
+      "id": "al_tile_hover_text",
+      "type": "color",
+      "label": "--al-tile-hover-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_heading_font",
+      "type": "text",
+      "label": "--al-heading-font",
+      "default": "'Canela-Light', Georgia, serif"
+    },
+    {
+      "id": "al_heading_weight",
+      "type": "text",
+      "label": "--al-heading-weight",
+      "default": "300"
+    },
+    {
+      "id": "al_em_font",
+      "type": "text",
+      "label": "--al-em-font",
+      "default": "'Canela-LightItalic', Georgia, serif"
+    },
+    {
+      "id": "al_body_font",
+      "type": "text",
+      "label": "--al-body-font",
+      "default": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_body_weight",
+      "type": "text",
+      "label": "--al-body-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_bold_font",
+      "type": "text",
+      "label": "--al-bold-font",
+      "default": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_bold_weight",
+      "type": "text",
+      "label": "--al-bold-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_title_size",
+      "type": "text",
+      "label": "--al-title-size",
+      "default": "44px"
+    },
+    {
+      "id": "al_sub_size",
+      "type": "text",
+      "label": "--al-sub-size",
+      "default": "19px"
+    },
+    {
+      "id": "al_action_size",
+      "type": "text",
+      "label": "--al-action-size",
+      "default": "20px"
+    },
+    {
+      "id": "al_points_size",
+      "type": "text",
+      "label": "--al-points-size",
+      "default": "14px"
+    },
+    {
+      "id": "al_icon_size",
+      "type": "text",
+      "label": "--al-icon-size",
+      "default": "48px"
+    },
+    {
+      "id": "al_cols",
+      "type": "text",
+      "label": "--al-cols",
+      "default": "2"
+    },
+    {
+      "id": "al_gap",
+      "type": "text",
+      "label": "--al-gap",
+      "default": "10px"
+    },
+    {
+      "id": "al_tile_h",
+      "type": "text",
+      "label": "--al-tile-h",
+      "default": "190px"
+    },
+    {
+      "id": "al_head_gap",
+      "type": "text",
+      "label": "--al-head-gap",
+      "default": "40px"
+    },
+    {
+      "id": "al_pad_top",
+      "type": "text",
+      "label": "--al-pad-top",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_bottom",
+      "type": "text",
+      "label": "--al-pad-bottom",
+      "default": "56px"
+    },
+    {
+      "id": "al_title_size_desktop",
+      "type": "text",
+      "label": "--al-title-size (desktop ≥750px)",
+      "default": "72px"
+    },
+    {
+      "id": "al_action_size_desktop",
+      "type": "text",
+      "label": "--al-action-size (desktop ≥750px)",
+      "default": "26px"
+    },
+    {
+      "id": "al_icon_size_desktop",
+      "type": "text",
+      "label": "--al-icon-size (desktop ≥750px)",
+      "default": "72px"
+    },
+    {
+      "id": "al_cols_desktop",
+      "type": "text",
+      "label": "--al-cols (desktop ≥750px)",
+      "default": "3"
+    },
+    {
+      "id": "al_gap_desktop",
+      "type": "text",
+      "label": "--al-gap (desktop ≥750px)",
+      "default": "16px"
+    },
+    {
+      "id": "al_tile_h_desktop",
+      "type": "text",
+      "label": "--al-tile-h (desktop ≥750px)",
+      "default": "240px"
+    },
+    {
+      "id": "al_head_gap_desktop",
+      "type": "text",
+      "label": "--al-head-gap (desktop ≥750px)",
+      "default": "64px"
+    },
+    {
+      "id": "al_pad_top_desktop",
+      "type": "text",
+      "label": "--al-pad-top (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "al_pad_bottom_desktop",
+      "type": "text",
+      "label": "--al-pad-bottom (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo ways to earn"
+    }
+  ]
+}
+{% endschema %}

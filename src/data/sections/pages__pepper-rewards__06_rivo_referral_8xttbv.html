@@ -1,0 +1,223 @@
+<div id="shopify-section-template--27830163308627__rivo_referral_8xTtBV" class="shopify-section al-ref-section"><style>
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV {
+    --al-bg: #f4f2ef;
+    --al-img-h: 380px;
+    --al-img-focus: 50% 50%;
+    --al-pad-top: 0px;
+    --al-pad-bottom: 0px;
+  }
+  @media (min-width: 750px) {
+    #al-ref-template--27830163308627__rivo_referral_8xTtBV {
+      --al-img-h: 760px;
+      --al-pad-top: 0px;
+      --al-pad-bottom: 0px;
+    }
+  }
+
+  /* Reveal gate. */
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV { opacity: 0; animation: al-reveal-template--27830163308627__rivo_referral_8xTtBV .01s linear 2.5s forwards; }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-template--27830163308627__rivo_referral_8xTtBV { to { opacity: 1; } }
+
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV { background: var(--al-bg); padding: var(--al-pad-top) 0 var(--al-pad-bottom); }
+  /* Break out of the theme's page width; --al-vw is measured to skip the scrollbar. */
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-split-layout {
+    display: flex;
+    flex-direction: column;
+    width: var(--al-vw, 100vw);
+    margin-left: calc(50% - var(--al-vw, 100vw) / 2);
+  }
+  /* Themes hide div:empty; the Rivo photo div has no children. */
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--al-img-h);
+    overflow: hidden;
+  }
+  /* No section photo: Rivo's campaign image, read from the iframe. */
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-media--rivo { background: center / cover no-repeat; background-image: var(--al-rivo-img, none); }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-media--rivo:not(.has-img) { display: none; }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--al-img-focus); }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 48px 20px;
+    box-sizing: border-box;
+  }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-panel__inner { width: 100%; max-width: 440px; }
+  @media (min-width: 990px) {
+    #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-split-layout { flex-direction: row; align-items: stretch; }
+    #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-media { flex: 0 0 50%; height: auto; min-height: var(--al-img-h); }
+    #al-ref-template--27830163308627__rivo_referral_8xTtBV .al-ref-panel { flex: 1 1 50%; padding: 64px clamp(32px, 6vw, 120px); }
+  }
+
+  /* Open the theme and Rivo wrappers around the iframe. */
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV :is(.page-width, .shopify-block, #rivo-lp-referral-campaign, .rivo-lp-content, [id^="rivo-referral-campaign-"]) {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  #al-ref-template--27830163308627__rivo_referral_8xTtBV iframe[id^="rivo-referral-container"] { display: block; width: 100%; border: 0; }
+</style>
+
+<section id="al-ref-template--27830163308627__rivo_referral_8xTtBV" class="al-ref">
+  <span id="refer-a-friend"></span>
+  <div class="al-ref-split-layout"><div class="al-ref-media al-ref-media--rivo" aria-hidden="true"></div><div class="al-ref-panel">
+      <div class="al-ref-panel__inner"><div id="shopify-block-ANTE3MXVWMU00QnFlY__rivo_loyalty_rewards_referrals_lp_referral_campaign_j6zey4" class="shopify-block shopify-app-block rivo-lp-section">
+
+
+
+
+  <div id="rivo-lp-referral-campaign" class="rivo-content-wrapper" style="background: inherit;">
+    <div class="rivo-lp-content">
+      <div id="rivo-referral-campaign-100543"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+    </div>
+  </div>
+</section>
+
+<template id="al-ref-split-template--27830163308627__rivo_referral_8xTtBV">
+  <div class="al-ref-split"><div><span class="al-ref-split__label">They get</span><span class="al-ref-split__value">20% off</span></div><div><span class="al-ref-split__label">You get</span><span class="al-ref-split__value">50 points</span></div></div>
+</template>
+
+<script type="application/json" id="al-ref-cfg-template--27830163308627__rivo_referral_8xTtBV">
+  { "split": false }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-ref-template--27830163308627__rivo_referral_8xTtBV');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-ref-cfg-template--27830163308627__rivo_referral_8xTtBV').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+  var cssSrc = document.getElementById('al-ref-css-template--27830163308627__rivo_referral_8xTtBV');
+  var splitTpl = document.getElementById('al-ref-split-template--27830163308627__rivo_referral_8xTtBV');
+
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  // Rivo prints the title as text, so typed <em> arrives literal.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector('b, strong, em, i, span, br')) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  function frameDoc(f) {
+    try { return f.contentDocument; } catch (e) { return null; }
+  }
+
+  // Measured height so the panel never shows Rivo's empty band.
+  function fit(f, d) {
+    var panel = d.querySelector('.referral-body') || d.body;
+    var h = Math.ceil(panel.getBoundingClientRect().height);
+    if (h && Math.abs((parseInt(f.style.height, 10) || 0) - h) > 4) { f.style.height = h + 'px'; }
+  }
+
+  function apply() {
+    var f = root.querySelector('iframe[id^="rivo-referral-container"]');
+    var d = f && frameDoc(f);
+    if (!d || !d.body || d.body.id !== 'baLoySectionWrapper' || !d.head) { return false; }
+
+    if (!d.getElementById('al-ref-style') && cssSrc) {
+      var st = d.createElement('style');
+      st.id = 'al-ref-style';
+      st.textContent = cssSrc.textContent;
+      d.head.appendChild(st);
+    }
+
+    renderInline(d.querySelector('.content-title'));
+
+    var media = root.querySelector('.al-ref-media--rivo');
+    var bg = d.querySelector('.background-image');
+    if (media && bg && !media.classList.contains('has-img')) {
+      var url = '';
+      try { url = f.contentWindow.getComputedStyle(bg).backgroundImage; } catch (e) { url = ''; }
+      if (url && url !== 'none') { root.style.setProperty('--al-rivo-img', url); media.classList.add('has-img'); }
+    }
+
+    var title = d.querySelector('.section-title');
+    if (cfg.split && title && splitTpl && splitTpl.content && !d.querySelector('.al-ref-split')) {
+      var src = splitTpl.content.querySelector('.al-ref-split');
+      if (src && src.children.length) { title.parentNode.insertBefore(d.importNode(src, true), title.nextSibling); }
+    }
+
+    if (!f.getAttribute('data-al-bound')) {
+      f.setAttribute('data-al-bound', '1');
+      f.addEventListener('load', function () { rearm(); });
+      d.addEventListener('click', function () { rearm(); });
+    }
+
+    fit(f, d);
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Bounded poll; re-armed when the iframe reloads or its view changes.
+  var until = 0;
+  function rearm() {
+    var wasIdle = Date.now() > until;
+    until = Date.now() + 6000;
+    if (wasIdle) { tick(); }
+  }
+  function tick() {
+    apply();
+    if (Date.now() < until) { setTimeout(tick, 250); } else { root.classList.add('is-ready'); }
+  }
+  rearm();
+
+  // Viewport width without the scrollbar, so the full bleed never scrolls sideways.
+  function measureVw() { root.style.setProperty('--al-vw', document.documentElement.clientWidth + 'px'); }
+  measureVw();
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measureVw();
+      var f = root.querySelector('iframe[id^="rivo-referral-container"]');
+      var d = f && frameDoc(f);
+      if (d && d.documentElement) { fit(f, d); }
+    }, 150);
+  });
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { rearm(); }
+  });
+})();
+</script>
+
+</div>

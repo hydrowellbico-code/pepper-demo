@@ -1,0 +1,90 @@
+{{ 'section-image-with-text-and-button.css' | asset_url | stylesheet_tag }}
+
+
+{% style %}
+	  #shopify-section-{{ section.id }} .section--wrapper{
+	      background-color: {{ section.settings.background_color }};
+	  }
+
+	  #shopify-section-{{ section.id }} .txt__wrapper{
+	      color: {{ section.settings.text_color }};
+	  }
+
+
+
+	  @media only screen and (min-width: 750px) {
+	    #shopify-section-{{ section.id }} .img-txt-wrapper{
+	      flex-direction: {{ section.settings.desktop_direction }};
+	  }
+
+  }
+	  @media only screen and (min-width: 990px) {
+	    #shopify-section-{{ section.id }} .section--wrapper{
+	      padding: {{ section.settings.padding_vertical_desktop }}px {{ section.settings.padding_horizontal_desktop }}px;
+	  }
+	}
+{% endstyle %}<div class="section--wrapper">
+	<div class="img-txt-wrapper page-width">
+		{% if section.settings.image != blank %}
+			<div class="img__wrapper">
+				<img
+					loading="lazy"
+					src="{{ section.settings.image | image_url: width: 225 }}"
+					alt="{{ section.settings.image_alt | default: section.settings.image.alt | escape }}"
+					width="{{ section.settings.image_width }}"
+					height="{{ section.settings.image_height }}"
+				>
+			</div>
+		{% endif %}
+
+		<div class="txt_btn_wrapper">
+			{% if section.settings.text != blank %}
+				<div class="txt__wrapper">
+					{{ section.settings.text }}
+				</div>
+			{% endif %}
+
+			<a
+				{% if section.settings.button_link != blank %}
+					href="{{ section.settings.button_link }}"
+				{% endif %}
+				class="btn abc-whyte-bold btn__link width-full-40 button--link"
+				{% if section.settings.button_new_tab %}target="_blank"{% endif %}
+			>{{ section.settings.button_label | escape }}</a>
+		</div>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with text + button",
+  "tag": "section",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#231f20" },
+    {
+      "type": "select",
+      "id": "desktop_direction",
+      "label": "Desktop layout",
+      "options": [
+        { "value": "row", "label": "Image left" },
+        { "value": "row-reverse", "label": "Image right" }
+      ],
+      "default": "row"
+    },
+    { "type": "range", "id": "padding_vertical_desktop", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Vertical padding (desktop)", "default": 0 },
+    { "type": "range", "id": "padding_horizontal_desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Horizontal padding (desktop)", "default": 100 },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "range", "id": "image_width", "min": 10, "max": 200, "step": 2, "unit": "px", "label": "Image width", "default": 50 },
+    { "type": "range", "id": "image_height", "min": 10, "max": 200, "step": 2, "unit": "px", "label": "Image height", "default": 50 },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We're here to help small-chested women take up the space they deserve. Follow us to follow along. </p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Follow @wearpepper" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "button_new_tab", "label": "Open link in a new tab", "default": true }
+  ],
+  "presets": [
+    { "name": "Image with text + button" }
+  ]
+}
+{% endschema %}

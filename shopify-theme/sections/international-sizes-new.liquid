@@ -1,0 +1,85 @@
+{%- style -%}
+
+	.section-{{ section.id }}-padding {
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+
+	.international-sizing-wrapper.section-{{ section.id }}-padding{
+	{% if section.settings.border_top %}
+		border-top: 1px solid var(--color-black);
+	{% endif %}
+	{% if section.settings.border_bottom %}
+		border-bottom: 1px solid var(--color-black);
+	{% endif %}
+	}
+
+	@media (max-width: 749px){
+	  .section-{{ section.id }}-padding {
+	    padding-top: {{ section.settings.padding_top_mobile }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	  }
+	}
+{%- endstyle %}
+{%- assign g_rows = section.settings.table | newline_to_br | split: '<br />' -%}
+{%- assign g_head = g_rows | first | strip_newlines | split: '|' -%}
+{%- assign g_last = g_head.size | minus: 1 -%}
+<div
+	class="international-sizing-wrapper new-sizing section-{{ section.id }}-padding large-page-width"
+>
+	<size-chart-expander aria-expanded="false">
+		<div class="title-chart-wrapper">
+			<div class="size_chart_title">
+				{% if section.settings.title != blank %}
+					<h2 class="abc-whyte-book text-32 lh-12 ls-minus-003 text-center text-no-transform">
+						{{ section.settings.title }}
+					</h2>
+				{% endif %}
+			</div>
+			<div class="size-conversion-table-container dropdown-content">
+				<div class="conversion-chart-table-wrapper">
+					<table class="conversion-chart-table">
+						<thead>
+							<tr class="abc-whyte-book fw-700 text-14">
+								{%- for i in (0..g_last) -%}
+									<th{% if forloop.first %} class="sidebar"{% endif %}>{{ g_head[i] }}</th>
+								{%- endfor -%}
+							</tr>
+						</thead>
+						<tbody>
+							{%- for g_row in g_rows offset: 1 -%}
+								{%- assign g_cells = g_row | strip_newlines | split: '|' -%}
+								<tr class="text-14 text-center lh-1">
+									{%- for i in (0..g_last) -%}
+										<td{% if forloop.first %} class="sidebar"{% endif %}>{{ g_cells[i] }}</td>
+									{%- endfor -%}
+								</tr>
+							{%- endfor -%}
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="menu-opener-wrapper">
+				{%- render 'g-size-chart-opener' -%}
+			</div>
+		</div>
+	</size-chart-expander>
+</div>
+
+{% schema %}
+{
+  "name": "International sizes",
+  "class": "international-sizes-new",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "International" },
+    { "type": "textarea", "id": "table", "label": "Conversion table", "info": "One row per line, cells separated by |. First line = column headings; first column = sticky column." },
+    { "type": "checkbox", "id": "border_top", "label": "Top border", "default": false },
+    { "type": "checkbox", "id": "border_bottom", "label": "Bottom border", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (desktop)", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (desktop)", "default": 100 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Top padding (mobile)", "default": 45 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Bottom padding (mobile)", "default": 45 }
+  ],
+  "presets": [{ "name": "International sizes" }]
+}
+{% endschema %}

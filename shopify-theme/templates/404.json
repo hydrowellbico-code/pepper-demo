@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "title": "404 Page Not Found",
+        "text": "The page you requested does not exist.",
+        "button_label": "Continue shopping",
+        "button_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

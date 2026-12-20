@@ -1,0 +1,54 @@
+{%- comment -%}
+  Price block (header mega menu cards, predictive search, cart drawer lines).
+  Accepts: product_id, price (cents), compare_at (cents, optional), extra_class (e.g. 'price--small'), rows (bool)
+{%- endcomment -%}
+{%- liquid
+	assign brace_open = '{' | append: '{'
+	assign brace_close = '}' | append: '}'
+	assign format_before = shop.money_format | split: brace_open | first
+	assign format_after = shop.money_format | split: brace_close | last
+	if format_after contains brace_open
+		assign format_after = ''
+	endif
+	assign price_format = format_before | append: '[x]' | append: format_after
+-%}
+	<div
+		class="price price__holder{% if extra_class != blank %} {{ extra_class }} {% elsif spaced %}  {% endif %}"
+		data-price-format="{{ price_format }}"
+		data-info-price="{{ price }}"
+	>
+		<div class="price__container {% if rows %}rows{% endif %}">
+			{%- if compare_at != blank and compare_at > price -%}
+				<span class="visually-hidden visually-hidden--inline">Sale price</span>
+
+				<span
+					class="igPrice a-b-control price-item price-item--sale "
+					data-product-id="{{ product_id }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="igPrice price-item price-item--sale hidden "
+					data-lion-price-for-product-id="{{ product_id }}"
+					data-product-id="{{ product_id }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ product_id }}"
+				></span>
+
+				<span class="visually-hidden visually-hidden--inline">Regular price</span>
+				<s data-product-id="{{ product_id }}" class="igComparePrice price-item price-item--regular">{{ compare_at | money_without_trailing_zeros }}</s>
+			{%- else -%}
+				<span class="visually-hidden visually-hidden--inline">Regular price</span>
+				<span
+					class="igPrice price-item price-item--regular"
+					data-lion-price-for-product-id="{{ product_id }}"
+					data-product-id="{{ product_id }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ product_id }}"
+				></span>
+			{%- endif -%}
+		</div>
+	</div>

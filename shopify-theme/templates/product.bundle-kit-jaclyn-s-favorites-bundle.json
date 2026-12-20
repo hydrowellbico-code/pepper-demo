@@ -1,0 +1,383 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Jaclyn's Favorites Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Meet our co-founder Jaclyn’s Pepper capsule for everyday confidence — curated for you with love. The pack includes a Limitless Wirefree Bra, Signature All You Bra and Zero-G Wirefree Lift Up Bra.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Jaclyn_s_Favorites_Bundle.jpg",
+            "image_alt": "Three bras in beige, black, and white on a green background"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/LimitlessWirefreeScoopBraBuffPepper_ba4b1849-0829-4ae0-bf29-bc57edae60ee.jpg",
+            "image_alt": "Limitless Wirefree Scoop Bra"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Signature_All_You_Bra_Ecru_7.jpg",
+            "image_alt": "Signature All You Bra in Ecru"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Zero-G_Wirefree_Espresso_2.jpg",
+            "image_alt": "Woman wearing a brown underwire bra with thin straps against a neutral background."
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Jaclyn's Favorites Bundle",
+        "details": "<p><em>“Here’s my personal capsule of Pepper styles on rotation meant to fit and look amazing under all your go-to outfits, designed to inspire you to feel perfectly enough as you are every day”</em><br/><br/>Unsure about size? Take our <a href=\"/pages/size-quiz\" title=\"Size Quiz\">Size Quiz</a>.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "limitless-wirefree-scoop-bra-ecru",
+            "collections": [
+              "limitless-wirefree-scoop-bra-colors-2"
+            ],
+            "title": "Limitless Wirefree Scoop Bra",
+            "description": "Our versatile wirefree bra that finally provides both lift and coverage."
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "collections": [
+              "signature-all-you-bra-colors-2"
+            ],
+            "title": "Signature All You Bra",
+            "description": "An ultra-flattering; everyday underwire plunge contour bra"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "zero-g-wirefree-lift-up-bra-ecru",
+            "collections": [
+              "zero-g-wirefree-lift-up-bra-colors"
+            ],
+            "title": "Zero-G Wirefree Lift Up Bra",
+            "description": "Our innovative wireless lift up bra for ultimate lift and maximum comfort"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_p8mbi6": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/LimitlessWirefreeEcru2.jpg",
+        "image_alt": "Cream wireless scoop bra with thin straps and mesh side panels worn on model.",
+        "image_link": "shopify://products/limitless-wirefree-scoop-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "limitless-wirefree-scoop-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/limitless-wirefree-scoop-bra-ecru\" title=\"Limitless Wirefree Scoop Bra Ecru\">Limitless Wirefree Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>“The Limitless Wirefree Bra is what I wear on-the-go for travel days and ultimate comfort without sacrificing support and coverage” - Jaclyn</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/limitless-wirefree-scoop-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_FMU6Cm": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/Signature_All_You_Bra_Ecru_Pepper.jpg",
+        "image_alt": "Ecru bra with textured fabric, lace trim, and thin shoulder straps on model.",
+        "image_link": "shopify://products/signature-all-you-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/signature-all-you-bra-ecru\" title=\"Signature All You Bra Ecru\">Signature All You Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"Our Signature All You Bra is my favorite lightly lined bra for daily luxury and sophistication\" - Jaclyn</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/signature-all-you-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_6A7WUR": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/elenamudd_Buff_ZeroG_Sand_0906_1.jpg",
+        "image_link": "shopify://products/zero-g-wirefree-lift-up-bra-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "zero-g-wirefree-lift-up-bra-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/zero-g-wirefree-lift-up-bra-buff\" title=\"https://www.wearpepper.com/products/zero-g-wirefree-lift-up-bra-buff\">Zero-G Wirefree Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"I also love our innovative Zero-G Wirefree Lift Up Bra when I want a little extra oomph and confidence (especially for under body-hugging bodysuits and squareneck tops!)\" <br/>- Jaclyn</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/zero-g-wirefree-lift-up-bra-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_p8mbi6",
+    "image_with_text_FMU6Cm",
+    "image_with_text_6A7WUR",
+    "172362335479896873"
+  ]
+}

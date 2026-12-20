@@ -1,0 +1,217 @@
+{%- style -%}
+
+	{% if section.settings.background_color != blank %}
+		#shopify-section-{{ section.id }} {
+			background: {{ section.settings.background_color }};
+		}
+	{% endif %}
+
+	.section-{{ section.id }}-padding{
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+
+	}
+
+	#shopify-section-{{ section.id }} .fit-guide-heading{
+		font-size: {{ section.settings.heading_size }}px;
+	}
+
+	#shopify-section-{{ section.id }} .fit-guide-subheading{
+		font-size: {{ section.settings.subheading_size }}px;
+	}
+
+	{% if section.settings.header_margin %}
+		#shopify-section-{{ section.id }} before-after .fit-guide-main-text .section-header{
+			margin-bottom: 2rem;
+		}
+	{% endif %}
+
+	before-after .left-image:after{
+		content: "{{ section.settings.before_text }}";
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-1-2);
+		letter-spacing: var(--letter-spacing-0-04);
+		text-transform: uppercase;
+		color: var(--color-black);
+	}
+
+	before-after .right-image:after{
+		content: "{{ section.settings.after_text }}";
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-1-2);
+		letter-spacing: var(--letter-spacing-0-04);
+		text-transform: uppercase;
+		color: var(--color-black);
+	}
+
+	@media (max-width: 749px){
+	  .section-{{ section.id }}-padding{
+	    padding-top: {{ section.settings.padding_top_mobile }}px;
+	    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	  }
+
+	  #shopify-section-{{ section.id }} .fit-guide-heading{
+		font-size: {{ section.settings.heading_size_mobile }}px;
+	}
+
+	{% if section.settings.header_margin %}
+		#shopify-section-{{ section.id }} before-after .section-header .fit-guide-heading{
+			margin-bottom: 16px;
+		}
+	{% endif %}
+
+	#shopify-section-{{ section.id }} .fit-guide-subheading{
+		font-size: {{ section.settings.subheading_size_mobile }}px;
+	}
+
+		before-after .left-image:after,
+	 	before-after .right-image:after {
+			content: "";
+		}
+	}
+{%- endstyle %}
+
+{% if section.settings.anchor_id != blank %}
+	<a class="scroll-to-section" id="{{ section.settings.anchor_id }}"> </a>
+{% endif %}
+<before-after>
+	<div
+		class="before-after-wrapper section-{{ section.id }}-padding"
+	>
+		{% if section.settings.heading != blank %}
+			<div class="section-header text-left medium-hide large-up-hide">
+				<h2 class="fit-guide-heading moret-book text-center lh-12 ls-0 color-black">
+					{{ section.settings.heading }}
+				</h2>
+			</div>
+		{% endif %}
+
+		{% if section.settings.subheading != blank %}
+			<div class="section-header text-left medium-hide large-up-hide">
+				<div class="fit-guide-subheading abc-whyte-book text-center ls-0 color-black">
+					{{ section.settings.subheading | replace: '<br>', "<br class='small-hide'>" }}
+				</div>
+			</div>
+		{% endif %}
+
+		<div class="fit-guide-main-text grid grid--no-gutters flex-row-reverse large-page-width">
+			<div class="grid__item width-50 medium-up--push--two-fifths small--one-whole">
+				{% if section.settings.image_before != blank and section.settings.image_after != blank %}
+					<div
+						class="beforeafterdrag one-whole"
+						data-image-before="{{ section.settings.image_before | image_url: width: 3840 }}"
+						data-image-after="{{ section.settings.image_after | image_url: width: 3840 }}"
+						data-before-text="{{ section.settings.before_text | escape }}"
+						data-after-text="{{ section.settings.after_text | escape }}"
+					></div>
+				{% endif %}
+			</div>
+
+			<div class="fit-guide-whats-unique-section grid__item width-50 medium-up--pull--three-fifths small--one-whole ">
+				{% if section.settings.heading != blank %}
+					<div class="section-header text-center small-hide">
+						<h2 class="fit-guide-heading h1 moret-book lh-12 ls-0 color-black text-left">
+							{{ section.settings.heading }}
+						</h2>
+					</div>
+				{% endif %}
+				{% if section.settings.subheading != blank %}
+					<div class="section-subheader text-center small-hide">
+						<div class="fit-guide-subheading abc-whyte-book ls-0 color-black text-center">
+							{{ section.settings.subheading | replace: '<br>', "<br class='small-hide medium-hide'>" }}
+						</div>
+					</div>
+				{% endif %}
+				{% if section.blocks.size > 0 %}
+					<div class="img-text-blocks-wrapper small-hide">
+						{% for block in section.blocks %}
+							<div class="img-text-wrapper" {{ block.shopify_attributes }}>
+								{% if block.settings.image != blank %}
+									<img
+										loading="lazy"
+										src="{{ block.settings.image | image_url: width: 150 }}"
+										alt="{{ block.settings.image.alt | escape }}"
+										width="{{ block.settings.image.width }}"
+										height="{{ block.settings.image.height }}"
+									>
+								{% endif %}
+								{% if block.settings.text != blank %}
+									<p class="color-black text-16">
+										{{ block.settings.text }}
+									</p>
+								{% endif %}
+							</div>
+						{% endfor %}
+					</div>
+					<div class="img-text-blocks-wrapper medium-hide large-up-hide">
+						<swiper-container
+							slides-per-view="1.15"
+							free-mode="true"
+							space-between="20"
+							pagination="true"
+							pagination-clickable="true"
+						>
+							{% for block in section.blocks %}
+								<swiper-slide>
+	<div class="before-after-block-wrapper">
+		{% if block.settings.image != blank %}
+			<img
+				loading="lazy"
+				src="{{ block.settings.image | image_url: width: 150 }}"
+				alt="{{ block.settings.image.alt | escape }}"
+				width="{{ block.settings.image.width }}"
+				height="{{ block.settings.image.height }}"
+			>
+		{% endif %}
+		{% if block.settings.text != blank %}
+			<p class="color-black text-16">
+				{{ block.settings.text }}
+			</p>
+		{% endif %}
+	</div>
+</swiper-slide>
+							{% endfor %}
+						</swiper-container>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</before-after>
+
+{% schema %}
+{
+  "name": "Before / after comparison",
+  "class": "before-after-new",
+  "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor id (for scroll links)", "default": "the-pepper-fit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Bras, The Pepper Way" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "info": "<br> = line break on desktop only" },
+    { "type": "image_picker", "id": "image_before", "label": "Comparison image: left (before)" },
+    { "type": "image_picker", "id": "image_after", "label": "Comparison image: right (after)" },
+    { "type": "text", "id": "before_text", "label": "Left image label", "default": "Pepper bra" },
+    { "type": "text", "id": "after_text", "label": "Right image label", "default": "Regular bra" },
+    { "type": "checkbox", "id": "header_margin", "label": "Space under the heading", "default": true },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#fafafa" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Heading size (desktop)", "default": 48 },
+    { "type": "range", "id": "heading_size_mobile", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Heading size (mobile)", "default": 36 },
+    { "type": "range", "id": "subheading_size", "min": 10, "max": 40, "step": 1, "unit": "px", "label": "Subheading size (desktop)", "default": 18 },
+    { "type": "range", "id": "subheading_size_mobile", "min": 10, "max": 40, "step": 1, "unit": "px", "label": "Subheading size (mobile)", "default": 16 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (desktop)", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (desktop)", "default": 60 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Top padding (mobile)", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Bottom padding (mobile)", "default": 27 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Image with text",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Before / after comparison" }]
+}
+{% endschema %}

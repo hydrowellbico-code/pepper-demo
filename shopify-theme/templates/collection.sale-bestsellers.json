@@ -1,0 +1,295 @@
+{
+  "sections": {
+    "rich_text_LXfJLX": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 22,
+        "padding_bottom": 0,
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 0,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "LXfJLX_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sale Bestsellers",
+            "heading_size": "h1",
+            "desktop_size": "text-32",
+            "mobile_size": "text-24-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "LXfJLX_0"
+      ]
+    },
+    "product_categories_list_xMfULf": {
+      "type": "product-categories-list",
+      "settings": {
+        "title": "",
+        "background": "#f4f2ef",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "gap": 32,
+        "item_width": 140,
+        "underline_names": false,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "gap_mobile": 12,
+        "image_width_mobile": 90,
+        "hide_mobile": false,
+        "hide_desktop": false,
+        "wrapper_class": "below_hero"
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_2025_Category_Shop_All_Sale.jpg",
+            "title": "",
+            "link": "shopify://collections/black-friday-sale"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Group_10129324.jpg",
+            "title": "",
+            "link": "shopify://collections/sale-bundles"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Group_10129325.jpg",
+            "title": "",
+            "link": "shopify://collections/sale-lingerie"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Group_10129326.jpg",
+            "title": "",
+            "link": "shopify://collections/sale-underwear"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Group_10129327.jpg",
+            "title": "",
+            "link": "shopify://collections/sale-swim"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5"
+      ]
+    },
+    "main_collection_product_grid_BpirbR": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 32,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": false,
+        "show_filters": true,
+        "filters_heading": "Filters",
+        "show_results_label": "Show Results",
+        "filter_button_label": "Filter dropdown button",
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Size",
+            "group_id": "72748007507"
+          }
+        },
+        "facet_1": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618513491",
+            "display": "Square",
+            "label": "Bra Size",
+            "dynamic_id": "70618611795",
+            "input_name": "70618611795"
+          }
+        },
+        "facet_2": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618415187",
+            "display": "Square",
+            "dynamic_id": "70618677331",
+            "input_name": "70618677331"
+          }
+        },
+        "facet_3": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618480723",
+            "display": "Square",
+            "label": "Bottoms Size",
+            "dynamic_id": "70618710099",
+            "input_name": "70618710099"
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "Product Type",
+            "group_id": "81425170515"
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "title": "Fabric",
+            "group_id": "91201634387"
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "title": "Bra Style",
+            "group_id": "73738092627"
+          }
+        },
+        "facet_4": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618120275",
+            "display": "Checkbox",
+            "options": "70619267155:Underwire\n70619299923:Wireless\n70618808403:Strapless\n70618775635:T-shirt\n70619234387:Racerback\n70619332691:Leisure\n70619398227:Bundles\n173489225811:Built-In Bra"
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "title": "Lining Level",
+            "group_id": "73738125395"
+          }
+        },
+        "facet_5": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618087507",
+            "display": "Checkbox",
+            "options": "70618906707:Push Up\n70618873939:Lightly Lined\n70618841171:Unlined"
+          }
+        },
+        "group_6": {
+          "type": "group",
+          "settings": {
+            "title": "Underwear Style",
+            "group_id": "145438179411"
+          }
+        },
+        "facet_6": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "138865246291",
+            "display": "Checkbox",
+            "options": "138865082451:Thong\n138865115219:Bikini\n138865147987:Hiphugger\n138865344595:Undies Bundles"
+          }
+        },
+        "group_7": {
+          "type": "group",
+          "settings": {
+            "title": "Colors",
+            "group_id": "72748171347"
+          }
+        },
+        "facet_7": {
+          "type": "facet",
+          "settings": {
+            "filter_id": "70618054739",
+            "display": "Circle",
+            "dynamic_id": "70618742867",
+            "input_name": "70618742867"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "facet_1",
+        "facet_2",
+        "facet_3",
+        "group_2",
+        "group_3",
+        "group_4",
+        "facet_4",
+        "group_5",
+        "facet_5",
+        "group_6",
+        "facet_6",
+        "group_7",
+        "facet_7"
+      ]
+    },
+    "92330310-9b6a-4c37-ad18-826b191e61ac": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": ""
+      }
+    },
+    "174014201028e59d4c": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    },
+    "featured_collection_REA9ma": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Check Out Our Best Sellers",
+        "heading_class": "h0 text-56 text-36-mobile",
+        "anchor_id": "collection-featured-bestsellers",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": true,
+        "show_rating": true,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "rich_text_LXfJLX",
+    "product_categories_list_xMfULf",
+    "main_collection_product_grid_BpirbR",
+    "92330310-9b6a-4c37-ad18-826b191e61ac",
+    "174014201028e59d4c",
+    "featured_collection_REA9ma"
+  ]
+}

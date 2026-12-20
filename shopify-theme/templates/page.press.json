@@ -1,0 +1,296 @@
+{
+  "sections": {
+    "19c58c88-c6f4-40ed-b2d2-ebb1227a3e77": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 68,
+        "padding_bottom_desktop": 48,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 36,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "44",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 38,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<h3>Press</h3>",
+        "subheading": "",
+        "heading_font": "abc-whyte-book"
+      }
+    },
+    "4a30b410-a02e-42e8-beff-4cb89f230fd8": {
+      "type": "read-more-items",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/The_Huffington_Post_50fce5d6-1fa0-4fdb-80f7-97b5a33abe9e.png",
+            "description": "\"We're sure we speak for all small-breasted women when we say. it's about damn time these problems were addressed. Bye bye kids' sections!\"",
+            "link_label": "read more",
+            "link": "http://www.huffingtonpost.ca/2017/04/19/small-breast-bras_n_16099622.html"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Popsugar_2f8e11f8-56e2-4946-a65e-3dd3454adea6.jpg",
+            "description": "\"From No Boobs to Small Boobs, This New Bra Solves Every Struggle You've Ever Had\"",
+            "link_label": "read more",
+            "link": "https://www.popsugar.com/fashion/Pepper-Bra-Women-Small-Boobs-43540343"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Allure_logo.svg_51846db1-dcf8-49d6-b639-1f85e918562f.png",
+            "description": "\"Nine times out of ten, I have trouble filling up the entire cup and I know I'm not alone. Luckily, Pepper, a new bra company target specifically for smaller breasts, wants to fix that.\"",
+            "link_label": "Read More",
+            "link": "https://www.allure.com/story/pepper-bra-for-smaller-breast-sizes"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Bustle_logo.svg_ec82debb-6433-4033-8c04-c073ddf1678f.png",
+            "description": "\"The Pepper Bra For Small Boobs Was Made To Empower Flat-Chested Women\"",
+            "link_label": "Read More",
+            "link": "https://www.bustle.com/p/the-pepper-bra-for-small-boobs-was-made-to-empower-flat-chested-women-48851"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/business_insider.png",
+            "description": "\"Small-chested women no longer have to contend with cup gaps, excessive push-up padding\"",
+            "link_label": "Read more",
+            "link": "https://www.businessinsider.com/pepper-bra-review-2018-10"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/cheddarlogo.png",
+            "description": "\"Why bigger isn't always better\"",
+            "link_label": "Watch segment",
+            "link": "https://cheddar.com/videos/ceo-jaclyn-fu-closes-the-bra-gap-with-pepper"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Business_Den.png",
+            "description": "\"Meet the 27-year-old Denver entrepreneur sizing up the bra industry\"",
+            "link_label": "Read more",
+            "link": "/pages/press#"
+          }
+        },
+        "item_8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Money_logo_640309f7-ce97-4920-8a01-07e0013a9d04.jpg",
+            "description": "\"Ladies with smaller busts, are you ready for the perfect bra?\"",
+            "link_label": "Watch video",
+            "link": "https://www.facebook.com/MoneyMagazine/videos/1967437646623049/"
+          }
+        },
+        "item_9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Hellogiggles-Logo_c5c8249f-f331-425c-a68b-0b5397d82ca4.png",
+            "description": "\"For the first time ever, I feel like a bra company sees me and caters to my body.\"",
+            "link_label": "Read more",
+            "link": "https://hellogiggles.com/fashion/pepper-bras-review/"
+          }
+        },
+        "item_10": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Yahoo_Style.jpeg",
+            "description": "\"As someone with a chest size of 34B on a good day, I can tell you, first hand, shopping for bras isn't always easy.\"",
+            "link_label": "Read more",
+            "link": "https://www.yahoo.com/lifestyle/meet-pepper-bra-company-smaller-144633564.html"
+          }
+        },
+        "item_11": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mochi_Magazine.png",
+            "description": "\"We love that in addition to solving a common garment frustration these ladies are focusing their brand around body positivity.\"",
+            "link_label": "Ream More",
+            "link": "shopify://pages/press"
+          }
+        },
+        "item_12": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/whowhatwear_5665db13-572c-461f-8d2a-e538023af680.PNG",
+            "description": "\"The first modern bra company for small cup sizes\"",
+            "link_label": "Read more",
+            "link": "https://www.whowhatwear.com/best-bra-for-small-chests--5ae2057c4768d/"
+          }
+        },
+        "item_13": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/msnbc-logo_e8ac0e1f-e41a-41a3-a33e-332b33800783.png",
+            "description": "\"Pepper wins on MSNBC Elevator Pitch\"",
+            "link_label": "Watch segment",
+            "link": "https://www.msnbc.com/your-business/watch/elevator-pitch-pepper-1291022915801"
+          }
+        },
+        "item_14": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Nextshark_f52f5751-aa27-46d7-ba0d-3b134a792bbb.png",
+            "description": "\"A new startup has found a solution for women with smaller breasts who struggle to find the perfect bra to fit them.\"",
+            "link_label": "Read more",
+            "link": "https://nextshark.com/pepper-bra-kickstarter-jaclyn-fu-lia-winograd/"
+          }
+        },
+        "item_15": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Popsugar.jpg",
+            "description": "\"I Didn't Wear a Real Bra For 5 Years Until I Discovered This 1\"",
+            "link_label": "Read more",
+            "link": "https://www.popsugar.com/fashion/Best-Bra-Small-Bust-Amazon-45281639"
+          }
+        },
+        "item_16": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PureWow_logo.png",
+            "description": "\"This Bra Company Was Created for Ladies with Tiny Boobs\"",
+            "link_label": "Read more",
+            "link": "https://www.purewow.com/fashion/pepper-small-boob-bra-company"
+          }
+        },
+        "item_17": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Daily_Mail.png",
+            "description": "\"Plus-size brands have been exploding around the we over the past few years. And while it's wonderful that more attention is being paid to some varying body types, some ladies less endowed in the bosom department have been left asking: \"What about me?\"",
+            "link_label": "Read more",
+            "link": "https://www.dailymail.co.uk/femail/article-4387508/Pepper-aims-create-flattering-bras-small-breasts.html"
+          }
+        },
+        "item_18": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/realsimple-logo-color.png",
+            "description": "\"It might just be the best bra for smaller busts—ever.\"",
+            "link_label": "Read more",
+            "link": "https://www.realsimple.com/beauty-fashion/shoes-accessories/lingerie-hosiery/best-bra-for-small-bust"
+          }
+        },
+        "item_19": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Her_Campus.png",
+            "description": "\"This New Bra Company for Small-Chested Women Is So Empowering.\"",
+            "link_label": "Read more",
+            "link": "https://www.hercampus.com/style/new-bra-company-small-chested-women-so-empowering/"
+          }
+        },
+        "item_20": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CNN-Logo.png",
+            "description": "\"These bras are designed to empower those with smaller chests\"",
+            "link_label": "Read more",
+            "link": "https://edition.cnn.com/cnn-underscored/reviews/pepper-bra"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7",
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_11",
+        "item_12",
+        "item_13",
+        "item_14",
+        "item_15",
+        "item_16",
+        "item_17",
+        "item_18",
+        "item_19",
+        "item_20"
+      ]
+    },
+    "09112d78-dafa-481b-83b6-66d7b6310794": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 76,
+        "padding_bottom_desktop": 32,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 32,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "48",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 48,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 18,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "",
+        "subheading": "<p>For all press inquires, please contact us at <a href=\"mailto:press@wearpepper.com\" target=\"_blank\" title=\"pr@wearpepper.com\">pr@wearpepper.com</a></p>",
+        "subheading_font": "abc-whyte-book"
+      }
+    },
+    "3a704a78-c622-42d1-90f7-712fa08d6843": {
+      "type": "button-links",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "button_1": {
+          "type": "button",
+          "settings": {
+            "label": "Contact Us",
+            "link": "mailto:press@wearpepper.com"
+          }
+        }
+      },
+      "block_order": [
+        "button_1"
+      ]
+    }
+  },
+  "order": [
+    "19c58c88-c6f4-40ed-b2d2-ebb1227a3e77",
+    "4a30b410-a02e-42e8-beff-4cb89f230fd8",
+    "09112d78-dafa-481b-83b6-66d7b6310794",
+    "3a704a78-c622-42d1-90f7-712fa08d6843"
+  ]
+}

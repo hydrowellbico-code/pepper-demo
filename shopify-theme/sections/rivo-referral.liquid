@@ -1,0 +1,594 @@
+<style>
+  #al-ref-{{ section.id }} {
+    --al-bg: {{ section.settings.al_bg }};
+    --al-img-h: {{ section.settings.al_img_h }};
+    --al-img-focus: {{ section.settings.al_img_focus }};
+    --al-pad-top: {{ section.settings.al_pad_top }};
+    --al-pad-bottom: {{ section.settings.al_pad_bottom }};
+  }
+  @media (min-width: 750px) {
+    #al-ref-{{ section.id }} {
+      --al-img-h: {{ section.settings.al_img_h_desktop }};
+      --al-pad-top: {{ section.settings.al_pad_top_desktop }};
+      --al-pad-bottom: {{ section.settings.al_pad_bottom_desktop }};
+    }
+  }
+
+  /* Reveal gate. */
+  #al-ref-{{ section.id }} { opacity: 0; animation: al-reveal-{{ section.id }} .01s linear 2.5s forwards; }
+  #al-ref-{{ section.id }}.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-{{ section.id }} { to { opacity: 1; } }
+
+  #al-ref-{{ section.id }} { background: var(--al-bg); padding: var(--al-pad-top) 0 var(--al-pad-bottom); }
+  /* Break out of the theme's page width; --al-vw is measured to skip the scrollbar. */
+  #al-ref-{{ section.id }} .al-ref-split-layout {
+    display: flex;
+    flex-direction: column;
+    width: var(--al-vw, 100vw);
+    margin-left: calc(50% - var(--al-vw, 100vw) / 2);
+  }
+  /* Themes hide div:empty; the Rivo photo div has no children. */
+  #al-ref-{{ section.id }} .al-ref-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--al-img-h);
+    overflow: hidden;
+  }
+  /* No section photo: Rivo's campaign image, read from the iframe. */
+  #al-ref-{{ section.id }} .al-ref-media--rivo { background: center / cover no-repeat; background-image: var(--al-rivo-img, none); }
+  #al-ref-{{ section.id }} .al-ref-media--rivo:not(.has-img) { display: none; }
+  #al-ref-{{ section.id }} .al-ref-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--al-img-focus); }
+  #al-ref-{{ section.id }} .al-ref-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 48px 20px;
+    box-sizing: border-box;
+  }
+  #al-ref-{{ section.id }} .al-ref-panel__inner { width: 100%; max-width: 440px; }
+  @media (min-width: 990px) {
+    #al-ref-{{ section.id }} .al-ref-split-layout { flex-direction: row; align-items: stretch; }
+    #al-ref-{{ section.id }} .al-ref-media { flex: 0 0 50%; height: auto; min-height: var(--al-img-h); }
+    #al-ref-{{ section.id }} .al-ref-panel { flex: 1 1 50%; padding: 64px clamp(32px, 6vw, 120px); }
+  }
+
+  /* Open the theme and Rivo wrappers around the iframe. */
+  #al-ref-{{ section.id }} :is(.page-width, .shopify-block, #rivo-lp-referral-campaign, .rivo-lp-content, [id^="rivo-referral-campaign-"]) {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  #al-ref-{{ section.id }} iframe[id^="rivo-referral-container"] { display: block; width: 100%; border: 0; }
+</style>
+
+<section id="al-ref-{{ section.id }}" class="al-ref">
+  <span id="refer-a-friend"></span>
+  <div class="al-ref-split-layout"><div class="al-ref-media al-ref-media--rivo" aria-hidden="true"></div><div class="al-ref-panel">
+      <div class="al-ref-panel__inner">{%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
+</div>
+    </div>
+  </div>
+</section>
+
+<template id="al-ref-split-{{ section.id }}">
+  <div class="al-ref-split"><div><span class="al-ref-split__label">{{ section.settings.they_get_label }}</span><span class="al-ref-split__value">{{ section.settings.they_get_value }}</span></div><div><span class="al-ref-split__label">{{ section.settings.you_get_label }}</span><span class="al-ref-split__value">{{ section.settings.you_get_value }}</span></div></div>
+</template><script type="text/template" id="al-ref-css-{{ section.id }}">@font-face { font-family: 'Canela-Light'; src: url({{ 'Canela-Light.woff' | asset_url }}) format('woff'); font-weight: 300; font-display: swap; }
+    @font-face { font-family: 'Canela-LightItalic'; src: url({{ 'Canela-LightItalic.woff' | asset_url }}) format('woff'); font-style: italic; font-display: swap; }@font-face { font-family: 'ABCWhyte-Book'; src: url({{ 'ABCWhyte-Book.woff2' | asset_url }}) format('woff2'); font-display: swap; }
+    @font-face { font-family: 'ABCWhyte-Bold'; src: url({{ 'ABCWhyte-Bold.woff2' | asset_url }}) format('woff2'); font-display: swap; }html, body#baLoySectionWrapper { margin: 0; padding: 0; width: 100%; max-width: none; height: auto !important; min-height: 0 !important; background: transparent !important; }
+  body#baLoySectionWrapper {
+    --al-text: {{ section.settings.iframe_al_text }};
+    --al-muted: {{ section.settings.iframe_al_muted }};
+    --al-line: {{ section.settings.iframe_al_line }};
+    --al-btn-bg: {{ section.settings.iframe_al_btn_bg }};
+    --al-btn-text: {{ section.settings.iframe_al_btn_text }};
+    --al-btn-hover-bg: {{ section.settings.iframe_al_btn_hover_bg }};
+    --al-btn-hover-text: {{ section.settings.iframe_al_btn_hover_text }};
+    --al-btn-radius: {{ section.settings.iframe_al_btn_radius }};
+    --al-heading-font: {{ section.settings.iframe_al_heading_font }};
+    --al-heading-weight: {{ section.settings.iframe_al_heading_weight }};
+    --al-em-font: {{ section.settings.iframe_al_em_font }};
+    --al-body-font: {{ section.settings.iframe_al_body_font }};
+    --al-body-weight: {{ section.settings.iframe_al_body_weight }};
+    --al-bold-font: {{ section.settings.iframe_al_bold_font }};
+    --al-bold-weight: {{ section.settings.iframe_al_bold_weight }};
+    --al-title-size: {{ section.settings.iframe_al_title_size }};
+    color: var(--al-text);
+    font-weight: var(--al-body-weight);
+  }
+  @media (min-width: 600px) {
+    body#baLoySectionWrapper { --al-title-size: {{ section.settings.iframe_al_title_size_600 }}; }
+  }
+  body#baLoySectionWrapper * { font-family: var(--al-body-font) !important; box-sizing: border-box; }
+
+  body#baLoySectionWrapper .referral-body { background: transparent !important; height: auto !important; min-height: 0 !important; display: block !important; }
+  /* The photo lives outside the iframe, as the left half. */
+  body#baLoySectionWrapper :is(.background-image, .mobile-image) { display: none !important; }
+  body#baLoySectionWrapper .content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    text-align: left;
+  }
+  body#baLoySectionWrapper .content-wrapper { width: 100%; }
+  body#baLoySectionWrapper .header {
+    display: block;
+    width: auto;
+    margin: 0 0 20px;
+    padding: 0 !important;
+    border: 0;
+    background: none !important;
+    line-height: 1.2;
+    text-align: left;
+    color: var(--al-text);
+    font-family: var(--al-bold-font) !important;
+    font-weight: var(--al-bold-weight);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+  }
+  /* The eyebrow can arrive as a link; keep it plain. */
+  body#baLoySectionWrapper .header :is(a, span, u) { color: inherit; text-decoration: none !important; border: 0 !important; }
+  body#baLoySectionWrapper :is(.content-wrapper, .section-title, .section-body) { padding: 0; margin: 0; text-align: left; }
+  body#baLoySectionWrapper .content-title {
+    margin: 0;
+    font-family: var(--al-heading-font) !important;
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--al-text);
+  }
+  body#baLoySectionWrapper .content-title :is(em, i) { font-family: var(--al-em-font) !important; font-style: italic; }
+  body#baLoySectionWrapper .content-subtitle {
+    margin: 24px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--al-text);
+  }
+
+  body#baLoySectionWrapper .al-ref-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 28px 0 0;
+    border-top: 1px solid var(--al-line);
+    border-bottom: 1px solid var(--al-line);
+  }
+  body#baLoySectionWrapper .al-ref-split > div { padding: 16px 0; }
+  body#baLoySectionWrapper .al-ref-split > div + div { padding-left: 28px; border-left: 1px solid var(--al-line); }
+  body#baLoySectionWrapper .al-ref-split__label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--al-bold-font) !important;
+    font-weight: var(--al-bold-weight);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-muted);
+  }
+  body#baLoySectionWrapper .al-ref-split__value {
+    font-family: var(--al-em-font) !important;
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1.05;
+    color: var(--al-text);
+  }
+
+  body#baLoySectionWrapper .section-body { width: 100%; }
+  body#baLoySectionWrapper .form { display: flex; flex-direction: column; gap: 20px; width: 100%; margin-top: 32px; }
+  body#baLoySectionWrapper .form-group { display: flex; flex-direction: column; gap: 20px; margin: 0 !important; padding: 0; }
+  /* Underline fields: line under, no box. */
+  body#baLoySectionWrapper :is(input.txt-field, .rivo-referral-input) {
+    width: 100%;
+    height: 52px;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--al-line) !important;
+    border-radius: 0 !important;
+    color: var(--al-text);
+    font-size: 16px;
+    box-shadow: none;
+  }
+  body#baLoySectionWrapper :is(input.txt-field, .rivo-referral-input):focus { border-bottom-color: var(--al-text) !important; outline: none; }
+  body#baLoySectionWrapper :is(input.txt-field, .rivo-referral-input)::placeholder { color: var(--al-muted); }
+  body#baLoySectionWrapper .label-with-checkbox { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 14px; color: var(--al-text); cursor: pointer; }
+  body#baLoySectionWrapper input.checkbox { width: 18px; height: 18px; margin: 0; accent-color: var(--al-text); }
+
+  body#baLoySectionWrapper button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 16px;
+    padding: 0 32px;
+    background: var(--al-btn-bg) !important;
+    color: var(--al-btn-text) !important;
+    border: 1px solid var(--al-btn-bg) !important;
+    border-radius: var(--al-btn-radius) !important;
+    font-family: var(--al-bold-font) !important;
+    font-weight: var(--al-bold-weight);
+    font-size: 14px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  body#baLoySectionWrapper button.button:is(:hover, :focus-visible) {
+    background: var(--al-btn-hover-bg) !important;
+    border-color: var(--al-btn-hover-bg) !important;
+    color: var(--al-btn-hover-text) !important;
+  }
+
+  /* Share view after sign up. */
+  body#baLoySectionWrapper .sharing-buttons ul { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  body#baLoySectionWrapper .sharing-buttons li button.button {
+    margin: 0;
+    background: transparent !important;
+    color: var(--al-text) !important;
+    border-color: var(--al-text) !important;
+  }
+  body#baLoySectionWrapper .sharing-buttons li:last-child button.button {
+    background: var(--al-btn-bg) !important;
+    color: var(--al-btn-text) !important;
+    border-color: var(--al-btn-bg) !important;
+  }
+  body#baLoySectionWrapper .sharing-buttons .icon-and-text-row { display: inline-flex; align-items: center; gap: 10px; }
+  body#baLoySectionWrapper .li-img { width: 18px; height: 18px; fill: currentColor; }
+  body#baLoySectionWrapper .li-img :is(g, path) { fill: currentColor; }
+  body#baLoySectionWrapper svg.li-img.path-stroke, body#baLoySectionWrapper svg.li-img.path-stroke :is(g, path) { fill: none; stroke: currentColor; }
+
+  body#baLoySectionWrapper .section-footer {
+    width: 100%;
+    margin: 32px 0 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center !important;
+    color: var(--al-text);
+  }
+</script>
+
+<script type="application/json" id="al-ref-cfg-{{ section.id }}">
+  { "split": {{ section.settings.split }} }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-ref-{{ section.id }}');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-ref-cfg-{{ section.id }}').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+  var cssSrc = document.getElementById('al-ref-css-{{ section.id }}');
+  var splitTpl = document.getElementById('al-ref-split-{{ section.id }}');
+
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  // Rivo prints the title as text, so typed <em> arrives literal.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector('b, strong, em, i, span, br')) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  function frameDoc(f) {
+    try { return f.contentDocument; } catch (e) { return null; }
+  }
+
+  // Measured height so the panel never shows Rivo's empty band.
+  function fit(f, d) {
+    var panel = d.querySelector('.referral-body') || d.body;
+    var h = Math.ceil(panel.getBoundingClientRect().height);
+    if (h && Math.abs((parseInt(f.style.height, 10) || 0) - h) > 4) { f.style.height = h + 'px'; }
+  }
+
+  function apply() {
+    var f = root.querySelector('iframe[id^="rivo-referral-container"]');
+    var d = f && frameDoc(f);
+    if (!d || !d.body || d.body.id !== 'baLoySectionWrapper' || !d.head) { return false; }
+
+    if (!d.getElementById('al-ref-style') && cssSrc) {
+      var st = d.createElement('style');
+      st.id = 'al-ref-style';
+      st.textContent = cssSrc.textContent;
+      d.head.appendChild(st);
+    }
+
+    renderInline(d.querySelector('.content-title'));
+
+    var media = root.querySelector('.al-ref-media--rivo');
+    var bg = d.querySelector('.background-image');
+    if (media && bg && !media.classList.contains('has-img')) {
+      var url = '';
+      try { url = f.contentWindow.getComputedStyle(bg).backgroundImage; } catch (e) { url = ''; }
+      if (url && url !== 'none') { root.style.setProperty('--al-rivo-img', url); media.classList.add('has-img'); }
+    }
+
+    var title = d.querySelector('.section-title');
+    if (cfg.split && title && splitTpl && splitTpl.content && !d.querySelector('.al-ref-split')) {
+      var src = splitTpl.content.querySelector('.al-ref-split');
+      if (src && src.children.length) { title.parentNode.insertBefore(d.importNode(src, true), title.nextSibling); }
+    }
+
+    if (!f.getAttribute('data-al-bound')) {
+      f.setAttribute('data-al-bound', '1');
+      f.addEventListener('load', function () { rearm(); });
+      d.addEventListener('click', function () { rearm(); });
+    }
+
+    fit(f, d);
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Bounded poll; re-armed when the iframe reloads or its view changes.
+  var until = 0;
+  function rearm() {
+    var wasIdle = Date.now() > until;
+    until = Date.now() + 6000;
+    if (wasIdle) { tick(); }
+  }
+  function tick() {
+    apply();
+    if (Date.now() < until) { setTimeout(tick, 250); } else { root.classList.add('is-ready'); }
+  }
+  rearm();
+
+  // Viewport width without the scrollbar, so the full bleed never scrolls sideways.
+  function measureVw() { root.style.setProperty('--al-vw', document.documentElement.clientWidth + 'px'); }
+  measureVw();
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measureVw();
+      var f = root.querySelector('iframe[id^="rivo-referral-container"]');
+      var d = f && frameDoc(f);
+      if (d && d.documentElement) { fit(f, d); }
+    }, 150);
+  });
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { rearm(); }
+  });
+})();
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Rivo referral",
+  "class": "al-ref-section",
+  "settings": [
+    {
+      "id": "al_bg",
+      "type": "color",
+      "label": "--al-bg",
+      "default": "#f4f2ef"
+    },
+    {
+      "id": "al_img_h",
+      "type": "text",
+      "label": "--al-img-h",
+      "default": "380px"
+    },
+    {
+      "id": "al_img_focus",
+      "type": "text",
+      "label": "--al-img-focus",
+      "default": "50% 50%"
+    },
+    {
+      "id": "al_pad_top",
+      "type": "text",
+      "label": "--al-pad-top",
+      "default": "0px"
+    },
+    {
+      "id": "al_pad_bottom",
+      "type": "text",
+      "label": "--al-pad-bottom",
+      "default": "0px"
+    },
+    {
+      "id": "al_img_h_desktop",
+      "type": "text",
+      "label": "--al-img-h (desktop ≥750px)",
+      "default": "760px"
+    },
+    {
+      "id": "al_pad_top_desktop",
+      "type": "text",
+      "label": "--al-pad-top (desktop ≥750px)",
+      "default": "0px"
+    },
+    {
+      "id": "al_pad_bottom_desktop",
+      "type": "text",
+      "label": "--al-pad-bottom (desktop ≥750px)",
+      "default": "0px"
+    },
+    {
+      "id": "split",
+      "type": "checkbox",
+      "label": "Split",
+      "default": false
+    },
+    {
+      "id": "they_get_label",
+      "type": "text",
+      "label": "Friend reward label",
+      "default": "They get"
+    },
+    {
+      "id": "they_get_value",
+      "type": "text",
+      "label": "Friend reward value",
+      "default": "20% off"
+    },
+    {
+      "id": "you_get_label",
+      "type": "text",
+      "label": "Your reward label",
+      "default": "You get"
+    },
+    {
+      "id": "you_get_value",
+      "type": "text",
+      "label": "Your reward value",
+      "default": "50 points"
+    },
+    {
+      "id": "iframe_al_text",
+      "type": "color",
+      "label": "Referral form --al-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "iframe_al_muted",
+      "type": "text",
+      "label": "Referral form --al-muted",
+      "default": "rgba(35, 31, 32, 0.6)"
+    },
+    {
+      "id": "iframe_al_line",
+      "type": "text",
+      "label": "Referral form --al-line",
+      "default": "rgba(35, 31, 32, 0.35)"
+    },
+    {
+      "id": "iframe_al_btn_bg",
+      "type": "color",
+      "label": "Referral form --al-btn-bg",
+      "default": "#231f20"
+    },
+    {
+      "id": "iframe_al_btn_text",
+      "type": "color",
+      "label": "Referral form --al-btn-text",
+      "default": "#ffffff"
+    },
+    {
+      "id": "iframe_al_btn_hover_bg",
+      "type": "color",
+      "label": "Referral form --al-btn-hover-bg",
+      "default": "#8b2a2b"
+    },
+    {
+      "id": "iframe_al_btn_hover_text",
+      "type": "color",
+      "label": "Referral form --al-btn-hover-text",
+      "default": "#ffffff"
+    },
+    {
+      "id": "iframe_al_btn_radius",
+      "type": "text",
+      "label": "Referral form --al-btn-radius",
+      "default": "4px"
+    },
+    {
+      "id": "iframe_al_heading_font",
+      "type": "text",
+      "label": "Referral form --al-heading-font",
+      "default": "'Canela-Light', Georgia, serif"
+    },
+    {
+      "id": "iframe_al_heading_weight",
+      "type": "text",
+      "label": "Referral form --al-heading-weight",
+      "default": "300"
+    },
+    {
+      "id": "iframe_al_em_font",
+      "type": "text",
+      "label": "Referral form --al-em-font",
+      "default": "'Canela-LightItalic', Georgia, serif"
+    },
+    {
+      "id": "iframe_al_body_font",
+      "type": "text",
+      "label": "Referral form --al-body-font",
+      "default": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "iframe_al_body_weight",
+      "type": "text",
+      "label": "Referral form --al-body-weight",
+      "default": "400"
+    },
+    {
+      "id": "iframe_al_bold_font",
+      "type": "text",
+      "label": "Referral form --al-bold-font",
+      "default": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "iframe_al_bold_weight",
+      "type": "text",
+      "label": "Referral form --al-bold-weight",
+      "default": "400"
+    },
+    {
+      "id": "iframe_al_title_size",
+      "type": "text",
+      "label": "Referral form --al-title-size",
+      "default": "36px"
+    },
+    {
+      "id": "iframe_al_title_size_600",
+      "type": "text",
+      "label": "Referral form --al-title-size (≥600px)",
+      "default": "52px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo referral"
+    }
+  ]
+}
+{% endschema %}

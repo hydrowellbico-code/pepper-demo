@@ -1,0 +1,38 @@
+{%- comment -%}
+  Product page breadcrumbs. Home > "All" collection > category collection (product.metafields.custom.breadcrumb_collection).
+  Products tagged with the section's "swim tag" show the swim collection instead.
+  Params: product, section, class
+{%- endcomment -%}
+<div
+	class="pepper-breadcrumbs breadcrumbs text-12 ls-005 {{ class }} product-single-breadcrumb  "
+	role="navigation"
+	aria-label="Product Page Breadcrumbs"
+>
+	<div>
+		<a href="{{ shop.url }}" title="Home">Home</a>
+	</div>
+	{%- liquid
+		assign swim_tag = section.settings.breadcrumb_swim_tag
+		assign is_swim = false
+		if swim_tag != blank and product.tags contains swim_tag
+			assign is_swim = true
+		endif
+	-%}
+	{%- if is_swim and section.settings.breadcrumb_swim_collection != blank -%}
+		{%- assign swim_collection = section.settings.breadcrumb_swim_collection %}
+		<div>
+			<a href="{{ swim_collection.url }}" title="{{ swim_collection.title }}">{{ swim_collection.title }}</a>
+		</div>
+	{%- else -%}
+		<div>
+			<a href="{{ section.settings.breadcrumb_all_link | default: '/collections/all-products' }}" title="{{ section.settings.breadcrumb_all_title }}">{{ section.settings.breadcrumb_all_label }}</a>
+		</div>
+		{%- assign crumb = product.metafields.custom.breadcrumb_collection %}
+		{%- if crumb != nil %}
+			{%- assign crumb_collection = crumb.value %}
+			<div>
+				<a href="{{ crumb_collection.url }}" title="{{ crumb_collection.title }}">{{ crumb_collection.title }}</a>
+			</div>
+		{%- endif -%}
+	{%- endif %}
+</div>

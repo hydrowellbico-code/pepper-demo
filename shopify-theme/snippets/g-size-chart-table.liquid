@@ -1,0 +1,45 @@
+{%- comment -%}
+  Size chart table (fit guide). table: textarea text, one row per line, cells separated by "|"; first line = column
+  headings; an empty cell = grey cell. type: 'inch' | 'cm'. chart_handle: css suffix. row_title: vertical title (optional).
+{%- endcomment -%}
+{%- assign g_rows = table | newline_to_br | split: '<br />' -%}
+{%- assign g_head = g_rows | first | strip_newlines | split: '|' -%}
+{%- assign g_last = g_head.size | minus: 1 -%}
+{%- assign g_body_count = g_rows.size | minus: 1 -%}
+<div class="size_chart_table_wrapper size_chart_table_{{ chart_handle }}"
+    {% if type == 'cm' %}style="display: none;"{% endif %}
+    data-type="{{ type }}"
+    id="size-chart-table-{{ type }}"
+>
+    <table
+        class="custom_table size_chart_table one-whole tables-overflow"
+        data-for="size-chart-table-{{ type }}"
+    >
+        <thead>
+            <tr>
+                {%- for i in (0..g_last) -%}
+                    {%- assign g_cell = g_head[i] | default: '' -%}
+                    {%- assign g_test = g_cell | strip -%}
+                        <th class="{% if g_test == '' %}td-background{% endif %}">{{ g_cell }}</th>
+                {%- endfor -%}
+            </tr>
+        </thead>
+        <tbody>
+            {%- for g_row in g_rows offset: 1 -%}
+                {%- assign g_cells = g_row | strip_newlines | split: '|' -%}
+                <tr>
+                    {%- if forloop.first and row_title != blank -%}
+                            <th rowspan="{{ g_body_count }}" class="size_chart_table_left_title">
+                                <span class="size_chart_table_left_title_inner">{{ row_title }}</span>
+                            </th>
+                    {%- endif -%}
+                    {%- for i in (0..g_last) -%}
+                        {%- assign g_cell = g_cells[i] | default: '' -%}
+                        {%- assign g_test = g_cell | strip -%}
+                        <td class="{% if g_test == '' %}td-background{% endif %}">{{ g_cell }}</td>
+                    {%- endfor -%}
+                </tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>

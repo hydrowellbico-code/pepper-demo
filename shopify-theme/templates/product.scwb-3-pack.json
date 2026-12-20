@@ -1,0 +1,421 @@
+{
+  "sections": {
+    "hero_columns_CpJQBD": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "ab_control": false,
+        "text_alignment": "",
+        "show_savings": true,
+        "savings_label": "Save"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Supima_CottonWirefreeBraTrioBundleImage.jpg",
+            "alt": "Three wirefree bras in gray heather and black, displayed stacked vertically with thin straps and triangle-shaped cups."
+          }
+        },
+        "block_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Supima_CottonWirefreeBraHeatherGrey1.jpg",
+            "alt": ""
+          }
+        },
+        "block_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COTTON_WIREFREE_BIKINI_GREY_0407.jpg",
+            "alt": "Heather grey wirefree bra shown from back, displaying adjustable straps and hook-and-eye closure."
+          }
+        },
+        "block_4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COTTON_WIREFREE_BIKINI_GREY_0421.jpg",
+            "alt": "Heather grey wirefree bra with crossed back straps and adjustable shoulder straps with metal hardware."
+          }
+        },
+        "block_5": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COTTON_WIREFREE_BIKINI_GREY_0265.jpg",
+            "alt": "Heather grey wirefree bra with thin straps and cutout center detail, shown on model with matching briefs."
+          }
+        },
+        "block_6": {
+          "type": "text",
+          "settings": {
+            "text": "Supima® Cotton Wirefree Bra Trio Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_7": {
+          "type": "text",
+          "settings": {
+            "text": "The gold standard of comfort. Three wirefree bras in premium Supima cotton.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6",
+        "block_7"
+      ]
+    },
+    "starter_kit_config_wffHPd": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Supima® Cotton Wirefree Bra Trio Bundle",
+        "details": "<p>For the moments that call for effortless ease. Our Supima Cotton Wirefree bras offer breathable, lightweight support with removable cups that feels like a hug. Customize your trio of everyday essentials.<br/><br/>Unsure about size? Take our<a href=\"/pages/size-quiz\" title=\"Size Quiz\">Size Quiz</a>.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-wirefree-bra-heather-grey",
+            "collections": [
+              "supima-cotton-wirefree-bra-colors"
+            ],
+            "title": "Supima® Cotton Wirefree Bra",
+            "description": "A wirefree style with lift and coverage. Silky-soft, doesn’t pill, and made to last"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-wirefree-bra-heather-grey",
+            "collections": [
+              "supima-cotton-wirefree-bra-colors-2"
+            ],
+            "title": "Supima® Cotton Wirefree Bra",
+            "description": "A wirefree style with lift and coverage. Silky-soft, doesn’t pill, and made to last"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-wirefree-bra-heather-grey",
+            "collections": [
+              "supima-cotton-wirefree-bra-colors-3"
+            ],
+            "title": "Supima® Cotton Wirefree Bra",
+            "description": "A wirefree style with lift and coverage. Silky-soft, doesn’t pill, and made to last"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_zFTweJ": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SupimaCottonWirefreeHeaterGrey3.jpg",
+        "image_alt": "Heather grey wirefree bra with crossover straps and triangular cutout detail at center front.",
+        "image_link": "shopify://products/supima-cotton-wirefree-bra-heather-grey",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "supima-cotton-wirefree-bra-heather-grey",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "3 <a href=\"shopify://products/supima-cotton-wirefree-bra-heather-grey\" title=\"Supima® Cotton Wirefree Bra Heather Grey\">Supima® Cotton Wirefree Bras</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This ultra-soft, breathable bra features removable cups for customizable coverage and shape, and a supportive fit that hugs your curves.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-wirefree-bra-heather-grey",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_RWhxkR": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "RWhxkR_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "RWhxkR_0"
+      ]
+    },
+    "image_with_text_mQ6cE4": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/COTTON_LU_ST_GREY_0819_860d6afc-6665-41e2-a21d-d1ab424418df.png",
+        "image_link": "shopify://products/supima-cotton-string-thong-heather-grey",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "supima-cotton-string-thong-heather-grey",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/supima-cotton-string-thong-heather-grey\" title=\"Supima® Cotton String Thong Heather Grey\">Supima® Cotton String Thong</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With a specialty logoed yarn that doesn’t roll or dig ever for an ultra-comfortable fit, the Supima® Cotton String Thong is made for minimal coverage and maximum comfort.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-string-thong-heather-grey",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_kxCC6V": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SupimaCottonBikiniHeatherGrey2.jpg",
+        "image_alt": "Heather grey bikini briefs with branded waistband, shown on model from back view.",
+        "image_link": "shopify://products/supima-cotton-bikini-heather-grey",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "supima-cotton-bikini-heather-grey",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/supima-cotton-bikini-heather-grey\" title=\"Supima® Cotton Bikini Heather Grey\">Supima® Cotton Bikini</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Made from ultra-luxe Supima® Cotton, a natural fiber that's buttery soft.</p><p>Finished with a specialty logo elastic band that never digs or rolls, this breathable, moderate coverage fit is designed for all-day ease.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-bikini-heather-grey",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "hero_columns_CpJQBD",
+    "starter_kit_config_wffHPd",
+    "rich_text_GwAra6",
+    "image_with_text_zFTweJ",
+    "rich_text_RWhxkR",
+    "image_with_text_mQ6cE4",
+    "image_with_text_kxCC6V",
+    "172362335479896873"
+  ]
+}

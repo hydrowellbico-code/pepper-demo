@@ -1,0 +1,262 @@
+{%- comment -%}
+  Pepper product card (customised Dawn `card-product`).
+  Accepts:
+  - card_product: {Object} product (required)
+  - section_id: {String} id used in the title / link ids (section.id, or 'api-collection')
+  - index: {String} unique index printed in the swatches JSON and the badge id (e.g. collection.id | append: forloop.index)
+  - lazy_load: {Boolean} false = first image loading="eager" (default true)
+  - show_swatches: {Boolean} colour swatches container filled by assets/product-swatches.js (default false)
+  - swatches_class: {String} extra class on <product-swatches> (e.g. 'swatches-width-big')
+  - show_badge: {Boolean} primary badge: first custom.badges metaobject of the product, field label_card (default false)
+  - show_rating: {Boolean} Judge.me preview badge from the product metafield judgeme.badge (default false)
+  - show_description: {Boolean} description from the product tag `card_description: …` (default false)
+  - description_tag: {String} tag prefix of the description (default 'card_description:'; header uses 'header_card_description:')
+  - show_colors_count: {Boolean} "N colors" under the description (mega menu)
+  - full_title: {Boolean} print the full product title (default: the title without the colour of a product in a "-colors" collection)
+  - split_colors: {Boolean} collection shows every colour as its own card (swatches JSON split_product_colors; implies full title)
+  - collection_handle: {String} current collection (swim badge is hidden on collections whose handle contains "swim")
+  - show_swim_badge: {Boolean} allow the swim badge (default false)
+  - url_suffix: {String} appended to the product URL (search results)
+  Product data used: tags `card_description: …`, `buy:N for:X` (Mix & Match badge), `bundle_collection:…` (bundle swatches),
+  metafields custom.badges (badge metaobjects: label, label_card, color, color_card), judgeme.badge (Judge.me HTML), type 'Bundle' + compare_at_price (Save badge).
+  Usage: {% render 'card-product', card_product: product, section_id: section.id, index: forloop.index, show_swatches: true %}
+{%- endcomment -%}
+{%- liquid
+  assign product_url = card_product.url | append: url_suffix
+  assign color_name = ''
+  for option in card_product.options_with_values
+    if option.name == 'Color'
+      assign color_name = option.values.first
+    endif
+  endfor
+  assign colors_collection = null
+  for c in card_product.collections
+    if c.handle contains '-colors'
+      assign colors_collection = c
+      break
+    endif
+  endfor
+  assign is_bundle_type = false
+  for tag in card_product.tags
+    if tag contains 'bundle_collection:'
+      assign is_bundle_type = true
+    endif
+  endfor
+  assign display_title = card_product.title
+  if full_title != true and split_colors != true and colors_collection and color_name != ''
+    assign display_title = card_product.title | remove: color_name
+  endif
+  assign desc_prefix = description_tag | default: 'card_description:'
+  assign description = ''
+  assign prefix_size = desc_prefix | size
+  for tag in card_product.tags
+    assign tag_start = tag | slice: 0, prefix_size
+    if tag_start == desc_prefix
+      assign description = tag | slice: prefix_size, 500 | strip
+      break
+    endif
+  endfor
+  if description == '' and desc_prefix == 'card_description:' and card_product.metafields.custom.card_description != blank
+    assign description = card_product.metafields.custom.card_description.value
+  endif
+  assign xfory = ''
+  for tag in card_product.tags
+    if tag contains 'buy:' and tag contains 'for:'
+      assign xfory = tag
+    endif
+  endfor
+  assign second_media = card_product.media[1]
+  assign badge_text = card_product.metafields.custom.badges.value.first.label_card.value
+-%}
+<product-card class="card-wrapper product-card-wrapper">
+	<a
+		class="grid-view-item__link grid-view-item__image-container full-width-link js-link"
+		data-producttitle="{{ card_product.title | escape }}"
+		href="{{ product_url }}"
+		aria-label="Shop - {{ card_product.title | escape }}"
+		style="display: none;"
+	>
+		<span class="visually-hidden" data-producttitle="{{ card_product.title | escape }}">{{ card_product.title }}</span>
+	</a>
+	<div class="card" style="--ratio-percent: 100.0%;">
+		<div class="card__inner ratio" style="--ratio-percent: 100.0%;">
+<div class="card__media  rounded-11 ">
+					<a
+						class="media a-b-control media--transparent media--hover-effect js-link"
+						href="{{ product_url }}"
+						data-producttitle="{{ card_product.title | escape }}"
+					>
+					{%- if card_product.featured_media -%}
+						<img
+							src="{{ card_product.featured_media | image_url: width: 650 }}"
+							alt="{{ card_product.featured_media.alt | escape }}"
+							{% if lazy_load == false %}loading="eager"{% else %}loading="lazy"{% endif %}
+							width="360"
+							height="360"
+							class="js-img control-img"
+							data-producttitle="{{ card_product.title | escape }}"
+						>
+					{%- endif -%}
+					{%- if second_media -%}
+<img
+								src="{{ second_media | image_url: width: 650 }}"
+								alt=""
+								loading="lazy"
+								width="360"
+								height="360"
+								class="js-img"
+								data-producttitle="{{ card_product.title | escape }}"
+							>
+					{%- endif -%}
+					</a>
+					{%- if show_badge and badge_text != blank -%}
+						<div class="card__badge abc-whyte-bold text-12 ls-004 text-8-mobile">
+								<span class="text-uppercase rounded-2">
+									{{ badge_text }}
+								</span>
+						</div>
+					{%- endif -%}
+					{%- if card_product.type == 'Bundle' and card_product.compare_at_price > card_product.price and is_bundle_type == false and card_product.metafields.pepper.hide_save_badge.value != true -%}
+					<div class="card__badge-secondary save-wrapper abc-whyte-bold text-12 ls-004">
+		Save {{ card_product.compare_at_price | minus: card_product.price | money_without_trailing_zeros }}
+					</div>
+					{%- else -%}
+					<div class="card__badge-secondary abc-whyte-bold text-12 ls-004">
+					{%- if xfory != '' -%}
+						{%- liquid
+							assign xfory_parts = xfory | split: ' '
+							assign xfory_count = xfory_parts[0] | remove: 'buy:' | strip
+							assign xfory_total = xfory_parts[1] | remove: 'for:' | strip
+							assign xfory_cents = xfory_total | times: 100
+							assign xfory_promo = xfory_cents | divided_by: xfory_count
+						-%}
+    <span
+      class="badge badge-buy-x-for-y abc-whyte-bold text-12 ls-005 lh-12 text-uppercase"
+      data-type="for"
+      data-count="{{ xfory_count }}"
+      data-discount="{{ xfory_total }}"
+      data-price="{{ card_product.price }}"
+      data-promo-price="{{ xfory_promo }}">
+        Mix &amp; Match {{ xfory_count }} for {{ xfory_cents | money_without_trailing_zeros }}
+    </span>
+					{%- endif -%}
+					</div>
+					{%- endif -%}
+<div class="card__message text-28 text-uppercase text-white ls-004" data-card-message="{% if card_product.available %}{{ 'products.product.shop' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}">
+						{% if card_product.available %}{{ 'products.product.shop' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+					</div>
+				</div></div>
+		{%- if show_swatches and colors_collection or show_swatches and is_bundle_type -%}
+			<div class="product-swatches product-form">
+				<div class="selector-wrapper">
+					<product-swatches class="product-options {{ swatches_class }}">
+						<script type="application/json" id="data-json">
+							{
+								{%- if is_bundle_type %}
+								"type": "bundle",
+								{%- endif %}
+								{%- if split_colors %}
+								"split_product_colors": "true",
+								{%- endif %}
+								"product_id": "{{ card_product.id }}",
+								"index": "{{ index }}",
+								"product_handle": "{{ card_product.handle }}",
+								"promo_collection_handle": "",
+								"collections": {{ card_product.collections | json }}
+							}
+						</script>
+<fieldset class="js product-form__input option-color swatches-loader" data-option="color" data-option-position="1">
+	<legend class="form__label abc-whyte-bold text-14">
+		{{ 'products.product.color_label' | t }} <span class="abc-whyte-book"></span>
+		<div class="pdp-color-badge color-badge text-12 text-uppercase"></div>
+	</legend>
+		<div class="swatches">
+		{%- for i in (1..3) %}
+	<color-swatch>
+		<input
+			type="radio"
+			id="loading"
+			name="loading"
+			value="Loading"
+		>
+		<label for="loading">
+			<div class="swatch">
+				<div class="visual skeleton">
+					<span class="color"></span>
+				</div>
+			</div>
+		</label>
+	</color-swatch>
+		{%- endfor %}
+		</div>
+</fieldset>
+					</product-swatches>
+				</div>
+			</div>
+		{%- endif -%}
+		<div class="card__content">
+		{%- if show_swim_badge and card_product.type contains 'Swim' -%}
+			{%- unless collection_handle contains 'swim' -%}
+<div
+		class="product-type-swim-badge"
+		data-swim-badge>
+		{% render 'card-icon-swim' %}
+		<span class="swim-badge__label abc-whyte-book text-14 lh-1 ls-003">{{ 'products.product.swim_badge' | t }}</span>
+	</div>
+			{%- endunless -%}
+		{%- endif -%}
+			<div class="card__information">
+				<div class="card_product_title_price_wrapper">
+					<h3
+						class="card__heading abc-whyte-bold text-16 lh-12 ls-minus-001 text-no-transform text-14-mobile"
+							id="title-{{ section_id }}-{{ card_product.id }}"
+					>
+						<a
+							href="{{ product_url }}"
+							id="CardLink-{{ section_id }}-{{ card_product.id }}"
+							class="full-unstyled-link js-link"
+							aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}{{ index }}"
+							data-producttitle="{{ card_product.title | escape }}"
+						>
+							{{ display_title }}
+						</a>
+					</h3>
+					<div class="card_product_price_holder abc-whyte-bold text-14-mobile a-b-control">
+	{%- render 'price', product: card_product, price_class: '' -%}
+					</div>
+					<div class="price-rating-wrapper a-b-test">
+						<div class="card_product_price_holder_new abc-whyte-bold">
+	{%- render 'price', product: card_product, price_class: '' -%}
+						</div>
+						<div class="rating-wrapper a-b-test">
+						{%- if show_rating and card_product.metafields.judgeme.badge != blank -%}<div
+									class="jdgm-widget jdgm-preview-badge text-14"
+									data-id="{{ card_product.id }}"
+									data-template="manual-installation"
+								>
+									{{ card_product.metafields.judgeme.badge.value }}
+								</div>{%- endif -%}</div>
+					</div>
+				</div>
+				<div class="card-information">
+					<div class="rating-wrapper a-b-control">
+					{%- if show_rating and card_product.metafields.judgeme.badge != blank -%}<div
+								class="jdgm-widget jdgm-preview-badge text-14"
+								data-id="{{ card_product.id }}"
+								data-template="manual-installation"
+							>
+								{{ card_product.metafields.judgeme.badge.value }}
+							</div>{%- endif -%}</div>
+					{%- if show_description and description != '' -%}
+						<div class="product-card__description abc-whyte-book text-14">
+							{{ description }}
+							{%- if show_colors_count and colors_collection %}
+								<p class="info-colors-count-megamenu">{{ collections[colors_collection.handle].products_count }} {{ 'products.product.colors_count' | t }}</p>
+							{%- endif %}
+						</div>
+					{%- endif -%}
+				</div>
+			</div>
+		</div>
+	</div>
+</product-card>

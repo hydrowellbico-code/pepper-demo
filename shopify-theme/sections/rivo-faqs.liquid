@@ -1,0 +1,416 @@
+<style>#al-faq-{{ section.id }} {
+    --al-bg: {{ section.settings.al_bg }};
+    --al-text: {{ section.settings.al_text }};
+    --al-rule: {{ section.settings.al_rule }};
+    --al-icon: {{ section.settings.al_icon }};
+    --al-heading-font: {{ section.settings.al_heading_font }};
+    --al-heading-weight: {{ section.settings.al_heading_weight }};
+    --al-em-font: {{ section.settings.al_em_font }};
+    --al-body-font: {{ section.settings.al_body_font }};
+    --al-body-weight: {{ section.settings.al_body_weight }};
+    --al-bold-font: {{ section.settings.al_bold_font }};
+    --al-bold-weight: {{ section.settings.al_bold_weight }};
+    --al-title-size: {{ section.settings.al_title_size }};
+    --al-q-size: {{ section.settings.al_q_size }};
+    --al-a-size: {{ section.settings.al_a_size }};
+    --al-width: {{ section.settings.al_width }};
+    --al-pad-top: {{ section.settings.al_pad_top }};
+    --al-pad-bottom: {{ section.settings.al_pad_bottom }};
+  }
+  @media (min-width: 750px) {
+    #al-faq-{{ section.id }} {
+      --al-title-size: {{ section.settings.al_title_size_desktop }};
+      --al-q-size: {{ section.settings.al_q_size_desktop }};
+      --al-pad-top: {{ section.settings.al_pad_top_desktop }};
+      --al-pad-bottom: {{ section.settings.al_pad_bottom_desktop }};
+    }
+  }
+
+  #al-faq-{{ section.id }} {
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-faq-{{ section.id }} .al-container { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+  #al-faq-{{ section.id }} .al-faq-inner { max-width: var(--al-width); margin: 0 auto; }
+  #al-faq-{{ section.id }} .al-faq-title {
+    margin: 0 0 40px;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.05;
+    text-align: center;
+    color: var(--al-text);
+  }
+  #al-faq-{{ section.id }} .al-faq-title :is(em, i) { font-family: var(--al-em-font); font-style: italic; font-weight: var(--al-heading-weight); }
+  #al-faq-{{ section.id }} .al-faq-group {
+    margin: 40px 0 12px;
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  #al-faq-{{ section.id }} .al-faq-group:first-child { margin-top: 0; }
+  #al-faq-{{ section.id }} .al-faq-list { border-top: 1px solid var(--al-text); }
+  #al-faq-{{ section.id }} .al-faq-item { border-bottom: 1px solid var(--al-rule); }
+  #al-faq-{{ section.id }} .al-faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 24px 0;
+    background: none;
+    border: 0;
+    color: var(--al-text);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-q-size);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+  #al-faq-{{ section.id }} .al-faq-q:focus-visible { outline: 1px solid var(--al-text); outline-offset: 4px; }
+  #al-faq-{{ section.id }} .al-faq-plus {
+    flex-shrink: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--al-icon);
+    transition: transform .2s ease;
+  }
+  #al-faq-{{ section.id }} .al-faq-item.is-open .al-faq-plus { transform: rotate(45deg); }
+  #al-faq-{{ section.id }} .al-faq-a { height: 0; overflow: hidden; transition: height .3s ease; }
+  #al-faq-{{ section.id }} .al-faq-a__inner {
+    max-width: 720px;
+    padding: 0 0 24px;
+    font-size: var(--al-a-size);
+    line-height: 1.6;
+  }
+  #al-faq-{{ section.id }} .al-faq-a__inner p { margin: 0 0 .75em; }
+  #al-faq-{{ section.id }} .al-faq-a__inner p:last-child { margin-bottom: 0; }
+  #al-faq-{{ section.id }} .al-faq-a__inner a { color: inherit; text-decoration: underline; }
+</style>
+
+<section id="al-faq-{{ section.id }}" class="al-faq">
+  <div class="al-container">
+    <div class="al-faq-inner">{%- if section.settings.title != blank -%}<h2 class="al-faq-title">{{ section.settings.title }}</h2>{%- endif -%}<div class="al-faq-list">{%- for block in section.blocks -%}{%- if block.type == 'faq' -%}<div class="al-faq-item" {{ block.shopify_attributes }}>
+            <h3 style="margin: 0; font: inherit;">
+              <button type="button" class="al-faq-q" id="al-faq-q-{{ block.id }}" aria-expanded="false" aria-controls="al-faq-a-{{ block.id }}">
+                <span>{{ block.settings.question }}</span>
+                <span class="al-faq-plus" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="al-faq-a" id="al-faq-a-{{ block.id }}" role="region" aria-labelledby="al-faq-q-{{ block.id }}">
+              <div class="al-faq-a__inner">{{ block.settings.answer }}</div>
+            </div>
+          </div>{%- endif -%}{%- endfor -%}</div></div>
+  </div>
+</section><script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{%- assign al_first = true -%}{%- for block in section.blocks -%}{%- if block.type == 'faq' -%}{%- unless al_first -%},{%- endunless -%}{
+              "@type": "Question",
+              "name": {{ block.settings.question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+            }{%- assign al_first = false -%}{%- endif -%}{%- endfor -%}]
+    }
+  </script><script>
+(function () {
+  var root = document.getElementById('al-faq-{{ section.id }}');
+  if (!root) { return; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  titleCase(root.querySelector('.al-faq-title'));
+
+  function setHeight(item, open) {
+    var panel = item.querySelector('.al-faq-a');
+    if (!panel) { return; }
+    panel.style.height = open ? panel.scrollHeight + 'px' : '0px';
+  }
+
+  function toggle(item) {
+    var btn = item.querySelector('.al-faq-q');
+    var opening = !item.classList.contains('is-open');
+    Array.prototype.forEach.call(root.querySelectorAll('.al-faq-item.is-open'), function (other) {
+      if (other === item) { return; }
+      other.classList.remove('is-open');
+      other.querySelector('.al-faq-q').setAttribute('aria-expanded', 'false');
+      setHeight(other, false);
+    });
+    item.classList.toggle('is-open', opening);
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    setHeight(item, opening);
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.al-faq-item'), function (item) {
+    var btn = item.querySelector('.al-faq-q');
+    if (btn) { btn.addEventListener('click', function () { toggle(item); }); }
+  });
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      Array.prototype.forEach.call(root.querySelectorAll('.al-faq-item.is-open'), function (item) { setHeight(item, true); });
+    }, 150);
+  });
+})();
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Rivo FAQs",
+  "class": "al-faq-section",
+  "settings": [
+    {
+      "id": "al_bg",
+      "type": "color",
+      "label": "--al-bg",
+      "default": "#ffffff"
+    },
+    {
+      "id": "al_text",
+      "type": "color",
+      "label": "--al-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_rule",
+      "type": "text",
+      "label": "--al-rule",
+      "default": "rgba(35, 31, 32, 0.2)"
+    },
+    {
+      "id": "al_icon",
+      "type": "color",
+      "label": "--al-icon",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_heading_font",
+      "type": "text",
+      "label": "--al-heading-font",
+      "default": "'Canela-Light', Georgia, serif"
+    },
+    {
+      "id": "al_heading_weight",
+      "type": "text",
+      "label": "--al-heading-weight",
+      "default": "300"
+    },
+    {
+      "id": "al_em_font",
+      "type": "text",
+      "label": "--al-em-font",
+      "default": "'Canela-LightItalic', Georgia, serif"
+    },
+    {
+      "id": "al_body_font",
+      "type": "text",
+      "label": "--al-body-font",
+      "default": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_body_weight",
+      "type": "text",
+      "label": "--al-body-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_bold_font",
+      "type": "text",
+      "label": "--al-bold-font",
+      "default": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_bold_weight",
+      "type": "text",
+      "label": "--al-bold-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_title_size",
+      "type": "text",
+      "label": "--al-title-size",
+      "default": "36px"
+    },
+    {
+      "id": "al_q_size",
+      "type": "text",
+      "label": "--al-q-size",
+      "default": "16px"
+    },
+    {
+      "id": "al_a_size",
+      "type": "text",
+      "label": "--al-a-size",
+      "default": "16px"
+    },
+    {
+      "id": "al_width",
+      "type": "text",
+      "label": "--al-width",
+      "default": "920px"
+    },
+    {
+      "id": "al_pad_top",
+      "type": "text",
+      "label": "--al-pad-top",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_bottom",
+      "type": "text",
+      "label": "--al-pad-bottom",
+      "default": "56px"
+    },
+    {
+      "id": "al_title_size_desktop",
+      "type": "text",
+      "label": "--al-title-size (desktop ≥750px)",
+      "default": "56px"
+    },
+    {
+      "id": "al_q_size_desktop",
+      "type": "text",
+      "label": "--al-q-size (desktop ≥750px)",
+      "default": "18px"
+    },
+    {
+      "id": "al_pad_top_desktop",
+      "type": "text",
+      "label": "--al-pad-top (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "al_pad_bottom_desktop",
+      "type": "text",
+      "label": "--al-pad-bottom (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "title",
+      "type": "inline_richtext",
+      "label": "Heading",
+      "default": "Questions, <em>answered</em>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo FAQs",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I join Pepper Perks?",
+            "answer": "<p>Create a free account with your email. Already shop with us? Just sign in and you're in.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I earn points?",
+            "answer": "<p>Shop, review, follow along and refer friends. Check out Ways to Earn for everything that counts. Points from purchases land in your account within 30 days of delivery.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I redeem my points?",
+            "answer": "<p>Apply your points in the discount section at checkout, up to 2,000 points ($100 USD) per order. Points can't be combined with other sales or promotions.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I see my points balance?",
+            "answer": "<p>Sign in to your account. Your balance sits right at the top of this page.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do my points expire?",
+            "answer": "<p>Points expire after one year if there isn't any account activity.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do my rewards expire?",
+            "answer": "<p>Rewards won't expire once they're activated in your account.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What happens to my points if I return a purchase?",
+            "answer": "<p>The points you earned on that purchase come off your account. Points you spent on it can't be reissued.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "When do I get my birthday gift?",
+            "answer": "<p>On your birthday. If your special day is less than 1 day from the day you added it to your account, you won’t automatically get the points. <a href=\"https://www.wearpepper.com/pages/faq?hcUrl=%2Fen-US%2Fcontact\"><span style=\"text-decoration:underline\">Contact our CX team</span></a> and we can help!</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "I forgot to use my points at checkout. Can I apply them after?",
+            "answer": "<p>Unfortunately no, points can't be redeemed on an order once it's been placed.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

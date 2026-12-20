@@ -1,0 +1,61 @@
+{%- comment -%}
+  "Bundle & save" card under the product form (assets/upsell-product-bundle.js). card = metaobject "pdp_bundle_upsell"
+  (product metafield custom.bundle_upsell): product (product), link (optional url, else the product url), button_label.
+  The saving % is computed from the bundle's price and compare-at price.
+  Params: card, section
+{%- endcomment -%}
+{%- liquid
+	assign upsell = card.product.value
+	assign upsell_variant = upsell.selected_or_first_available_variant
+	assign upsell_price = upsell_variant.price
+	assign upsell_compare = upsell_variant.compare_at_price
+	assign upsell_url = upsell.url
+	if card.link != blank
+		assign upsell_url = card.link.value
+	endif
+	assign saving = 0
+	if upsell_compare > upsell_price
+		assign saving = upsell_compare | minus: upsell_price | times: 100 | divided_by: upsell_compare
+	endif
+-%}
+<div class="product-upsell product-upsell--bundle-sizing">
+	<upsell-product-bundle
+		class="bundle-upsell-card bundle-upsell-card--link place-pdp"
+		data-place="pdp"
+		data-product-id="{{ upsell.id }}"
+	>
+		<div class="bundle-upsell-card__header">
+			<h3 class="bundle-upsell-card__title abc-whyte-book text-14">
+				<a href="{{ upsell_url }}" class="color-black">{{ upsell.title }}</a>
+			</h3>
+			{%- if saving > 0 %}
+				<div class="bundle-upsell-card__badge abc-whyte-book text-12 lh-1">
+					{{ section.settings.bundle_upsell_badge | escape }} {{ saving }}%
+				</div>
+			{%- endif %}
+		</div>
+		<div class="bundle-upsell-card__body">
+			<a href="{{ upsell_url }}" class="bundle-upsell-card__image-link" tabindex="-1" aria-hidden="true">
+				<img
+					class="bundle-upsell-card__image rounded-4"
+					src="{{ upsell.featured_media.preview_image | image_url: width: 300 }}"
+					alt="{{ upsell.featured_media.alt }}"
+					loading="lazy"
+					width="120"
+					height="120"
+				>
+			</a>
+			<div class="bundle-upsell-card__main">
+				<div class="bundle-upsell-card__info">
+					<button type="button" class="bundle-upsell-card__size-label abc-whyte-book" data-size-label aria-label="Change size" hidden></button>
+					<div class="bundle-upsell-card__price-wrapper">
+						{% render 'pdp-ab-price', amount: upsell_price, class: 'bundle-upsell-card__price abc-whyte-book text-16 bundle-upsell-card__price--discounted' %}
+						{%- if upsell_compare > upsell_price %}
+							{% render 'pdp-ab-price', amount: upsell_compare, tag: 's', class: 'bundle-upsell-card__price-compare text-16' %}
+						{%- endif %}
+					</div>
+				</div><a href="{{ upsell_url }}" class="bundle-upsell-card__customize-link button abc-whyte-bold text-12">
+						{{ card.button_label.value }}
+					</a></div>
+		</div></upsell-product-bundle>
+</div>

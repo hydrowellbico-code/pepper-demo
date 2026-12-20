@@ -1,0 +1,262 @@
+{
+  "sections": {
+    "rivo-loyalty-landing-page": {
+      "type": "rivo-loyalty-landing-page",
+      "settings": {
+        "rivo_title_font_family": "",
+        "rivo_subtitle_font_family": "",
+        "rivo_primary_color": "#000000",
+        "rivo_secondary_color": "#ffffff",
+        "rivo_page_background_color": "",
+        "rivo_title_font_style": "inherit",
+        "rivo_page_icon_color": "#000000",
+        "rivo_card_background_color": "#ffffff",
+        "rivo_card_font_color": "#000000",
+        "rivo_border_radius_square": "0px",
+        "rivo_border_radius_rounded": "10px",
+        "rivo_border_radius_circle": "30px",
+        "rivo_card_height": "px",
+        "rivo_page_max_width": "960px",
+        "rivo_card_container_max_width": "960px",
+        "rivo_card_corners": "var(--rivo-border-radius-rounded)",
+        "rivo_card_title_font_family": "",
+        "rivo_card_title_font_weight": "600",
+        "rivo_card_subtitle_font_family": "",
+        "rivo_card_subtitle_font_weight": "500",
+        "rivo_card_title_font_size": "18px",
+        "rivo_card_subtitle_font_size": "16px",
+        "rivo_card_icon_size": "44px",
+        "rivo_page_section_title_font_size": "32px",
+        "rivo_page_section_title_font_weight": "600",
+        "rivo_page_section_subtitle_font_size": "18px",
+        "rivo_page_section_subtitle_font_weight": "400",
+        "rivo_page_section_title_font_color": "#000000",
+        "rivo_page_section_subtitle_font_color": "#000000",
+        "rivo_page_section_padding": "40px",
+        "rivo_modal_text_color": "#000000",
+        "rivo_modal_background_color": "#ffffff",
+        "rivo_modal_icon_color": "#000000",
+        "rivo_modal_title_font_size": "22px",
+        "rivo_modal_subtitle_font_size": "16px",
+        "rivo_modal_login_title_font_size": "22px",
+        "rivo_modal_body_font_size": "16px",
+        "rivo_modal_icon_size": "44px",
+        "rivo_modal_icon_position_top": "15px",
+        "rivo_modal_icon_position_right": "15px",
+        "rivo_vip_tier_table_progress_bar_width": "50%",
+        "rivo_vip_tier_table_td_border_top": "none",
+        "modal_title": "Join and Earn Rewards",
+        "modal_text": "Earn points and turn these into rewards!",
+        "modal_button": "Start Earning",
+        "modal_login_prompt": "Already a member?",
+        "modal_login_label": "Sign in"
+      }
+    },
+    "rivo_referral_DN4qk9": {
+      "type": "rivo-referral",
+      "settings": {
+        "al_bg": "#f4f2ef",
+        "al_img_h": "380px",
+        "al_img_focus": "50% 50%",
+        "al_pad_top": "0px",
+        "al_pad_bottom": "0px",
+        "al_img_h_desktop": "760px",
+        "al_pad_top_desktop": "0px",
+        "al_pad_bottom_desktop": "0px",
+        "split": false,
+        "they_get_label": "They get",
+        "they_get_value": "20% off",
+        "you_get_label": "You get",
+        "you_get_value": "50 points",
+        "iframe_al_text": "#231f20",
+        "iframe_al_muted": "rgba(35, 31, 32, 0.6)",
+        "iframe_al_line": "rgba(35, 31, 32, 0.35)",
+        "iframe_al_btn_bg": "#231f20",
+        "iframe_al_btn_text": "#ffffff",
+        "iframe_al_btn_hover_bg": "#8b2a2b",
+        "iframe_al_btn_hover_text": "#ffffff",
+        "iframe_al_btn_radius": "4px",
+        "iframe_al_heading_font": "'Canela-Light', Georgia, serif",
+        "iframe_al_heading_weight": "300",
+        "iframe_al_em_font": "'Canela-LightItalic', Georgia, serif",
+        "iframe_al_body_font": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif",
+        "iframe_al_body_weight": "400",
+        "iframe_al_bold_font": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif",
+        "iframe_al_bold_weight": "400",
+        "iframe_al_title_size": "36px",
+        "iframe_al_title_size_600": "52px"
+      }
+    },
+    "rivo_hiw_referral_3P6bEt": {
+      "type": "rivo-hiw-referral",
+      "settings": {
+        "al_bg": "#ffffff",
+        "al_text": "#231f20",
+        "al_steps_bg": "#ffffff",
+        "al_steps_line": "#231f20",
+        "al_steps_top": "#e2e48d",
+        "al_steps_top_size": "6px",
+        "al_steps_width": "1200px",
+        "al_chip_bg": "#bfcae5",
+        "al_dark": "#231f20",
+        "al_dark_text": "#f4f2ef",
+        "al_accent": "#e2e48d",
+        "al_heading_font": "'Canela-Light', Georgia, serif",
+        "al_heading_weight": "300",
+        "al_em_font": "'Canela-LightItalic', Georgia, serif",
+        "al_body_font": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif",
+        "al_body_weight": "400",
+        "al_bold_font": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif",
+        "al_bold_weight": "400",
+        "al_title_size": "40px",
+        "al_step_title_size": "28px",
+        "al_body_size": "16px",
+        "al_visual_height": "280px",
+        "al_head_gap": "32px",
+        "al_pad_top": "56px",
+        "al_pad_bottom": "56px",
+        "al_title_size_desktop": "64px",
+        "al_step_title_size_desktop": "32px",
+        "al_head_gap_desktop": "56px",
+        "al_pad_top_desktop": "112px",
+        "al_pad_bottom_desktop": "112px",
+        "eyebrow": "Refer a friend",
+        "title": "How referrals work",
+        "subtitle": "Share Pepper with your friends and you both get rewarded."
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/instagram-image-bf97f11e-e2ce-4526-a308-b8b8d924ad34.jpg",
+            "pill_text": "Your link is ready",
+            "badge": "Copy",
+            "icon": "share",
+            "title": "Share",
+            "text": "Send your link to a friend, any way you like."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Gifting_for_them_and_for_you.jpg",
+            "pill_text": "Friend's first order",
+            "badge": "20% off",
+            "icon": "tag",
+            "title": "They save",
+            "text": "Your friend gets 20% off their first order."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/image_79.jpg",
+            "pill_text": "Referral reward",
+            "badge": "+400 pts",
+            "icon": "gift",
+            "title": "You earn",
+            "text": "Get 400 points once they shop."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "rivo_faqs_AzrmVP": {
+      "type": "rivo-faqs",
+      "settings": {
+        "al_bg": "#ffffff",
+        "al_text": "#231f20",
+        "al_rule": "rgba(35, 31, 32, 0.2)",
+        "al_icon": "#231f20",
+        "al_heading_font": "'Canela-Light', Georgia, serif",
+        "al_heading_weight": "300",
+        "al_em_font": "'Canela-LightItalic', Georgia, serif",
+        "al_body_font": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif",
+        "al_body_weight": "400",
+        "al_bold_font": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif",
+        "al_bold_weight": "400",
+        "al_title_size": "36px",
+        "al_q_size": "16px",
+        "al_a_size": "16px",
+        "al_width": "920px",
+        "al_pad_top": "56px",
+        "al_pad_bottom": "56px",
+        "al_title_size_desktop": "56px",
+        "al_q_size_desktop": "18px",
+        "al_pad_top_desktop": "112px",
+        "al_pad_bottom_desktop": "112px",
+        "title": "Questions, answered"
+      },
+      "blocks": {
+        "referral_mMpaL6": {
+          "type": "faq",
+          "settings": {
+            "question": "How does the Refer a Friend program work?",
+            "answer": "<p>When you refer a friend, they will receive a link to purchase with a special discount that will automatically apply to their first order, and you'll receive a reward too!</p>"
+          }
+        },
+        "referral_jDk3MF": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I refer a friend?",
+            "answer": "<p>Enter your email address and share your unique referral link with friends and family. They can use the link to make their first purchase, and their discount will automatically be applied at checkout.</p>"
+          }
+        },
+        "referral_kmN47c": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I track the number of referrals I've made?",
+            "answer": "<p>Enter your name and email above, then click My Stats. From there, you can send yourself an email which will contain your stats.</p>"
+          }
+        },
+        "referral_AzAeJN": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there a limit to how many people I can refer?",
+            "answer": "<p>No, there is no limit to the number of people you can refer. You can refer as many friends as you like, and you'll get a reward for each successful referral!</p>"
+          }
+        },
+        "referral_xMnyBi": {
+          "type": "faq",
+          "settings": {
+            "question": "How does my friend get the discount?",
+            "answer": "<p>When your friend uses your unique referral link, the discount will automatically be applied to their first order at checkout.</p>"
+          }
+        },
+        "referral_7HwmNg": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I refer friends who are already customers?",
+            "answer": "<p>The referral friend reward is only valid for new customers.</p>"
+          }
+        },
+        "referral_dqTFmM": {
+          "type": "faq",
+          "settings": {
+            "question": "How will I know if my friend has made a purchase?",
+            "answer": "<p>You'll receive an email notification once your friend completes their first order using your referral link.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "referral_mMpaL6",
+        "referral_jDk3MF",
+        "referral_kmN47c",
+        "referral_AzAeJN",
+        "referral_xMnyBi",
+        "referral_7HwmNg",
+        "referral_dqTFmM"
+      ]
+    }
+  },
+  "order": [
+    "rivo-loyalty-landing-page",
+    "rivo_referral_DN4qk9",
+    "rivo_hiw_referral_3P6bEt",
+    "rivo_faqs_AzrmVP"
+  ]
+}

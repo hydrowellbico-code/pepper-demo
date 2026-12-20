@@ -1,0 +1,70 @@
+{%- style -%}
+#shopify-section-{{ section.id }}{
+	    background-color: {{ section.settings.background }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	 @media(max-width: 989px){
+		#shopify-section-{{ section.id }}{
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+	 }
+{%- endstyle %}
+	<div class="title-categories-wrapper ">
+		<div class="categories_holder">
+				<div class="categories__container categories__grid">
+					{%- for block in section.blocks %}
+							<a class="category-link-wrapper" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+								<div class="category-item-container">
+									{%- if block.settings.image != blank %}
+										<div class="category-item-img-wrapper" style="--img-border-radius:{{ section.settings.radius }}px;">
+											<img
+												loading="lazy"
+												src="{{ block.settings.image | image_url: width: 500 }} "
+												alt="{{ block.settings.image.alt | escape }}"
+												width="{{ block.settings.image.width }} "
+												height="{{ block.settings.image.height }} "
+											>
+										</div>
+									{%- endif -%}
+									{%- if block.settings.title != blank %}
+										<div class="category-item-name text-18 text-14-mobile abc-whyte-bold ls-01 text-center lh-12">
+											<div>
+												{{ block.settings.title }}
+											</div>
+										</div>
+									{%- endif %}
+								</div>
+							</a>
+					{%- endfor %}
+				</div>
+		</div>
+	</div>
+{% schema %}
+{
+  "name": "Multi shop carousel",
+  "tag": "section",
+  "class": "multishop-carousel-section",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f2ef" },
+    { "type": "range", "id": "radius", "label": "Image corner radius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 4 },
+    { "type": "range", "id": "padding_top", "label": "Padding top (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Multi shop carousel" } ]
+}
+{% endschema %}

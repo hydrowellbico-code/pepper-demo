@@ -1,0 +1,346 @@
+{%- liquid
+	assign kit_product = section.settings.product | default: product
+	assign kit_has_discount = false
+	if kit_product.compare_at_price > kit_product.price
+		assign kit_has_discount = true
+		assign kit_savings = kit_product.compare_at_price | minus: kit_product.price
+	endif
+	assign kit_original_price = kit_product.compare_at_price | default: kit_product.price
+-%}
+<script src="{{ 'product-swatches.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'starter-kit.js' | asset_url }}" defer="defer"></script>
+
+
+<starter-kit
+	id="starter-kit"
+	class="starter-kit-config page-width"
+	data-selected="false"
+	data-type="{{ section.settings.kit_type }}"
+>
+	<div class="container text-18">
+		<div class="steps">
+			<div class="two_step_holder">
+				<div class="step">
+					{%- if section.settings.headline != blank %}
+						<div class="headline abc-whyte-book text-26">
+							{{ section.settings.headline }}
+							{%- if section.settings.show_price %}
+
+
+										<div class="starter-kit-price-wrapper">
+											<span class="starter-kit-price bg-shiso">
+												<span class="kit-original-price  text-20 text-14-mobile">
+													<span
+														{% if kit_has_discount %}
+															class="text-line-through"
+														{% endif %}
+													>{% render 'kit-price', price: kit_original_price %}</span>
+												</span>
+												{%- if kit_has_discount %}
+													<span class="kit-discounted-price text-20 text-14-mobile">
+														{% render 'kit-price', price: kit_product.price %}
+													</span>
+												{%- endif %}
+												{%- if kit_has_discount and section.settings.savings_label != blank %}
+													<span class="savings abc-whyte-book text-18 text-12-mobile text-uppercase"
+														>/ {% render 'kit-price', price: kit_savings %} {{ section.settings.savings_label }}
+													</span>
+												{%- endif %}
+											</span>
+										</div>
+
+
+							{%- endif %}
+						</div>
+					{%- endif %}
+					{%- if section.settings.details != blank %}
+						<div class="details">
+							{{ section.settings.details }}
+						</div>
+					{%- endif %}
+				</div>
+				<form id="step-size" class="step size">
+
+						<div class="step-headline flex-row align-center justify-between">
+							<div class="abc-whyte-bold text-20">{{ section.settings.size_step_title }}</div>
+							<button type="button" class="link abc-whyte-bold js-reset">{{ section.settings.edit_label }}</button>
+						</div>
+
+					<div class="wrapper js-size"></div>
+					<div class="controls flex-col">
+						<button type="submit" class="button" disabled>{{ section.settings.next_label }}</button>
+					</div>
+				</form>
+			</div>
+			<form id="step-color" class="step color">
+
+					<div class="step-headline abc-whyte-book text-20">{{ section.settings.color_step_title }}</div>
+
+				<div class="wrapper flex-col starter-kit-bottom">
+					<div class="starter-kit-products">
+						{%- for block in section.blocks %}
+							{%- assign card_product = block.settings.product -%}
+							{%- if card_product != blank %}
+								{% render 'kit-card',
+									block: block,
+									card_product: card_product,
+									index: forloop.index0,
+									kit_product: kit_product,
+									section_settings: section.settings
+								%}
+							{%- endif %}
+						{%- endfor %}
+					</div>
+
+					<div class="controls flex-col">
+						<div class="button-wrapper flex-row justify-center items-center">
+						<button type="submit" class="button addToCart" disabled>
+							{{ section.settings.add_to_cart_label }}
+							<span>
+								-
+
+									<span class="starter-kit-atc-price-wrapper">
+										<span
+											{% if kit_has_discount %}
+												class="text-line-through"
+											{% endif %}
+										>{% render 'kit-price', price: kit_original_price %}</span>
+										{%- if kit_has_discount %}
+											{% render 'kit-price', price: kit_product.price %}
+										{%- endif %}
+									</span>
+
+							</span>
+							<div class="loading-overlay__spinner hidden">
+	<svg
+		aria-hidden="true"
+		focusable="false"
+		class="spinner"
+		viewBox="0 0 66 66"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+	</svg>
+</div>
+
+						</button>
+						</div>
+						{%- if section.settings.colors_note != blank %}
+							<div class="colors-note text-14 center">{{ section.settings.colors_note }}</div>
+						{%- endif %}
+						{%- if section.settings.disclaimer != blank %}
+							<p class="text-14 center">{{ section.settings.disclaimer }}</p>
+						{%- endif %}
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+	<product-form class="hidden">
+		<form id="starter-kit-form">
+			<button type="submit" class="button"></button>
+		</form>
+	</product-form>
+	<script id="bundle-product-json" type="application/json">
+		{{ kit_product | json }}
+	</script>
+</starter-kit>
+
+
+
+
+{% schema %}
+{
+	"name": "Bundle builder",
+	"tag": "section",
+	"settings": [
+		{
+			"type": "product",
+			"id": "product",
+			"label": "Bundle product",
+			"info": "Leave empty to use the product of the page. Its price / compare-at price give the pack price and savings."
+		},
+		{
+			"type": "select",
+			"id": "kit_type",
+			"label": "Kit type",
+			"options": [
+				{ "value": "bundle_kit", "label": "Bundle kit" },
+				{ "value": "starter_kit", "label": "Starter kit" }
+			],
+			"default": "bundle_kit"
+		},
+		{
+			"type": "text",
+			"id": "bundle_title",
+			"label": "Bundle name (cart line item property)",
+			"info": "Shown in the cart as the bundle name of each item."
+		},
+		{
+			"type": "header",
+			"content": "Intro"
+		},
+		{
+			"type": "text",
+			"id": "headline",
+			"label": "Headline",
+			"default": "Customize Your Bundle"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_price",
+			"label": "Show pack price next to the headline",
+			"default": true
+		},
+		{
+			"type": "text",
+			"id": "savings_label",
+			"label": "Savings label",
+			"default": "savings"
+		},
+		{
+			"type": "richtext",
+			"id": "details",
+			"label": "Details"
+		},
+		{
+			"type": "header",
+			"content": "Step 1: size"
+		},
+		{
+			"type": "text",
+			"id": "size_step_title",
+			"label": "Title",
+			"default": "1. What's my size?"
+		},
+		{
+			"type": "text",
+			"id": "edit_label",
+			"label": "Edit button label",
+			"default": "EDIT"
+		},
+		{
+			"type": "text",
+			"id": "next_label",
+			"label": "Next button label",
+			"default": "Next"
+		},
+		{
+			"type": "header",
+			"content": "Step 2: colors"
+		},
+		{
+			"type": "text",
+			"id": "color_step_title",
+			"label": "Title",
+			"default": "2. Pick my colors"
+		},
+		{
+			"type": "text",
+			"id": "swatches_label",
+			"label": "Color selector label",
+			"default": "Select colors"
+		},
+		{
+			"type": "text",
+			"id": "sold_out_message",
+			"label": "Sold out message",
+			"default": "This item is on 🔥 and we're all out in your selected size"
+		},
+		{
+			"type": "text",
+			"id": "add_to_cart_label",
+			"label": "Add to cart button label",
+			"default": "Add Pack To Cart"
+		},
+		{
+			"type": "text",
+			"id": "colors_note",
+			"label": "Note under the button",
+			"default": "Please select colors"
+		},
+		{
+			"type": "text",
+			"id": "disclaimer",
+			"label": "Disclaimer",
+			"default": "Not eligible for additional discount or offers"
+		},
+		{
+			"type": "header",
+			"content": "Final sale items",
+			"info": "Shown on items tagged final_sale."
+		},
+		{
+			"type": "text",
+			"id": "final_sale_title",
+			"label": "Final sale title",
+			"default": "Final Sale."
+		},
+		{
+			"type": "text",
+			"id": "final_sale_text",
+			"label": "Final sale text",
+			"default": "This item is not eligible for return or exchange."
+		},
+		{
+			"type": "text",
+			"id": "final_sale_link_label",
+			"label": "Link label",
+			"default": "Learn more"
+		},
+		{
+			"type": "url",
+			"id": "final_sale_link",
+			"label": "Link"
+		},
+		{
+			"type": "text",
+			"id": "final_sale_property",
+			"label": "Cart line item note",
+			"default": "Not eligible for return or exchange."
+		}
+	],
+	"blocks": [
+		{
+			"type": "product",
+			"name": "Product",
+			"settings": [
+				{
+					"type": "product",
+					"id": "product",
+					"label": "Product",
+					"info": "Default variant added to the pack; its gallery, reviews badge, sizes and variants are used."
+				},
+				{
+					"type": "collection_list",
+					"id": "collections",
+					"label": "Color swatches collection",
+					"info": "The \"…-colors\" collection listing the color products offered for this item.",
+					"limit": 5
+				},
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Title",
+					"info": "Defaults to the product title."
+				},
+				{
+					"type": "text",
+					"id": "description",
+					"label": "Short description"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Bundle builder",
+			"blocks": [
+				{ "type": "product" },
+				{ "type": "product" },
+				{ "type": "product" }
+			]
+		}
+	]
+}
+{% endschema %}

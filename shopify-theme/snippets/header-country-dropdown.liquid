@@ -1,0 +1,99 @@
+{%- comment -%}
+  Country/region dropdown of the localization forms (header, menu drawer, footer).
+  Accepts:
+  - list_id: id of the <ul> (HeaderCountryList, HeaderCountryMobileList, FooterCountryList)
+  - label_id: aria-describedby target
+  - flags: section.blocks — blocks of type "country_flag" (country_code + flag image)
+{%- endcomment -%}
+<style>
+	.scrollbar-content-wrapper {
+		position: relative;
+	}
+	#scrollableElement {
+		position: relative;
+		max-height: 35rem;
+		border: 1px solid #dddddd;
+		padding: 1rem;
+	}
+	.disclosure__list::-webkit-scrollbar {
+		-webkit-appearance: none;
+		width: 0;
+		height: 0;
+	}
+</style>
+
+
+<div class="disclosure">
+	<button
+		type="button"
+		class="disclosure__button localization-form__select localization-selector link link--text caption-large dropdown-open-button"
+		aria-expanded="false"
+		aria-controls="{{ list_id }}"
+		aria-describedby="{{ label_id }}"
+	>
+		<span>
+			{%- assign current_flag = null -%}
+			{%- for b in flags -%}
+				{%- if b.type == 'country_flag' and b.settings.country_code == localization.country.iso_code -%}
+					{%- assign current_flag = b.settings.flag -%}
+				{%- endif -%}
+			{%- endfor %}
+				<div class="icon-flag-currency-dropdown-wrapper">
+					{% if current_flag != blank %}
+						{%- comment -%}theme-check-disable ImgWidthAndHeight{%- endcomment -%}<img src="{{ current_flag.src | split: '?' | first | split: '/' | last | file_url }}" loading="lazy" alt="{{ localization.country.name }} flag" class="metafield-file_reference">{%- comment -%}theme-check-enable ImgWidthAndHeight{%- endcomment -%}
+					{% endif %}
+					<div class="currency-dropdown-wrapper a-b-test">
+						<div class="abc-whyte-book text-14">
+							{{ localization.country.name }}
+							{% if localization.country.currency.iso_code %}
+								({{ localization.country.currency.iso_code }}{% if localization.country.currency.symbol != localization.country.currency.iso_code %}
+								{{ localization.country.currency.symbol }}{% endif %})
+							{% endif %}
+						</div>
+						{% render 'header-icon-chevron-down' %}
+					</div>
+				</div>
+		</span>
+	</button>
+	<div class="disclosure__list-wrapper" hidden>
+		<div class="scrollbar-content-wrapper">
+			<custom-scrollbar data-target-id="{{ list_id }}"></custom-scrollbar>
+			<ul
+				id="{{ list_id }}"
+				role="list"
+				class="disclosure__list list-unstyled dropdown-list-wrapper"
+			>
+				{%- for country in localization.available_countries -%}
+					{%- assign country_flag = null -%}
+					{%- for b in flags -%}
+						{%- if b.type == 'country_flag' and b.settings.country_code == country.iso_code -%}
+							{%- assign country_flag = b.settings.flag -%}
+						{%- endif -%}
+					{%- endfor %}
+					<li class="disclosure__item" tabindex="-1">
+						<a
+							class="link link--text disclosure__link caption-large focus-inset{% if country.iso_code == localization.country.iso_code %} disclosure__link--active{% endif %}"
+							href="#"
+							{% if country.iso_code == localization.country.iso_code %}
+								aria-current="true"
+							{% endif %}
+							data-value="{{ country.iso_code }}"
+						>
+							<span class="localization-form__currency {% if country.iso_code == localization.country.iso_code %}current__country{% endif %}">
+								{% if country_flag != blank %}
+									{%- comment -%}theme-check-disable ImgWidthAndHeight{%- endcomment -%}<img src="{{ country_flag.src | split: '?' | first | split: '/' | last | file_url }}" loading="lazy" alt="{{ country.name }} flag" class="metafield-file_reference">{%- comment -%}theme-check-enable ImgWidthAndHeight{%- endcomment -%}
+								{% endif %}
+								<span class="country_name">{{ country.name }}</span>
+								{% if country.currency.iso_code %}
+									({{ country.currency.iso_code }}{% if country.currency.symbol != country.currency.iso_code %}
+									{{ country.currency.symbol }}{% endif %})
+								{% endif %}
+							</span>
+						</a>
+					</li>
+				{%- endfor -%}
+			</ul>
+		</div>
+	</div>
+</div>
+<input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">

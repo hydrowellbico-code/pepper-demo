@@ -1,0 +1,302 @@
+{
+  "sections": {
+    "hero_columns_YAqayw": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#ede4db",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "ab_control": true,
+        "text_alignment": "text-center"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "text",
+          "settings": {
+            "text": "DESIGNED FOR AA-B CUPS",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 16,
+            "mobile_size": 16,
+            "line_height": "1.1",
+            "margin_bottom": 20
+          }
+        },
+        "block_2": {
+          "type": "text",
+          "settings": {
+            "text": "Chandler's Picks",
+            "tag": "p",
+            "font": "moret-book",
+            "size": 46,
+            "mobile_size": 40,
+            "line_height": "1.1",
+            "margin_bottom": 20
+          }
+        },
+        "block_3": {
+          "type": "text",
+          "settings": {
+            "text": "Fresh styles, perfect fit, and all-day comfort. Get 15% off your first order with code CHANDLER15.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 18,
+            "mobile_size": 16,
+            "line_height": "1.2",
+            "margin_bottom": 14
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3"
+      ]
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "background_color": "#f4f2ef",
+        "text_color": "#231F20",
+        "padding_top": 32,
+        "padding_bottom": 36,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "filters_border_color": "#ffffff26",
+        "show_breadcrumbs": false,
+        "show_filters": false,
+        "empty_title": "No products found",
+        "empty_text": "Use fewer filters or",
+        "empty_link_label": "remove all"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "image_banner_DaD33F": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/needhelp.png",
+        "image_mobile": "shopify://shop_images/needhelpmobile.png",
+        "link": "shopify://pages/size-quiz",
+        "image_overlay_opacity": 20,
+        "mobile_height": 320,
+        "desktop_height": 400,
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": false,
+        "show_text_below": false,
+        "desktop_content_position": "middle-center",
+        "mobile_content_position": "center",
+        "full_width_mobile": true,
+        "color_scheme": "background-1"
+      },
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Need Help With Size?",
+            "font_family": "moret-book",
+            "desktop_font_size": 40,
+            "mobile_font_size": 26,
+            "text_color": "#fafafa"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "font_family": "",
+            "desktop_font_size": 18,
+            "mobile_font_size": 16,
+            "mobile_max_width": 350,
+            "text_color": "#fafafa",
+            "text": "<p>We got you. Take our quick fit quiz for a personalized recommendation.</p>"
+          }
+        },
+        "buttons_3": {
+          "type": "buttons",
+          "settings": {
+            "font_family": "abc-whyte-bold",
+            "text_color": "#fafafa",
+            "button_min_width_mobile": 200,
+            "button_min_width_desktop": 210,
+            "button_text_color": "#ffffff",
+            "button_background_color": "#231f20",
+            "button_border_color": "#231f20",
+            "button_text_hover_color": "#231f20",
+            "button_background_hover_color": "#ffffff",
+            "button_border_hover_color": "#ffffff",
+            "button_label_2": "",
+            "button_label_1": "Find my size",
+            "button_link_1": "shopify://pages/size-quiz"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2",
+        "buttons_3"
+      ]
+    },
+    "before_after_compare_NaCpxb": {
+      "type": "before-after-compare",
+      "settings": {
+        "title": "See the Pepper Difference",
+        "image_before": "shopify://shop_images/after.png",
+        "image_after": "shopify://shop_images/before.png",
+        "before_label": "Pepper",
+        "after_label": "Traditional Bras",
+        "slider_desc_left": "Uncomfortable and unflattering styles that don't make you feel at your best",
+        "slider_desc_right": "Modern, comfortable, versatile styles that celebrate small chests as they are",
+        "col1_header": "PEPPER",
+        "col2_header": "Traditional Bra",
+        "col1_description": "Modern, comfortable, versatile styles that celebrate small chests as they are",
+        "col2_description": "Uncomfortable and unflattering styles that don't make you feel at your best",
+        "switch_mobile": true,
+        "background": "#f6f4f2",
+        "col1_bg": "#676767",
+        "col1_color": "#ffffff",
+        "col2_bg": "#d7d7d6",
+        "col2_color": "#241f21",
+        "content_padding_top": 40,
+        "check_color": "#DEB49C",
+        "cross_color": "#ABABA7",
+        "padding_top": 52,
+        "padding_bottom": 40,
+        "padding_top_mobile": 23,
+        "padding_bottom_mobile": 18
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Flattering fit",
+            "col2_text": "Cup gaps"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Authentic lift & shape",
+            "col2_text": "Unnatural padding"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Comfortable",
+            "col2_text": "Bulky, poking"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "col1_text": "Designed just for AA-B cups",
+            "col2_text": "Made for industry standard 36C"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
+    "icons_grid_pVTctE": {
+      "type": "icons-grid",
+      "settings": {
+        "background": "#ede4db",
+        "padding_top": 40,
+        "padding_bottom": 52
+      },
+      "blocks": {
+        "icon_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/shipping.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Shipping",
+            "description": "On orders $125+"
+          }
+        },
+        "icon_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_d614de28-f4fd-47cb-b529-e2d4f6883a04.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Fast, Easy Shipping",
+            "description": "Track your order"
+          }
+        },
+        "icon_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/returns_2f6988e4-c7d1-4640-862e-40c9471ebd20.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Free U.S. Returns",
+            "description": "Within 30 days of delivery"
+          }
+        },
+        "icon_4": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/payments.png",
+            "icon_size": 45,
+            "icon_size_mobile": 45,
+            "heading": "Secured Payments",
+            "description": "Safe browsing and shopping"
+          }
+        }
+      },
+      "block_order": [
+        "icon_1",
+        "icon_2",
+        "icon_3",
+        "icon_4"
+      ]
+    },
+    "92330310-9b6a-4c37-ad18-826b191e61ac": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": ""
+      }
+    },
+    "featured_collection_tFtG3r": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop Our Bestsellers",
+        "heading_class": "h1 text-32 text-24-mobile",
+        "anchor_id": "",
+        "collection": "best-sellers-1",
+        "products_to_show": 4,
+        "slides_desktop": "4",
+        "slides_mobile": "1.5",
+        "show_swatches": false,
+        "show_rating": false,
+        "show_description": true,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero_columns_YAqayw",
+    "product-grid",
+    "image_banner_DaD33F",
+    "before_after_compare_NaCpxb",
+    "icons_grid_pVTctE",
+    "92330310-9b6a-4c37-ad18-826b191e61ac",
+    "featured_collection_tFtG3r"
+  ]
+}

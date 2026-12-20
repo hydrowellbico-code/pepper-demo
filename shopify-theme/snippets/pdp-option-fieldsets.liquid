@@ -1,0 +1,155 @@
+{%- comment -%}
+  Size / length / amount option pickers of the product form (radios read by product-info.js / underwear-sizing.js).
+  Options are printed last to first; "Color" (swatches) and "Style" are skipped. A "Size" option whose values are bra
+  sizes (34A, 32AA…) is split in two pickers: band + cup. The first size picker carries the "Find My Size" size chart
+  (product.metafields.custom.size_chart, metaobject "size_chart").
+  Params: product, section, display_title
+{%- endcomment -%}
+{%- assign size_chart = product.metafields.custom.size_chart.value -%}
+{%- assign size_chart_done = false -%}
+{%- assign option_count = product.options_with_values.size -%}
+{%- for option in product.options_with_values reversed -%}
+	{%- liquid
+		assign option_index = option_count | minus: forloop.index
+		assign option_name_down = option.name | downcase
+		if option_name_down == 'color' or option_name_down == 'style' or option_name_down == 'title'
+			continue
+		endif
+		assign is_size = false
+		if option_name_down contains 'size' or option_name_down == 'amounts'
+			assign is_size = true
+		endif
+		assign is_bra_size = false
+		if option_name_down == 'size'
+			assign is_bra_size = true
+			for value in option.values
+				assign band = value | slice: 0, 2
+				assign band_num = band | plus: 0
+				assign cup = value | remove_first: band
+				if band_num < 28 or cup == blank or cup contains '-'
+					assign is_bra_size = false
+					break
+				endif
+			endfor
+		endif
+	-%}
+	{%- if is_bra_size -%}
+		{%- liquid
+			assign bands = ''
+			assign cups = ''
+			for value in option.values
+				assign band = value | slice: 0, 2
+				assign cup = value | remove_first: band
+				assign band_key = band | prepend: '|' | append: '|'
+				unless bands contains band_key
+					assign bands = bands | append: band_key
+				endunless
+				assign cup_key = cup | prepend: '|' | append: '|'
+				unless cups contains cup_key
+					assign cups = cups | append: cup_key
+				endunless
+			endfor
+			assign band_list = bands | remove_first: '|' | split: '||'
+			assign cup_list = cups | remove_first: '|' | split: '||'
+		-%}
+<fieldset
+	class="js option_size_wrapper product-form__input option-band-size"
+	data-label="Band Size"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			Band Size:
+			<span class="abc-whyte-book"></span>
+		</div>
+		{%- if size_chart != blank and size_chart_done == false %}
+			{%- assign size_chart_done = true %}
+			{% render 'pdp-size-chart', product: product, size_chart: size_chart, display_title: display_title %}
+		{%- endif %}
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in band_list %}
+			{%- assign band_value = value | remove: '|' %}
+			<input
+				type="radio"
+				id="0{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ band_value }}"
+				name="0{{ option_name_down }}"
+				value="{{ band_value }}"
+				form="product-form-{{ section.id }}"
+				position='{{ option_index }}'
+				class="option"
+			>
+			<label for="0{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ band_value }}">{{ band_value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+			</label>
+		{%- endfor %}
+</div>
+</fieldset>
+<fieldset
+	class="js option_size_wrapper product-form__input option-cup-size"
+	data-label="Cup Size"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			Cup Size:
+			<span class="abc-whyte-book"></span>
+				<div class="inventory-alert text-12 uppercase color-black"></div>
+		</div>
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in cup_list %}
+			{%- assign cup_value = value | remove: '|' %}
+			<input
+				type="radio"
+				id="1{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ cup_value }}"
+				name="1{{ option_name_down }}"
+				value="{{ cup_value }}"
+				form="product-form-{{ section.id }}"
+				position='{{ option_index }}'
+				class="option"
+			>
+			<label for="1{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ cup_value }}">{{ cup_value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+			</label>
+		{%- endfor %}
+</div>
+</fieldset>
+	{%- else -%}
+<fieldset
+	class="js option_size_wrapper product-form__input option-{{ option.name | handleize }}"
+	data-label="{{ option.name }}"
+	data-option="{{ option_name_down }}"
+	data-option-position="{{ option_index }}"
+>
+	<legend class="form__label abc-whyte-bold text-14">
+		<div class="product_form_input_title">
+			{{ option.name }}:
+			<span class="abc-whyte-book"></span>
+			{%- if is_size %}
+				<div class="inventory-alert text-12 uppercase color-black"></div>
+			{%- endif %}
+		</div>
+		{%- if is_size and size_chart != blank and size_chart_done == false %}
+			{%- assign size_chart_done = true %}
+			{% render 'pdp-size-chart', product: product, size_chart: size_chart, display_title: display_title %}
+		{%- endif %}
+	</legend>
+<div class="product-options" data-option-position="{{ option_index }}" >
+		{%- for value in option.values %}
+			<input
+				type="radio"
+				id="{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ value }}"
+				name="{{ option_name_down }}"
+				value="{{ value | escape }}"
+				form="product-form-{{ section.id }}"
+				position='{{ option_index }}'
+				class="option"
+			>
+			<label for="{{ option_index | plus: 1 }}-{{ forloop.index0 }}-{{ value }}">{{ value }}<span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+			</label>
+		{%- endfor %}
+</div>
+</fieldset>
+	{%- endif -%}
+{%- endfor -%}

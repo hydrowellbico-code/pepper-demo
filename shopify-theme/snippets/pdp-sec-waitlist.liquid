@@ -1,0 +1,124 @@
+{%- comment -%}
+  Klaviyo back-in-stock modal (shared by the "Waitlist" and "Waitlist modal" sections).
+  The form is driven by assets/waitlist-form.js (<waitlist-form>), which fills the variant select
+  and posts to Klaviyo's client back-in-stock endpoint.
+  Usage: {% render 'pdp-sec-waitlist', section: section, product: product %}
+{%- endcomment -%}
+{{ 'section-waitlist.css' | asset_url | stylesheet_tag }}
+
+
+
+
+
+
+
+
+
+<modal-dialog
+	id="waitlist-modal"
+	class="modal"
+>
+	<div
+		class="modal-wrapper rounded-11"
+		role="dialog"
+		aria-label="wishlist modal"
+		aria-modal="true"
+		tabindex="-1"
+	>
+		<button
+			class="modal-close link"
+			id="ModalClose-waitlist-modal"
+			type="button"
+			aria-label="Close"
+		>
+			<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" role="presentation" class="icon icon-close">
+  <path d="M1 1L20 20" stroke="black"></path>
+  <path d="M20 1L1 20" stroke="black"></path>
+</svg>
+
+		</button>
+		<div class="modal-content">
+
+  	<script src="{{ 'waitlist-form.js' | asset_url }}" defer="defer"></script>
+    <waitlist-form class="waitlist">
+        {% if section.settings.heading != blank %}
+            <h3 class="h2 abc-whyte-book text-28 center">{{ section.settings.heading | escape }}</h3>
+        {% endif %}
+        {% if section.settings.text != blank %}
+            <p class="text-14">{{ section.settings.text | escape }}</p>
+        {% endif %}
+        <h4 class="h2 text-20 js-product-title">{{ product.title | escape }}</h4>
+        <form
+            id="waitlist"
+            class="contact-form form-single-field"
+            action="https://a.klaviyo.com/client/back-in-stock-subscriptions/"
+            method="POST"
+        >
+            <input type="hidden" id="bis_account_id" name="a" value="{{ section.settings.klaviyo_company_id }}">
+            <input type="hidden" id="bis_list_id" name="g" value="{{ section.settings.klaviyo_list_id }}">
+            <input type="hidden" id="bis_product_id" name="product" class="js-product-id" value="{{ product.id }}">
+            <input type="hidden" name="platform" value="$shopify">
+            <input type="hidden" name="revision" value="{{ section.settings.klaviyo_revision }}">
+
+
+            <div class="field-group">
+                <div class="field">
+                <select aria-label="select variant" id="variants" name="variant" class="js-product-select " required>
+                {%- if product.has_only_default_variant %}
+	<option
+		value="{{ product.selected_or_first_available_variant.id }}"
+		selected
+		data-product-id="{{ product.id }}"
+	>{{ product.title | escape }}</option>
+	{% endif -%}
+                </select>
+                </div>
+                <div class="field">
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="{{ section.settings.email_placeholder | escape }}"
+                        aria-label="{{ section.settings.email_aria_label | escape }}"
+                        aria-required="true"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+            </div>
+
+				{% if section.settings.consent_text != blank %}
+                <div class="waitlist-consent text-14">
+                    <input
+                        type="checkbox"
+                        id="accept-marketing-{{ section.id }}"
+                        name="subscribe_for_newsletter"
+                        value="true"
+                        {% if section.settings.consent_checked %}
+                            checked
+                        {% endif %}
+                        required
+                    >
+                    <label for="accept-marketing-{{ section.id }}" class="text-12"><div class="metafield-rich_text_field">{{ section.settings.consent_text }}</div></label>
+                </div>
+            {% endif %}
+            {% if section.settings.button_label != blank %}
+                <button type="submit" class="button button--full-width">{{ section.settings.button_label | escape }}</button>
+            {% endif %}
+            {% if section.settings.success_message != blank %}
+              <div class="alert success hidden">{{ section.settings.success_message | escape }}</div>
+            {% endif %}
+            {% if section.settings.error_message != blank %}
+                <div class="alert error hidden">{{ section.settings.error_message | escape }}</div>
+            {% endif %}
+           </form>
+        {% if section.settings.privacy_note != blank %}
+            <div class="text-13">{{ section.settings.privacy_note | escape }}</div>
+        {% endif %}
+    </waitlist-form>
+
+
+		</div>
+	</div>
+</modal-dialog>

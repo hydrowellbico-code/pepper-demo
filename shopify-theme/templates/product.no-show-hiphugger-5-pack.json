@@ -1,0 +1,476 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Simply Smooth No Show Hiphugger 5-Pack",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Daily comfort, now in an easy five pack. You choose your colors.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SimplySmoothNoShowHiphugger5PackV2.jpg",
+            "image_alt": "Five hiphugger briefs in black, dark navy, brown, cream, and beige stacked and displayed."
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/NoShowHiphuggerBuff1.jpg",
+            "image_alt": "Beige seamless hiphugger brief with smooth waistband and leg openings worn on model."
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Category_Banner_Hiphugger.jpg"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/NoShow-Hugger-Ecru-callout.jpg",
+            "image_alt": "Ecru hiphugger underwear with smooth seamless design worn on model."
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/RBLU_NSHH_BLACK_0528.jpg",
+            "image_alt": "Black hiphugger briefs with a low-rise waistband, shown on a model from waist to mid-thigh against a white background."
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Pack",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Pack To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Simply Smooth No Show Hiphugger 5-Pack",
+        "details": "<p>Five hiphugging favorites to keep you stocked up on essentials (don’t forget to slipping in that limited-edition Scarlet shade).<br/><br/>Unsure about size? See our <a href=\"/pages/fit-guide\" title=\"Pepper Bra Fit Guide\"><strong>Fit Guide</strong></a>.</p>",
+        "final_sale_title": "Final Sale.",
+        "final_sale_text": "This item is not eligible for return or exchange.",
+        "final_sale_link": "https://www.wearpepper.com/pages/faq?a=Can-I-return-or-exchange-an-item-that-is-Final-Sale---id--7pDC0ib6QueLK78jWv8wKw",
+        "final_sale_link_label": "Learn more",
+        "final_sale_property": "Not eligible for return or exchange."
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-hiphugger-ecru",
+            "collections": [
+              "no-show-hiphugger-colors"
+            ],
+            "title": "No Show Hiphugger",
+            "description": "Flawless fit, premium feel, undetectable under everything"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-hiphugger-ecru",
+            "collections": [
+              "no-show-hiphugger-colors-2"
+            ],
+            "title": "No Show Hiphugger",
+            "description": "Flawless fit, premium feel, undetectable under everything"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-hiphugger-ecru",
+            "collections": [
+              "no-show-hiphugger-colors-3"
+            ],
+            "title": "No Show Hiphugger",
+            "description": "Flawless fit, premium feel, undetectable under everything"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-hiphugger-ecru",
+            "collections": [
+              "no-show-hiphugger-colors-4"
+            ],
+            "title": "No Show Hiphugger",
+            "description": "Flawless fit, premium feel, undetectable under everything"
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-hiphugger-ecru",
+            "collections": [
+              "no-show-hiphugger-colors-5"
+            ],
+            "title": "No Show Hiphugger",
+            "description": "Flawless fit, premium feel, undetectable under everything"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Pack",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_pcNdWd": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/NoShowHiphuggerBuff1.jpg",
+        "image_alt": "Beige seamless hiphugger brief with smooth waistband and leg openings worn on model.",
+        "image_link": "shopify://products/no-show-hiphugger-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "no-show-hiphugger-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "5 Simply Smooth <a href=\"shopify://products/no-show-hiphugger-buff\" title=\"No Show Hiphugger Buff\">No Show Hiphuggers</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted with luxurious microfabrication, these undies keep their shape wash after wash. The premium bonded waist finish creates a soft, velvet-like feel that stays put without ever squeezing or cutting in.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/no-show-hiphugger-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_bC4qJQ": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "bC4qJQ_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "bC4qJQ_0"
+      ]
+    },
+    "image_with_text_FMU6Cm": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SimplySmoothT-ShirtBraBuff5_6a0b2f41-f8d4-49d0-8fd1-cd4e37e1ef03.jpg",
+        "image_alt": "Buff-colored t-shirt bra with smooth finish worn under white t-shirt on model against pink background.",
+        "image_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/simply-smooth-t-shirt-bra-ecru\" title=\"Simply Smooth T-Shirt Bra Ecru\">Simply Smooth T-Shirt Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"Finally a bra that fits me. Usually it’s either too small or Iook like I’m wearing my older sisters bra that’s too big. The fit is perfect and so comfortable!\" - Amy B.</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Meet the effortless, everyday, lightly-lined t-shirt bra you’ve been searching for. Designed to celebrate your authentic shape, the Simply Smooth T-Shirt Bra provides a flattering, smooth, natural shape under shirts and looks great from every angle.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "image_with_text_p8mbi6": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/RacerbackLiftUpBraBuff1.jpg",
+        "image_alt": "Beige racerback bra with lifted cup design, shown from back view on model with dark curly hair.",
+        "image_link": "shopify://products/racerback-lift-up-bra-buff",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "racerback-lift-up-bra-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/racerback-lift-up-bra-buff\" title=\"Racerback Lift Up Bra Buff\">Racerback Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"This is the fit, comfort and style I'll been looking for. The straps can't slip down my shoulders and don't show with sleeveless T-shirts, and hooks with one fastener in the front so easy on and off.\"</em> <em>- Letha B.</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Featuring an easy front closure, adjustable straps that never slip, and the perfect fit, the Racerback Lift Up Bra has your back, your front, and everything in between.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/racerback-lift-up-bra-buff",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_pcNdWd",
+    "rich_text_bC4qJQ",
+    "image_with_text_FMU6Cm",
+    "image_with_text_p8mbi6",
+    "172362335479896873"
+  ]
+}

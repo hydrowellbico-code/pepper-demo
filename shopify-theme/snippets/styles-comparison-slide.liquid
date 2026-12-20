@@ -1,0 +1,36 @@
+{%- comment -%}
+  One slide of the styles comparison slider.
+  Params: index, count, name, link, image_url (600x URL), features (array of "Label: value"), button_label, attrs
+{%- endcomment -%}
+<swiper-slide role="group" aria-roledescription="slide" aria-label="Slide {{ index }} of {{ count }}: {{ name | escape }}" {{ attrs }}>
+                    <div class="style_item_wrapper">
+                        <a href="{{ link }}"  class="style_item_wrapper_image rounded-4 overflow-hidden">
+  <picture>
+    <source media="(min-width: 349px)" srcset="{{ image_url }}">
+    <img
+         src="{{ image_url }}"
+         loading="lazy"
+         class=""
+         alt="{{ name | escape }}"
+         width="600"
+         height="600"
+         >
+  </picture>
+                        </a>
+                        <a href="{{ link }}" class="style_item_wrapper_title abc-whyte-bold text-20 text-16-mobile">{{ name }}</a>
+                        <div class="style_item_wrapper_features">
+                          {%- for f in features -%}
+                            {%- assign f = f | strip -%}
+                            {%- if f != blank -%}
+                              {%- assign label = f | split: ':' | first -%}
+                              {%- assign label_part = label | append: ':' -%}
+                              {%- assign value = f | remove_first: label_part %}
+                                <div class="style_item_wrapper_feature abc-whyte-book text-16 text-14-mobile"><span class="abc-whyte-bold">{{ label }}:</span> {{ value }}</div>
+                            {%- endif -%}
+                          {%- endfor %}
+                        </div>
+                        {%- if button_label != blank %}
+                            <a href="{{ link }}" class="style_item_wrapper_button button button--primary abc-whyte-bold text-14">{{ button_label }}</a>
+                        {%- endif %}
+                    </div>
+                </swiper-slide>

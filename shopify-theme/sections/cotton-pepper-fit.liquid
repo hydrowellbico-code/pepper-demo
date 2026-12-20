@@ -1,0 +1,137 @@
+{%- comment -%}
+  Collection feature block shown on product pages ("Supima® Cotton Collection").
+  Each "Slide" block is shown only on products matching its conditions:
+    - Product tag  : the product must have this tag (empty = any product)
+    - Product type : the product type must equal this value (empty = any type)
+  Nothing but the style tag is output when no slide matches the current product.
+{%- endcomment -%}
+{%- style -%}#shopify-section-{{ section.id }}.cotton-pepper-fit-section:has(.cotton-pepper-container){
+	    background-color: {{ section.settings.background_color }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	 @media(max-width: 989px){
+		#shopify-section-{{ section.id }}.cotton-pepper-fit-section:has(.cotton-pepper-container){
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+	 }{%- endstyle -%}
+
+{%- liquid
+  assign slides_count = 0
+  for block in section.blocks
+    assign show = true
+    if block.settings.product_tag != blank
+      unless product.tags contains block.settings.product_tag
+        assign show = false
+      endunless
+    endif
+    if block.settings.product_type != blank and product.type != block.settings.product_type
+      assign show = false
+    endif
+    if show
+      assign slides_count = slides_count | plus: 1
+    endif
+  endfor
+  # products can opt out of the collection feature (product metafield pepper.hide_collection_feature = true)
+  if product.metafields.pepper.hide_collection_feature.value == true
+    assign slides_count = 0
+  endif
+-%}
+
+{%- if slides_count > 0 %}
+	<div class="cotton-pepper-container page-width {{ section.settings.ab_test_class }}">
+		<cotton-pepper-fit data-slides-count="{{ slides_count }}">
+			{%- assign slide_index = 0 -%}
+			{%- for block in section.blocks -%}
+				{%- liquid
+					assign show = true
+					if block.settings.product_tag != blank
+						unless product.tags contains block.settings.product_tag
+							assign show = false
+						endunless
+					endif
+					if block.settings.product_type != blank and product.type != block.settings.product_type
+						assign show = false
+					endif
+				-%}
+				{%- if show %}
+				<div class="info-media-wrapper" data-slide-index="{{ slide_index }}" {{ block.shopify_attributes }}>
+
+						<div class="info-wrapper">
+							<div class="buttons-title-wrapper">
+
+								<div class="slide_title_wrapper">
+									<h3 class="text-48 text-36-mobile moret-book">
+										{{ block.settings.title | escape }}
+									</h3>
+								</div>
+							</div>
+
+								<div class="description-info-rows-wrapper small-hide medium-hide">
+									{%- render 'pdp-sec-cotton-info', block: block %}
+								</div>
+
+						</div>
+
+
+						<div class="media__wrapper">
+							{%- render 'pdp-sec-cotton-picture', image: block.settings.image, image_mobile: block.settings.image_mobile %}
+
+								<div class="description-info-rows-wrapper large-up-hide">
+									{%- render 'pdp-sec-cotton-info', block: block %}
+								</div>
+
+						</div>
+
+				</div>
+				{%- assign slide_index = slide_index | plus: 1 -%}
+				{%- endif -%}
+			{%- endfor %}
+		</cotton-pepper-fit>
+	</div>
+{%- endif %}
+
+{% schema %}
+{
+  "name": "Collection fit feature",
+  "tag": "section",
+  "class": "cotton-pepper-fit-section",
+  "settings": [
+    {"type": "paragraph", "content": "Each slide only shows on products that have its tag (and product type, if set). The section is hidden on other products."},
+    {"type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef"},
+    {"type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 42},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 42},
+    {"type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 18},
+    {"type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36},
+    {"type": "text", "id": "ab_test_class", "label": "A/B test CSS class", "default": "ab-first"}
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {"type": "header", "content": "Show on"},
+        {"type": "text", "id": "product_tag", "label": "Product tag", "default": "Supima® Cotton Collection"},
+        {"type": "text", "id": "product_type", "label": "Product type", "info": "Leave empty for every product type"},
+        {"type": "header", "content": "Content"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Supima® Cotton Collection"},
+        {"type": "text", "id": "description", "label": "Description", "default": "Supreme quality, supreme comfort, Supima® Cotton."},
+        {"type": "image_picker", "id": "image", "label": "Image (desktop)"},
+        {"type": "image_picker", "id": "image_mobile", "label": "Image (mobile)"},
+        {"type": "header", "content": "Info rows"},
+        {"type": "text", "id": "row_1_title", "label": "Row 1 title", "default": "FIT:"},
+        {"type": "textarea", "id": "row_1_text", "label": "Row 1 text"},
+        {"type": "text", "id": "row_2_title", "label": "Row 2 title", "default": "FABRIC:"},
+        {"type": "textarea", "id": "row_2_text", "label": "Row 2 text"},
+        {"type": "text", "id": "row_3_title", "label": "Row 3 title", "default": "VALUE:"},
+        {"type": "textarea", "id": "row_3_text", "label": "Row 3 text"},
+        {"type": "text", "id": "row_4_title", "label": "Row 4 title"},
+        {"type": "textarea", "id": "row_4_text", "label": "Row 4 text"}
+      ]
+    }
+  ],
+  "enabled_on": {"templates": ["product"]},
+  "presets": [{"name": "Collection fit feature", "blocks": [{"type": "slide"}]}]
+}
+{% endschema %}

@@ -1,0 +1,109 @@
+{%- liquid
+  if section.settings.layout == 'image_left'
+    assign pad_class = 'row-reverse-padding '
+    assign pad_class_text = 'row-reverse-padding '
+  else
+    assign pad_class = 'row-padding '
+    assign pad_class_text = 'row-padding'
+  endif
+-%}
+{%- style -%}
+#shopify-section-{{ section.id }}{
+	       background-color: {{ section.settings.background_color }};
+	       padding-top: {{ section.settings.padding_top }}px;
+	       padding-bottom: {{ section.settings.padding_bottom }}px;
+	   }
+	   #shopify-section-{{ section.id }} .button.button--secondary{
+		width:fit-content;
+	   }
+	   #shopify-section-{{ section.id }} .wrapper-main-txt-img-wraper {
+	     row-gap:{{ section.settings.row_gap }}px;
+	   }
+	   #shopify-section-{{ section.id }} .wrapper-main-block-title>* {
+	     color: {{ section.settings.title_color }};
+	   }
+	   #shopify-section-{{ section.id }} .wrapper-main-txt-img-wraper{
+	       background-color: {{ section.settings.background_color }};
+	   }
+	    #shopify-section-{{ section.id }} .wrapper-main-txt-img-wraper {
+	       flex-direction: column-reverse;
+	   }
+	   #shopify-section-{{ section.id }} .overlap__wrapper .overlap_text_wrapper .button {
+		margin-top: var(--custom-margin);
+	   }
+	   @media screen and (min-width: 750px) {
+	   #shopify-section-{{ section.id }} .wrapper-main-txt-img-wraper {
+	     flex-direction: {% if section.settings.layout == 'image_left' %}row-reverse{% else %}row{% endif %};
+	   }
+	   #shopify-section-{{ section.id }} .row-reverse-padding{
+	     padding-left: 12%;
+	   }
+	   #shopify-section-{{ section.id }} .row-padding {
+	     padding-right: 12%;
+	   }
+	 }
+	 @media screen and (max-width: 749px){
+		#shopify-section-{{ section.id }}{
+	       padding-top: {{ section.settings.padding_top_mobile }}px;
+	       padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	   }
+	   #shopify-section-{{ section.id }} .overlap__wrapper .overlap_text_wrapper .button {
+		margin-top: calc(var(--custom-margin) * 0.5);;
+	   }
+	 }
+{%- endstyle -%}
+<div class="wrapper-main">
+	<div class="wrapper-main-content page-width">
+		<div
+			class="wrapper-main-txt-img-wraper "
+		>
+			<div class="wrapper-main-txt-wrapper ">
+				{% if section.settings.title != blank %}
+					<div
+						class="wrapper-main-block-title {{ pad_class }}"
+					>
+						{{ section.settings.title }}
+					</div>
+				{% endif %}
+				{% if section.settings.text != blank %}
+					<div class="wrapper-main-block-text {{ pad_class_text }}">
+						{{ section.settings.text }}
+					</div>
+				{% endif %}
+			</div>
+			{% if section.settings.image != blank %}
+				<div class="wrapper-main-img-wrapper ">
+					<img
+						class=""
+						loading="lazy"
+						src="{{ section.settings.image | image_url: width: 900 }}"
+						alt="{{ section.settings.image.alt | escape }}"
+						width="{{ section.settings.image.width }}"
+						height="{{ section.settings.image.height }}"
+					>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Text with image (about)",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Desktop layout", "options": [ { "value": "image_right", "label": "Text left, image right" }, { "value": "image_left", "label": "Image left, text right" } ], "default": "image_right" },
+    { "type": "richtext", "id": "title", "label": "Title" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "color", "id": "title_color", "label": "Title color", "default": "#231f20" },
+    { "type": "range", "id": "row_gap", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Gap between text and image (mobile)", "default": 24 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (desktop)", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (desktop)", "default": 100 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (mobile)", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (mobile)", "default": 100 }
+  ],
+  "presets": [{ "name": "Text with image (about)" }]
+}
+{% endschema %}

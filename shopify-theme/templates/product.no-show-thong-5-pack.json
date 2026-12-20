@@ -1,0 +1,475 @@
+{
+  "sections": {
+    "hero_columns_A9aPhy": {
+      "type": "hero-columns",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "ab_control": false,
+        "text_alignment": "",
+        "show_savings": true,
+        "savings_label": "Save"
+      },
+      "blocks": {
+        "block_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/SimplySmoothNoShowThong5Pack.jpg",
+            "alt": "Five thong underwear in assorted colors: tan, cream, beige, brown, and black."
+          }
+        },
+        "block_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/RBLU_NST_ECRU_1215.jpg",
+            "alt": "No Show Thong Ecru"
+          }
+        },
+        "block_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NoShow-Hugger-Ecru-callout.jpg",
+            "alt": "Ecru hiphugger underwear with smooth seamless design worn on model."
+          }
+        },
+        "block_4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/RBLU_NST_FAWN_0957.jpg",
+            "alt": "Fawn thong underwear with smooth fabric, shown on model from side view."
+          }
+        },
+        "block_5": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/RBLU_NST_BLACK_0477.jpg",
+            "alt": "No Show Thong Black"
+          }
+        },
+        "block_6": {
+          "type": "text",
+          "settings": {
+            "text": "Simply Smooth No Show Thong 5-Pack",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "block_7": {
+          "type": "text",
+          "settings": {
+            "text": "Five’s a thrill: your secret to a completely invisible fit.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6",
+        "block_7"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Pack",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Pack To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Simply Smooth No Show Thong 5-Pack",
+        "details": "<p>Five ways to wear confidence. Choose your colors for you a mix of everyday essentials with a pop of limited-edition red.<br/><br/>Unsure about size? See our <a href=\"/pages/fit-guide\" title=\"Pepper Bra Fit Guide\"><strong>Fit Guide</strong></a>.</p>",
+        "final_sale_title": "Final Sale.",
+        "final_sale_text": "This item is not eligible for return or exchange.",
+        "final_sale_link": "https://www.wearpepper.com/pages/faq?a=Can-I-return-or-exchange-an-item-that-is-Final-Sale---id--7pDC0ib6QueLK78jWv8wKw",
+        "final_sale_link_label": "Learn more",
+        "final_sale_property": "Not eligible for return or exchange."
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "collections": [
+              "no-show-thong-colors"
+            ],
+            "title": "No Show Thong",
+            "description": "So soft, you’ll forget you’re wearing them"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "collections": [
+              "no-show-thong-colors-2"
+            ],
+            "title": "No Show Thong",
+            "description": "So soft, you’ll forget you’re wearing them"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "collections": [
+              "no-show-thong-colors-3"
+            ],
+            "title": "No Show Thong",
+            "description": "So soft, you’ll forget you’re wearing them"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "collections": [
+              "no-show-thong-colors-4"
+            ],
+            "title": "No Show Thong",
+            "description": "So soft, you’ll forget you’re wearing them"
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "collections": [
+              "no-show-thong-colors-5"
+            ],
+            "title": "No Show Thong",
+            "description": "So soft, you’ll forget you’re wearing them"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Pack",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_erwVja": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/NoShowThongEcru1.jpg",
+        "image_alt": "Ecru thong with smooth fabric and minimal coverage, shown on model from waist to mid-thigh.",
+        "image_link": "shopify://products/no-show-thong-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "no-show-thong-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "5 Simply Smooth <a href=\"shopify://products/no-show-thong-ecru\" title=\"No Show Thong Ecru\">No Show Thongs</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Simply Smooth No Show Thong is your secret to a completely invisible fit. Designed to put a stop to panty lines, these ultra-light, seamless undies lay flat for all-day comfort.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/no-show-thong-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_bC4qJQ": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "bC4qJQ_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "bC4qJQ_0"
+      ]
+    },
+    "image_with_text_FmMHbf": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/SimplySmoothT-ShirtBraEcru1.jpg",
+        "image_alt": "Ecru t-shirt bra with underwire, thin straps, and smooth seamless cups worn on model.",
+        "image_link": "shopify://products/simply-smooth-t-shirt-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "simply-smooth-t-shirt-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/simply-smooth-t-shirt-bra-ecru\" title=\"Simply Smooth T-Shirt Bra Ecru\">Simply Smooth T-Shirt Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"Finally a bra that fits me. Usually it’s either too small or Iook like I’m wearing my older sisters bra that’s too big. The fit is perfect and so comfortable!\" - Amy B.</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Meet the effortless, everyday, lightly-lined t-shirt bra you’ve been searching for. Designed to celebrate your authentic shape, the Simply Smooth T-Shirt Bra provides a flattering, smooth, natural shape under shirts and looks great from every angle.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/simply-smooth-t-shirt-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "image_with_text_7mGjct": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/RacerbackLiftUpBraEcru1.jpg",
+        "image_alt": "Ecru racerback bra with lifting support, shown from back view on model with dark curly hair.",
+        "image_link": "shopify://products/racerback-lift-up-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "racerback-lift-up-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/racerback-lift-up-bra-buff\" title=\"Racerback Lift Up Bra Buff\">Racerback Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"This is the fit, comfort and style I'll been looking for. The straps can't slip down my shoulders and don't show with sleeveless T-shirts, and hooks with one fastener in the front so easy on and off.\"</em> <em>- Letha B.</em></p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Featuring an easy front closure, adjustable straps that never slip, and the perfect fit, the Racerback Lift Up Bra has your back, your front, and everything in between.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/racerback-lift-up-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "text_4",
+        "button_5"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "hero_columns_A9aPhy",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_erwVja",
+    "rich_text_bC4qJQ",
+    "image_with_text_FmMHbf",
+    "image_with_text_7mGjct",
+    "172362335479896873"
+  ]
+}

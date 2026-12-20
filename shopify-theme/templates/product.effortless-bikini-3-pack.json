@@ -1,0 +1,429 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Effortless Lace Bikini 3 Pack",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Three lace bikinis with a smooth fit and just the right amount of coverage",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/EffortlessLaceBikini3PackImage_2b80b3ef-55b5-4bcf-95c6-4ff2475acb34.jpg",
+            "image_alt": "Three lace bikini briefs in pink, beige, and red with scalloped edges, displayed stacked vertically."
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPTImageJan14_2026at05_41_15PM.png",
+            "image_alt": "Three lace bikinis in red, cream, and pink with scalloped edges displayed on a wooden surface."
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/EFFORTLESS_BIKINI_SAND_12.25_25942_14d2ca26-81cd-442c-8e04-e9acfe9282a9.jpg",
+            "image_alt": "Sand-colored lace bikini bottom with all-over floral lace pattern on model."
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/EFFORTLESS_BIKINI_BLACK_12.25_26851.jpg",
+            "image_alt": "Black lace bikini bottom with sheer lace panel and scalloped edges on model."
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/EFFORTLESSLACEBIKINICHERIE.jpg",
+            "image_alt": "Red lace bikini bottom with floral pattern and scalloped edges, back view."
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Pack",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Pack To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Effortless Lace Bikini 3 Pack",
+        "details": "<p>Comfort meets pretty. These lace bikinis are designed for everyday wear, with a flattering fit that feels easy, comfy, and effortlessly put-together.</p><p>Sizing:<br/><strong>XXS </strong>(00-0), <strong>XS </strong>(0-2), <strong>S </strong>(2-4),<strong>M </strong>(6-8), <strong>L </strong>(10-12), <strong>XL </strong>(14).<br/><br/>Unsure about size? See our <a href=\"/pages/fit-guide\" title=\"Pepper Bra Fit Guide\"><strong>Fit Guide</strong></a>.</p>",
+        "final_sale_title": "Final Sale.",
+        "final_sale_text": "This item is not eligible for return or exchange.",
+        "final_sale_link": "https://www.wearpepper.com/pages/faq?a=Can-I-return-or-exchange-an-item-that-is-Final-Sale---id--7pDC0ib6QueLK78jWv8wKw",
+        "final_sale_link_label": "Learn more",
+        "final_sale_property": "Not eligible for return or exchange."
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "effortless-lace-bikini-sand",
+            "collections": [
+              "effortless-lace-bikini-colors"
+            ],
+            "title": "Effortless Lace Bikini",
+            "description": "Every day romance. Low-rise, moderate coverage bikini crafted with soft, stretchy lace"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "effortless-lace-bikini-sand",
+            "collections": [
+              "effortless-lace-bikini-colors-2"
+            ],
+            "title": "Effortless Lace Bikini",
+            "description": "Every day romance. Low-rise, moderate coverage bikini crafted with soft, stretchy lace"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "effortless-lace-bikini-sand",
+            "collections": [
+              "effortless-lace-bikini-colors-3"
+            ],
+            "title": "Effortless Lace Bikini",
+            "description": "Every day romance. Low-rise, moderate coverage bikini crafted with soft, stretchy lace"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Pack",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_pcNdWd": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/EFFORTLESS_BIKINI_BLACK_12.25_26851.jpg",
+        "image_alt": "Black lace bikini bottom with sheer lace panel and scalloped edges on model.",
+        "image_link": "shopify://products/effortless-lace-bikini-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "effortless-lace-bikini-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "3 <a href=\"shopify://products/effortless-lace-bikini-black\" title=\"Effortless Lace Bikini Black\">Effortless Lace Bikinis</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Comfy, luxe day-to-night lace low-rise, moderate coverage bikini perfect for everyday wear. Cut from a 4-way stretch lace that is seamless, soft and super stretchy. Features a no-dig lace waistband and cotton gusset. </p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/effortless-lace-bikini-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_bC4qJQ": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "bC4qJQ_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "bC4qJQ_0"
+      ]
+    },
+    "image_with_text_FMU6Cm": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/AllOverLaceLiftUpBraSand3.jpg",
+        "image_alt": "Sand-colored lace bra with all-over lace coverage, underwire cups, and adjustable shoulder straps.",
+        "image_link": "shopify://products/all-over-lace-lift-up-bra-sand",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "all-over-lace-lift-up-bra-sand",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/all-over-lace-lift-up-bra-sand\" title=\"All Over Lace Lift Up Bra Sand\">All Over Lace Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The same gradual lift and confidence-boosting support you know and love, in an all-over, ultra-romantic, oh-so-delicate lace. The best part? It’s so comfortable, you’ll forget you’re even wearing it.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/all-over-lace-lift-up-bra-sand",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_p8mbi6": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/LC_LST_TIGHTS_BLACK_1108.jpg",
+        "image_alt": "Black lace corset top with sweetheart neckline, adjustable straps, and boned structure.",
+        "image_link": "shopify://products/lace-corset-top-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "lace-corset-top-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/lace-corset-top-black\" title=\"Lace Corset Top Black\">Lace Corset Top</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted especially for small boobs, this lacey, lightly lined, confidence-and-compliment-inducing corset will take you from bedtime to brunch to the bar to date night… and back again.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/lace-corset-top-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_pcNdWd",
+    "rich_text_bC4qJQ",
+    "image_with_text_FMU6Cm",
+    "image_with_text_p8mbi6",
+    "172362335479896873"
+  ]
+}

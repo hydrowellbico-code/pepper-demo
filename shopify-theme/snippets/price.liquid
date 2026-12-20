@@ -1,0 +1,64 @@
+{%- comment -%}
+  Pepper price block (customised Dawn `price` snippet). Used by product cards, product pages, bundles.
+  Accepts:
+  - product: {Object} product (required)
+  - use_variant: {Boolean} price of the selected / first available variant instead of the product minimum
+  - price_class: {String} extra class on the holder (e.g. 'price--large' on the product page)
+  - product_id: {String} overrides the product id printed in the data attributes (e.g. 'loyalty-product-id')
+  - show_badges: {Boolean} kept for Dawn compatibility (unused by this design)
+  Usage: {% render 'price', product: product, price_class: '' %}
+{%- endcomment -%}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+  assign price = target.price
+  assign compare_at_price = target.compare_at_price
+  assign pid = product_id | default: product.id
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+-%}
+<div
+		class="price price__holder {{ price_class }} "
+		data-price-format="$[x]"
+		data-info-price="{{ price }}"
+	>
+		<div class="price__container ">
+			{%- if on_sale -%}
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+				<span
+					class="igPrice a-b-control price-item price-item--sale "
+					data-product-id="{{ pid }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="igPrice price-item price-item--sale hidden "
+					data-lion-price-for-product-id="{{ pid }}"
+					data-product-id="{{ pid }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ pid }}"
+				></span>
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+				<s data-product-id="{{ pid }}" class="igComparePrice price-item price-item--regular">{{ compare_at_price | money_without_trailing_zeros }}</s>
+			{%- else -%}
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+				<span
+					class="igPrice price-item price-item--regular"
+					data-lion-price-for-product-id="{{ pid }}"
+					data-product-id="{{ pid }}"
+					{%- if product.gift_card %}
+						data-gift-card-price-gwp="{{ price | money_without_currency }}"
+					{%- endif %}
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ pid }}"
+				></span>
+			{%- endif -%}
+			</div>
+	</div>

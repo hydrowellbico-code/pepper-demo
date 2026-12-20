@@ -1,0 +1,165 @@
+{%- style -%}
+	#shopify-section-{{ section.id }} {
+		--ba-bg: {{ section.settings.background }};
+		--ba-col1-bg: {{ section.settings.col1_bg }};
+		--ba-col1-color: {{ section.settings.col1_color }};
+		--ba-col2-bg: {{ section.settings.col2_bg }};
+		--ba-col2-color: {{ section.settings.col2_color }};
+		--ba-content-pt: {{ section.settings.content_padding_top }}px;
+	}
+	.section-{{ section.id }}-padding {
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	@media (max-width: 749px) {
+		.section-{{ section.id }}-padding {
+			padding-top: {{ section.settings.padding_top_mobile }}px;
+			padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+		}
+	}
+{%- endstyle %}
+<before-after-compare class="before-after-compare-section">
+	<div class="ba-compare-wrapper section-{{ section.id }}-padding page-width">
+		{%- if section.settings.title != blank %}
+			<h2 class="ba-compare-title ba-compare-title--mobile medium-hide large-up-hide moret-book lh-12 ls-0 color-black">
+				{{ section.settings.title }}
+			</h2>
+		{%- endif %}
+		<div class="ba-compare-layout">
+			<!-- Before/After Slider -->
+			<div class="ba-compare-slider">
+				{%- if section.settings.image_before != blank or section.settings.image_after != blank %}
+					<div class="ba-compare-slider-inner full-height">
+						<div
+							class="beforeafterdrag one-whole"
+							data-image-before="{{ section.settings.image_before | image_url: width: 3840 }}"
+							data-image-after="{{ section.settings.image_after | image_url: width: 3840 }}"
+							data-before-text="{{ section.settings.before_label | escape }}"
+							data-after-text="{{ section.settings.after_label | escape }}"
+						></div>
+						{%- if section.settings.slider_desc_left != blank or section.settings.slider_desc_right != blank %}
+							<div class="ba-slider-descriptions small-hide" id="ba-slider-descs-{{ section.id }}">
+								<p class="ba-slider-desc ba-slider-desc--left small-hide">
+									{{ section.settings.slider_desc_left }}
+								</p>
+								<p class="ba-slider-desc ba-slider-desc--right small-hide">
+									{{ section.settings.slider_desc_right }}
+								</p>
+							</div>
+						{%- endif %}
+					</div>
+				{%- endif %}
+			</div>
+			<!-- Compare Block -->
+			<div class="ba-compare-block">
+				{%- if section.settings.title != blank %}
+					<h2 class="ba-compare-title ba-compare-title--desktop small-hide moret-book lh-12 ls-0 color-black">
+						{{ section.settings.title }}
+					</h2>
+				{%- endif %}
+				<div class="ba-compare-content">
+					<div class="ba-compare-headers{% if section.settings.switch_mobile %} ba-compare-headers--switch-mobile{% endif %}">
+						<div class="ba-compare-header-wrapper">
+							<div class="ba-compare-header ba-compare-header--pepper">
+								{{ section.settings.col1_header }}
+							</div>
+						</div>
+						<div class="ba-compare-header-wrapper">
+							<div class="ba-compare-header ba-compare-header--traditional">
+								{{ section.settings.col2_header }}
+							</div>
+						</div>
+					</div>
+						<div class="ba-compare-table{% if section.settings.switch_mobile %} ba-compare-table--switch-mobile{% endif %}">
+							<div class="ba-compare-column ba-compare-column--pepper">
+								{%- for block in section.blocks %}
+									<div class="ba-compare-cell" {{ block.shopify_attributes }}>
+										<svg
+											class="ba-compare-icon"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											fill="none"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<circle cx="12" cy="12" r="10" fill="{{ section.settings.check_color }}"/>
+											<path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+										<span>{{ block.settings.col1_text }}</span>
+									</div>
+								{%- endfor %}
+							</div>
+							<div class="ba-compare-column ba-compare-column--traditional">
+								{%- for block in section.blocks %}
+									<div class="ba-compare-cell">
+										<svg
+											class="ba-compare-icon"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											fill="none"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<circle cx="12" cy="12" r="10" fill="{{ section.settings.cross_color }}"/>
+											<path d="M9 9l6 6M15 9l-6 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+										<span>{{ block.settings.col2_text }}</span>
+									</div>
+								{%- endfor %}
+							</div>
+						</div>
+						{%- if section.settings.col1_description != blank or section.settings.col2_description != blank %}
+						<div class="ba-compare-descriptions medium-hide large-up-hide{% if section.settings.switch_mobile %} ba-compare-descriptions--switch-mobile{% endif %}">
+							<p class="ba-compare-desc ba-compare-desc--pepper">{{ section.settings.col1_description }}</p>
+							<p class="ba-compare-desc ba-compare-desc--traditional">{{ section.settings.col2_description }}</p>
+						</div>
+						{%- endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</before-after-compare>
+	<script src="{{ 'section-before-after-compare.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "Before / after compare",
+  "class": "before-after-compare",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "See the Pepper Difference" },
+    { "type": "image_picker", "id": "image_before", "label": "Slider image (left / before)" },
+    { "type": "image_picker", "id": "image_after", "label": "Slider image (right / after)" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Pepper" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "Traditional Bras" },
+    { "type": "textarea", "id": "slider_desc_left", "label": "Slider description left (desktop)" },
+    { "type": "textarea", "id": "slider_desc_right", "label": "Slider description right (desktop)" },
+    { "type": "text", "id": "col1_header", "label": "Column 1 header", "default": "PEPPER" },
+    { "type": "text", "id": "col2_header", "label": "Column 2 header", "default": "Traditional Bra" },
+    { "type": "textarea", "id": "col1_description", "label": "Column 1 description (mobile)" },
+    { "type": "textarea", "id": "col2_description", "label": "Column 2 description (mobile)" },
+    { "type": "checkbox", "id": "switch_mobile", "label": "Switch columns on mobile", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f2ef" },
+    { "type": "color", "id": "col1_bg", "label": "Column 1 background", "default": "#676767" },
+    { "type": "color", "id": "col1_color", "label": "Column 1 text", "default": "#ffffff" },
+    { "type": "color", "id": "col2_bg", "label": "Column 2 background", "default": "#d7d7d6" },
+    { "type": "color", "id": "col2_color", "label": "Column 2 text", "default": "#241f21" },
+    { "type": "color", "id": "check_color", "label": "Check icon colour", "default": "#DEB49C" },
+    { "type": "color", "id": "cross_color", "label": "Cross icon colour", "default": "#ABABA7" },
+    { "type": "range", "id": "content_padding_top", "label": "Table padding top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_top", "label": "Padding top (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 52 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 52 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 23 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 23 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "col1_text", "label": "Column 1 (check)" },
+        { "type": "text", "id": "col2_text", "label": "Column 2 (cross)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Before / after compare" } ]
+}
+{% endschema %}

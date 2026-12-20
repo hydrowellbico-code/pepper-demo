@@ -1,0 +1,195 @@
+{%- comment -%}
+  A kit / prism set of the cart drawer (lines sharing _set_bundle_title + item ids).
+  Accepts: indexes (string of comma separated cart positions, 1-based), title, link, rows (bool)
+{%- endcomment -%}
+{%- liquid
+	assign positions = indexes | split: ','
+	assign keys = ''
+	assign ids = ''
+	assign set_price = 0
+	assign set_compare = 0
+	assign qty = 999999
+	for item in cart.items
+		assign pos = forloop.index | append: ''
+		if positions contains pos
+			if keys != ''
+				assign keys = keys | append: ','
+				assign ids = ids | append: '-'
+			endif
+			assign keys = keys | append: item.key
+			assign ids = ids | append: pos
+			assign set_price = set_price | plus: item.final_line_price
+			assign set_compare = set_compare | plus: item.original_line_price
+			if item.quantity < qty
+				assign qty = item.quantity
+			endif
+		endif
+	endfor
+	assign set_title = title | escape
+-%}
+<div class="cart-item__set bg-white rounded-11">
+	<div class="cart-item__set-header">
+		<h3 class="text-22">
+				<a href="{{ link }}" class="cart-item__set-header-link">
+			{{ set_title }}
+				</a>
+		</h3>
+		<div class="cart-item__set-price a-b-test hidden">
+			{% render 'header-price', product_id: 'loyalty-product-id', price: set_price, compare_at: set_compare, rows: rows %}
+		</div>
+<cart-remove-button
+  data-index="{{ keys }}"
+>
+  <button
+    type="button"
+    class="cart-remove-button "
+    aria-label="Remove {{ set_title }} from cart"
+    data-variant-id=""
+    data-type=
+  >
+    ✕
+  </button>
+</cart-remove-button>
+	</div>
+	{%- for item in cart.items -%}
+		{%- assign pos = forloop.index | append: '' -%}
+		{%- if positions contains pos -%}
+			{%- liquid
+				assign line_title = item.product.title | escape
+				assign color_value = ''
+				for option in item.options_with_values
+					assign option_name = option.name | downcase
+					if option_name == 'color' or option_name == 'colour'
+						assign color_value = option.value
+					endif
+				endfor
+				assign short_title = item.product.title
+				if color_value != blank
+					assign color_size = color_value | size
+					assign title_size = item.product.title | size
+					assign cut = title_size | minus: color_size
+					assign title_tail = item.product.title | slice: cut, color_size
+					if title_tail == color_value
+						assign short_title = item.product.title | slice: 0, cut
+					endif
+				endif
+				assign short_title = short_title | escape
+			-%}
+<div
+  id="CartDrawer-Item-{{ item.key }}"
+  class="cart-item"
+  role="row"
+  data-id="{{ item.variant_id }}"
+  data-product-id="{{ item.product_id }}"
+  data-is-gift-card="{{ item.gift_card }}">
+  <div class="cart-item__container">
+    <div
+      class="cart-item__media"
+      role="cell"
+      headers="CartDrawer-ColumnProductImage">
+        <a
+          href="/products/{{ item.product.handle }}"
+          class="cart-item__link"
+          tabindex="-1"
+          aria-hidden="true"
+          data-producttitle="{{ line_title }}">
+          <img
+            data-producttitle="{{ line_title }}"
+            class="cart-item__image rounded-4"
+            src="{{ item.image | image_url: width: 150 }}"
+            alt="{{ item.image.alt | escape }}"
+            loading="lazy"
+            width="96"
+            height="96">
+        </a>
+    </div>
+    <div class="cart-item__details">
+      <div
+        class="cart-item__content"
+        role="cell"
+        headers="CartDrawer-ColumnProduct">
+        <div class="cart-item__title-container">
+          <a
+            href="/products/{{ item.product.handle }}"
+            class="cart-item__name control abc-whyte-bold color-black text-14 lh-12"
+            data-producttitle="{{ line_title }}">{{ line_title }}</a>
+          <a
+            href="/products/{{ item.product.handle }}"
+            class="cart-item__name a-b-test hidden abc-whyte-bold color-black text-14 lh-12"
+            data-producttitle="{{ short_title }}">{{ short_title }}</a>
+        </div><div class="cart-item__product-options">
+          {%- unless item.product_has_only_default_variant -%}
+            <div class="size-color-wrapper">
+              {%- for option in item.options_with_values %}
+                    <div class="product-option abc-whyte-book text-12 lh-15 {{ option.name | downcase | escape }}">
+                      <div class="option-name-wrapper">{{ option.name | escape }}:</div>
+                      {{ option.value | escape }}
+                    </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+          {%- for property in item.properties -%}
+            {%- assign property_first_char = property.first | slice: 0 -%}
+            {%- if property.last != blank and property_first_char != '_' %}
+      <div class="product-option abc-whyte-book text-12 lh-15 {{ property.first | downcase | escape }}">
+        {{ property.first | escape }}: {{ property.last | escape }}
+      </div>
+            {%- endif -%}
+          {%- endfor %}
+          </div>
+        {% if item.properties['Final Sale'] != nil %}
+            <div class="cart-item__final-sale a-b-test hidden">Final Sale</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+		{%- endif -%}
+	{%- endfor %}
+	<cart-remove-button class="cart-remove-link set-remove-link a-b-test hidden" data-index="{{ keys }}">
+		<button
+			type="button"
+			class="cart-remove-button"
+			aria-label="Remove {{ set_title }} from cart"
+			data-type="set"
+		>
+			Remove
+		</button>
+	</cart-remove-button>
+	<div class="cart-item__set-footer">
+		<div
+			class="cart-item__quantity"
+			role="cell"
+			headers="CartDrawer-ColumnQuantity"
+		>
+			<div class="quantity-text text-14">Qty: {{ qty }}</div>
+			<div class="cart-item__quantity-wrapper hidden">
+				<quantity-input class="quantity cart-quantity">
+					<button class="quantity__button no-js-hidden" name="minus" type="button">
+						<span class="visually-hidden">Decrease quantity for {{ set_title }}</span>
+						{% render 'cart-icon-minus' %}
+					</button>
+					<input
+						class="quantity__input"
+						type="number"
+						data-quantity-variant-id="{{ ids }}"
+						name="updates[]"
+						value="{{ qty }}"
+						data-cart-quantity="0"
+						min="0"
+						step="1"
+						aria-label="Quantity for {{ set_title }}"
+						id="Drawer-quantity-{{ ids }}"
+						data-index="{{ keys }}"
+						disabled
+					>
+					<button class="quantity__button no-js-hidden" name="plus" type="button">
+						<span class="visually-hidden">Increase quantity for {{ set_title }}</span>
+						{% render 'cart-icon-plus' %}
+					</button>
+				</quantity-input>
+			</div>
+		</div>
+		{% render 'header-price', product_id: 'loyalty-product-id', price: set_price, compare_at: set_compare, extra_class: 'price--small', rows: rows %}
+	</div>
+</div>

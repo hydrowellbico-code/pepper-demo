@@ -1,0 +1,228 @@
+{%- comment -%}
+  Hero with an optional image column (desktop + mobile image) or a product image slider (slide blocks), and a text
+  column made of text / button blocks. On a product template the "Save" badge under the slider is computed from the
+  product (compare at price - price).
+{%- endcomment -%}
+{%- assign slides = section.blocks | where: 'type', 'slide' -%}
+{%- assign bg = section.settings.background_color | default: 'rgba(0,0,0,0)' -%}
+<div
+	class="hero-column {% if section.settings.ab_control %}ab-control{% endif %}"
+	style="
+		--background-color: {{ bg }};
+		{%- if section.settings.background_image != blank %}
+		--bg-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');
+		--bg-image-mobile: url('{{ section.settings.background_image_mobile | default: section.settings.background_image | image_url: width: 1000 }}');
+		--bg-position: {{ section.settings.background_position }};
+		--bg-position-mobile: {{ section.settings.background_position_mobile }};
+		{%- endif %}
+		--color: {{ section.settings.text_color }};
+		--direction: {{ section.settings.direction }};
+		--vertical: {{ section.settings.vertical }};
+		--horizontal: {{ section.settings.horizontal }};
+		--top: {{ section.settings.padding_top }}px;
+		--bottom: {{ section.settings.padding_bottom }}px;
+	"
+>
+	{%- if slides.size > 0 %}
+		<div class="img-slider-wrapper">
+			<div class="swiper-buttons medium-hide small-hide ">
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-prev media-swiper-button-prev-{{ section.id }}"
+					aria-label="Previous slide"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="8" height="16" viewBox="0 0 8 16" fill="none">
+	<path d="M7.18652 0.592773L0.900023 7.425C0.873504 7.45382 0.852271 7.48922 0.837729 7.52887C0.823186 7.56852 0.815665 7.61151 0.815665 7.655C0.815665 7.69848 0.823186 7.74147 0.837729 7.78112C0.852271 7.82077 0.873504 7.85618 0.900023 7.88499L7.18652 14.7178" stroke="#202020" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+				<button
+					type="button"
+					class="slide-button-wrapper swiper-button-next media-swiper-button-next-{{ section.id }}"
+					aria-label="Next slide"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="8" height="16" viewBox="0 0 8 16" fill="none">
+	<path d="M0.813477 15.4072L7.09998 8.575C7.1265 8.54618 7.14773 8.51078 7.16227 8.47113C7.17681 8.43148 7.18433 8.38849 7.18433 8.345C7.18433 8.30152 7.17681 8.25853 7.16227 8.21888C7.14773 8.17923 7.1265 8.14382 7.09998 8.11501L0.813476 1.28217" stroke="#202020" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+				</button>
+			</div>
+			<swiper-container
+				events-prefix="gallery-"
+				class="hero-column-swiper-media"
+				pagination="true"
+				navigation="true"
+				navigation-prev-el=".media-swiper-button-prev-{{ section.id }}"
+				navigation-next-el=".media-swiper-button-next-{{ section.id }}"
+				pagination-clickable="true"
+				observe="true"
+				observe-parents="true"
+				resize-observer="true"
+				direction="horizontal"
+				slides-per-view="1"
+				loop="true"
+				init="false"
+                a11y="false"
+			>
+				{%- for block in slides %}
+					<swiper-slide class="product-image" {{ block.shopify_attributes }}>
+						<picture>
+							<source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | default: block.settings.image | image_url: width: 1200 }}">
+							<img
+								class="product-featured-media"
+								src="{{ block.settings.image | image_url: width: 1800 }}"
+								alt="{{ block.settings.alt | default: block.settings.image.alt | escape }}"
+								width="900"
+								height="900"
+							>
+						</picture>
+					</swiper-slide>
+				{%- endfor %}
+			</swiper-container>
+			{%- if section.settings.show_savings and product and product.compare_at_price > product.price %}
+				<span class="starter-kit__discount text-20 text-16-mobile">{{ section.settings.savings_label }}
+	<span class="price-a-b-control">{{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+</span>
+			{%- endif %}
+		</div>
+	{%- elsif section.settings.image != blank %}
+			<div class="column image-container">
+				<picture>
+					<source
+						media="(max-width: 749px)"
+						srcset="{{ section.settings.image_mobile | default: section.settings.image | image_url: width: 749 }}"
+					>
+					<img
+						loading="eager"
+						src="{{ section.settings.image | image_url: width: 960 }}"
+						width="{{ section.settings.image.width }}"
+						height="{{ section.settings.image.height }}"
+						alt="{{ section.settings.image.alt | escape }}"
+					>
+				</picture>
+			</div>
+	{%- endif %}
+		<div class="column content-container page-width {{ section.settings.text_alignment }}">
+			{%- for block in section.blocks -%}
+				{%- case block.type -%}
+					{%- when 'text' -%}
+						{%- liquid
+							assign txt = block.settings.text
+							case block.settings.source
+								when 'product_title'
+									assign txt = product.title
+								when 'collection_title'
+									assign txt = collection.title
+							endcase
+						-%}
+							<{{ block.settings.tag }}
+						class="text-block ls-minus-001 {{ block.settings.font }} "
+						style="
+							--size: {{ block.settings.size }}px;
+							--mobile-size: {{ block.settings.mobile_size }}px;
+							--line-height: {{ block.settings.line_height }};
+							--margin-bottom: {{ block.settings.margin_bottom }}px;
+						"
+						{{ block.shopify_attributes }}
+							>
+              			    	{{ txt }}
+										</{{ block.settings.tag }}>
+					{%- when 'button' %}
+								<a
+									href="{{ block.settings.link }}"
+									class="
+										button {{ block.settings.style }}
+									"
+										style="--margin-bottom: {{ block.settings.margin_bottom }}px;"
+									{{ block.shopify_attributes }}
+								>
+									{{ block.settings.label }}
+								</a>
+				{%- endcase -%}
+			{%- endfor %}
+		</div>
+</div>
+<script src="{{ 'read-more-text.js' | asset_url }}" defer="defer"></script>
+<script defer>
+	{%- if slides.size > 0 %}
+		const swiperContainer = document.querySelector('#shopify-section-{{ section.id }} .img-slider-wrapper .hero-column-swiper-media');
+		swiperContainer.initialize();
+	{%- endif %}
+</script>
+{% schema %}
+{
+  "name": "Hero columns",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)" },
+    { "type": "color", "id": "background_color", "label": "Background colour", "default": "#ede4db" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image (desktop)" },
+    { "type": "image_picker", "id": "background_image_mobile", "label": "Background image (mobile)" },
+    { "type": "text", "id": "background_position", "label": "Background position (desktop)", "default": "center" },
+    { "type": "text", "id": "background_position_mobile", "label": "Background position (mobile)", "default": "center" },
+    { "type": "color", "id": "text_color", "label": "Text colour", "default": "#231f20" },
+    { "type": "select", "id": "direction", "label": "Columns direction", "default": "row", "options": [
+      { "value": "row", "label": "Image first" }, { "value": "row-reverse", "label": "Text first" }
+    ] },
+    { "type": "select", "id": "vertical", "label": "Vertical alignment", "default": "center", "options": [
+      { "value": "flex-start", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Bottom" }
+    ] },
+    { "type": "select", "id": "horizontal", "label": "Horizontal alignment", "default": "center", "options": [
+      { "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }
+    ] },
+    { "type": "select", "id": "text_alignment", "label": "Text alignment", "default": "text-center", "options": [
+      { "value": "", "label": "Left" }, { "value": "text-center", "label": "Center" }
+    ] },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 16 },
+    { "type": "checkbox", "id": "ab_control", "label": "A/B control group class", "default": false },
+    { "type": "header", "content": "Product image slider" },
+    { "type": "checkbox", "id": "show_savings", "label": "Show savings (product compare at price - price)", "default": true },
+    { "type": "text", "id": "savings_label", "label": "Savings label", "default": "Save" }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Text" },
+        { "type": "select", "id": "source", "label": "Text source", "default": "custom", "options": [
+          { "value": "custom", "label": "Text above" }, { "value": "product_title", "label": "Product title" }, { "value": "collection_title", "label": "Collection title" }
+        ] },
+        { "type": "select", "id": "tag", "label": "HTML tag", "default": "p", "options": [
+          { "value": "p", "label": "Paragraph" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }
+        ] },
+        { "type": "select", "id": "font", "label": "Font", "default": "abc-whyte-book", "options": [
+          { "value": "abc-whyte-book", "label": "ABC Whyte Book" }, { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" }, { "value": "moret-book", "label": "Moret Book" }
+        ] },
+        { "type": "range", "id": "size", "label": "Font size (desktop)", "min": 8, "max": 80, "step": 1, "unit": "px", "default": 16 },
+        { "type": "range", "id": "mobile_size", "label": "Font size (mobile)", "min": 8, "max": 80, "step": 1, "unit": "px", "default": 16 },
+        { "type": "text", "id": "line_height", "label": "Line height", "default": "1.1" },
+        { "type": "range", "id": "margin_bottom", "label": "Margin bottom", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 10 }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "style", "label": "Style", "default": "button--secondary", "options": [
+          { "value": "button--primary", "label": "Primary" }, { "value": "button--secondary", "label": "Secondary" }
+        ] },
+        { "type": "range", "id": "margin_bottom", "label": "Margin bottom", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 10 }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Slider image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Hero columns" } ]
+}
+{% endschema %}

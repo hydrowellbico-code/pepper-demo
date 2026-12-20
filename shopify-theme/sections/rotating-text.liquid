@@ -1,0 +1,113 @@
+
+  <style data-shopify>
+    #shopify-section-{{ section.id }} .custom_marquee__group,
+    #shopify-section-{{ section.id }} .custom_marquee__group *{
+      color: {{ section.settings.text_color }};
+      font-size: {{ section.settings.font_size_desktop }}px;
+    }
+    #shopify-section-{{ section.id }}{
+      background:  {{ section.settings.background }};
+    }
+    @media(max-width: 749px){
+      #shopify-section-{{ section.id }} .custom_marquee__group,
+      #shopify-section-{{ section.id }} .custom_marquee__group *{
+        font-size: {{ section.settings.font_size_mobile }}px;
+        color: {{ section.settings.text_color_mobile }};
+      }
+      #shopify-section-{{ section.id }}{
+      background:  {{ section.settings.background_mobile }};
+      }
+    }
+    /* ADDING THE CSS HERE AS THE MAIN CSS IS CURRENTLY MINIFIED */
+    .custom_marquee_holder{
+      --space: 2rem;
+      display: grid;
+      align-content: center;
+      overflow: hidden;
+      gap: var(--space);
+      width: 100%;
+      height: {{ section.settings.height }}px;
+    }
+    .custom_marquee {
+      --duration: 60s;
+      --gap: var(--space);
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+      gap: var(--gap);
+    }
+    .custom_marquee__group {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--gap);
+      min-width: 100%;
+      animation: scroll var(--duration) linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .custom_marquee__group {
+        animation-play-state: paused;
+      }
+    }
+    .custom_marquee--reverse .marquee__group {
+      animation-direction: reverse;
+      animation-delay: calc(var(--duration) / -2);
+    }
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(-100% - var(--gap)));
+      }
+    }
+  </style>
+  <div class="custom_marquee_holder">
+    <div class="custom_marquee{% if section.settings.reverse %} custom_marquee--reverse{% endif %}">
+      {%- for i in (1..2) %}
+        <div
+          class="custom_marquee__group"
+          style="--duration: {{ section.settings.duration }}s"
+        >
+          {%- for block in section.blocks %}
+            <div class="{{ block.settings.text_classes }}" {{ block.shopify_attributes }}>
+              <span>{{ block.settings.text }}</span>
+            </div>
+          {%- endfor %}
+        </div>
+      {%- endfor %}
+    </div>
+  </div>
+
+{% schema %}
+{
+  "name": "Rotating text",
+  "tag": "div",
+  "class": "shopify-section-rotating-text",
+  "settings": [
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#fafafa" },
+    { "type": "color", "id": "text_color_mobile", "label": "Text color mobile", "info": "Leave empty to keep the desktop color" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#231f20" },
+    { "type": "color", "id": "background_mobile", "label": "Background mobile", "info": "Leave empty to keep the desktop background" },
+    { "type": "range", "id": "font_size_desktop", "label": "Font size desktop", "min": 8, "max": 60, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "font_size_mobile", "label": "Font size mobile", "min": 8, "max": 60, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "height", "label": "Bar height", "min": 20, "max": 120, "step": 1, "unit": "px", "default": 56 },
+    { "type": "range", "id": "duration", "label": "Scroll duration", "min": 5, "max": 100, "step": 1, "unit": "s", "default": 60 },
+    { "type": "checkbox", "id": "reverse", "label": "Reverse direction", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "INTIMATES FOR AA-B CUPS" },
+        { "type": "text", "id": "text_classes", "label": "Font classes", "default": "abc-whyte-bold text-12-mobile text-uppercase ls-004" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Rotating text", "blocks": [ { "type": "text" }, { "type": "text" }, { "type": "text" }, { "type": "text" } ] }
+  ]
+}
+{% endschema %}

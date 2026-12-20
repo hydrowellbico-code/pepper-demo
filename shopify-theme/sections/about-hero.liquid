@@ -1,0 +1,60 @@
+{{ 'text-slides.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+#shopify-section-{{ section.id }} .hero-slider__holder{
+	 background-color: {{ section.settings.background_color }};
+	 padding: {{ section.settings.padding }}px 0;
+	}
+	#shopify-section-{{ section.id }} .hero-slider__holder *{
+		color: {{ section.settings.text_color }};
+	}
+{%- endstyle -%}
+<div class="hero-slider__holder">
+	<div class="hero-slider page-width">
+		{%- if section.settings.upper_title != blank -%}
+			<h3 class="hero-upper-title">{{ section.settings.upper_title }}</h3>
+		{%- endif -%}
+		<swiper-container
+				class="title-slider"
+				slides-per-view="1"
+				loop="true"
+				autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
+				effect="fade"
+				crossFade="true"
+				speed="{{ section.settings.speed }}"
+				centered-slides="true"
+			>
+			{%- for block in section.blocks -%}
+				<swiper-slide {{ block.shopify_attributes }}>
+						<h2 class="hero-lower-title">
+							{{ block.settings.title }}
+						</h2>
+					</swiper-slide>
+			{%- endfor -%}
+		</swiper-container>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "About hero (text slider)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "upper_title", "label": "Upper title", "default": "Because you are perfectly enough" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#425e48" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#fafafa" },
+    { "type": "range", "id": "padding", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Vertical padding", "default": 55 },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "speed", "min": 100, "max": 3000, "step": 100, "unit": "ms", "label": "Transition speed", "default": 1000 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "About hero (text slider)" }]
+}
+{% endschema %}

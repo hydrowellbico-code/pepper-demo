@@ -1,0 +1,231 @@
+{%- comment -%}
+  "Find My Size" button + size chart modal of the product form.
+  size_chart = metaobject "size_chart":
+    title (single line text), left_label (single line text, e.g. "Under bust"), tables (list of "size_chart_table"
+    metaobjects: chart_title, inch (json), cm (json) — json = {"headers": [...], "rows": [[...]], "left_title": "…"}),
+    description (rich text), measure_video (video file), measure_text (rich text),
+    measure_steps (list of "size_chart_step" metaobjects: title, text (rich text), image)
+  Params: product, size_chart, display_title
+{%- endcomment -%}
+{%- assign tables = size_chart.tables.value -%}
+{%- assign first_table = tables | first -%}
+	<modal-opener
+		class="no-js-hidden "
+		data-modal="#size-chart-modal-{{ product.id }}"
+	>
+		<button
+			class="size_chart_btn link text-12 abc-whyte-bold text-no-transform"
+			type="button"
+			aria-haspopup="dialog"
+			data-producttitle="{{ display_title | escape }}"
+			aria-label="Find My Size"
+		>
+			<span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<rect x="0.5" y="4.5" width="15" height="7" rx="0.5" stroke="#202020"/>
+	<path d="M6 5H7V7.5C7 7.77614 6.77614 8 6.5 8C6.22386 8 6 7.77614 6 7.5V5Z" fill="#202020"/>
+	<path d="M3 5H4V7.5C4 7.77614 3.77614 8 3.5 8C3.22386 8 3 7.77614 3 7.5V5Z" fill="#202020"/>
+	<path d="M9 5H10V7.5C10 7.77614 9.77614 8 9.5 8C9.22386 8 9 7.77614 9 7.5V5Z" fill="#202020"/>
+	<path d="M12 5H13V7.5C13 7.77614 12.7761 8 12.5 8C12.2239 8 12 7.77614 12 7.5V5Z" fill="#202020"/>
+</svg>
+</span>
+			<span>Find My Size</span>
+		</button>
+	</modal-opener>
+<modal-dialog
+	id="size-chart-modal-{{ product.id }}"
+	class="size-chart-modal modal size-chart-table-modal-content modal-wrapper-{{ first_table.system.handle }}"
+>
+	<div
+		class="modal-wrapper rounded-12"
+		role="dialog"
+		aria-label=""
+		aria-modal="true"
+		tabindex="-1"
+	>
+			<div class="title-pills-close-container">
+				<div class="title-pills-wrapper">
+					<h2 class="size_fit_title abc-whyte-book text-20">Size & Fit</h2>
+					<div class="pills-container">
+						<button class="size-chart-pill-button  abc-whyte-book text-12 active" data-template="chart">
+							Size Chart
+						</button>
+						<button class="size-chart-pill-button  abc-whyte-book text-12" data-template="calculator">
+							Size Calculator
+						</button>
+						<button class="size-chart-pill-button abc-whyte-book text-12" data-template="measure">
+							How to Measure
+						</button>
+						<button class="size-chart-pill-button  abc-whyte-book text-12" data-template="conversion">
+							International Size Conversion
+						</button>
+					</div>
+				</div>
+				<button
+					class="modal-close link"
+					id="ModalClose-size-chart-modal-{{ product.id }}"
+					type="button"
+					aria-label="Close"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <g clip-path="url(#clip0_260_696)">
+    <line x1="14.5188" y1="1.51879" x2="1.51881" y2="14.5188" stroke="black"/>
+    <line x1="14.5764" y1="14.5188" x2="1.57638" y2="1.51879" stroke="black"/>
+    </g>
+    <defs>
+    <clipPath id="clip0_260_696">
+    <rect width="16" height="16" fill="white"/>
+    </clipPath>
+    </defs>
+    </svg>
+				</button>
+			</div>
+		<div class="modal-content">
+			<div class="size-chart--template-calculator hidden">
+{% render 'pdp-size-calculator' %}
+			</div>
+			<div class="size-chart--template-measure hidden"></div>
+		<div class="size-chart-tables-holder">
+			{%- if size_chart.title != blank %}
+				<h2 class="size_chart_table_title abc-whyte-bold">{{ size_chart.title.value }}</h2>
+			{%- endif %}
+			{%- for table in tables %}
+				{%- liquid
+					assign suffix = ''
+					if forloop.index > 1
+						assign suffix = forloop.index | prepend: '-'
+					endif
+				-%}
+	<chart-buttons-wrapper
+		class="chart-buttons-wrapper size-chart--template-chart{% unless forloop.first %} secondary-size-chart{% endunless %}"
+		data-size-chart-table-inch-id="size-chart-table-inch{{ suffix }}"
+		 data-size-chart-table-cm-id="size-chart-table-cm{{ suffix }}"
+		 data-size-chart-table-toggle-switch-id="toggleSwitch"
+		>
+		<div class="size_chart_title_and_selector">
+			<div class="text-14 text-no-transform fw-700 chart-title">{{ table.chart_title.value }}</div>
+			<div class="size_chart_selector small-hide">
+				<button class="abc-whyte-book size_chart_selector_btn inch active">IN</button>
+				<button class="abc-whyte-book size_chart_selector_btn cm ">CM</button>
+			</div>
+			<div class="btn-container large-up-hide medium-hide">
+				<input
+					type="checkbox"
+					id="toggleSwitch"
+					class="toggle-switch-checkbox"
+				>
+				<label for="toggleSwitch" class="toggle-switch-label"></label>
+				<p class="abc-whyte-book toggle-btn toggle-inch text-12 fw-700 active">IN</p>
+				<p class="abc-whyte-book toggle-btn toggle-cm text-12 fw-700 ">CM</p>
+			</div>
+		</div>
+		{%- if forloop.first and size_chart.left_label != blank %}
+		<div class="left-item-in-table text-14 fw-700 lh-12">{{ size_chart.left_label.value }}</div>
+		{%- endif %}
+		<size-chart-tables class="size_chart_table_holder tables-overflow table-wrapper">
+{% render 'pdp-size-chart-table', data: table.inch.value, type: 'inch', handle: table.system.handle, suffix: suffix %}
+{% render 'pdp-size-chart-table', data: table.cm.value, type: 'cm', handle: table.system.handle, suffix: suffix %}
+		</size-chart-tables>
+	</chart-buttons-wrapper>
+<script></script>
+			{%- endfor %}
+		</div>
+		{%- if size_chart.description != blank %}
+		<div class="size-chart-description size-chart--template-chart size-chart--template-calculator">
+			<div class="size-chart">
+					<div class="size_chart_table_desc abc-whyte-book text-12">{{ size_chart.description | metafield_tag }}</div>
+				</div>
+			</div>
+		{%- endif %}
+		<div class="size-conversion-table-container size-chart--template-conversion hidden">
+			{% render 'pdp-size-conversion-table' %}
+		</div>
+		<div class="size-chart--template-measure hidden">
+		{%- assign measure_video = size_chart.measure_video.value %}
+		{%- if measure_video != blank %}
+	<div class="collection-hero-video">
+		<div class="content-wrapper">
+			<video-player class="video-container" data-controls="true">
+				{%- assign video_poster = measure_video.preview_image | img_url: '1080x' %}
+				{%- # theme-check-disable ImgWidthAndHeight -%}
+				<video playsinline="playsinline" loop="loop" lazy="true" preload="metadata" poster="{{ video_poster }}">{%- for source in measure_video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="video/mp4">{%- break -%}{%- endif -%}{%- endfor -%}<img src="{{ video_poster }}"></video>
+{%- # theme-check-enable ImgWidthAndHeight -%}
+			</video-player>
+		</div>
+	</div>
+		{%- endif %}
+		{%- if size_chart.measure_text != blank %}
+	<div class="size-chart-measure-content richtext-wrapper text-center text-mobile-left">
+		{{ size_chart.measure_text | metafield_tag }}
+	</div>
+		{%- endif %}
+		{%- assign steps = size_chart.measure_steps.value %}
+		{%- if steps.size > 0 %}
+	<div class="image-chart-text-badge-wrapper large-page-width">
+		<div class="section_container">
+			<div
+				class="img-tags-container"
+			>
+				{%- for step in steps %}
+					<div
+						class="img-text-tag-wrapper "
+					>
+							<div class="text-tag-wrapper richtext-wrapper">
+								<div class="step-content-wrapper">
+										<div class="step-number-wrapper abc-whyte-bold lh-14 text-18">
+											{{ forloop.index }}
+										</div>
+											<h3 class="text-wrapper medium-hide large-up-hide">
+												{{ step.title.value }}
+											</h3>
+								</div>
+								<div
+									class="text-wrapper richtext-wrapper lh-12 "
+								>
+										<h3 class="text-wrapper small-hide">
+											{{ step.title.value }}
+										</h3>
+										{{ step.text | metafield_tag }}
+								</div>
+							</div>
+							<div class="image-wrapper">
+								<img
+									loading="lazy"
+									src="{{ step.image.value | image_url: width: 1000 }}"
+									alt=""
+									width=""
+									height=""
+								>
+							</div>
+					</div>
+				{%- endfor %}
+			</div>
+		</div>
+	</div>
+		{%- endif %}
+		</div>
+		</div>
+	</div>
+</modal-dialog>
+<script>
+	(function () {
+		const modalDialogs = document.querySelectorAll('[id^="size-chart-modal-"]');
+		const updateModalContent = (e, wrapper) => {
+			const pillButtons = wrapper.querySelectorAll('.size-chart-pill-button');
+			pillButtons.forEach((el) => {
+				el.classList.toggle('active', el === e.target);
+ 			});
+			wrapper.querySelectorAll(`[class*='size-chart--template-']`).forEach((el) => {
+				el.classList.toggle('hidden', !el.classList.contains(`size-chart--template-${e.target.dataset.template}`));
+  			});
+		};
+		modalDialogs.forEach((el) => {
+			const modalWrapper = el.querySelector('.modal-wrapper');
+			const pillButtons = modalWrapper.querySelectorAll('.size-chart-pill-button');
+			pillButtons.forEach((el) => {
+				el.addEventListener('click', (e) => {
+					updateModalContent(e, modalWrapper);
+				});
+			});
+		});
+	})();
+</script>

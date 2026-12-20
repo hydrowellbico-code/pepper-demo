@@ -1,0 +1,367 @@
+{%- comment -%}
+  Collection product grid: breadcrumbs, filter panel (blocks: filter groups + facets), and the grid shell that
+  assets/subcollection.js fills from `?section_id=api-collection` (sections/api-collection.liquid).
+  Filtering: assets/facets.js re-renders #ProductGridContainer with `?section_id=<this section>&<filters>`; the
+  sub-collection element then copies the URL filters into cart attributes and reloads api-collection.
+  Facet ids are the ids of the "filter" metaobjects referenced by the products (product.metafields.custom.filters).
+{%- endcomment -%}
+{%- liquid
+  assign sid = section.id
+  assign show_filters = section.settings.show_filters
+  if collection.metafields.custom.show_filters.value == true
+    assign show_filters = true
+  endif
+  assign hidden_filters = collection.metafields.custom.hidden_filters.value | split: ','
+  assign facet_ids = ''
+  for block in section.blocks
+    if block.type == 'facet'
+      assign input_name = block.settings.input_name | default: block.settings.filter_id
+      assign facet_ids = facet_ids | append: '","' | append: input_name
+    endif
+  endfor
+  assign facet_ids = facet_ids | remove_first: '","'
+-%}
+{%- style -%}
+.section-{{ sid }}-padding {
+	  padding-top: {{ section.settings.padding_top_mobile }}px;
+	  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	}
+	#shopify-section-{{ sid }}.section.product-grid-section{
+		background-color: {{ section.settings.background_color }}
+	}
+	#shopify-section-{{ sid }} .product-grid-container .card__content *:not(.sale-string):not(.price-item--sale):not(.swim-sale-badge){
+		color: {{ section.settings.text_color }};
+	}
+	#shopify-section-{{ sid }} .product-grid-container .icon-chevron-right path,
+	#shopify-section-{{ sid }} .product-grid-container .icon-chevron-left path{
+		stroke: {{ section.settings.text_color }};
+	}
+	@media screen and (min-width: 750px) {
+	  .section-{{ sid }}-padding {
+	    padding-top: {{ section.settings.padding_top }}px;
+	    padding-bottom: {{ section.settings.padding_bottom }}px;
+	  }
+	}
+	@media screen and (min-width: 990px) {
+	}
+	@media screen and (max-width: 989px){
+		#shopify-section-{{ sid }}  .collection-filters-container .collection_filters_labels,
+		#shopify-section-{{ sid }} facet-filters-form .facet_form__headline{
+			border-bottom: 1px solid {{ section.settings.filters_border_color }};
+		}
+	}
+{%- endstyle -%}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+<div
+	class="collection-new-filters main-collection-product-grid section-{{ sid }}-padding page-width {% unless show_filters %}no-filters{% endunless %} template-{{ template.suffix }}"
+		id=""
+>
+	{%- if section.settings.show_breadcrumbs -%}
+		<div class="collection-breadcrumbs">
+<div
+	class="pepper-breadcrumbs breadcrumbs text-12 ls-005    "
+	role="navigation"
+	aria-label="Pepper Breadcrumbs"
+>
+	<div>
+		<a href="{{ shop.url }}" title="{{ section.settings.home_label | escape }}">{{ section.settings.home_label }}</a>
+	</div>
+		<div>
+				<a href="{{ section.settings.all_link }}" title="{{ section.settings.all_title | escape }}">{{ section.settings.all_label }}</a>
+		</div>
+		{%- assign parent = section.settings.parent_collection -%}
+		{%- if parent != blank -%}
+				<div>
+					<a href="{{ parent.url }}" title="{{ parent.title | escape }}">{{ parent.title }}</a>
+				</div>
+		{%- endif -%}
+			<div>
+				<a href="{{ collection.url }}" title="{{ collection.title | escape }}">{{ collection.title }}</a>
+			</div>
+</div>
+		</div>
+	{%- endif -%}
+	{%- if show_filters -%}
+<aside
+			id="CollectionFilters"
+			class="rounded-11 skeleton"
+			data-id="{{ sid }}"
+		>
+<collection-filters>
+	<div class="mobile-facet-actions flex-row large-up-hide">
+		<label
+			for="filter-toggler-{{ sid }}"
+			class="filter-toggler-label filter-toggler-label-main flex-row align-center justify-center"
+			aria-label="{{ section.settings.filter_button_label | escape }}"
+		>
+			{%- render 'collection-icon-filter' -%}
+		</label>
+		<div class="filter-group-labels">
+			<div class="filter-labels js"></div>
+			<div class="group-labels">
+				{%- for block in section.blocks -%}
+					{%- if block.type == 'group' -%}
+					<label
+						for="filter-toggler-{{ sid }}"
+						class="filter-toggler-label"
+						aria-label="{{ section.settings.filter_button_label | escape }}"
+						data-group-toggler="{{ block.settings.group_id }}"
+						{{ block.shopify_attributes }}
+					>
+						{{ block.settings.title }}
+					</label>
+					{%- endif -%}
+				{%- endfor -%}
+			</div>
+		</div>
+	</div>
+	<input type="checkbox" id="filter-toggler-{{ sid }}" name="filter-toggler" class="facets__checkbox" aria-label="Toggle filters">
+	<div class="collection-filters-overlay js-filters-close"></div>
+	<div class="collection-filters-container rounded-11">
+		<div id="Digioh_quiz_button"></div>
+		<facet-filters-form>
+			<form
+				id="FacetFiltersForm"
+			><div class="facets_container flex-col">
+					<div class="facet_form__headline">
+						<div class="flex-row align-center justify-between">
+							<h2 class="abc-whyte-bold text-16 color-inherit">{{ section.settings.filters_heading }}</h2>
+							<button
+								class="link js-filters-close large-up-hide"
+								id="filter-close-button"
+								type="button"
+								aria-label="{{ 'accessibility.close' | t }}"
+							>
+								<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" role="presentation" class="icon icon-close">
+  <path d="M1 1L20 20" stroke="black"></path>
+  <path d="M20 1L1 20" stroke="black"></path>
+</svg>
+							</button>
+						</div>
+						<div class="abc-whyte-book text-14 js-item-count"></div>
+					</div>
+					<div class="filter-container">
+					{%- assign group_index = 0 -%}
+					{%- assign group_open = false -%}
+					{%- for block in section.blocks -%}
+						{%- if block.type == 'group' -%}
+							{%- if group_open -%}
+						</div>
+					</div>
+							{%- endif -%}
+							{%- assign group_index = group_index | plus: 1 -%}
+							{%- assign group_open = true -%}
+							{%- assign facet_index = 0 -%}
+					<input type="checkbox" id="Filter-{{ group_index }}" class="facets__checkbox group_checkbox" checked>
+					<label
+						for="Filter-{{ group_index }}"
+						class="filter-group-label abc-whyte-book text-14 flex-row justify-between align-center"
+						tabindex="0"
+						aria-label="{{ block.settings.title | escape }}"
+						data-index="filter-{{ group_index }}"
+						data-group="{{ block.settings.group_id }}"
+						{{ block.shopify_attributes }}
+					>
+						<span>{{ block.settings.title }}</span>
+						<div class="chevron">
+							<svg width="16" height="9" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M15.1414 1.07107L8.07031 8.14214L0.999245 1.07107" stroke="#202020"/>
+							</svg>
+						</div>
+					</label>
+					<div
+						class="filter-group-content"
+						data-group-content="{{ block.settings.group_id }}"
+					>
+						<div class="filter-group-facets flex-col">
+						{%- elsif block.type == 'facet' and hidden_filters contains block.settings.filter_id -%}
+							{%- comment -%} facet hidden for this collection (collection metafield custom.hidden_filters) {%- endcomment -%}
+						{%- elsif block.type == 'facet' -%}
+							{%- assign facet_index = facet_index | plus: 1 -%}
+							{%- assign input_name = block.settings.input_name | default: block.settings.filter_id -%}
+								<div
+									class="filter-facets"
+									data-filter="{{ block.settings.filter_id }}"
+									{{ block.shopify_attributes }}
+								>
+									{%- if block.settings.label != blank -%}
+										<div
+											class="filter-option-label abc-whyte-bold text-14 flex-row justify-between align-center"
+										>
+											{{ block.settings.label }}
+										</div>
+									{%- endif -%}
+									<div
+										class="filter-options {{ block.settings.display }}"
+										id="filter-{{ facet_index }}"
+										{%- if block.settings.dynamic_id != blank %}
+											data-dynamic="{{ block.settings.dynamic_id }}"
+										{%- endif %}
+									>
+									{%- assign option_lines = block.settings.options | newline_to_br | split: '<br />' -%}
+									{%- assign option_index = 0 -%}
+									{%- for line in option_lines -%}
+										{%- assign line = line | strip -%}
+										{%- if line != blank -%}
+											{%- assign option_index = option_index | plus: 1 -%}
+											{%- assign option_id = line | split: ':' | first | strip -%}
+											{%- assign option_prefix = option_id | append: ':' -%}
+											{%- assign option_value = line | remove_first: option_prefix | strip -%}
+	<div data-name="{{ option_id }}" data-value="{{ option_value | escape }}" class="hidden">
+		<input
+			class="facets__checkbox"
+			type="checkbox"
+			name="{{ input_name }}"
+			value="{{ option_value | escape }}"
+			id="Filter-{{ input_name }}-{{ option_index }}"
+			tabindex="-1"
+		>
+		<label
+			for="Filter-{{ input_name }}-{{ option_index }}"
+			class="filter-option justify-center text-14 flex-row align-center"
+			tabindex='0'
+		>
+			<span class="icon-container flex-row justify-center align-center"> {% render 'collection-icon-tick' %} </span>
+			<span class="text-center">{{ option_value }}</span>
+		</label>
+	</div>
+										{%- endif -%}
+									{%- endfor -%}
+									</div>
+								</div>
+						{%- endif -%}
+					{%- endfor -%}
+					{%- if group_open -%}
+						</div>
+					</div>
+					{%- endif -%}
+					</div>
+					<div class="facet_actions">
+						<div class="facet-labels-wrapper">
+							<div class="labels-actions-wrapper">
+								<facet-labels
+									class="collection_filters_labels flex-row align-center justify-start js-remove-labels"
+								></facet-labels>
+								<div class="facet_actions__footer flex-row align-center justify-center">
+									<button
+										class="no-js-hidden button abc-whyte-bold js-submit-button large-up-hide"
+									>
+										{{ section.settings.show_results_label }}
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+</form>
+		</facet-filters-form>
+	</div>
+	<script type="application/ld+json">
+		[{% if facet_ids != blank %}"{{ facet_ids }}"{% endif %}]
+	</script>
+</collection-filters>
+		</aside>
+	{%- endif -%}
+<div
+		class="product-grid-container "
+		id="ProductGridContainer"
+	>
+			<script src="{{ 'product-swatches.js' | asset_url }}" defer="defer"></script>
+			<script src="{{ 'subcollection.js' | asset_url }}" defer="defer"></script>
+			<div
+				class="collection-grid gap-normal"
+				data-id="{{ sid }}"
+				style="--grid-desktop: {{ section.settings.columns_desktop }}; --grid-mobile: {{ section.settings.columns_mobile }}"
+			>
+<sub-collection data-url="{{ collection.url }}">
+	<div class="loader-skeleton a-b-control">
+	<div class="grid-items">
+		{%- for i in (1..section.settings.columns_desktop) %}
+			<div class="rounded-11 skeleton{% if i > 2 %} small-hide{% endif %}"></div>
+		{%- endfor %}
+	</div>
+</div>
+<div class="loader-skeleton a-b-test-desktop">
+	<div class="grid-items">
+			<div class="rounded-11 skeleton"></div>
+			<div class="rounded-11 skeleton"></div>
+			<div class="rounded-11 skeleton small-hide"></div>
+			<div class="rounded-11 skeleton small-hide"></div>
+	</div>
+</div>
+	<div class="collection-products js-products"></div>
+</sub-collection>
+				<div class="collection--empty">
+					<div class="title-wrapper center">
+						<h2 class="title title--primary">
+							{{ section.settings.empty_title }}<br>
+							{{ section.settings.empty_text }} <a class="underlined-link link" href="{{ collection.url }}">{{ section.settings.empty_link_label }}</a>
+						</h2>
+					</div>
+				</div>
+			</div>
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "tag": "div",
+  "class": "section product-grid-section",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns_desktop", "label": "Products per row on desktop", "min": 1, "max": 5, "step": 1, "default": 3 },
+    { "type": "select", "id": "columns_mobile", "label": "Products per row on mobile", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#f4f2ef" },
+    { "type": "color", "id": "text_color", "label": "Product text color", "default": "#231F20" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32 },
+    { "type": "header", "content": "Breadcrumbs" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "home_label", "label": "Home label", "default": "Home" },
+    { "type": "text", "id": "all_label", "label": "Shop all label", "default": "All" },
+    { "type": "text", "id": "all_title", "label": "Shop all link title", "default": "Shop All" },
+    { "type": "url", "id": "all_link", "label": "Shop all link" },
+    { "type": "collection", "id": "parent_collection", "label": "Parent collection" },
+    { "type": "header", "content": "Filters" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "default": true },
+    { "type": "text", "id": "filters_heading", "label": "Filters heading", "default": "Filters" },
+    { "type": "text", "id": "filter_button_label", "label": "Filter button accessible label", "default": "Filter dropdown button" },
+    { "type": "text", "id": "show_results_label", "label": "Show results button", "default": "Show Results" },
+    { "type": "text", "id": "filters_border_color", "label": "Filter separator color (mobile)", "default": "#ffffff26" },
+    { "type": "header", "content": "Empty state" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "No products found" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Use fewer filters or" },
+    { "type": "text", "id": "empty_link_label", "label": "Link label", "default": "remove all" }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Filter group",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Size" },
+        { "type": "text", "id": "group_id", "label": "Group id", "info": "Id of the filter group metaobject" }
+      ]
+    },
+    {
+      "type": "facet",
+      "name": "Filter",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "filter_id", "label": "Filter id", "info": "Id of the filter metaobject" },
+        { "type": "text", "id": "input_name", "label": "Parameter name", "info": "Filter id used in the URL; empty = filter id. Size and color filters: id of the size / color metaobject" },
+        { "type": "text", "id": "dynamic_id", "label": "Dynamic options id", "info": "Size / color filters: options are added by the grid from the products" },
+        { "type": "select", "id": "display", "label": "Display", "options": [
+          { "value": "Checkbox", "label": "Checkbox" },
+          { "value": "Square", "label": "Square" },
+          { "value": "Circle", "label": "Circle" }
+        ], "default": "Checkbox" },
+        { "type": "textarea", "id": "options", "label": "Options", "info": "One per line: <filter metaobject id>:<value>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection product grid" }]
+}
+{% endschema %}

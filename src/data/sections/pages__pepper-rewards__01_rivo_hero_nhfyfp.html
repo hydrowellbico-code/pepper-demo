@@ -1,0 +1,720 @@
+<div id="shopify-section-template--27830163308627__rivo_hero_nHfYFP" class="shopify-section al-hero-section"><style>#al-hero-template--27830163308627__rivo_hero_nHfYFP {
+    --al-bg: #f4f2ef;
+    --al-text: #ffffff;
+    --al-heading-font: 'Canela-Light', Georgia, serif;
+    --al-heading-weight: 300;
+    --al-em-font: 'Canela-LightItalic', Georgia, serif;
+    --al-em-style: italic;
+    --al-body-font: 'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-body-weight: 400;
+    --al-bold-font: 'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-bold-weight: 400;
+    --al-heading-tracking: -0.01em;
+    --al-eyebrow-color: #f4f2ef;
+    --al-eyebrow-size: 13px;
+    --al-btn-bg: #231f20;
+    --al-btn-text: #ffffff;
+    --al-btn-hover-bg: #C0DC29;
+    --al-btn-hover-text: #ffffff;
+    --al-btn-radius: 4px;
+    --al-btn-height: 48px;
+    --al-btn-size: 14px;
+    --al-btn-width: 200px;
+    --al-align: center;
+    --al-title-size: 52px;
+    --al-desc-size: 18px;
+    --al-measure: 560px;
+    --al-img-focus: 80% 50%;
+    --al-overlay: #231f20;
+    --al-overlay-opacity: 0.3;
+    --al-min-h: 560px;
+    --al-stack-gap: 20px;
+    --al-pad-top: 56px;
+    --al-pad-bottom: 40px;
+  }
+  @media (min-width: 750px) {
+    #al-hero-template--27830163308627__rivo_hero_nHfYFP {
+      --al-img-focus: 50% 50%;
+      --al-stack-gap: 28px;
+      --al-title-size: 120px;
+      --al-desc-size: 22px;
+      --al-min-h: 680px;
+      --al-pad-top: 112px;
+      --al-pad-bottom: 72px;
+    }
+  }
+
+  /* Reveal gate; the failsafe stops a JS error hiding the hero. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP { opacity: 0; animation: al-reveal-template--27830163308627__rivo_hero_nHfYFP .01s linear 1.5s forwards; }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-template--27830163308627__rivo_hero_nHfYFP { to { opacity: 1; } }
+
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: var(--al-min-h);
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-container { position: relative; width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+
+  /* Full bleed photo behind the content. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-hero-bg img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--al-img-focus);
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--al-overlay);
+    opacity: var(--al-overlay-opacity);
+  }
+
+  /* Width chain. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin),
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-lp-content,
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-banner-wrapper {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) { min-height: 0; }/* Let the photo show through Rivo's wrappers. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin),
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-lp-content,
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-banner-wrapper {
+    background: transparent;
+  }
+  /* Text on image replaces Rivo's Font Color while a photo is set. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) :is(.rivo-hero-title, .rivo-hero-title span, .rivo-hero-description) {
+    color: var(--al-text) !important;
+    -webkit-text-fill-color: var(--al-text);
+  }/* Rivo writes banner height inline. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin),
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-banner-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 0;
+    padding-bottom: 0;
+  }#al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-banner-media { display: none; }/* Rivo ships this one !important. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-banner-text {
+    background: none !important;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: var(--al-align);
+    gap: var(--al-stack-gap);
+  }
+
+  /* Size and alignment are ours; Rivo keeps colour. */
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-title {
+    width: 100%;
+    font-size: var(--al-title-size);
+    text-align: var(--al-align);
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    letter-spacing: var(--al-heading-tracking);
+    line-height: 1.02;
+    margin: 0;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-title :is(span) {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-title :is(em, i) {
+    font-family: var(--al-em-font);
+    font-style: var(--al-em-style);
+    font-weight: var(--al-heading-weight);
+  }
+
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-description {
+    max-width: var(--al-measure);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-desc-size);
+    line-height: 1.4;
+    text-align: var(--al-align);
+    margin: 0;
+  }
+
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--al-eyebrow-color);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: var(--al-eyebrow-size);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 20px;
+    width: 100%;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons > * { width: auto; flex: 0 0 auto; margin: 0; }
+  @media (min-width: 750px) {
+    #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons { column-gap: 20px; }
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons :is(.rivo-button, .al-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--al-btn-width);
+    max-width: 100%;
+    min-height: var(--al-btn-height);
+    padding: 0 24px;
+    background: var(--al-btn-bg);
+    color: var(--al-btn-text);
+    -webkit-text-fill-color: var(--al-btn-text);
+    border: 1px solid var(--al-btn-bg);
+    border-radius: var(--al-btn-radius);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: var(--al-btn-size);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons :is(.rivo-button, .al-btn):is(:hover, :focus-visible) {
+    background: var(--al-btn-hover-bg);
+    border-color: var(--al-btn-hover-bg);
+    color: var(--al-btn-hover-text);
+    -webkit-text-fill-color: var(--al-btn-hover-text);
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons .al-btn--outline:not(:hover):not(:focus-visible) {
+    background: transparent;
+    border-color: var(--al-text);
+    color: var(--al-text);
+    -webkit-text-fill-color: var(--al-text);
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP .al-hide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #al-hero-template--27830163308627__rivo_hero_nHfYFP :is(#rivo-lp-header, #rivo-lp-header-loggedin) .rivo-hero-buttons :is(p, div):has(> .al-btn) {
+    display: contents;
+  }
+
+  /* Rivo's join/sign-in popup lives outside the section; styled from this file only. */
+  html body #login-modal {
+    --al-m-bg: #f4f2ef;
+    --al-m-text: #231F20;
+    --al-m-heading-font: 'Canela-Light', Georgia, serif;
+    --al-m-heading-weight: 300;
+    --al-m-body-font: 'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-m-bold-font: 'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-m-bold-weight: 400;
+    --al-m-btn-bg: #231f20;
+    --al-m-btn-text: #ffffff;
+    --al-m-btn-hover-bg: #C0DC29;
+    --al-m-btn-hover-text: #ffffff;
+    --al-m-btn-radius: 4px;
+  }
+  html body #login-modal .rivo-modal__container {
+    position: relative;
+    width: calc(100% - 32px);
+    max-width: 480px;
+    padding: 56px 40px 44px;
+    background: var(--al-m-bg);
+    color: var(--al-m-text);
+    border-radius: 20px;
+    box-sizing: border-box;
+    font-family: var(--al-m-body-font);
+    text-align: center;
+  }
+  html body #login-modal .rivo-modal__header {
+    position: static;
+    display: block;
+    height: auto;
+    margin: 0 0 16px;
+    padding: 0;
+    text-align: center;
+  }
+  html body #login-modal .rivo-modal__title {
+    margin: 0;
+    padding: 0 24px;
+    font-family: var(--al-m-heading-font);
+    font-weight: var(--al-m-heading-weight);
+    font-size: 36px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--al-m-text);
+  }
+  html body #login-modal .rivo-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    color: var(--al-m-text);
+  }
+  html body #login-modal .rivo-modal__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--al-m-text);
+  }
+  html body #login-modal .rivo-modal-p {
+    margin: 0;
+    font-family: var(--al-m-body-font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--al-m-text);
+  }
+  html body #login-modal .rivo-modal-cta { display: flex; justify-content: center; width: 100%; margin: 4px 0 0; padding: 0; }
+  html body #login-modal a.rivo-modal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--al-m-btn-bg);
+    color: var(--al-m-btn-text);
+    -webkit-text-fill-color: var(--al-m-btn-text);
+    border: 0;
+    border-radius: var(--al-m-btn-radius);
+    box-sizing: border-box;
+    font-family: var(--al-m-bold-font);
+    font-weight: var(--al-m-bold-weight);
+    font-size: 14px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  html body #login-modal a.rivo-modal-button:is(:hover, :focus-visible) {
+    background: var(--al-m-btn-hover-bg);
+    color: var(--al-m-btn-hover-text);
+    -webkit-text-fill-color: var(--al-m-btn-hover-text);
+  }
+  html body #login-modal .rivo-modal-p a {
+    color: var(--al-m-text);
+    -webkit-text-fill-color: var(--al-m-text);
+    font-family: var(--al-m-body-font);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Earn, redeem and points popups: same card language, styled from this file only. */
+  html body .rivo-modal:not(#login-modal) {
+    --al-m-bg: #f4f2ef;
+    --al-m-text: #231F20;
+    --al-m-muted: rgba(35, 31, 32, 0.65);
+    --al-m-line: rgba(35, 31, 32, 0.18);
+    --al-m-heading-font: 'Canela-Light', Georgia, serif;
+    --al-m-heading-weight: 300;
+    --al-m-body-font: 'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-m-bold-font: 'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-m-bold-weight: 400;
+    --al-m-btn-bg: #231f20;
+    --al-m-btn-text: #ffffff;
+    --al-m-btn-hover-bg: #C0DC29;
+    --al-m-btn-hover-text: #ffffff;
+    --al-m-btn-radius: 4px;
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal__overlay { background: rgba(35, 31, 32, .55); }
+  html body .rivo-modal:not(#login-modal) .rivo-modal__container {
+    position: relative;
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: 56px 40px 40px;
+    background: var(--al-m-bg);
+    color: var(--al-m-text);
+    border-radius: 20px;
+    box-sizing: border-box;
+    font-family: var(--al-m-body-font);
+    text-align: center;
+  }
+  /* No title in this header, so it collapses and only the close button stays. */
+  html body .rivo-modal:not(#login-modal) .rivo-modal__header { height: 0; min-height: 0; margin: 0; padding: 0; border: 0; }
+  html body .rivo-modal:not(#login-modal) .rivo-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-title-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    border-radius: 50%;
+    border: 1px solid var(--al-m-line);
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-title-icon svg { width: 32px; height: 32px; }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-title-text { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-title {
+    margin: 0;
+    font-family: var(--al-m-heading-font);
+    font-weight: var(--al-m-heading-weight);
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-subtitle {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 8px 18px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-family: var(--al-m-bold-font);
+    font-weight: var(--al-m-bold-weight);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-body-content { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 0; border: 0; background: none; }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-p {
+    margin: 0;
+    font-family: var(--al-m-body-font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--al-m-text);
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-copy-coupon { display: flex; width: 100%; gap: 8px; margin: 0; }
+  html body .rivo-modal:not(#login-modal) input.rivo-coupon-code {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--al-m-line);
+    border-radius: var(--al-m-btn-radius);
+    background: #FFFFFF;
+    color: var(--al-m-text);
+    font-family: var(--al-m-body-font);
+    font-size: 15px;
+    letter-spacing: .06em;
+    text-align: center;
+  }
+  html body .rivo-modal:not(#login-modal) button.rivo-copy-button {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--al-m-text);
+    border-radius: var(--al-m-btn-radius);
+    background: none;
+    color: var(--al-m-text);
+    font-family: var(--al-m-bold-font);
+    font-weight: var(--al-m-bold-weight);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  html body .rivo-modal:not(#login-modal) .rivo-visit-product { margin: 0; font-size: 14px; color: var(--al-m-muted); }
+  html body .rivo-modal:not(#login-modal) .rivo-visit-product a { color: var(--al-m-text); text-decoration: underline; text-underline-offset: 3px; }
+  html body .rivo-modal:not(#login-modal) .rivo-modal-cta { display: flex; justify-content: center; width: 100%; margin: 4px 0 0; padding: 0; }
+  html body .rivo-modal:not(#login-modal) a.rivo-modal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--al-m-btn-bg);
+    color: var(--al-m-btn-text);
+    -webkit-text-fill-color: var(--al-m-btn-text);
+    border: 0;
+    border-radius: var(--al-m-btn-radius);
+    box-sizing: border-box;
+    font-family: var(--al-m-bold-font);
+    font-weight: var(--al-m-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s ease;
+  }
+  html body .rivo-modal:not(#login-modal) a.rivo-modal-button:is(:hover, :focus-visible) {
+    background: var(--al-m-btn-hover-bg);
+    color: var(--al-m-btn-hover-text);
+    -webkit-text-fill-color: var(--al-m-btn-hover-text);
+  }
+  /* Rivo hides the label on success; keep it hidden so only the checkmark shows. */
+  html body .rivo-modal:not(#login-modal) a.rivo-modal-button.rivo-success-button { -webkit-text-fill-color: transparent; }
+  @media (max-width: 480px) {
+    html body .rivo-modal:not(#login-modal) .rivo-modal__container { padding: 52px 24px 28px; }
+    html body .rivo-modal:not(#login-modal) .rivo-modal-title { font-size: 28px; }
+  }
+</style>
+
+
+<section id="al-hero-template--27830163308627__rivo_hero_nHfYFP" class="al-hero al--has-image"><div class="al-hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 749px)" sizes="100vw" srcset="/cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 750w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 1100w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 1500w">
+        <img src="/cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg" alt="" srcset="/cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 750w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 1100w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 1500w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 1800w, /cdn/shop/files/Pepper_Fall_Edit_Editorial.jpg 2400w" width="2400" height="1245" loading="eager" fetchpriority="high" sizes="100vw">
+      </picture>
+    </div><div class="al-container"><div id="shopify-block-AdHdmZkdRaHVjcVpOb__rivo_loyalty_rewards_referrals_lp_header_ThxytP" class="shopify-block shopify-app-block rivo-lp-section">
+
+<style>
+  :root {
+    --rivo-hero-banner-background-color: ;
+    --rivo-hero-banner-desktop-height: 400px;
+    --rivo-hero-banner-desktop-padding-top: 100px;
+    --rivo-hero-banner-desktop-brightness: 100%;
+    --rivo-hero-banner-desktop-text-align: left;
+    --rivo-hero-banner-desktop-background-color: #ffffff;
+    --rivo-hero-banner-desktop-text-color: #000000;
+    --rivo-hero-banner-card-desktop-position: left;
+    --rivo-hero-banner-title-desktop-font-size: 32px;
+    --rivo-hero-banner-subtitle-desktop-font-size: 16px;
+    --rivo-hero-banner-text-container-desktop-max-width: 100%;
+    --rivo-hero-banner-text-padding: 15px;
+    --rivo-hero-banner-text-container-desktop-button-gap: 10px;
+
+    --rivo-hero-banner-mobile-brightness: 100%;
+    --rivo-hero-banner-mobile-padding-top: 50px;
+    --rivo-hero-banner-mobile-height: 400px;
+    --rivo-hero-banner-mobile-text-align: left;
+    --rivo-hero-banner-mobile-background-color: #ffffff;
+    --rivo-hero-banner-mobile-text-color: #000000;
+    --rivo-hero-banner-title-mobile-font-size: 32px;
+    --rivo-hero-banner-subtitle-mobile-font-size: 16px;
+    --rivo-hero-banner-text-container-mobile-button-gap: 10px;
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="rivo-lp-header" class="rivo-mobile-banner-stacked rivo-program-type-loyalty" style="background: inherit;">
+  
+    <div class="rivo-hero-banner-media">
+      <img src="/cdn/shop/t/1/assets/default-image-min.jpg" width="auto" height="auto" alt="Loyalty Program" />
+    </div>
+  
+  <div class="rivo-lp-content page-width">
+    <div class="
+      
+      rivo-hero-banner-wrapper
+      rivo-desktop-justify-left
+      rivo-desktop-text-align-left
+      rivo-mobile-justify-left
+      rivo-mobile-text-align-left
+    ">
+      <div class="rivo-hero-banner-text">
+        
+          <h1 class="rivo-hero-title">
+            Pepper Perks
+          </h1>
+        
+        <div class="rivo-hero-description">
+          Unlock rewards for every purchase, plus get exclusive access to sales, free shipping and more!
+        </div>
+        <div class="rivo-hero-buttons">
+          
+            
+              <a href="/#rivo" rivo-x-bind:role="$el.hasAttribute('data-rivo-account-link') ? 'button' : null" class="rivo-button rivo-button-primary" rivo-x-data rivo-x-on:keydown.space="if ($el.hasAttribute('data-rivo-account-link')) { $event.preventDefault(); $el.click(); }">
+                Join Now
+              </a>
+              <a href="/#rivo" rivo-x-bind:role="$el.hasAttribute('data-rivo-account-link') ? 'button' : null" class="rivo-button rivo-button-primary" rivo-x-data rivo-x-on:keydown.space="if ($el.hasAttribute('data-rivo-account-link')) { $event.preventDefault(); $el.click(); }">
+                Sign In
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<script type="application/json" id="al-hero-cfg-template--27830163308627__rivo_hero_nHfYFP">
+  {
+    "member": false,
+    "eyebrowGuest": "Free to join",
+    "eyebrowMember": "Your Pepper Perks"
+  }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-hero-template--27830163308627__rivo_hero_nHfYFP');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-hero-cfg-template--27830163308627__rivo_hero_nHfYFP').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+
+  function first(scope, list) {
+    for (var i = 0; i < list.length; i++) {
+      var el = null;
+      try { el = scope.querySelector(list[i]); } catch (e) { el = null; }
+      if (el) { return el; }
+    }
+    return null;
+  }
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  var ALLOWED = ['b', 'strong', 'em', 'i', 'span', 'br'];
+  // Alpine prints copy via x-text, so typed tags arrive as literal text.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector(ALLOWED.join(','))) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  function apply() {
+    var rivo = first(root, ['#rivo-lp-header', '#rivo-lp-header-loggedin', '[id^="rivo-lp-header"]']);
+    var stack = rivo && first(rivo, ['.rivo-hero-banner-text']);
+    var title = stack && first(stack, ['.rivo-hero-title', 'h1']);
+    if (!title || !txt(title)) { return false; }
+
+    renderInline(title.querySelector('span') || title);
+
+    var eyebrowText = cfg.member ? cfg.eyebrowMember : cfg.eyebrowGuest;
+    if (eyebrowText && !stack.querySelector('.al-eyebrow')) {
+      var eb = document.createElement('span');
+      eb.className = 'al-eyebrow';
+      eb.textContent = eyebrowText;
+      stack.insertBefore(eb, title);
+    }
+
+    // Two buttons: Rivo may print the login as a plain text link with a prompt.
+    var row = stack.querySelector('.rivo-hero-buttons');
+    if (row) {
+      var links = row.querySelectorAll('a, button');
+      Array.prototype.forEach.call(links, function (a, n) {
+        a.classList.add('al-btn');
+        if (n > 0) { a.classList.add('al-btn--outline'); }
+      });
+      if (links.length > 1) {
+        Array.prototype.forEach.call(row.querySelectorAll('span, p, small'), function (el) {
+          if (!el.querySelector('a, button') && !el.closest('a, button') && txt(el)) { el.classList.add('al-hide'); }
+        });
+      }
+    }
+
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Bounded poll: Rivo's DOM arrives async.
+  var started = Date.now();
+  (function tick() {
+    if (apply() || Date.now() - started > 8000) { root.classList.add('is-ready'); return; }
+    setTimeout(tick, 150);
+  })();
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { apply(); }
+  });
+})();
+</script>
+
+</div>

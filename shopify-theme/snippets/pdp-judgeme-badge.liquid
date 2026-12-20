@@ -1,0 +1,11 @@
+{%- comment -%}
+  Judge.me preview badge (stars + review count) from the product metafield judgeme.badge, written by the Judge.me app.
+  Params: product, block, suffix ('' | '-1' for the second copy)
+{%- endcomment -%}
+<div id="shopify-block-{{ block.id }}{{ suffix }}" class="shopify-block shopify-app-block" {{ block.shopify_attributes }}>
+<div class='jdgm-widget jdgm-preview-badge'
+    data-id='{{ product.id }}'
+    data-template='manual-installation'>
+  {{ product.metafields.judgeme.badge }}
+</div>
+</div>

@@ -1,0 +1,30 @@
+{%- comment -%}
+  "Mix & Match N for $X" badge next to the PDP price — from the product tag `buy:N for:X` (same rule as the product cards).
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign xfory = ''
+  for tag in product.tags
+    if tag contains 'buy:' and tag contains 'for:'
+      assign xfory = tag
+    endif
+  endfor
+-%}
+{%- if xfory != '' -%}
+  {%- liquid
+    assign xfory_parts = xfory | split: ' '
+    assign xfory_count = xfory_parts[0] | remove: 'buy:' | strip
+    assign xfory_total = xfory_parts[1] | remove: 'for:' | strip
+    assign xfory_cents = xfory_total | times: 100
+    assign xfory_promo = xfory_cents | divided_by: xfory_count
+  -%}
+    <span
+      class="badge badge-buy-x-for-y abc-whyte-bold text-12 ls-005 lh-12 text-uppercase"
+      data-type="for"
+      data-count="{{ xfory_count }}"
+      data-discount="{{ xfory_total }}"
+      data-price="{{ product.price }}"
+      data-promo-price="{{ xfory_promo }}">
+        Mix &amp; Match {{ xfory_count }} for {{ xfory_cents | money_without_trailing_zeros }}
+    </span>
+{%- endif -%}

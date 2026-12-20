@@ -1,0 +1,269 @@
+{%- style -%}
+#shopify-section-{{ section.id }} .calculate-size-wrapper{
+		    background-color: {{ section.settings.background_color }};
+		}
+		#shopify-section-{{ section.id }} .calculate-size-wrapper{
+		    padding-top: {{ section.settings.padding_top }}px;
+		}
+
+		#shopify-section-{{ section.id }} .calculate-size-wrapper{
+		    padding-bottom: {{ section.settings.padding_bottom }}px;
+		}
+
+	       #shopify-section-{{ section.id }} .calculate-size-wrapper .main-heading-wrapper{
+	           font-size: {{ section.settings.heading_size }}px;
+	       }
+
+	@media screen and (max-width: 989px){
+	       #shopify-section-{{ section.id }} .calculate-size-wrapper{
+		    padding-top: {{ section.settings.padding_top_mobile }}px;
+	       }
+	          #shopify-section-{{ section.id }} .calculate-size-wrapper{
+		    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	       }
+		   #shopify-section-{{ section.id }} .calculate-size-wrapper .main-heading-wrapper{
+	           font-size: {{ section.settings.heading_size_mobile }}px;
+	       }
+	}
+{%- endstyle %}
+{% if section.settings.anchor_id != blank %}
+	<a class="scroll-to-section" id="{{ section.settings.anchor_id }}"> </a>
+{% endif %}
+
+<style>
+	.size-chart-modal .size-chart-description {
+		border-radius: var(--border-radius-8);
+	}
+
+	.size-chart-modal .calculate-size-wrapper .calculator-results.stealth,
+    .size-chart-modal .sizing-calculator-container .error-wrapper.stealth {
+        display: none;
+    }
+
+	.size-chart-modal sizing-calculator .sizing-calculator-container {
+		flex-direction: column;
+		gap: 40px;
+	}
+    .size-chart-modal sizing-calculator  .error-wrapper {
+         position: relative;
+    }
+	.size-chart-modal sizing-calculator .calculator-heading {
+		font-family: var(--font-family-abc-whyte-bold);
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper .button {
+		padding-top: 11px;
+		padding-bottom: 11px;
+		min-height: auto;
+	}
+	.size-chart-modal sizing-calculator .calculator-results {
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 20px 0;
+		border: 0;
+		border-top: 1px solid var(--color-black);
+		border-radius: 0;
+	}
+	.size-chart-modal .calculate-size-wrapper .calculator-results.border-black {
+		border-bottom: 0;
+		border-left: 0;
+		border-right: 0;
+	}
+	.toggle-btns-wrapper > .toggle-inch.toggle-btn.active {
+		background-color: #747472;
+	}
+	.size-chart-modal .calculator-results .pepper-size-results-wrapper {
+		font-size: 16px;
+	}
+	.size-chart-modal sizing-calculator .step-wrapper,
+	.size-chart-modal sizing-calculator .pepper-results-shop-btn {
+		display: none;
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper {
+		gap: 40px;
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper .field_wrapper input {
+		background-color: #f4f2ef;
+		padding: 18px;
+	}
+	.size-chart-modal .calculator-wrapper,
+	#size-chart-modal-content-template-calculator {
+		width: 100%;
+	}
+	#size-chart-modal-content-template-calculator {
+		margin-top: 56px;
+		max-width: 48%;
+	}
+	.size-chart-modal sizing-calculator .size-chart-modal-content-template-calculator,
+	.size-chart-modal sizing-calculator .calculate-inputs-wrapper,
+	.size-chart-modal sizing-calculator .calculator-results {
+		width: 100%;
+		max-width: 100%;
+	}
+</style>
+
+<div
+	class="calculate-size-wrapper large-page-width"
+>
+	<div class="section_container">
+		{% if section.settings.heading != blank %}
+			<div class="main-heading-wrapper moret-book lh-12">
+				{{ section.settings.heading }}
+			</div>
+		{% endif %}
+		<div class="calculator-wrapper">
+			<sizing-calculator data-variant="inch">
+				<div class="sizing-calculator-container">
+					<div class="calculate-inputs-wrapper">
+						<div class="calculator-heading-toggle-btns-wrapper">
+							{% if section.settings.calculator_heading != blank %}
+								<div class="calculator-heading abc-whyte-book text-14 width-50">
+									{{ section.settings.calculator_heading }}
+								</div>
+							{% endif %}
+							<div class="toggle-btns-wrapper">
+								<input
+									type="checkbox"
+
+									id="toggleSwitchBtns"
+									class="toggle-switch-checkbox hidden"
+								>
+								<label for="toggleSwitchBtns" class="toggle-switch-label"></label>
+								<p class="abc-whyte-book toggle-btn toggle-inch text-12 fw-700 active">
+									{{ section.settings.inch_label }}
+								</p>
+								<p class="abc-whyte-book toggle-btn toggle-cm text-12 fw-700 ">
+									{{ section.settings.cm_label }}
+								</p>
+							</div>
+						</div>
+
+							<div class="calculator-fields-wrapper">
+								<div class="calculator-input-fields-wrapper inch-variant active">
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">{{ section.settings.step_1_label }}</div>
+										<input
+											class="ribcage-input"
+											type="number"
+											name="band-size-inch"
+											min="0"
+											max="120"
+											placeholder="{{ section.settings.band_placeholder_inch | escape }}"
+										>
+									</div>
+
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">{{ section.settings.step_2_label }}</div>
+										<input
+											class="bust-input"
+											type="number"
+											min="0"
+											max="120"
+											name="bust-size-inch"
+											placeholder="{{ section.settings.bust_placeholder_inch | escape }}"
+										>
+									</div>
+								</div>
+
+								<div class="calculator-input-fields-wrapper cm-variant ">
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">{{ section.settings.step_1_label }}</div>
+										<input
+											class="ribcage-input"
+											type="number"
+											min="0"
+											max="120"
+											name="band-size-cm"
+											placeholder="{{ section.settings.band_placeholder_cm | escape }}"
+										>
+									</div>
+
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">{{ section.settings.step_2_label }}</div>
+										<input
+											class="bust-input"
+											type="number"
+											min="0"
+											max="120"
+											name="bust-size-cm"
+											placeholder="{{ section.settings.bust_placeholder_cm | escape }}"
+										>
+									</div>
+								</div>
+
+								{% if section.settings.button_label != blank %}
+									<div class="get-results-wrapper">
+										<div class="step-wrapper stealth small-hide medium-hide abc-whyte-bold width-20 text-14">
+											{{ section.settings.step_3_label }}
+										</div>
+										<div class="results-btn-wrapper">
+											<button class="calculator-get-results button">
+												{{ section.settings.button_label }}
+											</button>
+										</div>
+									</div>
+								{% endif %}
+							</div>
+
+					</div>
+					<div class="calculator-results mobile-hidden">
+						{% if section.settings.result_title != blank %}
+							<div class="result-title text-16 text-center">{{ section.settings.result_title }}</div>
+						{% endif %}
+						<div class="results-container">
+							<div class="pepper-size-results-wrapper text-center abc-whyte-bold text-24 stealth">XXX</div>
+						</div>
+						<div class="pepper-results-shop-btn abc-whyte-book text-14 stealth">
+							<a
+								class="shop_my_size "
+								data-href="{{ section.settings.shop_link }}"
+								href="{{ section.settings.shop_link }}"
+							>
+								{{ section.settings.shop_label }}
+							</a>
+						</div>
+					</div>
+					{% if section.settings.error_message != blank %}
+						<div class="error-wrapper stealth">
+							{{ section.settings.error_message }}
+						</div>
+					{% endif %}
+				</div>
+			</sizing-calculator>
+		</div>
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Size calculator",
+  "class": "calculate-pepper-size",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor id (for scroll links)", "default": "size-calculator" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Calculate Your <br> Pepper Size" },
+    { "type": "text", "id": "calculator_heading", "label": "Calculator heading", "default": "Enter your measurements to calculate your size" },
+    { "type": "text", "id": "inch_label", "label": "Inch toggle label", "default": "IN" },
+    { "type": "text", "id": "cm_label", "label": "Centimetre toggle label", "default": "CM" },
+    { "type": "text", "id": "step_1_label", "label": "Step 1 label", "default": "Step 1" },
+    { "type": "text", "id": "step_2_label", "label": "Step 2 label", "default": "Step 2" },
+    { "type": "text", "id": "step_3_label", "label": "Step 3 label", "default": "Step 3" },
+    { "type": "text", "id": "band_placeholder_inch", "label": "Underbust placeholder (inches)", "default": "Underbust Size (Ex 30)" },
+    { "type": "text", "id": "bust_placeholder_inch", "label": "Bust placeholder (inches)", "default": "Bust Size (Ex 34.5)" },
+    { "type": "text", "id": "band_placeholder_cm", "label": "Underbust placeholder (cm)", "default": "Underbust Size (Ex 63)" },
+    { "type": "text", "id": "bust_placeholder_cm", "label": "Bust placeholder (cm)", "default": "Bust Size (Ex 73)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "GET MY SIZE" },
+    { "type": "richtext", "id": "result_title", "label": "Result title", "default": "<p>Your Pepper size is:</p>" },
+    { "type": "url", "id": "shop_link", "label": "Shop link" },
+    { "type": "text", "id": "shop_label", "label": "Shop link label", "default": "Shop Bras" },
+    { "type": "richtext", "id": "error_message", "label": "Size not available message" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f4f2ef" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 100, "step": 1, "unit": "px", "label": "Heading size (desktop)", "default": 56 },
+    { "type": "range", "id": "heading_size_mobile", "min": 16, "max": 80, "step": 1, "unit": "px", "label": "Heading size (mobile)", "default": 36 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (desktop)", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (desktop)", "default": 72 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Top padding (mobile)", "default": 36 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Bottom padding (mobile)", "default": 36 }
+  ],
+  "presets": [{ "name": "Size calculator" }]
+}
+{% endschema %}

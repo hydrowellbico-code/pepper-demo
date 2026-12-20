@@ -1,0 +1,454 @@
+{%- liquid
+	assign country = localization.country.iso_code
+	assign domestic_codes = section.settings.domestic_country_codes | remove: ' ' | upcase | split: ','
+	assign intl = true
+	if domestic_codes contains country
+		assign intl = false
+	endif
+	assign threshold = section.settings.free_shipping_threshold | times: 100
+	assign threshold_lines = section.settings.free_shipping_thresholds | newline_to_br | split: '<br />'
+	for line in threshold_lines
+		assign line_code = line | split: ':' | first | strip | upcase
+		if line_code == country
+			assign threshold = line | split: ':' | last | strip | times: 100
+		endif
+	endfor
+	assign klarna_codes = section.settings.klarna_country_codes | remove: ' ' | upcase | split: ','
+	assign tooltip_hidden_codes = section.settings.tooltip_hidden_country_codes | remove: ' ' | upcase | split: ','
+	assign shipping_rate = section.settings.shipping_rate | times: 100
+-%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'upsell-product.js' | asset_url }}" defer="defer"></script>
+
+<cart-drawer id="CartDrawer" class="drawer{% if cart.item_count == 0 %} is-empty{% endif %} cart-popup-wrapper">
+  <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
+  <div
+    class="drawer__inner"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ section.settings.heading | escape }}"
+    tabindex="-1">
+    <form
+      action="{{ routes.cart_url }}"
+      id="CartDrawer-Form"
+      class="cart__contents"
+      method="post">
+      <input
+        id="cart_attributes"
+        type="hidden"
+        name="attributes[refactor]"
+        value="true">
+    </form>
+
+<div
+	class="drawer__header"
+>
+	<div
+		class="empty-box hidden "
+	></div>
+	<button
+		class="drawer__close"
+		type="button"
+		onclick="this.closest('cart-drawer').close()"
+		aria-label="{{ section.settings.close_label | escape }}"
+	>
+		{% render 'header-icon-close' %}
+	</button>
+	<div class="title-items-count-wrapper">
+			<h2 class="drawer__heading abc-whyte-book uppercase text-18 text-center">{{ section.settings.heading | escape }}</h2>
+		<h2 class="drawer__heading a-b-test hidden abc-whyte-bold uppercase text-18">{{ section.settings.heading_test | escape }}</h2>
+	</div>
+</div>
+
+<cart-bundle-notice class="cart-bundle-notice" role="status" hidden>
+	<p class="cart-bundle-notice__text abc-whyte-bold text-12">{{ section.settings.bundle_notice | escape }}</p>
+	<button type="button" class="cart-bundle-notice__close" aria-label="Close">
+		{% render 'header-icon-close' %}
+	</button>
+</cart-bundle-notice>
+
+<div class="drawer__progress-bar{% if cart.item_count == 0 %} is-empty{% endif %}">
+	{%- if cart.total_price >= threshold and cart.item_count > 0 -%}
+	<span
+		class="bar rounded-11 overflow-hidden abc-whyte-bold js"
+		style="--percentage: 100%;"
+		data-calculation="Calculating..."
+	>{{ section.settings.free_shipping_reached_before }} <span class="price-a-b-control">{{ section.settings.free_shipping_reached_highlight }}</span>{{ section.settings.free_shipping_reached_after }}</span>
+	{%- else -%}
+	{%- assign percentage = cart.total_price | times: 100.0 | divided_by: threshold -%}
+	{%- assign remaining = threshold | minus: cart.total_price -%}
+	<span
+		class="bar rounded-11 overflow-hidden abc-whyte-bold js"
+		style="--percentage: {{ percentage }}%;"
+		data-calculation="Calculating..."
+	>{{ section.settings.free_shipping_before }}
+	<span class="price-a-b-control">{{ remaining | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+  {{ section.settings.free_shipping_after }}</span>
+	{%- endif %}
+</div>
+
+<div
+	class="drawer__content"
+>
+	<cart-drawer-items>
+		{%- if cart.item_count == 0 %}
+			<div class="drawer__inner-empty">
+	<div class="cart-drawer__warnings center">
+		<div class="cart-drawer__empty-content">
+			{%- if section.settings.empty_text != blank %}
+				<h2 class="cart__empty-text moret-book text-32">
+					{{ section.settings.empty_text }}
+				</h2>
+			{%- endif %}
+			{%- if section.settings.empty_button_text != blank %}
+				<a
+						href="{{ section.settings.empty_button_link }}"
+					class="button"
+				>
+					{{ section.settings.empty_button_text | escape }}
+				</a>
+			{%- endif %}
+		</div>
+	</div>
+</div>
+		{%- endif %}
+		<div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+			{%- if cart.item_count > 0 -%}<div class="drawer__cart-items-wrapper">
+					<div class="cart-items" role="table">
+						{%- assign handled = ',' -%}
+						{%- for item in cart.items -%}
+							{%- liquid
+								assign pos = forloop.index | append: ''
+								assign token = ',' | append: pos | append: ','
+								if handled contains token
+									continue
+								endif
+								assign p = item.properties
+								assign set_kind = ''
+								assign set_ids = p._bundle_items_ids | default: p._starter_kit_ids
+								if p._from_bundle_kit != blank and p._kit_bundle_handle != blank and set_ids != blank
+									assign set_kind = 'kit'
+									assign set_handle = p._kit_bundle_handle
+									assign set_link = p._set_bundle_link | default: ''
+									if set_link == ''
+										assign set_link = '/products/' | append: set_handle
+									endif
+								elsif p._from_prism_bundle != blank and p._prism_kit_bundle_handle != blank and set_ids != blank
+									assign set_kind = 'prism'
+									assign set_handle = p._prism_kit_bundle_handle
+									assign set_link = '/products/' | append: set_handle
+								endif
+							-%}
+							{%- if set_kind != '' -%}
+								{%- liquid
+									assign set_title = p._set_bundle_title | default: ''
+									assign members = ''
+									for other in cart.items
+										assign op = other.properties
+										assign o_ids = op._bundle_items_ids | default: op._starter_kit_ids
+										assign o_kind = ''
+										if op._from_bundle_kit != blank and op._kit_bundle_handle != blank and o_ids != blank
+											assign o_kind = 'kit'
+										elsif op._from_prism_bundle != blank and op._prism_kit_bundle_handle != blank and o_ids != blank
+											assign o_kind = 'prism'
+										endif
+										assign o_title = op._set_bundle_title | default: ''
+										if o_kind == set_kind and o_title == set_title and o_ids == set_ids
+											assign o_pos = forloop.index | append: ''
+											if members != ''
+												assign members = members | append: ','
+											endif
+											assign members = members | append: o_pos
+											assign handled = handled | append: o_pos | append: ','
+										endif
+									endfor
+								-%}
+								{% render 'cart-drawer-set', indexes: members, title: set_title, link: set_link, rows: intl %}
+							{%- else -%}
+								{%- assign pack = null -%}
+								{%- if p._bundle_handle != blank and p._bundle_items_ids != blank -%}
+									{%- assign pack = all_products[p._bundle_handle] -%}
+								{%- endif -%}
+								{%- if pack != null and pack != blank -%}
+									{%- liquid
+										assign index_list = ''
+										assign ref_list = ''
+										assign last_product_id = item.product_id
+										for other in cart.items
+											if other.properties._bundle_handle == p._bundle_handle and other.properties._bundle_items_ids == p._bundle_items_ids
+												assign o_pos = forloop.index | append: ''
+												if index_list != ''
+													assign index_list = index_list | append: '-'
+													assign ref_list = ref_list | append: ','
+												endif
+												assign index_list = index_list | append: o_pos
+												assign ref_list = ref_list | append: other.key
+												assign last_product_id = other.product_id
+												assign handled = handled | append: o_pos | append: ','
+											endif
+										endfor
+									-%}
+									{% render 'cart-drawer-line', item: item, index: index_list, bundle: true, ref: ref_list, pack: pack, row_product_id: last_product_id, rows: intl %}
+								{%- else -%}
+									{%- assign handled = handled | append: pos | append: ',' -%}
+									{% render 'cart-drawer-line', item: item, index: pos, bundle: false, ref: item.variant_id, row_product_id: item.product_id, rows: intl %}
+								{%- endif -%}
+							{%- endif -%}
+						{%- endfor -%}
+					</div>
+				</div>
+			{%- endif -%}<p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+			<p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+				{{ 'accessibility.loading' | t }}
+			</p>
+		</div>
+		<div id="CartDrawer-CartErrors" role="alert"></div>
+	</cart-drawer-items>
+</div>
+
+<div class="drawer__footer">
+	<div class="gwp-box-total-money hidden" data-gwp-cart-total="{{ cart.total_price | money_without_currency | remove: ',' }}"></div>
+	{%- if cart.item_count > 0 -%}
+		{%- liquid
+			assign set_discount = 0
+			for item in cart.items
+				for allocation in item.line_level_discount_allocations
+					if allocation.discount_application.title == 'Pack Discount' or allocation.discount_application.title == 'Bundle Discount'
+						assign set_discount = set_discount | plus: allocation.amount
+					endif
+				endfor
+			endfor
+			assign subtotal = cart.original_total_price | minus: set_discount
+			assign discount = subtotal | minus: cart.total_price
+			assign shipping = shipping_rate
+			if intl or cart.total_price >= threshold
+				assign shipping = 0
+			endif
+			assign estimated_total = cart.total_price | plus: shipping
+			assign klarna_amount = cart.total_price | divided_by: 4.0 | round
+		-%}
+	<div class="cart-drawer__footer" >
+			<div class="totals text-14" role="status">
+				<p class="totals__total-value">{{ section.settings.subtotal_label | escape }}</p>
+				<p class="totals__total-value checkout_subtotal">
+					<span class="a-b-control">
+						{% render 'cart-drawer-ab-price', amount: subtotal %}
+					</span>
+					<span class="a-b-test hidden">{% if intl %}{% render 'cart-drawer-ab-price', amount: subtotal %}{% endif %}</span>
+				</p>
+			</div>
+			{%- if discount > 0 %}
+			<div class="totals text-14 color-red-dark discounts-wrapper a-b-control" role="status">
+				<p class="totals__total-value">{{ section.settings.discount_label | escape }}</p>
+				<p class="totals__total-value discounted-price">
+					-
+					{% render 'cart-drawer-ab-price', amount: discount %}
+		<span class="price-item price-item--sale hidden" data-lion-price-for-product-id="discount-loyalty-id">{{ discount | money_without_trailing_zeros }}</span>
+		<span class="loyalty-points-cart-discount hidden" data-lion-points-for-product-id="discount-loyalty-id"></span>
+</p>
+			</div>
+			{%- endif %}
+			{%- unless intl %}
+			<div class="totals text-14" role="status">
+				<p class="totals__total-value">{{ section.settings.shipping_label | escape }}</p>
+				<p class="totals__total-value uppercase">
+					{% if shipping > 0 %}
+						<div>
+							{% render 'cart-drawer-ab-price', amount: shipping %}
+						</div>
+					{% else %}
+						<span class="abc-whyte-bold color-sage">{{ section.settings.free_label | escape }}</span>
+					{% endif %}
+				</p>
+			</div>
+			{%- endunless %}
+			<div class="totals abc-whyte-bold text-14" role="status">
+				<strong class="totals__total">{{ section.settings.total_label | escape }}</strong>
+				<p class="a-b-control totals__total-value cart-total-price">
+					{% render 'cart-drawer-ab-price', amount: estimated_total %}
+				</p>
+				<p class="a-b-test totals__total-value cart-total-price hidden">
+					{% if intl %}{% render 'cart-drawer-ab-price', amount: estimated_total %}{% endif %}
+				</p>
+			</div>
+	</div>
+	<div class="cart__ctas" >
+		<noscript>
+			<button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
+				{{ 'sections.cart.update' | t }}
+			</button>
+		</noscript>
+		{%- if klarna_codes contains country %}
+			{%- capture klarna_price -%}<span class="price">
+{% render 'cart-drawer-ab-price', amount: klarna_amount %}</span>{%- endcapture -%}
+			<div class="klarna text-13 text-12-mobile center hidden">
+				<modal-dialog
+	id="klarna-modal-cart"
+	class="modal"
+>
+	<div
+		class="modal-wrapper rounded-11"
+		role="dialog"
+		aria-label=""
+		aria-modal="true"
+		tabindex="-1"
+	>
+		<button
+			class="modal-close link"
+			id="ModalClose-klarna-modal-cart"
+			type="button"
+			aria-label="Close"
+		>
+			{% render 'header-icon-close' %}
+		</button>
+		<div class="modal-content">
+		<div class="klarna-modal">
+			<div class="klarna-logo">{% render 'cart-icon-klarna-logo' %}</div>
+				<h2 class="klarna-pricing abc-whyte-book text-28">
+					{{ section.settings.klarna_pricing_text }} {{ klarna_price }}
+				</h2>
+				<h3 class="klarna-headline abc-whyte-book text-20">
+					{{ section.settings.klarna_headline }}
+				</h3>
+				<div class="klarna-content">
+					{{ section.settings.klarna_content }}
+				</div>
+				<button
+					type="button"
+					id="ModalClose-klarna-modal-cart"
+					class="button button--full-width"
+					aria-label="Close"
+				>
+					Close
+				</button>
+		</div>
+		</div>
+	</div>
+</modal-dialog>
+		{{ section.settings.klarna_line_before }} {{ klarna_price }} {{ section.settings.klarna_line_after }}
+		<modal-opener
+			class="no-js-hidden"
+			data-modal="#klarna-modal-cart"
+		>
+			<button class="link" type="button" aria-haspopup="dialog" aria-label="Open klarna modal">
+				<i class="klarna-logo">{% render 'cart-icon-klarna-logo' %}</i>
+				<i class="klarna-info">{% render 'cart-icon-klarna-info' %}</i>
+			</button>
+		</modal-opener>
+			</div>
+		{%- endif %}
+		<button
+			type="submit"
+			id="CartDrawer-Checkout"
+			class="cart__checkout-button button button--full-width "
+			name="checkout"
+			form="CartDrawer-Form"
+		>
+			{{ section.settings.checkout_text | escape }}
+		</button>
+	</div>
+		<div class="loyalty-points-cart-wrapper">
+			<loyalty-points-cart>
+				<div class="loyalty-points-minicart text-13 text-12-mobile center">
+					{{ section.settings.loyalty_before }}
+					<span class="abc-whyte-bold minicart-loyalty-price">
+						<div class="loading-overlay__spinner hidden">
+	{% render 'cart-icon-spinner' %}
+</div>
+					</span>
+					<span class="abc-whyte-bold points-control">{{ section.settings.loyalty_points }}</span>
+					{{ section.settings.loyalty_after }}
+					<custom-tooltip>
+						<div class="tooltip-overlay stealth"></div>
+						<button class="loyalty-points-tooltip link">
+							{% render 'cart-icon-tooltip-info' %}
+						</button>
+						<div class="tooltip-content">
+							<div class="tooltip-img-wrapper">
+								{%- unless tooltip_hidden_codes contains country %}{%- if section.settings.tooltip_image != blank %}
+									<img
+										loading="lazy"
+										src="{{ section.settings.tooltip_image | image_url: width: 210 }}"
+										alt=""
+										width="140"
+										height="12"
+									>
+								{%- endif -%}{%- endunless %}
+							</div>
+							<div class="tooltip-text-wrapper text-14">
+								{%- unless tooltip_hidden_codes contains country %}
+									{%- if section.settings.tooltip_text != blank -%}<div class="metafield-rich_text_field">{{ section.settings.tooltip_text }}</div>{%- endif -%}
+								{%- endunless %}
+							</div>
+						</div>
+					</custom-tooltip>
+				</div>
+			</loyalty-points-cart>
+		</div>
+	{%- endif %}
+</div>
+
+<div class="drawer__recommendations">
+	{%- if cart.item_count > 0 %}
+	<div data-rebuy-id="{{ section.settings.rebuy_widget_id }}"></div>
+	{%- endif %}
+</div>
+
+  </div>
+</cart-drawer>
+
+<script defer>
+    	let CART_ATTRIBUTES = {{ cart.attributes | json }};
+</script>
+{% schema %}
+{
+	"name": "Cart drawer",
+	"tag": "div",
+	"class": "cart-drawer",
+	"settings": [
+		{ "type": "text", "id": "heading", "label": "Heading", "default": "Your cart" },
+		{ "type": "text", "id": "heading_test", "label": "Heading (A/B test variant)", "default": "CART" },
+		{ "type": "text", "id": "close_label", "label": "Close button label", "default": "Close cart" },
+		{ "type": "text", "id": "bundle_notice", "label": "Removed items notice", "default": "One or more items in your cart are no longer available and were removed." },
+		{ "type": "header", "content": "Free shipping bar" },
+		{ "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (default market)", "default": 125 },
+		{ "type": "textarea", "id": "free_shipping_thresholds", "label": "Thresholds per country", "info": "One per line: country code:amount in the market currency (e.g. FR:160)" },
+		{ "type": "text", "id": "free_shipping_before", "label": "Text before the remaining amount", "default": "You're" },
+		{ "type": "text", "id": "free_shipping_after", "label": "Text after the remaining amount", "default": "away from free shipping." },
+		{ "type": "text", "id": "free_shipping_reached_before", "label": "Reached: text before", "default": "Hooray! You get" },
+		{ "type": "text", "id": "free_shipping_reached_highlight", "label": "Reached: highlighted text", "default": "Free Shipping" },
+		{ "type": "text", "id": "free_shipping_reached_after", "label": "Reached: text after", "default": "!" },
+		{ "type": "header", "content": "Empty cart" },
+		{ "type": "text", "id": "empty_text", "label": "Empty cart text", "default": "Looks like your cart is empty. Let's fill it." },
+		{ "type": "text", "id": "empty_button_text", "label": "Button text", "default": "Shop our bestsellers" },
+		{ "type": "url", "id": "empty_button_link", "label": "Button link" },
+		{ "type": "header", "content": "Totals" },
+		{ "type": "text", "id": "domestic_country_codes", "label": "Domestic countries (show shipping row)", "default": "US" },
+		{ "type": "number", "id": "shipping_rate", "label": "Shipping rate below the threshold", "default": 9 },
+		{ "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal:" },
+		{ "type": "text", "id": "discount_label", "label": "Discount label", "default": "Discount applied:" },
+		{ "type": "text", "id": "shipping_label", "label": "Shipping label", "default": "Shipping:" },
+		{ "type": "text", "id": "free_label", "label": "Free shipping label", "default": "Free" },
+		{ "type": "text", "id": "total_label", "label": "Total label", "default": "Estimated Total:" },
+		{ "type": "text", "id": "checkout_text", "label": "Checkout button", "default": "Checkout" },
+		{ "type": "header", "content": "Klarna" },
+		{ "type": "text", "id": "klarna_country_codes", "label": "Countries", "default": "US,AT,AU,BE,CA,DE,DK,ES,FR,GB,IT,NL,NO,SE" },
+		{ "type": "text", "id": "klarna_line_before", "label": "Line text before the amount", "default": "or 4 interest free payments of" },
+		{ "type": "text", "id": "klarna_line_after", "label": "Line text after the amount", "default": "with" },
+		{ "type": "text", "id": "klarna_pricing_text", "label": "Popup pricing text", "default": "4 interest free payments of" },
+		{ "type": "text", "id": "klarna_headline", "label": "Popup headline", "default": "Buy what you love and split the cost. It's easy and interest-free." },
+		{ "type": "richtext", "id": "klarna_content", "label": "Popup text" },
+		{ "type": "header", "content": "Loyalty" },
+		{ "type": "text", "id": "loyalty_before", "label": "Text before the points", "default": "Earn" },
+		{ "type": "text", "id": "loyalty_points", "label": "Points label", "default": "points" },
+		{ "type": "text", "id": "loyalty_after", "label": "Text after the points", "default": "on this purchase!" },
+		{ "type": "image_picker", "id": "tooltip_image", "label": "Tooltip image" },
+		{ "type": "richtext", "id": "tooltip_text", "label": "Tooltip text" },
+		{ "type": "text", "id": "tooltip_hidden_country_codes", "label": "Countries without the tooltip content", "default": "AU" },
+		{ "type": "header", "content": "Recommendations" },
+		{ "type": "text", "id": "rebuy_widget_id", "label": "Rebuy widget ID", "default": "280842" }
+	]
+}
+{% endschema %}

@@ -1,0 +1,298 @@
+{
+  "sections": {
+    "hero_ambassadors_KgJzFh": {
+      "type": "hero-ambassadors",
+      "settings": {
+        "icon": "shopify://shop_images/brandmark_ab6cb90c-785f-46b0-9466-fbd6f37c7b9f.png",
+        "title": "<p>Become an <em>A-List Creator</em></p>",
+        "subtitle": "<p>A space for women who've learned to celebrate their bodies just as they are—and  want to help others do the same. Join us in our mission to fill the cups of small-chested women everywhere.</p>",
+        "button_label": "APPLY",
+        "button_link": "shopify://pages/sign-up",
+        "video": "shopify://files/videos/8578f29473fd402a8cf2c08156c8ce41.HD-1080p-7.2Mbps-45273577.mp4",
+        "video_mobile": "shopify://files/videos/ae3890283e5141db8c91c0c923d69fef.HD-1080p-4.8Mbps-46027171.mp4",
+        "background_color": "#fefefe",
+        "text_color": "#231F20",
+        "media_max_width": 340,
+        "padding_top": 42,
+        "padding_bottom": 24,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 36
+      }
+    },
+    "richtext_with_background_NJHpBT": {
+      "type": "richtext-with-background",
+      "settings": {
+        "text": "<p>We didn't start Pepper to \"fix\" small boobs. We started it because small-chested women (like us) deserved better—supportive, perfect fits, real stories, and a community that <em>actually</em> gets you.</p><p>Every time you share your story, it reminds us why we're here in the first place. And we're really, REALLY thankful for that.</p><p>So, let's make it official. Become a Pepper A-List Creator and join the community of women embracing their body exactly how it is—no boob job required. </p><p>Oh, and btw, the perks are pretty great too.</p>",
+        "background_color": "#dfe2db",
+        "text_color": "#231F20",
+        "padding_top": 68,
+        "padding_bottom": 68,
+        "padding_top_mobile": 22,
+        "padding_bottom_mobile": 22,
+        "background_image": "shopify://shop_images/brandmark_big_e84e704e-48e3-4fe9-9984-dcbd86aa7d11.svg"
+      }
+    },
+    "why_join_h7qKnz": {
+      "type": "why-join",
+      "settings": {
+        "title": "So, What's in It for You?",
+        "button_label": "APPLY",
+        "button_link": "shopify://pages/sign-up",
+        "background_color": "",
+        "text_color": "#231F20",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "padding_top_mobile": 68,
+        "padding_bottom_mobile": 68
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "CONTENT",
+            "text": "<p>Create beautiful and engaging content that inspires women to celebrate their bodies.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "COMMUNITY",
+            "text": "<p>Help more small-chested women experience the joy of a bra that <em>actually</em>, <em>finally</em> fits.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "COMMISSION",
+            "text": "<p>Earn cash or store credit every time someone shops using your affiliate link. Yes, really.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "PEPPER VIP STATUS",
+            "text": "<p>Enjoy early access to sales, product launches, and insider updates.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "BUILD FOLLOWING",
+            "text": "<p>Grow your audience, expand your reach, and get featured on our socials.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "FREE PRODUCT",
+            "text": "<p>Receive free products (and earn other perks, too!).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "how_it_works_MhgyDH": {
+      "type": "how-it-works",
+      "settings": {
+        "title": "Here's How to Do It",
+        "button_label": "APPLY",
+        "button_link": "shopify://pages/sign-up",
+        "image": "shopify://shop_images/IMG_6787.jpg",
+        "background_color": "",
+        "text_color": "#231F20",
+        "padding_top": 0,
+        "padding_bottom": 42,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 36
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "01",
+            "text": "<p>Fill out the application below.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "02",
+            "text": "<p>You’ll receive a confirmation if you meet the requirements.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "03",
+            "text": "<p>We’ll set you up with your own personal affiliate link. We'll also share tips on how to start earning $$$.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ]
+    },
+    "d69655fb-fb91-4806-8232-d28dc3627c75": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#ffffff",
+        "padding_top_desktop": 56,
+        "padding_bottom_desktop": 56,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 64,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "72",
+        "heading_color": "#231F20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 40,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<h3>Our Community</h3>",
+        "subheading": "",
+        "icon": "shopify://shop_images/brandmark_ab6cb90c-785f-46b0-9466-fbd6f37c7b9f.png",
+        "icon_size_desktop": "90x",
+        "icon_size_mobile": "70x",
+        "heading_font": "moret-book"
+      }
+    },
+    "1b08d38d-9fc3-4bb1-ba27-c5abfbdbbcd1": {
+      "type": "stories",
+      "settings": {
+        "padding_top_mobile": 2,
+        "padding_bottom_mobile": 36,
+        "background_color": "#ffffff",
+        "padding_top": 5,
+        "padding_bottom": 80,
+        "bigger_style": true,
+        "heading": "",
+        "subheading": "",
+        "button_label": ""
+      },
+      "blocks": {
+        "story_1": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/1.png",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/2_96d9e4d3-be07-47b7-b542-d670529e99fc.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_3": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/7.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_4": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/8.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_5": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/5.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_6": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Our_Community_-_Alt_Image.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_7": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/3_b9e9d3fe-922d-4f55-972a-7d79eb68661a.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        },
+        "story_8": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/6.jpg",
+            "author": "",
+            "external_link": "https://www.instagram.com/wearpepper/",
+            "hover_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_1",
+        "story_2",
+        "story_3",
+        "story_4",
+        "story_5",
+        "story_6",
+        "story_7",
+        "story_8"
+      ]
+    },
+    "button_QkRVPT": {
+      "type": "button",
+      "settings": {
+        "button_label": "Become a Pepper A-List Creator",
+        "button_link": "shopify://pages/sign-up",
+        "button_font": "abc-whyte-bold",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 60,
+        "mobile_alignment": "center"
+      },
+      "custom_css": [
+        "@media (max-width: 989px) {.button-link-wrapper {padding: 0 16px; } .button-link-wrapper .btn {padding-left: 20px; padding-right: 20px; }}"
+      ]
+    }
+  },
+  "order": [
+    "hero_ambassadors_KgJzFh",
+    "richtext_with_background_NJHpBT",
+    "why_join_h7qKnz",
+    "how_it_works_MhgyDH",
+    "d69655fb-fb91-4806-8232-d28dc3627c75",
+    "1b08d38d-9fc3-4bb1-ba27-c5abfbdbbcd1",
+    "button_QkRVPT"
+  ]
+}

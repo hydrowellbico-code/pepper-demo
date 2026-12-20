@@ -1,0 +1,164 @@
+{%- comment -%}
+  Apps — slot for app blocks (Judge.me reviews, Rebuy widgets, Klaviyo forms…). The loading skeleton that Pepper shows
+  while the app widget loads is printed after the blocks ("Loading placeholder" setting).
+{%- endcomment -%}
+{%- liquid
+  assign has_judgeme = false
+  assign has_rebuy = false
+  for block in section.blocks
+    if block.type contains 'judge'
+      assign has_judgeme = true
+    elsif block.type contains 'rebuy'
+      assign has_rebuy = true
+    endif
+  endfor
+  if section.settings.loader == 'judgeme'
+    assign has_judgeme = true
+  elsif section.settings.loader == 'rebuy'
+    assign has_rebuy = true
+  endif
+-%}
+<div class="apps-section-wrapper {% if section.settings.ab_test %}ab-true {% endif %} control-group">
+	<div class="{% if section.settings.include_margins %}page-width{% endif %}">
+		{%- for block in section.blocks -%}
+			{% render block %}
+		{%- endfor -%}
+		{%- if section.blocks.size > 0 and has_rebuy %}
+		  <div class="rebuy_recently_viewed_loader" >
+    <div class="page-width">
+        <div class="rebuy_recently_viewed_loader_title rounded-4 skeleton"> </div>
+        <div class="rebuy_recently_viewed_loader_products">
+            <div class="rebuy_recently_viewed_loader_product rounded-4 skeleton"> </div>
+            <div class="rebuy_recently_viewed_loader_product rounded-4 skeleton"> </div>
+            <div class="rebuy_recently_viewed_loader_product rounded-4 skeleton"> </div>
+            <div class="rebuy_recently_viewed_loader_product rounded-4 skeleton"> </div>
+        </div>
+    </div>
+</div>
+		{%- endif -%}
+		{%- if section.blocks.size > 0 and has_judgeme %}
+		  <div class="judge_me_review_loader">
+    <div class="judge_me_review_loader_title rounded-11 skeleton"> </div>
+
+    <div class="judge_me_review_loader_header rounded-11 skeleton"> </div>
+
+    <div class="judge_me_review_loader_pictures">
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_picture rounded-11 skeleton"> </div>
+    </div>
+
+    <div class="judge_me_review_loader_search rounded-11 skeleton"> </div>
+
+    <div class="judge_me_review_loader_reviews">
+        <div class="judge_me_review_loader_review rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_review rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_review rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_review rounded-11 skeleton"> </div>
+        <div class="judge_me_review_loader_review rounded-11 skeleton"> </div>
+    </div>
+
+    <div class="judge_me_review_loader_pagination rounded-11 skeleton"> </div>
+</div>
+		{%- endif %}
+	</div>
+	{%- if section.blocks.size > 0 and has_judgeme %}
+	  <script defer="defer">
+		const createConsentCheckbox = function () {
+		  const jdgmeForm = document.querySelector('.jdgm-form-wrapper .jdgm-form');
+		  const jdgmeLink = document.querySelector('.jdgm-write-rev-link');
+		  const checkboxesWrapper = document.createElement('div');
+
+		  const checkboxes = `
+		  <div class="review-input-group-checkbox flex-col">
+			<div class="review-checkbox">
+			  <label class="consent-label flex-row align-start" for="review-consent">
+				<input class="consent-checkbox" type="checkbox" name="$review-consent" id="review-consent" value="email" ${
+				  Shopify.country == 'US' ? 'checked="true"' : ''
+				} required="">
+				<p>
+				  By submitting your personal information and product review above, you consent to our <a href="/19512903/policies/36754698.html">Terms of Use</a> and <a href="/policies/privacy-policy">Privacy Notice</a>.
+				</p>
+			  </label>
+			</div>
+			<div class="review-checkbox">
+			  <label class="consent-label flex-row align-start" for="review-marketing-consent">
+				<input class="consent-checkbox" type="checkbox" name="$review-marketing-consent" id="review-marketing-consent" value="email" ${
+				  Shopify.country == 'US' ? 'checked=""' : ''
+				}>
+				<p>
+				  By checking this box, you consent to receive marketing emails from Pepper.
+				</p>
+			  </label>
+			</div>
+		  </div>
+		  `;
+
+		  checkboxesWrapper.innerHTML = checkboxes;
+		  jdgmeForm?.querySelector('.jdgm-form__fieldset-actions').before(checkboxesWrapper);
+		  jdgmeLink?.removeEventListener('click', createConsentCheckbox);
+		};
+
+		function checkJudgeWidgetVisibility() {
+		  const jdgmeLink = document.querySelector('.jdgm-write-rev-link');
+
+		  if (jdgmeLink) {
+			setTimeout(() => {
+			  jdgmeLink.addEventListener('click', createConsentCheckbox);
+			}, 1000);
+			clearInterval(interval);
+		  }
+		}
+
+		const interval = setInterval(checkJudgeWidgetVisibility, 1000);
+	  </script>
+	{%- endif %}
+  </div>
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "section",
+  "class": "section app-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "default": true,
+      "label": "Make section margins the same as theme"
+    },
+    {
+      "type": "select",
+      "id": "loader",
+      "label": "Loading placeholder",
+      "info": "Skeleton shown while the app widget loads (Pepper: Rebuy recommendations / Judge.me reviews). Automatic = detected from the app block.",
+      "options": [
+        { "value": "auto", "label": "Automatic" },
+        { "value": "rebuy", "label": "Rebuy recommendations" },
+        { "value": "judgeme", "label": "Judge.me reviews" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "checkbox",
+      "id": "ab_test",
+      "default": false,
+      "label": "A/B test group (adds the ab-true class)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}

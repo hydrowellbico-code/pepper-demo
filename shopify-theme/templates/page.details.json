@@ -1,0 +1,196 @@
+{
+  "sections": {
+    "907c1ede-c969-44af-898c-1af859fb3ac6": {
+      "type": "about-hero",
+      "settings": {
+        "upper_title": "Because you are perfectly enough",
+        "background_color": "#425e48",
+        "text_color": "#fafafa",
+        "padding": 55,
+        "autoplay": true,
+        "speed": 1000
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "title": "Made to fit you. Not fix you."
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "title": "Always felt between cup sizes"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "title": "Were called flat chested in their teens"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "title": "Wore cutlets on a night out"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
+      ]
+    },
+    "a7972139-225f-493b-9ffe-eb140a11feb7": {
+      "type": "main-text",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "padding_top_desktop": 56,
+        "padding_bottom_desktop": 56,
+        "row_gap_desktop": 20,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "row_gap_mobile": 20,
+        "heading_alignment": "center",
+        "heading_size_desktop": "40",
+        "heading_color": "#231f20",
+        "subheading_alignment": "center",
+        "subheading_size_desktop": "24",
+        "heading_size_mobile": 36,
+        "heading_alignment_mobile": "center",
+        "subheading_size_mobile": 16,
+        "subheading_alignment_mobile": "center",
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading": "<p>We’ve grown from a bra startup to a full-on movement, spanning luxe lingerie, swimwear, and more, but our mission hasn’t changed: To help small-chested women unapologetically celebrate the bodies they have.</p>",
+        "subheading": "",
+        "heading_font": "moret-book"
+      }
+    },
+    "c9460ad5-38dd-4540-96d1-8e822e0baa23": {
+      "type": "about-text-image",
+      "settings": {
+        "layout": "image_left",
+        "title": "<p>OUR MISSION</p>",
+        "text": "<p>We’re big believers in the fact that when you feel powerful in your own skin, you inspire others to do the same. That’s what Pepper is about—creating space, shifting the standard, and making sure small-chested women are seen the way they should’ve been all along. This is about more than fit. It’s about being part of something bigger.</p>",
+        "image": "shopify://shop_images/Pepper_Mission_About_Image_3.jpg",
+        "background_color": "#f4f2ef",
+        "title_color": "#231f20",
+        "row_gap": 24,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 100
+      }
+    },
+    "c969f12d-723b-4e61-a4cc-b3abeaa855e1": {
+      "type": "about-text-image",
+      "settings": {
+        "layout": "image_right",
+        "title": "<p>OUR COMMUNITY </p>",
+        "text": "<p>Our community—affectionately known as The Committee—is at the heart of everything we do. Your feedback, your comments, your DMs... they shape our designs, our decisions, and our direction. We don’t see you as just customers. We see you as co-creators, collaborators, and core to our mission. We’re so, so glad you’re here.</p>",
+        "image": "shopify://shop_images/Pepper_About_Page_Image_1.png",
+        "background_color": "#f4f2ef",
+        "title_color": "#231f20",
+        "row_gap": 24,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 100
+      }
+    },
+    "picture_with_description_KmK4QK": {
+      "type": "about-text-image",
+      "settings": {
+        "layout": "image_left",
+        "title": "<p>OUR FIT</p>",
+        "text": "<p>You know the confidence you feel when you put on something that feels like it was made for you? That’s everything we make. These products are the foundation of your drawer, your daily routine, and the shift from “good enough” to <em>finally right.</em> From our iconic bras to our new go-to Cotton Undies, these are the pieces that make it allllll make sense.</p>",
+        "image": "shopify://shop_images/Pepper_About_Page_Image_2.png",
+        "background_color": "#f4f2ef",
+        "title_color": "#231f20",
+        "row_gap": 24,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 100
+      }
+    },
+    "56a56444-5684-4dd1-a84c-01c1cd4bd266": {
+      "type": "about-text-image",
+      "settings": {
+        "layout": "image_right",
+        "title": "<p>OUR STORY</p>",
+        "text": "<p>Founded by women, for women. Nine years ago, we bonded over wanting all women to never be judged on their chest size. Pepper was launched in 2017 as a Kickstarter campaign with a goal of $10,000. We reached 100% of our goal in the first 10 hours. We're here to help small-chested women take up the space they deserve. Follow us to follow along.</p>",
+        "image": "shopify://shop_images/Pepper_Founders_About_Image.jpg",
+        "background_color": "#f4f2ef",
+        "title_color": "#231f20",
+        "row_gap": 24,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 100
+      }
+    },
+    "33d29f18-fdd4-44e6-9dff-cf351e930d7f": {
+      "type": "image-with-text-and-button",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "desktop_direction": "row",
+        "padding_vertical_desktop": 0,
+        "padding_horizontal_desktop": 100,
+        "image": "shopify://shop_images/brandmark.svg",
+        "image_width": 50,
+        "image_height": 50,
+        "text": "<p>We're here to help small-chested women take up the space they deserve. Follow us to follow along. </p>",
+        "button_label": "Follow @wearpepper",
+        "button_link": "http://www.instagram.com/wearpepper",
+        "button_new_tab": true
+      }
+    },
+    "aed85cc2-fa31-42e1-a2ba-44353755f91a": {
+      "type": "pre-footer",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "item_background_color": "#bfcae5",
+        "text_color": "#231f20",
+        "padding_top": 100,
+        "padding_bottom": 100
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "heading": "<p>Try us on for size</p>",
+            "link_label": "Take the fit quiz",
+            "link": "shopify://pages/size-quiz"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "heading": "<p>Shop our products</p>",
+            "link_label": "Shop All",
+            "link": "shopify://collections/all-products"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2"
+      ]
+    }
+  },
+  "order": [
+    "907c1ede-c969-44af-898c-1af859fb3ac6",
+    "a7972139-225f-493b-9ffe-eb140a11feb7",
+    "c9460ad5-38dd-4540-96d1-8e822e0baa23",
+    "c969f12d-723b-4e61-a4cc-b3abeaa855e1",
+    "picture_with_description_KmK4QK",
+    "56a56444-5684-4dd1-a84c-01c1cd4bd266",
+    "33d29f18-fdd4-44e6-9dff-cf351e930d7f",
+    "aed85cc2-fa31-42e1-a2ba-44353755f91a"
+  ]
+}

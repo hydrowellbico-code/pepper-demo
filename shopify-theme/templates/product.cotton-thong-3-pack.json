@@ -1,0 +1,421 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Supima® Cotton String Thong 3-Pack",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Three String Thongs in the colors you love. Your drawer’s about to get an upgrade.",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SupimaCottonThong3PackBlackWhiteHeatherGrey_1e33302c-1369-4a70-a878-2f97bb304e50.jpg",
+            "image_alt": "Three string thongs in black, white, and heather grey with \"PEPPER\" branded waistbands displayed flat."
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Pepper_Supima_Cotton_Thong_Heather_Grey.jpg",
+            "image_alt": "Heather grey string thong with \"Pepper\" waistband text, worn on model."
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/COTTON_LU_ST_BLACK_0585.jpg",
+            "image_alt": "Black string thong with \"PEPPER\" branded elastic waistband shown on model."
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SupimaCotton-Thong-Grey-callout.jpg",
+            "image_alt": "Heather grey string thong with branded waistband shown on model from hips down."
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Pack",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Pack To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "Not eligible for additional discount or offers",
+        "bundle_title": "Supima® Cotton String Thong 3-Pack",
+        "details": "<p>This barely-there thong pairs back perfectly to the<a href=\"/products/supima-cotton-lift-up-bra-heather-grey\" title=\"Supima® Cotton Lift Up Bra\"><span style=\"text-decoration:underline\">Supima® Cotton Lift Up Bra </span></a>and<a href=\"/products/supima-cotton-wirefree-bra-heather-grey\" title=\"Supima® Cotton Wirefree Bra\"><span style=\"text-decoration:underline\">Supima® Cotton Wirefree Bra</span></a>.<br/><br/>Unsure about size? Take our<a href=\"/pages/size-quiz\" title=\"Size Quiz\"><span style=\"text-decoration:underline\">Size Quiz</span></a>.</p>",
+        "final_sale_title": "Final Sale.",
+        "final_sale_text": "This item is not eligible for return or exchange.",
+        "final_sale_link": "https://www.wearpepper.com/pages/faq?a=Can-I-return-or-exchange-an-item-that-is-Final-Sale---id--7pDC0ib6QueLK78jWv8wKw",
+        "final_sale_link_label": "Learn more",
+        "final_sale_property": "Not eligible for return or exchange."
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-string-thong-heather-grey",
+            "collections": [
+              "supima-cotton-string-thong-colors"
+            ],
+            "title": "Supima® Cotton String Thong",
+            "description": "Seamless, minimalist coverage. Everyday comfort that’s clean, natural, lightweight and never digs"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-string-thong-heather-grey",
+            "collections": [
+              "supima-cotton-string-thong-colors-2"
+            ],
+            "title": "Supima® Cotton String Thong",
+            "description": "Seamless, minimalist coverage. Everyday comfort that’s clean, natural, lightweight and never digs"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "supima-cotton-string-thong-heather-grey",
+            "collections": [
+              "supima-cotton-string-thong-colors-3"
+            ],
+            "title": "Supima® Cotton String Thong",
+            "description": "Seamless, minimalist coverage. Everyday comfort that’s clean, natural, lightweight and never digs"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Pack",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_Etyhjd": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/COTTON_LU_ST_BLACK_0585.jpg",
+        "image_alt": "Black string thong with \"PEPPER\" branded elastic waistband shown on model.",
+        "image_link": "shopify://products/supima-cotton-string-thong-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "supima-cotton-string-thong-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "3 <a href=\"shopify://products/supima-cotton-string-thong-black\" title=\"Supima® Cotton String Thong Black\">Supima® Cotton String Thongs</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With a specialty logoed yarn that doesn’t roll or dig ever for an ultra-comfortable fit, the Supima® Cotton String Thong is made for minimal coverage and maximum comfort.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-string-thong-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "rich_text_bC4qJQ": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 23,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 52,
+        "background_color": "#f3f3f3"
+      },
+      "blocks": {
+        "bC4qJQ_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goes Great With",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "bC4qJQ_0"
+      ]
+    },
+    "image_with_text_FMU6Cm": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/COTTON_LU_ST_BLACK_0495.jpg",
+        "image_alt": "Woman wearing a black underwire bra with thin adjustable straps and a lifted cup design.",
+        "image_link": "shopify://products/supima-cotton-lift-up-bra-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "zero-g-wirefree-lift-up-bra-buff",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/supima-cotton-lift-up-bra-black\" title=\"Supima® Cotton Lift Up Bra Black\">Supima® Cotton Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Supima® Cotton Lift Up Bra offers gradual lift padding for a perfect push-up, plus an ultra-comfy band with Fit-J elastic that warms to your body and never digs. The everyday boost you’ve been waiting for.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-lift-up-bra-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_p8mbi6": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/Cotton_wireless_bikini_Black_0082.jpg",
+        "image_alt": "Black wirefree bra with thin straps and cutout detail at center front, shown on model.",
+        "image_link": "shopify://products/supima-cotton-wirefree-bra-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "racerback-lift-up-bra-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "<a href=\"shopify://products/supima-cotton-wirefree-bra-black\" title=\"Supima® Cotton Wirefree Bra Black\">Supima® Cotton Wirefree Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This ultra-soft, breathable bra features removable cups for customizable coverage and shape, and a supportive fit that hugs your curves. Perfect for all-day comfort and support, it’s a must-have for your top drawer.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/supima-cotton-wirefree-bra-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_Etyhjd",
+    "rich_text_bC4qJQ",
+    "image_with_text_FMU6Cm",
+    "image_with_text_p8mbi6",
+    "172362335479896873"
+  ]
+}

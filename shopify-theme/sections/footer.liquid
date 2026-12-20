@@ -1,0 +1,299 @@
+{%- liquid
+	assign logo = section.settings.logo
+	assign logo_alt = logo.alt | default: shop.name | escape
+	assign logo_height = section.settings.logo_width | divided_by: logo.aspect_ratio
+-%}
+<style>
+	footer.page-width{
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+</style>
+<script src="{{ 'custom-scrollbar.js' | asset_url }}" defer="defer"></script>
+<footer
+	class="page-width site-footer"
+	role="contentinfo"
+	data-section-id="footer"
+	data-section-type="footer-section"
+>
+	<a
+			href="{{ routes.root_url }}"
+		class="footer-logo"
+	>
+		{%- if logo != blank -%}
+			{%- capture logo_widths -%}{{ section.settings.logo_width }}, 352{%- endcapture -%}
+			{{ logo | image_url: width: 800 | image_tag: widths: logo_widths, height: logo_height, width: section.settings.logo_width, alt: logo_alt, loading: 'lazy' }}
+		{%- else -%}
+			{{ shop.name }}
+		{%- endif %}
+	</a>
+	<div class="footer-wrapper site-footer__content">
+		<div class="localization-form-left-wrapper-container">
+			 <div class="localization-wrapper-footer small-hide medium-hide"><noscript class="small-hide medium-hide">
+				{%- form 'localization', id: 'HeaderCountryMobileFormNoScript', class: 'localization-form' -%}<div class="localization-form__select">
+								<h2 class="visually-hidden" id="HeaderCountryMobileLabelNoScript">
+									{{ 'localization.country_label' | t }}
+								</h2>
+								<select
+									class="localization-selector link"
+									name="country_code"
+									aria-labelledby="HeaderCountryMobileLabelNoScript"
+								>
+									{%- for c in localization.available_countries -%}<option
+											value="{{ c.iso_code }}"
+											{%- if c.iso_code == localization.country.iso_code %} selected{% endif %}
+										>
+											{{ c.name }} ({{ c.currency.iso_code }}
+											{{ c.currency.symbol }})
+										</option>
+									{%- endfor -%}</select>
+								{% render 'icon-caret' %}
+							</div>
+							<button class="button button--tertiary">{{ 'localization.update_country' | t }}</button>
+				{%- endform -%}</noscript>
+					<localization-form class="no-js-hidden a-b-control">
+						<div class="localization-overlay stealth"> </div>
+						{%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}<div>
+								<h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+								{%- render 'header-country-dropdown', list_id: 'FooterCountryList', label_id: 'FooterCountryLabel', flags: section.blocks -%}
+							</div>
+						{%- endform -%}</localization-form></div>
+			<div class="left-wrapper">
+				{%- for block in section.blocks -%}
+					{%- if block.type == 'menu' -%}
+							<div class="block-item" {{ block.shopify_attributes }}>
+								{%- if block.settings.heading != blank %}
+									<h2 class="footer-item-heading">{{ block.settings.heading | escape }}</h2>
+								{%- endif %}
+								<ul class="footer-links">
+									{%- for link in block.settings.menu.links -%}
+<li class="footer-link-item">
+												<a
+													href="{{ link.url }}"
+													style=""
+													class="footer-link"
+												>{{ link.title }}</a>
+											</li>
+									{%- endfor -%}
+								</ul>
+							</div>
+					{%- endif -%}
+				{%- endfor -%}
+			</div>
+		</div>
+		<div class="right-wrapper">
+			{%- if section.settings.newsletter_heading != blank %}
+							<h2 class="footer-item-heading">{{ section.settings.newsletter_heading | escape }}</h2>
+			{%- endif %}
+<form
+							id="email_signup"
+							class="contact-form form-single-field"
+							action="//manage.kmail-lists.com/subscriptions/subscribe"
+							method="POST"
+						>
+							<div class="klaviyo_field_group klaviyo_form_actions">
+								<div class="footer-form">
+									<input type="hidden" name="contact[tags]" value="newsletter">
+									<div
+										class="input-group "
+										role="group"
+										aria-label=" form"
+									>
+										<input type="hidden" name="g" value="{{ section.settings.klaviyo_list_id }}">
+										<input type="hidden" name="$fields" value="$consent">
+										<input type="hidden" name="$list_fields" value="$consent">
+										<input type="hidden" name="Country" value="{{ localization.country.iso_code }}">
+										<div class="email-input-wrapper">
+											<input
+												type="email"
+												id="k_id_email"
+												class="input-email"
+												value=""
+												placeholder="{{ section.settings.email_placeholder | escape }}"
+												aria-label="{{ section.settings.email_aria_label | escape }}"
+												aria-required="true"
+												required
+												autocorrect="off"
+												autocapitalize="off"
+												autocomplete="email"
+												name="email"
+											>
+											<button class="btn-submit"><svg version="1.1" id="Layer_1" width=36px height=36px aria-labelledby="icon_arrow_right_news_title" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+    <title id="icon_arrow_right_news_title">Newsletter Form Submit Button</title>
+    <path d="M508.875,248.458l-160-160c-4.167-4.167-10.917-4.167-15.083,0c-4.167,4.167-4.167,10.917,0,15.083l141.792,141.792 H10.667C4.771,245.333,0,250.104,0,256s4.771,10.667,10.667,10.667h464.917L333.792,408.458c-4.167,4.167-4.167,10.917,0,15.083 c2.083,2.083,4.813,3.125,7.542,3.125c2.729,0,5.458-1.042,7.542-3.125l160-160C513.042,259.375,513.042,252.625,508.875,248.458z"></path>
+</svg></button>
+										</div>
+										<div class="checkbox-wrapper">
+											<input
+                                                aria-label="consent to email"
+												type="checkbox"
+												name="$consent"
+												id="consent-email"
+												value="email"
+												{% if section.settings.consent_checked %}
+													checked
+												{% endif %}
+												required
+											>
+											{%- if section.settings.consent_text != blank %}
+												<p class="checkbox-criteria">
+													{{ section.settings.consent_text }}
+												</p>
+											{%- endif %}
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="klaviyo_messages" role="alert" aria-live="assertive" aria-atomic="true">
+								<div class="success_message" style="display:none;">
+									{{ section.settings.success_message }}
+								</div>
+								<div class="error_message" style="display:none;"></div>
+							</div>
+						</form>
+						<script type="text/javascript">
+							if (typeof KlaviyoSubscribe !== 'undefined') {
+								KlaviyoSubscribe.attachToForms('#email_signup', {
+									hide_form_on_success: true,
+									custom_success_message: true,
+									success_message: {{ section.settings.klaviyo_success_message | json }},
+									extra_properties: {
+										$source: 'Website footer',
+										$method_type: 'Klaviyo Form',
+										$method_id: 'embed',
+									},
+								});
+							}
+						</script>
+				<ul class="list--inline site-footer__social-icons social-icons site-footer__icon-list social-media-links">
+					{%- for block in section.blocks -%}
+						{%- if block.type == 'social' and block.settings.link != blank -%}
+								<li class="social-media-link social-icons__item" {{ block.shopify_attributes }}>
+									<a href="{{ block.settings.link }}" target="_blank" aria-label="{{ block.settings.platform }}">
+										{%- case block.settings.platform -%}
+											{%- when 'instagram' -%}<svg aria-hidden="true" focusable="false" class="icon icon-instagram" viewBox="0 0 20 20">
+  <path fill="currentColor" fill-rule="evenodd" d="M13.23 3.492c-.84-.037-1.096-.046-3.23-.046-2.144 0-2.39.01-3.238.055-.776.027-1.195.164-1.487.273a2.43 2.43 0 0 0-.912.593 2.486 2.486 0 0 0-.602.922c-.11.282-.238.702-.274 1.486-.046.84-.046 1.095-.046 3.23 0 2.134.01 2.39.046 3.229.004.51.097 1.016.274 1.495.145.365.319.639.602.913.282.282.538.456.92.602.474.176.974.268 1.479.273.848.046 1.103.046 3.238.046 2.134 0 2.39-.01 3.23-.046.784-.036 1.203-.164 1.486-.273.374-.146.648-.329.921-.602.283-.283.447-.548.602-.922.177-.476.27-.979.274-1.486.037-.84.046-1.095.046-3.23 0-2.134-.01-2.39-.055-3.229-.027-.784-.164-1.204-.274-1.495a2.43 2.43 0 0 0-.593-.913 2.604 2.604 0 0 0-.92-.602c-.284-.11-.703-.237-1.488-.273ZM6.697 2.05c.857-.036 1.131-.045 3.302-.045 1.1-.014 2.202.001 3.302.045.664.014 1.321.14 1.943.374a3.968 3.968 0 0 1 1.414.922c.41.397.728.88.93 1.414.23.622.354 1.279.365 1.942C18 7.56 18 7.824 18 10.005c0 2.17-.01 2.444-.046 3.292-.036.858-.173 1.442-.374 1.943-.2.53-.474.976-.92 1.423a3.896 3.896 0 0 1-1.415.922c-.51.191-1.095.337-1.943.374-.857.036-1.122.045-3.302.045-2.171 0-2.445-.009-3.302-.055-.849-.027-1.432-.164-1.943-.364a4.152 4.152 0 0 1-1.414-.922 4.128 4.128 0 0 1-.93-1.423c-.183-.51-.329-1.085-.365-1.943C2.009 12.45 2 12.167 2 10.004c0-2.161 0-2.435.055-3.302.027-.848.164-1.432.365-1.942a4.44 4.44 0 0 1 .92-1.414 4.18 4.18 0 0 1 1.415-.93c.51-.183 1.094-.33 1.943-.366Zm.427 4.806a4.105 4.105 0 1 1 5.805 5.805 4.105 4.105 0 0 1-5.805-5.805Zm1.882 5.371a2.668 2.668 0 1 0 2.042-4.93 2.668 2.668 0 0 0-2.042 4.93Zm5.922-5.942a.958.958 0 1 1-1.355-1.355.958.958 0 0 1 1.355 1.355Z" clip-rule="evenodd"/>
+</svg>
+{%- when 'tiktok' -%}<svg aria-hidden="true" focusable="false" class="icon icon-tiktok" viewBox="0 0 20 20">
+  <path fill="currentColor" d="M10.511 1.705h2.74s-.157 3.51 3.795 3.768v2.711s-2.114.129-3.796-1.158l.028 5.606A5.073 5.073 0 1 1 8.213 7.56h.708v2.785a2.298 2.298 0 1 0 1.618 2.205L10.51 1.705Z"/>
+</svg>
+{%- when 'youtube' -%}<svg aria-hidden="true" focusable="false" class="icon icon-youtube" viewBox="0 0 20 20">
+  <path fill="currentColor" d="M18.16 5.87c.34 1.309.34 4.08.34 4.08s0 2.771-.34 4.08a2.125 2.125 0 0 1-1.53 1.53c-1.309.34-6.63.34-6.63.34s-5.321 0-6.63-.34a2.125 2.125 0 0 1-1.53-1.53c-.34-1.309-.34-4.08-.34-4.08s0-2.771.34-4.08a2.173 2.173 0 0 1 1.53-1.53C4.679 4 10 4 10 4s5.321 0 6.63.34a2.173 2.173 0 0 1 1.53 1.53ZM8.3 12.5l4.42-2.55L8.3 7.4v5.1Z"/>
+</svg>
+{%- when 'facebook' -%}<svg aria-hidden="true" focusable="false" class="icon icon-facebook" viewBox="0 0 20 20">
+  <path fill="currentColor" d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z"/>
+</svg>
+{%- when 'pinterest' -%}<svg aria-hidden="true" focusable="false" class="icon icon-pinterest" viewBox="0 0 20 20">
+  <path fill="currentColor" d="M10 2.01c2.124.01 4.16.855 5.666 2.353a8.087 8.087 0 0 1 1.277 9.68A7.952 7.952 0 0 1 10 18.04a8.164 8.164 0 0 1-2.276-.307c.403-.653.672-1.24.816-1.729l.567-2.2c.134.27.393.5.768.702.384.192.768.297 1.19.297.836 0 1.585-.24 2.248-.72a4.678 4.678 0 0 0 1.537-1.969c.37-.89.554-1.848.537-2.813 0-1.249-.48-2.315-1.43-3.227a5.061 5.061 0 0 0-3.65-1.374c-.893 0-1.729.154-2.478.461a5.023 5.023 0 0 0-3.236 4.552c0 .72.134 1.355.413 1.902.269.538.672.922 1.22 1.152.096.039.182.039.25 0 .066-.028.114-.096.143-.192l.173-.653c.048-.144.02-.288-.105-.432a2.257 2.257 0 0 1-.548-1.565 3.803 3.803 0 0 1 3.976-3.861c1.047 0 1.863.288 2.44.855.585.576.883 1.315.883 2.228 0 .768-.106 1.479-.317 2.122a3.813 3.813 0 0 1-.893 1.556c-.384.384-.836.576-1.345.576-.413 0-.749-.144-1.018-.451-.259-.307-.345-.672-.25-1.085.147-.514.298-1.026.452-1.537l.173-.701c.057-.25.086-.451.086-.624 0-.346-.096-.634-.269-.855-.192-.22-.451-.336-.797-.336-.432 0-.797.192-1.085.595-.288.394-.442.893-.442 1.499.005.374.063.746.173 1.104l.058.144c-.576 2.478-.913 3.938-1.037 4.36-.116.528-.154 1.153-.125 1.863A8.067 8.067 0 0 1 2 10.03c0-2.208.778-4.11 2.343-5.666A7.721 7.721 0 0 1 10 2.001v.01Z"/>
+</svg>
+										{%- endcase -%}
+</a>
+								</li>
+						{%- endif -%}
+					{%- endfor -%}
+				</ul>
+				<div id="block-footer-1">
+					<div>
+						<div class="site-footer__newsletter">
+							<ul></ul>
+						</div>
+					</div>
+				</div>
+		</div>
+	</div>
+	<div class="all-rights-wrapper ls-minus-001">
+			<div class="year-rights">&copy; {{ 'now' | date: '%Y' }}, <a href="{{ routes.root_url }}" title="{{ routes.root_url }}">{{ section.settings.copyright_name | escape }}</a> {{ section.settings.copyright_suffix | escape }}</div>
+			<div class="about-links">
+				{%- assign legal_index = 0 -%}
+				{%- for block in section.blocks -%}
+					{%- if block.type == 'legal_link' -%}
+						{%- if legal_index > 0 -%}
+							{%- if block.settings.separator_tag -%}
+								{{- '  ' -}}<span{% if block.settings.hide_on_mobile %} class="small-hide"{% endif %}>|</span>{{- ' ' -}}
+							{%- else -%}
+								{{- ' | ' -}}
+							{%- endif -%}
+						{%- endif -%}
+						{%- assign legal_index = legal_index | plus: 1 -%}
+						<a href="{{ block.settings.link | default: '#' }}"
+							{%- if block.settings.link_title != blank %} title="{{ block.settings.link_title | escape }}"{% endif %}
+							{%- if block.settings.hide_on_mobile %} class="small-hide"{% endif %}
+							{%- if block.settings.onclick != blank %} onclick="{{ block.settings.onclick | escape }}"{% endif %}
+							{{ block.shopify_attributes }}>{% if block.settings.onclick != blank %} {{ block.settings.text | escape }} {% else %}{{ block.settings.text | escape }}{% endif %}</a>
+					{%- endif -%}
+				{%- endfor %}
+			</div>
+	</div>
+</footer>
+{% schema %}
+{
+	"name": "Footer",
+	"tag": "div",
+	"settings": [
+		{ "type": "image_picker", "id": "logo", "label": "Logo" },
+		{ "type": "number", "id": "logo_width", "label": "Logo width (px)", "default": 115 },
+		{ "type": "header", "content": "Newsletter (Klaviyo)" },
+		{ "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Stay in touch" },
+		{ "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo list ID", "default": "J7V53L" },
+		{ "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Email Address" },
+		{ "type": "text", "id": "email_aria_label", "label": "Email field accessible label", "default": "Enter your Email Address to subscribe to our newsletter." },
+		{ "type": "checkbox", "id": "consent_checked", "label": "Consent box checked by default", "default": true },
+		{ "type": "inline_richtext", "id": "consent_text", "label": "Consent text" },
+		{ "type": "text", "id": "success_message", "label": "Success message", "default": "Check your inbox for love notes ♥" },
+		{ "type": "text", "id": "klaviyo_success_message", "label": "Klaviyo success message", "default": "Check your inbox for love notes <3" },
+		{ "type": "header", "content": "Copyright" },
+		{ "type": "text", "id": "copyright_name", "label": "Company name", "default": "Pepper Body Inc." },
+		{ "type": "text", "id": "copyright_suffix", "label": "Text after the name", "default": "All Rights Reserved." },
+		{ "type": "header", "content": "Spacing" },
+		{ "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 36 },
+		{ "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 36 }
+	],
+	"blocks": [
+		{
+			"type": "menu",
+			"name": "Menu",
+			"settings": [
+				{ "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+				{ "type": "link_list", "id": "menu", "label": "Menu" }
+			]
+		},
+		{
+			"type": "social",
+			"name": "Social link",
+			"settings": [
+				{
+					"type": "select", "id": "platform", "label": "Platform", "default": "instagram",
+					"options": [
+						{ "value": "instagram", "label": "Instagram" },
+						{ "value": "tiktok", "label": "TikTok" },
+						{ "value": "youtube", "label": "YouTube" },
+						{ "value": "facebook", "label": "Facebook" },
+						{ "value": "pinterest", "label": "Pinterest" }
+					]
+				},
+				{ "type": "url", "id": "link", "label": "Link" }
+			]
+		},
+		{
+			"type": "legal_link",
+			"name": "Legal link",
+			"settings": [
+				{ "type": "text", "id": "text", "label": "Text", "default": "Privacy Policy" },
+				{ "type": "url", "id": "link", "label": "Link" },
+				{ "type": "text", "id": "link_title", "label": "Link title attribute" },
+				{ "type": "text", "id": "onclick", "label": "JavaScript on click", "info": "Example: Osano.cm.showDoNotSell()" },
+				{ "type": "checkbox", "id": "separator_tag", "label": "Separator in its own element", "default": false },
+				{ "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on mobile", "default": false }
+			]
+		},
+		{
+			"type": "country_flag",
+			"name": "Country flag",
+			"settings": [
+				{ "type": "text", "id": "country_code", "label": "Country ISO code", "info": "Example: US" },
+				{ "type": "image_picker", "id": "flag", "label": "Flag" }
+			]
+		}
+	]
+}
+{% endschema %}

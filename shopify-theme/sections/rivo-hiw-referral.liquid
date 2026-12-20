@@ -1,0 +1,605 @@
+<style>#al-rhiw-{{ section.id }} {
+    --al-bg: {{ section.settings.al_bg }};
+    --al-text: {{ section.settings.al_text }};
+    --al-steps-bg: {{ section.settings.al_steps_bg }};
+    --al-steps-line: {{ section.settings.al_steps_line }};
+    --al-steps-top: {{ section.settings.al_steps_top }};
+    --al-steps-top-size: {{ section.settings.al_steps_top_size }};
+    --al-steps-width: {{ section.settings.al_steps_width }};
+    --al-chip-bg: {{ section.settings.al_chip_bg }};
+    --al-dark: {{ section.settings.al_dark }};
+    --al-dark-text: {{ section.settings.al_dark_text }};
+    --al-accent: {{ section.settings.al_accent }};
+    --al-heading-font: {{ section.settings.al_heading_font }};
+    --al-heading-weight: {{ section.settings.al_heading_weight }};
+    --al-em-font: {{ section.settings.al_em_font }};
+    --al-body-font: {{ section.settings.al_body_font }};
+    --al-body-weight: {{ section.settings.al_body_weight }};
+    --al-bold-font: {{ section.settings.al_bold_font }};
+    --al-bold-weight: {{ section.settings.al_bold_weight }};
+    --al-title-size: {{ section.settings.al_title_size }};
+    --al-step-title-size: {{ section.settings.al_step_title_size }};
+    --al-body-size: {{ section.settings.al_body_size }};
+    --al-visual-height: {{ section.settings.al_visual_height }};
+    --al-head-gap: {{ section.settings.al_head_gap }};
+    --al-pad-top: {{ section.settings.al_pad_top }};
+    --al-pad-bottom: {{ section.settings.al_pad_bottom }};
+  }
+  @media (min-width: 750px) {
+    #al-rhiw-{{ section.id }} {
+      --al-title-size: {{ section.settings.al_title_size_desktop }};
+      --al-step-title-size: {{ section.settings.al_step_title_size_desktop }};
+      --al-head-gap: {{ section.settings.al_head_gap_desktop }};
+      --al-pad-top: {{ section.settings.al_pad_top_desktop }};
+      --al-pad-bottom: {{ section.settings.al_pad_bottom_desktop }};
+    }
+  }
+
+  #al-rhiw-{{ section.id }} {
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-rhiw-{{ section.id }} .al-container { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+
+  /* Header: centered stack, same as How It Works. */
+  #al-rhiw-{{ section.id }} .al-rhiw-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #al-rhiw-{{ section.id }} .al-rhiw-grid > .al-eyebrow { margin-bottom: 12px; }
+  #al-rhiw-{{ section.id }} .al-rhiw-grid > .al-rhiw-sub { margin-top: 14px; }
+  #al-rhiw-{{ section.id }} .al-rhiw-grid > .al-steps { margin-top: var(--al-head-gap); }
+
+  #al-rhiw-{{ section.id }} .al-eyebrow {
+    display: block;
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-text);
+  }
+  #al-rhiw-{{ section.id }} .al-rhiw-title {
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.02;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--al-text);
+    text-align: center;
+  }
+  #al-rhiw-{{ section.id }} .al-rhiw-title :is(em, i) {
+    font-family: var(--al-em-font);
+    font-style: italic;
+    font-weight: var(--al-heading-weight);
+  }
+  #al-rhiw-{{ section.id }} .al-rhiw-sub {
+    margin: 0;
+    max-width: 560px;
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-body-size);
+    line-height: 1.5;
+    color: var(--al-text);
+    text-align: center;
+  }
+
+  /* Steps: one bordered box, three columns. */
+  #al-rhiw-{{ section.id }} .al-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    max-width: var(--al-steps-width);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--al-steps-bg);
+    border: 1px solid var(--al-steps-line);
+    border-top: var(--al-steps-top-size) solid var(--al-steps-top);
+    box-sizing: border-box;
+  }
+  @media (min-width: 750px) {
+    #al-rhiw-{{ section.id }} .al-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  #al-rhiw-{{ section.id }} .al-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    margin: 0;
+    padding: 32px 24px;
+    background: none;
+    text-align: center;
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-rhiw-{{ section.id }} .al-step:not(:last-child) { border-bottom: 1px solid var(--al-steps-line); }
+  @media (min-width: 750px) {
+    #al-rhiw-{{ section.id }} .al-step { gap: 16px; padding: 44px 40px 48px; }
+    #al-rhiw-{{ section.id }} .al-step:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--al-steps-line); }
+  }
+  #al-rhiw-{{ section.id }} .al-step > .al-hiw-visual { align-self: stretch; margin-bottom: 12px; }
+  #al-rhiw-{{ section.id }} .al-hiw-icon { display: flex; color: var(--al-text); }
+  #al-rhiw-{{ section.id }} .al-hiw-icon svg { display: block; width: 36px; height: 36px; }
+  @media (min-width: 750px) {
+    #al-rhiw-{{ section.id }} .al-hiw-icon svg { width: 40px; height: 40px; }
+  }
+  #al-rhiw-{{ section.id }} .al-step__title {
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-step-title-size);
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.1;
+    color: var(--al-text);
+  }
+  #al-rhiw-{{ section.id }} .al-step__text {
+    max-width: 300px;
+    margin: 0;
+    padding: 0;
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+    font-size: var(--al-body-size);
+    line-height: 1.55;
+    color: var(--al-text);
+  }
+
+  /* Card visuals, same as How It Works. */
+  #al-rhiw-{{ section.id }} .al-hiw-visual {
+    position: relative;
+    height: var(--al-visual-height);
+    border-radius: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-visual--photo { background: var(--al-chip-bg); }
+  #al-rhiw-{{ section.id }} .al-hiw-visual--photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  #al-rhiw-{{ section.id }} .al-hiw-pill {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 20px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(35, 31, 32, .12);
+    font-size: 14px;
+    color: var(--al-text);
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--al-accent);
+    color: var(--al-text);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-visual--chips {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: var(--al-chip-bg);
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 12px 12px 20px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(35, 31, 32, .12);
+    font-size: 14px;
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-chip b { font-family: var(--al-bold-font); font-weight: var(--al-bold-weight); font-size: 13px; white-space: nowrap; }
+  #al-rhiw-{{ section.id }} .al-hiw-chip:nth-child(1) { transform: rotate(-3deg); }
+  #al-rhiw-{{ section.id }} .al-hiw-chip:nth-child(2) { transform: rotate(2deg) translateX(18px); }
+  #al-rhiw-{{ section.id }} .al-hiw-chip:nth-child(3) { transform: rotate(-1.5deg) translateX(-10px); background: var(--al-dark); color: var(--al-dark-text); }
+  #al-rhiw-{{ section.id }} .al-hiw-chip:nth-child(3) b { color: var(--al-accent); }
+  #al-rhiw-{{ section.id }} .al-hiw-visual--summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--al-dark);
+    color: var(--al-dark-text);
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-summary { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 14px; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__label {
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-chip-bg);
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__perk { display: inline-flex; align-items: center; gap: 8px; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__oval {
+    padding: 4px 10px;
+    border: 1px solid var(--al-accent);
+    border-radius: 50%;
+    color: var(--al-accent);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__discount { color: var(--al-accent); }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__rule { height: 1px; background: currentColor; opacity: .25; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__total { display: flex; justify-content: space-between; align-items: baseline; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__total b { font-family: var(--al-bold-font); font-weight: var(--al-bold-weight); font-size: 15px; }
+  #al-rhiw-{{ section.id }} .al-hiw-summary__total span { font-family: var(--al-heading-font); font-weight: var(--al-heading-weight); font-size: 36px; line-height: 1; }
+</style>
+
+<section id="al-rhiw-{{ section.id }}" class="al-rhiw">
+  <div class="al-container">
+    <div class="al-rhiw-grid">{%- if section.settings.eyebrow != blank -%}<span class="al-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}{%- if section.settings.title != blank -%}<h2 class="al-rhiw-title">{{ section.settings.title }}</h2>{%- endif -%}{%- if section.settings.subtitle != blank -%}<p class="al-rhiw-sub">{{ section.settings.subtitle }}</p>{%- endif -%}<ol class="al-steps">{%- for block in section.blocks -%}{%- if block.type == 'step' -%}
+        <li class="al-step" {{ block.shopify_attributes }}><div class="al-hiw-visual al-hiw-visual--photo">{%- if block.settings.image != blank -%}<img src="{{ block.settings.image | image_url: width: 900 | escape }}"{% if block.settings.image.alt != blank %} alt="{{ block.settings.image.alt | escape }}"{% endif %} srcset="{{ block.settings.image | image_url: width: 450 | escape }} 450w, {{ block.settings.image | image_url: width: 700 | escape }} 700w, {{ block.settings.image | image_url: width: 900 | escape }} 900w" width="900" height="{{ block.settings.image.height | times: 900.0 | divided_by: block.settings.image.width | round }}" loading="lazy" sizes="(min-width: 750px) 33vw, 100vw">{%- endif -%}
+              <div class="al-hiw-pill"><span>{{ block.settings.pill_text }}</span><span class="al-hiw-badge">{{ block.settings.badge }}</span></div>
+            </div><span class="al-hiw-icon" aria-hidden="true">{%- case block.settings.icon -%}{%- when 'share' -%}<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v19M13 13l7-7 7 7"></path><path d="M10 20v14h20V20"></path></svg>{%- when 'tag' -%}<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V8h12l16 16-12 12z"></path><circle cx="13" cy="13" r="2"></circle></svg>{%- when 'gift' -%}<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16h26v6H7zM9 22h22v12H9zM20 16v18"></path><path d="M20 16c-2-5-9-6-9-2s6 2 9 2c3 0 9 2 9-2s-7-3-9 2z"></path></svg>{%- endcase -%}</span><h3 class="al-step__title">{{ block.settings.title }}</h3>
+          <p class="al-step__text">{{ block.settings.text }}</p>
+        </li>
+{%- endif -%}{%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('al-rhiw-{{ section.id }}');
+  if (!root) { return; }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.al-rhiw-title, .al-step__title'), titleCase);
+})();
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Rivo referral steps",
+  "class": "al-rhiw-section",
+  "settings": [
+    {
+      "id": "al_bg",
+      "type": "color",
+      "label": "--al-bg",
+      "default": "#ffffff"
+    },
+    {
+      "id": "al_text",
+      "type": "color",
+      "label": "--al-text",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_steps_bg",
+      "type": "color",
+      "label": "--al-steps-bg",
+      "default": "#ffffff"
+    },
+    {
+      "id": "al_steps_line",
+      "type": "color",
+      "label": "--al-steps-line",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_steps_top",
+      "type": "color",
+      "label": "--al-steps-top",
+      "default": "#e2e48d"
+    },
+    {
+      "id": "al_steps_top_size",
+      "type": "text",
+      "label": "--al-steps-top-size",
+      "default": "6px"
+    },
+    {
+      "id": "al_steps_width",
+      "type": "text",
+      "label": "--al-steps-width",
+      "default": "1200px"
+    },
+    {
+      "id": "al_chip_bg",
+      "type": "color",
+      "label": "--al-chip-bg",
+      "default": "#bfcae5"
+    },
+    {
+      "id": "al_dark",
+      "type": "color",
+      "label": "--al-dark",
+      "default": "#231f20"
+    },
+    {
+      "id": "al_dark_text",
+      "type": "color",
+      "label": "--al-dark-text",
+      "default": "#f4f2ef"
+    },
+    {
+      "id": "al_accent",
+      "type": "color",
+      "label": "--al-accent",
+      "default": "#e2e48d"
+    },
+    {
+      "id": "al_heading_font",
+      "type": "text",
+      "label": "--al-heading-font",
+      "default": "'Canela-Light', Georgia, serif"
+    },
+    {
+      "id": "al_heading_weight",
+      "type": "text",
+      "label": "--al-heading-weight",
+      "default": "300"
+    },
+    {
+      "id": "al_em_font",
+      "type": "text",
+      "label": "--al-em-font",
+      "default": "'Canela-LightItalic', Georgia, serif"
+    },
+    {
+      "id": "al_body_font",
+      "type": "text",
+      "label": "--al-body-font",
+      "default": "'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_body_weight",
+      "type": "text",
+      "label": "--al-body-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_bold_font",
+      "type": "text",
+      "label": "--al-bold-font",
+      "default": "'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif"
+    },
+    {
+      "id": "al_bold_weight",
+      "type": "text",
+      "label": "--al-bold-weight",
+      "default": "400"
+    },
+    {
+      "id": "al_title_size",
+      "type": "text",
+      "label": "--al-title-size",
+      "default": "40px"
+    },
+    {
+      "id": "al_step_title_size",
+      "type": "text",
+      "label": "--al-step-title-size",
+      "default": "28px"
+    },
+    {
+      "id": "al_body_size",
+      "type": "text",
+      "label": "--al-body-size",
+      "default": "16px"
+    },
+    {
+      "id": "al_visual_height",
+      "type": "text",
+      "label": "--al-visual-height",
+      "default": "280px"
+    },
+    {
+      "id": "al_head_gap",
+      "type": "text",
+      "label": "--al-head-gap",
+      "default": "32px"
+    },
+    {
+      "id": "al_pad_top",
+      "type": "text",
+      "label": "--al-pad-top",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_bottom",
+      "type": "text",
+      "label": "--al-pad-bottom",
+      "default": "56px"
+    },
+    {
+      "id": "al_title_size_desktop",
+      "type": "text",
+      "label": "--al-title-size (desktop ≥750px)",
+      "default": "64px"
+    },
+    {
+      "id": "al_step_title_size_desktop",
+      "type": "text",
+      "label": "--al-step-title-size (desktop ≥750px)",
+      "default": "32px"
+    },
+    {
+      "id": "al_head_gap_desktop",
+      "type": "text",
+      "label": "--al-head-gap (desktop ≥750px)",
+      "default": "56px"
+    },
+    {
+      "id": "al_pad_top_desktop",
+      "type": "text",
+      "label": "--al-pad-top (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "al_pad_bottom_desktop",
+      "type": "text",
+      "label": "--al-pad-bottom (desktop ≥750px)",
+      "default": "112px"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow",
+      "default": "Refer a friend"
+    },
+    {
+      "id": "title",
+      "type": "inline_richtext",
+      "label": "Heading",
+      "default": "How referrals work"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "label": "Subheading",
+      "default": "Share Pepper with your friends and you both get rewarded."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "pill_text",
+          "label": "Pill text"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Pill badge"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "share",
+              "label": "Share"
+            },
+            {
+              "value": "tag",
+              "label": "Tag"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            }
+          ],
+          "default": "share"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivo referral steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "pill_text": "Your link is ready",
+            "badge": "Copy",
+            "icon": "share",
+            "title": "Share",
+            "text": "Send your link to a friend, any way you like."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "pill_text": "Friend's first order",
+            "badge": "20% off",
+            "icon": "tag",
+            "title": "They save",
+            "text": "Your friend gets 20% off their first order."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "pill_text": "Referral reward",
+            "badge": "+400 pts",
+            "icon": "gift",
+            "title": "You earn",
+            "text": "Get 400 points once they shop."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

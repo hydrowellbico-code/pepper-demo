@@ -1,0 +1,18 @@
+{%- comment -%}
+  Style comparison placeholder. On the original store this section is placed on the "new-ui" product template
+  (bundle pages) and renders no content there; it is kept so the template keeps the same section order and
+  markup (an empty <section class="shopify-section style-comparison-section">).
+{%- endcomment -%}
+
+{% schema %}
+{
+  "name": "Style comparison",
+  "tag": "section",
+  "class": "style-comparison-section",
+  "settings": [
+    {"type": "paragraph", "content": "This section has no visible content on the current store."}
+  ],
+  "enabled_on": {"templates": ["product"]},
+  "presets": [{"name": "Style comparison"}]
+}
+{% endschema %}

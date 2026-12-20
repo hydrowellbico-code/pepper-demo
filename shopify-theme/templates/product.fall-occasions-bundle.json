@@ -1,0 +1,408 @@
+{
+  "sections": {
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56": {
+      "type": "hero-columns-slider",
+      "settings": {
+        "background_color": "#f4f2ef",
+        "text_color": "#231f20",
+        "direction": "row",
+        "vertical": "center",
+        "horizontal": "center",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_discount": true,
+        "discount_label": "Save",
+        "previous_label": "Previous slide",
+        "next_label": "Next slide"
+      },
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Fall Occasions Bundle",
+            "tag": "h1",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 42,
+            "mobile_size": 32,
+            "line_height": "1.1",
+            "margin_bottom": 10
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "Three essential bras. Every fall event fit. Seasonal styling, handled.&nbsp;",
+            "tag": "p",
+            "font": "abc-whyte-book",
+            "letter_spacing": "ls-minus-001",
+            "size": 20,
+            "mobile_size": 16,
+            "line_height": "1.5",
+            "margin_bottom": 10
+          }
+        },
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PepperFallOccasionsBundleImage.jpg",
+            "image_alt": "Three bras displayed stacked: black lace underwire top, nude seamless middle, and leopard print bottom with adjustable straps"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/LiftUpBraMidnightLeo1.jpg",
+            "image_alt": "Leopard print underwire bra with dark brown straps and buff-colored back panel shown on model."
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/LiftUpBraMidnightLeo2.jpg",
+            "image_alt": "Back view of leopard-print bra with dark straps and hook-and-eye closure detail."
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CAMEO_NSHH_BLACK_12.25_11912.jpg",
+            "image_alt": "Black balconette bra with thin shoulder straps and curved neckline on model."
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CAMEO_NSHH_BLACK_12.25_12102.jpg",
+            "image_alt": "Black balconette lift up bra with thin shoulder straps and metal square hardware, shown from back view."
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SAYB_Sand.jpg",
+            "image_alt": "A close-up of a model wearing a light beige underwire bra with delicate lace cups and thin shoulder straps against a light gray background."
+          }
+        },
+        "image_7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elenamudd_Sand_SAY_SHELL_SmoothLaceBikini_0509.jpg",
+            "image_alt": "Cindy is 5'9\" and wears 30B"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7"
+      ]
+    },
+    "cb0390f9-1c94-420a-930c-411cae62cc6f": {
+      "type": "starter-kit-config",
+      "settings": {
+        "kit_type": "bundle_kit",
+        "headline": "Customize Your Bundle",
+        "show_price": true,
+        "savings_label": "savings",
+        "size_step_title": "1. What's my size?",
+        "edit_label": "EDIT",
+        "next_label": "Next",
+        "color_step_title": "2. Pick my colors",
+        "swatches_label": "Select colors",
+        "sold_out_message": "This item is on 🔥 and we're all out in your selected size",
+        "add_to_cart_label": "Add Bundle To Cart",
+        "colors_note": "Please select colors",
+        "disclaimer": "",
+        "bundle_title": "Fall Occasions Bundle",
+        "details": "<p>Meet the Fall Occasions Bundle. The Cameo Balconette brings the lift and shape for low, wide, and square necklines, aka your going-out tops.</p><p>The Signature All You Bra provides flattering body-hugging fit and the contouring lift you love, with a soft lace detailing.</p><p>The OG Lift Up Bra brings that ultra-flattering, no-gap push up for when you want a little extra.</p>"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "lift-up-bra-midnight-leo",
+            "collections": [
+              "lift-up-bra-colors"
+            ],
+            "title": "Lift Up Bra",
+            "description": "The push up bra reimagined"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "cameo-balconette-lift-up-bra-ecru",
+            "collections": [
+              "cameo-balconette-bra-colors"
+            ],
+            "title": "Cameo Balconette Bra",
+            "description": "The first-ever Balconette Bra designed for small chests"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "collections": [
+              "signature-all-you-bra-colors"
+            ],
+            "title": "Signature All You Bra",
+            "description": "An ultra-flattering; everyday underwire plunge contour bra"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "rich_text_GwAra6": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "text_color": "#231f20",
+        "desktop_font_size": 28,
+        "mobile_font_size": 22,
+        "paragraph_font_size": false,
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "background_color": "#f4f2ef"
+      },
+      "blocks": {
+        "GwAra6_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Included in Your Custom Bundle",
+            "heading_size": "h0",
+            "desktop_size": "text-48",
+            "mobile_size": "text-36-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "GwAra6_0"
+      ]
+    },
+    "image_with_text_Etyhjd": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/CAMEO_NSHH_BLACK_12.25_11912.jpg",
+        "image_alt": "Black balconette bra with thin shoulder straps and curved neckline on model.",
+        "image_link": "shopify://products/cameo-balconette-lift-up-bra-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "cameo-balconette-lift-up-bra-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/cameo-balconette-lift-up-bra-black\" title=\"Cameo Balconette Lift Up Bra Black\">Cameo Balconette Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Romantic, confident, and designed to fit flawlessly. Now, you don’t need to fit into the balconette. The balconette fits you.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/cameo-balconette-lift-up-bra-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_i4AcAc": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/Signature_All_You_Bra_Ecru_7.jpg",
+        "image_alt": "Signature All You Bra in Ecru",
+        "image_link": "shopify://products/signature-all-you-bra-ecru",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "image_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "signature-all-you-bra-ecru",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/signature-all-you-bra-ecru\" title=\"Signature All You Bra Ecru\">Signature All You Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Ultra flattering body-hugging fit and contouring lift you love, now with soft lace detailing. The scalloped lace neckline adds a sophisticated touch and is smooth under clothing.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/signature-all-you-bra-ecru",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "image_with_text_zRHYRP": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/LiftUpBraBlack2.jpg",
+        "image_alt": "Black underwire bra with thin straps and molded cups, shown on model.",
+        "image_link": "shopify://products/lift-up-bra-black",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "desktop_content_position": "top",
+        "layout": "text_first",
+        "container_width": "page-width",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "color_scheme": "background-1",
+        "transparent_background": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "product": "lift-up-bra-black",
+            "desktop_font_size": 14,
+            "mobile_font_size": 0
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "1 <a href=\"shopify://products/lift-up-bra-black\" title=\"Lift Up Bra Black\">Lift Up Bra</a>",
+            "heading_size": "h1",
+            "desktop_font_size": 32,
+            "mobile_font_size": 24
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Lift Up is the Pepper take on a push-up. It features flexible, poke-free underwire, gradual padding for natural lift, and a body-hugging fit that looks smooth under even the thinnest of layers.</p>",
+            "text_color": "color-black",
+            "desktop_font_size": 16,
+            "mobile_font_size": 0,
+            "line_height": "",
+            "content_width": 580
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://products/lift-up-bra-black",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "heading_2",
+        "text_3",
+        "button_4"
+      ]
+    },
+    "172362335479896873": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false,
+        "ab_test": false,
+        "loader": "rebuy"
+      }
+    }
+  },
+  "order": [
+    "d3e422d1-0f7b-4b84-9cac-a805762e1c56",
+    "cb0390f9-1c94-420a-930c-411cae62cc6f",
+    "rich_text_GwAra6",
+    "image_with_text_Etyhjd",
+    "image_with_text_i4AcAc",
+    "image_with_text_zRHYRP",
+    "172362335479896873"
+  ]
+}

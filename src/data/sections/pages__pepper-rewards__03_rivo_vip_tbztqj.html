@@ -1,0 +1,545 @@
+<div id="shopify-section-template--27830163308627__rivo_vip_tBztQj" class="shopify-section al-vip-section"><style>#al-vip-template--27830163308627__rivo_vip_tBztQj {
+    --al-bg: #f4f2ef;
+    --al-text: #231f20;
+    --al-card-bg: #ffffff;
+    --al-card-line: #231f20;
+    --al-number: #d34227;
+    --al-heading-font: 'Canela-Light', Georgia, serif;
+    --al-heading-weight: 300;
+    --al-em-font: 'Canela-LightItalic', Georgia, serif;
+    --al-body-font: 'ABCWhyte-Book', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-body-weight: 400;
+    --al-bold-font: 'ABCWhyte-Bold', 'Helvetica Neue', Helvetica, sans-serif;
+    --al-bold-weight: 400;
+    --al-title-size: 40px;
+    --al-sub-size: 19px;
+    --al-tier-size: 36px;
+    --al-perk-size: 16px;
+    --al-card-max: 360px;
+    --al-band: 6px;
+    --al-gap: 12px;
+    --al-head-gap: 32px;
+    --al-pad-top: 56px;
+    --al-pad-bottom: 56px;
+    --al-t1: #eda898;
+    --al-t2: #b4432d;
+    --al-t3: #7f2c2d;
+    --al-t4: #231f20;
+  }
+  @media (min-width: 750px) {
+    #al-vip-template--27830163308627__rivo_vip_tBztQj {
+      --al-title-size: 64px;
+      --al-gap: 16px;
+      --al-head-gap: 56px;
+      --al-pad-top: 112px;
+      --al-pad-bottom: 112px;
+    }
+  }
+
+  /* Reveal gate. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj { opacity: 0; animation: al-reveal-template--27830163308627__rivo_vip_tBztQj .01s linear 1.5s forwards; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj.is-ready { opacity: 1; animation: none; }
+  @keyframes al-reveal-template--27830163308627__rivo_vip_tBztQj { to { opacity: 1; } }
+
+  #al-vip-template--27830163308627__rivo_vip_tBztQj {
+    background: var(--al-bg);
+    color: var(--al-text);
+    padding: var(--al-pad-top) 0 var(--al-pad-bottom);
+    font-family: var(--al-body-font);
+    font-weight: var(--al-body-weight);
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-container { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+
+  /* Width chain. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj :is(.rivo-lp-section, .rivo-content-wrapper, .rivo-lp-content, .rivo-vip-tier-container) {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+    box-sizing: border-box;
+  }
+
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    text-align: center;
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--al-text);
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-lp-section-title {
+    margin: 0;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-title-size);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    text-align: center;
+    color: var(--al-text);
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-lp-section-title :is(em, i) { font-family: var(--al-em-font); font-style: italic; font-weight: var(--al-heading-weight); }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-lp-section-subtitle {
+    max-width: 1080px;
+    margin: 20px auto 0;
+    font-family: var(--al-body-font);
+    font-size: var(--al-sub-size);
+    line-height: 1.6;
+    text-align: center;
+    color: var(--al-text);
+  }
+
+  /* Rivo's table stays live for Alpine, just out of sight. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj.al--built :is(table.rivo-vip-tier-table, #rivo-vip-tiers table, [class*="tier-table"], [class*="tier-column"]):not(.al-vip-cards *) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    pointer-events: none;
+  }
+
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--al-gap);
+    width: 100%;
+    max-width: calc(var(--al-cols, 3) * var(--al-card-max) + (var(--al-cols, 3) - 1) * var(--al-gap));
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+    /* --al-pull is measured: the empty space Rivo leaves under its header. */
+    margin-top: calc(var(--al-head-gap) - var(--al-pull, 0px));
+  }
+  @media (min-width: 750px) {
+    #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-cards { grid-template-columns: repeat(var(--al-cols, 3), minmax(0, 1fr)); }
+  }
+
+  /* Card: white box, ink border, tier colour line on top. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-card {
+    --al-tier: var(--al-t1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 36px) clamp(32px, 3.4vw, 44px);
+    background: var(--al-card-bg);
+    border: 1px solid var(--al-card-line);
+    border-top: var(--al-band) solid var(--al-tier);
+    text-align: left;
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-card--t2 { --al-tier: var(--al-t2); }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-card--t3 { --al-tier: var(--al-t3); }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-card--t4 { --al-tier: var(--al-t4); }
+
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-badge {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    padding: 7px 12px;
+    background: var(--al-text);
+    color: var(--al-card-bg);
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-num {
+    font-family: var(--al-em-font);
+    font-style: italic;
+    font-weight: var(--al-heading-weight);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--al-number);
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-name {
+    margin: 8px 0 0;
+    color: inherit;
+    text-align: left;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: var(--al-tier-size);
+    line-height: 1.05;
+  }
+  /* Solid peppers: one more per tier, filled with the tier colour. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-peppers { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-top: 28px; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-peppers svg { display: block; width: 24px; height: 44px; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-peppers .al-vip-pepper-body { fill: var(--al-tier); }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-peppers .al-vip-pepper-stem { fill: none; stroke: var(--al-text); stroke-width: 2; stroke-linecap: round; }/* Threshold as a small caps label, earn rate as the headline perk. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-threshold {
+    font-family: var(--al-bold-font);
+    font-weight: var(--al-bold-weight);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-lead {
+    font-family: var(--al-heading-font);
+    font-weight: var(--al-heading-weight);
+    font-size: calc(var(--al-perk-size) + 8px);
+    line-height: 1.2;
+  }
+  /* Themes hide empty divs, so the line is a border on the list. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--al-card-line);
+    list-style: none;
+    font-size: var(--al-perk-size);
+    line-height: 1.4;
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-perks li { position: relative; margin: 0; padding: 0 0 0 28px; line-height: 1.4; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .al-vip-perks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .3em;
+    width: 16px;
+    height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23231F20' stroke-width='1.4'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Member progress Rivo renders; restyled to match. */
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-vip-tier-progress-container {
+    max-width: calc(var(--al-cols, 3) * var(--al-card-max) + (var(--al-cols, 3) - 1) * var(--al-gap));
+    margin: 24px auto 0;
+    padding: 24px 28px;
+    background: var(--al-card-bg);
+    border: 1px solid var(--al-card-line);
+    border-radius: 0;
+    font-family: var(--al-body-font);
+    color: var(--al-text);
+    box-sizing: border-box;
+  }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-vip-tier-progress-description-title { font-family: var(--al-heading-font); font-weight: var(--al-heading-weight); font-size: 26px; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-account-progress-container { background: #E2DDD7; height: 8px; border-radius: 0; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-account-progress-bar { background: var(--al-text); height: 8px; border-radius: 0; }
+  #al-vip-template--27830163308627__rivo_vip_tBztQj .rivo-th-tier-image { display: none; }
+</style>
+
+<section id="al-vip-template--27830163308627__rivo_vip_tBztQj" class="al-vip">
+  <span id="vip-tiers"></span>
+  <div class="al-container"><div id="shopify-block-AWmtoQ0pCTEdFbjJFR__rivo_loyalty_rewards_referrals_lp_vip_tiers_c3xP63" class="shopify-block shopify-app-block rivo-lp-section">
+
+<style>
+  :root {
+    --rivo-vip-tiers-section-title-font-color: ;
+    --rivo-vip-tiers-section-subtitle-font-color: ;
+    --rivo-vip-tier-table-padding-top: 60px;
+    --rivo-vip-tier-table-body-padding: 15px;
+    --rivo-vip-tier-table-thead-padding-top: 20px;
+    --rivo-vip-tier-table-thead-padding-bottom: 20px;
+    --rivo-vip-tier-table-column-perk-background-color: ;
+    --rivo-vip-tier-table-column-perk-font-color: ;
+    --rivo-vip-tier-table-body-font-size: 14px;
+    --rivo-vip-tier-table-tier-name-font-size: 22px;
+    --rivo-vip-tier-table-tier-name-padding: 10px;
+    --rivo-vip-tier-table-icon-size: 50px;
+    --rivo-vip-tier-table-tier-threshold-font-size: 14px;
+    --rivo-vip-tier-first-column-background-color: ;
+    --rivo-vip-tier-second-column-background-color: ;
+    --rivo-vip-tier-third-column-background-color: ;
+    --rivo-vip-tier-fourth-column-background-color: ;
+    --rivo-vip-tier-active-column-background-color: ;
+    --rivo-vip-tier-table-td-border-bottom: 1px solid #000000;
+  }
+</style>
+
+<div id="rivo-vip-tiers" class="rivo-content-wrapper" style="
+ background: inherit;
+  
+">
+  <div class="rivo-lp-content">
+    
+      <div class="rivo-lp-section-title" rivo-x-data rivo-x-html="$store.rivo_lp_translation.loyalty_page_vip_tiers_logged_out_title"></div>
+      <div class="rivo-lp-section-subtitle" rivo-x-data rivo-x-html="$store.rivo_lp_translation.loyalty_page_vip_tiers_logged_out_subtitle"></div>
+    
+
+    
+
+    <div class="rivo-vip-tier-container" rivo-x-data rivo-x-show="$store.loy_config.vip_tiers">
+      <table class="rivo-vip-tier-table" aria-label="VIP tier perks">
+        <thead class="rivo-vip-tier-table-thead">
+          <tr class="rivo-vip-tier-table-thead-row">
+            <th class="rivo-vip-tier-table-thead-first-cell" scope="col"><span class="rivo-visually-hidden">Tier perks</span></th>
+            <template rivo-x-for="(tier, index) in $store.loy_config.vip_tiers">
+              <th
+              scope="col"
+              
+                rivo-x-bind:class="'rivo-vip-tier-table-thead-tier-cell rivo-tier-column-' + (index + 1)"
+              
+              >
+                <div class="rivo-th-cell-content">
+                  <span class="rivo-th-tier-image" rivo-x-html="tier.icon" aria-hidden="true"></span>
+                  <span class="rivo-th-tier-name" rivo-x-text="tier.name"></span>
+                  <span class="rivo-th-tier-threshold" rivo-x-html="$store.rivo_lp_translation['loyalty_page_vip_tier_' + (index + 1) + '_threshold_text']"></span>
+                </div>
+              </th>
+            </template>
+          </tr>
+        </thead>
+        <tbody class="rivo-vip-tier-table-tbody">
+          <template rivo-x-for="row in $store.loy_config.loyalty_landing_page_settings.vip_tiers_table_data">
+            <tr class="rivo-vip-tier-table-tbody-row">
+              <td class="rivo-vip-tier-table-row-perk-name" rivo-x-html="row.perk"></td>
+              <template rivo-x-for="(vip_tier, index) in row.tiers" :key="'tier-' + row.perk + '-' + vip_tier.id">
+                <td rivo-x-bind:class="[
+                  'rivo-vip-tier-table-row-perk-value',
+                  'rivo-tier-column-' + (index + 1),
+                  
+                    vip_tier.id == $store.customer?.current_vip_tier_info?.tier?.id ? 'rivo-vip-tier-active' : ''
+                  
+                ]" rivo-x-html="vip_tier.value"></td>
+              </template>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<script type="application/json" id="al-vip-cfg-template--27830163308627__rivo_vip_tBztQj">
+  {
+    "eyebrow": "",
+    "yourTier": "Your tier",
+    "order": "value_name",
+    "leadFirst": true,
+    "sentence": true
+  }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('al-vip-template--27830163308627__rivo_vip_tBztQj');
+  if (!root) { return; }
+  var cfg;
+  try { cfg = JSON.parse(document.getElementById('al-vip-cfg-template--27830163308627__rivo_vip_tBztQj').textContent); } catch (e) { root.classList.add('is-ready'); return; }
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  function first(scope, list) {
+    for (var i = 0; i < list.length; i++) {
+      var el = null;
+      try { el = scope.querySelector(list[i]); } catch (e) { el = null; }
+      if (el) { return el; }
+    }
+    return null;
+  }
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (text) { el.textContent = text; }
+    return el;
+  }
+
+  // Title case for headlines; small words stay lower unless first or last.
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|nor|of|on|or|per|the|to|via|vs)$/i;
+  function titleCase(el) {
+    if (!el) { return; }
+    var walk = (el.ownerDocument || document).createTreeWalker(el, 4), nodes = [];
+    while (walk.nextNode()) { nodes.push(walk.currentNode); }
+    var total = (nodes.map(function (n) { return n.nodeValue; }).join(' ').match(/[A-Za-z][\w'’]*/g) || []).length;
+    var i = 0;
+    nodes.forEach(function (n) {
+      var next = n.nodeValue.replace(/[A-Za-z][\w'’]*/g, function (w) {
+        var k = i++;
+        if (k > 0 && k < total - 1 && SMALL.test(w)) { return w.toLowerCase(); }
+        if (/[A-Z]/.test(w.slice(1))) { return w; }
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      });
+      if (next !== n.nodeValue) { n.nodeValue = next; }
+    });
+  }
+
+  var ALLOWED = ['b', 'strong', 'em', 'i', 'span', 'br'];
+  // Alpine prints copy via x-text, so typed tags arrive as literal text.
+  function renderInline(el) {
+    if (!el || el.getAttribute('data-al-done') === txt(el)) { return; }
+    if (!el.querySelector(ALLOWED.join(','))) {
+      var out = txt(el).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      out = out.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      out = out.replace(/&lt;(\/?)(b|strong|em|i|span)&gt;/gi, '<$1$2>');
+      el.innerHTML = out;
+    }
+    titleCase(el);
+    el.setAttribute('data-al-done', txt(el));
+  }
+
+  // Blank, dash, N/A or a cross means the tier doesn't have it.
+  function included(v) { return v && !/^(-|–|—|n\/a|no|x|✗|✕|×)$/i.test(v); }
+  function isCheck(v) { return /^(yes|✓|✔|included|true)$/i.test(v); }
+
+  function readTiers(table) {
+    var heads = Array.prototype.filter.call(table.querySelectorAll('[class*="rivo-tier-column-"]'), function (c) {
+      return c.closest('thead') && first(c, ['.rivo-th-tier-name']);
+    });
+    var tiers = heads.map(function (h) {
+      var col = (h.className.match(/rivo-tier-column-(\d+)/) || [])[1];
+      return { col: col, name: txt(first(h, ['.rivo-th-tier-name'])), threshold: txt(first(h, ['.rivo-th-tier-threshold'])), perks: [] };
+    });
+    var names = Array.prototype.map.call(table.querySelectorAll('td.rivo-vip-tier-table-row-perk-name'), txt);
+    tiers.forEach(function (t) {
+      var vals = Array.prototype.map.call(table.querySelectorAll('td.rivo-vip-tier-table-row-perk-value.rivo-tier-column-' + t.col), txt);
+      names.forEach(function (n, i) { t.perks.push({ name: n, value: vals[i] || '' }); });
+    });
+    return tiers.filter(function (t) { return t.name; });
+  }
+
+  function currentTier() {
+    try {
+      var c = window.Alpine && window.Alpine.store && window.Alpine.store('customer');
+      return c && c.current_vip_tier_info && c.current_vip_tier_info.tier ? c.current_vip_tier_info.tier.name : '';
+    } catch (e) { return ''; }
+  }
+
+  // First word capped, the rest lower; all-caps words like USD and VIP stay as is.
+  function sentence(s) {
+    var seen = false;
+    return String(s).split(' ').map(function (w) {
+      if (!w) { return w; }
+      if (/^[A-Z0-9$%]{2,}$/.test(w) || /\d/.test(w)) { seen = true; return w; }
+      if (!seen) { seen = true; return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+      return w.toLowerCase();
+    }).join(' ');
+  }
+
+  function perkLine(p) {
+    var line = isCheck(p.value) ? p.name : (cfg.order === 'name_value' ? p.name + ' ' + p.value : p.value + ' ' + p.name);
+    return cfg.sentence ? sentence(line) : line;
+  }
+
+  function pepper() {
+    var s = document.createElementNS(SVG, 'svg');
+    s.setAttribute('viewBox', '0 0 24 40');
+    s.setAttribute('aria-hidden', 'true');
+    var stem = document.createElementNS(SVG, 'path');
+    stem.setAttribute('class', 'al-vip-pepper-stem');
+    stem.setAttribute('d', 'M13 2v6');
+    var body = document.createElementNS(SVG, 'path');
+    body.setAttribute('class', 'al-vip-pepper-body');
+    body.setAttribute('d', 'M7 9h12c1 0 2 1 2 2 0 12-5 24-12 27-1 0-2-1-1-2 2-5 1-14-1-20-1-3-1-7 0-7z');
+    s.appendChild(stem);
+    s.appendChild(body);
+    return s;
+  }
+
+  function build(tiers) {
+    var wrap = make('div', 'al-vip-cards');
+    wrap.style.setProperty('--al-cols', String(Math.min(tiers.length, 4)));
+    var mine = currentTier();
+    tiers.forEach(function (t, i) {
+      var card = make('div', 'al-vip-card al-vip-card--t' + Math.min(i + 1, 4));
+      if (mine && mine === t.name && cfg.yourTier) { card.appendChild(make('span', 'al-vip-badge', cfg.yourTier)); }
+      card.appendChild(make('span', 'al-vip-num', (i < 9 ? '0' : '') + (i + 1)));
+      var tierName = make('h3', 'al-vip-name', t.name);
+      titleCase(tierName);
+      card.appendChild(tierName);
+
+      var peppers = make('div', 'al-vip-peppers');
+      for (var n = 0; n <= Math.min(i, 3); n++) { peppers.appendChild(pepper()); }
+      card.appendChild(peppers);
+
+      var perks = t.perks.filter(function (p) { return included(p.value); });
+      var meta = make('div', 'al-vip-meta');
+      if (t.threshold) { meta.appendChild(make('span', 'al-vip-threshold', t.threshold)); }
+      if (cfg.leadFirst && perks.length) { meta.appendChild(make('span', 'al-vip-lead', perkLine(perks.shift()))); }
+      if (meta.children.length) { card.appendChild(meta); }
+
+      if (perks.length) {
+        var list = make('ul', 'al-vip-perks');
+        perks.forEach(function (p) { list.appendChild(make('li', '', perkLine(p))); });
+        card.appendChild(list);
+      }
+      wrap.appendChild(card);
+    });
+    return wrap;
+  }
+
+  var lastSig = '';
+  function apply() {
+    var table = first(root, ['table.rivo-vip-tier-table', '#rivo-vip-tiers table', 'table']);
+    var title = first(root, ['.rivo-lp-section-title']);
+    if (title) {
+      renderInline(title);
+      if (cfg.eyebrow && !root.querySelector('.al-eyebrow')) {
+        title.parentNode.insertBefore(make('span', 'al-eyebrow', cfg.eyebrow), title);
+      }
+    }
+    if (!table) { return false; }
+    var tiers = readTiers(table);
+    if (!tiers.length) { return false; }
+
+    var sig = JSON.stringify(tiers) + currentTier();
+    if (sig !== lastSig) {
+      lastSig = sig;
+      // Cards sit in our container, outside Rivo's width-capped wrappers.
+      var host = root.querySelector('.al-container') || root;
+      var old = root.querySelector('.al-vip-cards');
+      if (old) { old.parentNode.removeChild(old); }
+      host.appendChild(build(tiers));
+      root.classList.add('al--built');
+    }
+    tighten();
+    root.classList.add('is-ready');
+    return true;
+  }
+
+  // Rivo keeps padding and an empty table box under its header. Measure the real
+  // bottom of the header text and pull the cards up to sit head-gap below it.
+  function tighten() {
+    var wrap = root.querySelector('.al-vip-cards');
+    if (!wrap) { return; }
+    var bottom = 0;
+    Array.prototype.forEach.call(root.querySelectorAll('.al-container *'), function (el) {
+      if (wrap.contains(el) || el.closest('table')) { return; }
+      var own = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!own) { return; }
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > bottom) { bottom = r.bottom; }
+    });
+    if (!bottom) { return; }
+    var cs = getComputedStyle(wrap);
+    var head = parseFloat(cs.getPropertyValue('--al-head-gap')) || 0;
+    var pull = parseFloat(wrap.style.getPropertyValue('--al-pull')) || 0;
+    var extra = wrap.getBoundingClientRect().top - bottom - head;
+    var next = Math.max(0, Math.round(pull + extra));
+    if (Math.abs(next - pull) > 1) { wrap.style.setProperty('--al-pull', next + 'px'); }
+  }
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(tighten, 150); });
+
+  // Bounded poll; keeps checking briefly so late member data lands.
+  var started = Date.now();
+  (function tick() {
+    var ok = apply();
+    if (Date.now() - started > 8000) { root.classList.add('is-ready'); return; }
+    setTimeout(tick, ok ? 600 : 150);
+  })();
+
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target && e.target.contains(root)) { lastSig = ''; apply(); }
+  });
+})();
+</script>
+
+</div>

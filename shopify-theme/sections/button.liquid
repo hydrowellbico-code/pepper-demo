@@ -1,0 +1,65 @@
+{{ 'section-button.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+#shopify-section-{{ section.id }} .btn-link-holder {
+	  background-color: {{ section.settings.background_color }};
+	  padding-top: {{ section.settings.padding_top }}px;
+	  padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+	@media screen and (max-width:749px){
+	#shopify-section-{{ section.id }} .btn-link-holder  {
+	  padding-top: {{ section.settings.padding_top_mobile }}px;
+	  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+	}
+	   .button-link-wrapper {
+	  justify-content: {{ section.settings.mobile_alignment }};
+	}
+	}
+{%- endstyle -%}
+	<div class="btn-link-holder">
+		<div class="button-link-wrapper page-width">
+			<a
+				{% if section.settings.button_link != blank %}
+					href="{{ section.settings.button_link }}"
+				{% endif %}
+				class="btn {{ section.settings.button_font }} btn__link"
+				title="{{ section.settings.button_label | escape }}"
+			>
+				{{ section.settings.button_label | escape }}
+			</a>
+		</div>
+	</div>
+
+{% schema %}
+{
+  "name": "Button",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "button_font", "label": "Button font",
+      "options": [
+        { "value": "abc-whyte-bold", "label": "ABC Whyte Bold" },
+        { "value": "abc-whyte-book", "label": "ABC Whyte Book" },
+        { "value": "moret-book", "label": "Moret Book" }
+      ],
+      "default": "abc-whyte-bold"
+    },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#ffffff" },
+    {
+      "type": "select", "id": "mobile_alignment", "label": "Mobile alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    { "type": "range", "id": "padding_top", "label": "Desktop top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Desktop bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Mobile top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Mobile bottom padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60 }
+  ],
+  "presets": [{ "name": "Button" }]
+}
+{% endschema %}

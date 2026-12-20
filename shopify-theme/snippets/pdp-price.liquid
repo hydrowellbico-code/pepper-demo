@@ -1,0 +1,57 @@
+{%- comment -%}
+  Product page price (same markup as the theme's price block on the PDP / sticky bar / ?view=price).
+  Params: product, variant (defaults to the selected or first available one), price_class (e.g. 'price--large')
+{%- endcomment -%}
+{%- liquid
+	assign target = variant | default: product.selected_or_first_available_variant
+	assign price = target.price
+	assign compare_at_price = target.compare_at_price
+	assign on_sale = false
+	assign pid = product.id | default: 'loyalty-product-id'
+	if compare_at_price > price
+		assign on_sale = true
+	endif
+-%}
+	<div
+		class="price price__holder {{ price_class }} "
+		data-price-format="$[x]"
+		data-info-price="{{ price }}"
+	>
+		<div class="price__container ">
+			{%- if on_sale %}
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+
+				<span
+					class="igPrice a-b-control price-item price-item--sale "
+					data-product-id="{{ pid }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="igPrice price-item price-item--sale hidden "
+					data-lion-price-for-product-id="{{ pid }}"
+					data-product-id="{{ pid }}"
+				>{{ price | money_without_trailing_zeros }}</span>
+
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ pid }}"
+				></span>
+
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+				<s data-product-id="{{ pid }}" class="igComparePrice price-item price-item--regular">{{ compare_at_price | money_without_trailing_zeros }}</s>
+			{%- else %}
+				<span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+				<span
+					class="igPrice price-item price-item--regular"
+					data-lion-price-for-product-id="{{ pid }}"
+					data-product-id="{{ pid }}"
+					{% if product.gift_card? %}
+						data-gift-card-price-gwp="{{ price | money_without_currency | remove: ',' }}"
+					{% endif %}
+				>{{ price | money_without_trailing_zeros }}</span>
+				<span
+					class="hidden loyalty-points-cart"
+					data-lion-points-for-product-id="{{ pid }}"
+				></span>
+			{%- endif -%}
+		</div>
+	</div>

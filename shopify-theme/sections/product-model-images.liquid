@@ -1,0 +1,97 @@
+{%- comment -%}
+  "See the fit in other sizes" carousel. Content comes from the product:
+    product.metafields.pepper.model_images          list.file_reference  (model photos, in order)
+    product.metafields.pepper.model_captions        list.single_line_text_field (one caption per photo, e.g. "Sarah is wearing 34B")
+    product.metafields.pepper.model_images_heading  single_line_text_field (optional, overrides the section heading)
+  Nothing is rendered when the product has no model images.
+{%- endcomment -%}
+{%- assign model_images = product.metafields.pepper.model_images.value -%}
+{%- if model_images != blank -%}
+{%- assign model_captions = product.metafields.pepper.model_captions.value -%}
+{%- assign heading = product.metafields.pepper.model_images_heading.value | default: section.settings.heading -%}
+
+
+<style>
+	#shopify-section-{{ section.id }} {
+		background-color: {{ section.settings.background_color }};
+		padding-top: {{ section.settings.padding_top }}px;
+		padding-bottom: {{ section.settings.padding_bottom }}px;
+	}
+
+	#shopify-section-{{ section.id }} * {
+		color: {{ section.settings.text_color }};
+	}
+</style>
+
+<div class="page-width model-images-container overflow-hidden  {{ section.settings.ab_test_class }}">
+	{% if heading != blank %}
+		<h2 class="moret-book text-center text-48 text-36-mobile ls-0 text-no-transform">
+			{{ heading | escape }}
+		</h2>
+	{% endif %}
+	<swiper-container
+		pagination="true"
+		slides-per-view="{{ section.settings.slides_per_view_mobile }}"
+		space-between="{{ section.settings.space_between }}"
+		pagination-clickable="true"
+
+	>
+		{% for image in model_images %}
+			{%- assign caption = model_captions[forloop.index0] -%}
+			<swiper-slide>
+				<picture class="rounded-4 overflow-hidden">
+					<source media="(max-width: 749px)" srcset="{{ image | image_url: width: 600 }}">
+					<img
+						loading="lazy"
+						src="{{ image | image_url: width: 600 }}"
+						alt="{{ image.alt | escape }}"
+						width="400"
+						height="400"
+					>
+				</picture>
+				{% if caption != blank %}
+					<p class="content abc-whyte-book text-18">{{ caption | escape }}</p>
+				{% endif %}
+			</swiper-slide>
+		{% endfor %}
+	</swiper-container>
+</div>
+
+<script defer>
+	var carousels = document.querySelectorAll('.model-images-container swiper-container');
+	carousels.forEach((carousel) => {
+		const params = {
+			breakpoints: {
+				749: {
+					slidesPerView: {{ section.settings.slides_per_view_desktop }},
+				},
+			},
+		};
+		Object.assign(carousel, params);
+		carousel.initialize();
+	});
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product model images",
+  "tag": "section",
+  "class": "product-model-images",
+  "settings": [
+    {"type": "paragraph", "content": "Photos and captions come from the product metafields pepper.model_images (list of files), pepper.model_captions (list of single line texts) and optionally pepper.model_images_heading. The section is hidden on products without model images."},
+    {"type": "text", "id": "heading", "label": "Default heading", "default": "See The Fit In Other Sizes"},
+    {"type": "color", "id": "background_color", "label": "Background color", "default": "#f9f8f4"},
+    {"type": "color", "id": "text_color", "label": "Text color", "default": "#202020"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40},
+    {"type": "text", "id": "slides_per_view_mobile", "label": "Slides per view (mobile)", "default": "1.8"},
+    {"type": "range", "id": "slides_per_view_desktop", "label": "Slides per view (desktop)", "min": 1, "max": 6, "step": 1, "default": 3},
+    {"type": "range", "id": "space_between", "label": "Space between slides", "min": 0, "max": 80, "step": 1, "unit": "px", "default": 37},
+    {"type": "text", "id": "ab_test_class", "label": "A/B test CSS class", "default": "control-group"}
+  ],
+  "enabled_on": {"templates": ["product"]},
+  "presets": [{"name": "Product model images"}]
+}
+{% endschema %}

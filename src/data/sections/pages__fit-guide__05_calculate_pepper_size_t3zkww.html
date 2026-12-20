@@ -1,0 +1,236 @@
+<section id="shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW" class="shopify-section calculate-pepper-size"><style data-shopify>#shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper{
+		    background-color: #f4f2ef;
+		}
+		#shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper{
+		    padding-top: 60px;
+		}
+
+		#shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper{
+		    padding-bottom: 72px;
+		}
+
+	       #shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper .main-heading-wrapper{
+	           font-size: 56px;
+	       }
+
+	@media screen and (max-width: 989px){
+	       #shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper{
+		    padding-top: 36px;
+	       }
+	          #shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper{
+		    padding-bottom: 36px;
+	       }
+		   #shopify-section-template--27830162686035__calculate_pepper_size_t3zKWW .calculate-size-wrapper .main-heading-wrapper{
+	           font-size: 36px;
+	       }
+	}</style>
+	<a class="scroll-to-section" id="size-calculator"> </a>
+
+
+
+
+<style>
+	.size-chart-modal .size-chart-description {
+		border-radius: var(--border-radius-8);
+	}
+
+	.size-chart-modal .calculate-size-wrapper .calculator-results.stealth,
+    .size-chart-modal .sizing-calculator-container .error-wrapper.stealth {
+        display: none;
+    }
+
+	.size-chart-modal sizing-calculator .sizing-calculator-container {
+		flex-direction: column;
+		gap: 40px;
+	}
+    .size-chart-modal sizing-calculator  .error-wrapper {
+         position: relative;
+    }
+	.size-chart-modal sizing-calculator .calculator-heading {
+		font-family: var(--font-family-abc-whyte-bold);
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper .button {
+		padding-top: 11px;
+		padding-bottom: 11px;
+		min-height: auto;
+	}
+	.size-chart-modal sizing-calculator .calculator-results {
+		flex-direction: row;
+		justify-content: space-between;
+		padding: 20px 0;
+		border: 0;
+		border-top: 1px solid var(--color-black);
+		border-radius: 0;
+	}
+	.size-chart-modal .calculate-size-wrapper .calculator-results.border-black {
+		border-bottom: 0;
+		border-left: 0;
+		border-right: 0;
+	}
+	.toggle-btns-wrapper > .toggle-inch.toggle-btn.active {
+		background-color: #747472;
+	}
+	.size-chart-modal .calculator-results .pepper-size-results-wrapper {
+		font-size: 16px;
+	}
+	.size-chart-modal sizing-calculator .step-wrapper,
+	.size-chart-modal sizing-calculator .pepper-results-shop-btn {
+		display: none;
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper {
+		gap: 40px;
+	}
+	.size-chart-modal sizing-calculator .calculator-fields-wrapper .field_wrapper input {
+		background-color: #f4f2ef;
+		padding: 18px;
+	}
+	.size-chart-modal .calculator-wrapper,
+	#size-chart-modal-content-template-calculator {
+		width: 100%;
+	}
+	#size-chart-modal-content-template-calculator {
+		margin-top: 56px;
+		max-width: 48%;
+	}
+	.size-chart-modal sizing-calculator .size-chart-modal-content-template-calculator,
+	.size-chart-modal sizing-calculator .calculate-inputs-wrapper,
+	.size-chart-modal sizing-calculator .calculator-results {
+		width: 100%;
+		max-width: 100%;
+	}
+</style>
+
+<div
+	class="calculate-size-wrapper large-page-width"
+>
+	<div class="section_container">
+		
+			<div class="main-heading-wrapper moret-book lh-12">
+				Calculate Your <br> Pepper Size
+			</div>
+		
+		<div class="calculator-wrapper">
+			<sizing-calculator data-variant="inch">
+				<div class="sizing-calculator-container">
+					<div class="calculate-inputs-wrapper">
+						<div class="calculator-heading-toggle-btns-wrapper">
+							
+								<div class="calculator-heading abc-whyte-book text-14 width-50">
+									Enter your measurements to calculate your size
+								</div>
+							
+							<div class="toggle-btns-wrapper">
+								<input
+									type="checkbox"
+									
+									id="toggleSwitchBtns"
+									class="toggle-switch-checkbox hidden"
+								>
+								<label for="toggleSwitchBtns" class="toggle-switch-label"></label>
+								<p class="abc-whyte-book toggle-btn toggle-inch text-12 fw-700 active">
+									IN
+								</p>
+								<p class="abc-whyte-book toggle-btn toggle-cm text-12 fw-700 ">
+									CM
+								</p>
+							</div>
+						</div>
+						
+							<div class="calculator-fields-wrapper">
+								<div class="calculator-input-fields-wrapper inch-variant active">
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">Step 1</div>
+										<input
+											class="ribcage-input"
+											type="number"
+											name="band-size-inch"
+											min="0"
+											max="120"
+											placeholder="Underbust Size (Ex 30)"
+										>
+									</div>
+
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">Step 2</div>
+										<input
+											class="bust-input"
+											type="number"
+											min="0"
+											max="120"
+											name="bust-size-inch"
+											placeholder="Bust Size (Ex 34.5)"
+										>
+									</div>
+								</div>
+
+								<div class="calculator-input-fields-wrapper cm-variant ">
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">Step 1</div>
+										<input
+											class="ribcage-input"
+											type="number"
+											min="0"
+											max="120"
+											name="band-size-cm"
+											placeholder="Underbust Size (Ex 63)"
+										>
+									</div>
+
+									<div class="field_wrapper">
+										<div class="step-wrapper abc-whyte-bold width-20 text-14">Step 2</div>
+										<input
+											class="bust-input"
+											type="number"
+											min="0"
+											max="120"
+											name="bust-size-cm"
+											placeholder="Bust Size (Ex 73)"
+										>
+									</div>
+								</div>
+
+								
+									<div class="get-results-wrapper">
+										<div class="step-wrapper stealth small-hide medium-hide abc-whyte-bold width-20 text-14">
+											Step 3
+										</div>
+										<div class="results-btn-wrapper">
+											<button class="calculator-get-results button">
+												GET MY SIZE
+											</button>
+										</div>
+									</div>
+								
+							</div>
+						
+					</div>
+					<div class="calculator-results mobile-hidden">
+						
+							<div class="result-title text-16 text-center"><p>Your Pepper size is:</p></div>
+						
+						<div class="results-container">
+							<div class="pepper-size-results-wrapper text-center abc-whyte-bold text-24 stealth">XXX</div>
+						</div>
+						<div class="pepper-results-shop-btn abc-whyte-book text-14 stealth">
+							<a
+								class="shop_my_size "
+								data-href="/collections/bras"
+								href="/collections/bras"
+							>
+								Shop Bras
+							</a>
+						</div>
+					</div>
+					
+						<div class="error-wrapper stealth">
+							<p>We currently do not offer this size. Please double check your measurements or reach out to our fit experts at <a href="mailto:pepsquad@wearpepper.com" title="mailto:pepsquad@wearpepper.com"><strong>pepsquad@wearpepper.com</strong></a><br/>						</p>
+						</div>
+					
+				</div>
+			</sizing-calculator>
+		</div>
+	</div>
+</div>
+
+
+</section>

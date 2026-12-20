@@ -1,0 +1,8 @@
+{%- comment -%}
+  Price wrapped for the Intelligems price test (control price shown, test price filled by the app).
+  Params: amount (cents), tag ('span' default | 's'), class
+{%- endcomment -%}
+<{{ tag | default: 'span' }} class="{{ class | default: 'price' }}">
+	<span class="price-a-b-control">{{ amount | money_without_trailing_zeros }}</span>
+	<span class="price-a-b-test hidden"></span>
+</{{ tag | default: 'span' }}>

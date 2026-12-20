@@ -1,0 +1,101 @@
+<section id="shopify-section-template--27830165078099__b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f" class="shopify-section product-model-images">
+
+
+
+<style>
+	#shopify-section-template--27830165078099__b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f {
+		background-color: #f9f8f4;
+		padding-top: 40px;
+		padding-bottom: 40px;
+	}
+
+	#shopify-section-template--27830165078099__b5f37a4c-a6ee-4b9a-a2bf-cccceed2348f * {
+		color: #202020;
+	}
+</style>
+
+<div class="page-width model-images-container overflow-hidden  control-group">
+	
+		<h2 class="moret-book text-center text-48 text-36-mobile ls-0 text-no-transform">
+			See the Fit On Other Sizes
+		</h2>
+	
+	<swiper-container
+		pagination="true"
+		slides-per-view="1.8"
+		space-between="37"
+		pagination-clickable="true"
+		
+	>
+		
+			
+			<swiper-slide>
+				<picture class="rounded-4 overflow-hidden">
+					<source media="(max-width: 749px)" srcset="/cdn/shop/files/AOL_UGC_Black_3cf3ac85-0063-474f-9857-ee4359bfc099.jpg">
+					<img
+						loading="lazy"
+						src="/cdn/shop/files/AOL_UGC_Black_3cf3ac85-0063-474f-9857-ee4359bfc099.jpg"
+						alt=""
+						width="400"
+						height="400"
+					>
+				</picture>
+				
+					<p class="content abc-whyte-book text-18">Sarah is wearing 34B</p>
+				
+			</swiper-slide>
+		
+			
+			<swiper-slide>
+				<picture class="rounded-4 overflow-hidden">
+					<source media="(max-width: 749px)" srcset="/cdn/shop/files/AOL_UGC_Sand.jpg">
+					<img
+						loading="lazy"
+						src="/cdn/shop/files/AOL_UGC_Sand.jpg"
+						alt=""
+						width="400"
+						height="400"
+					>
+				</picture>
+				
+					<p class="content abc-whyte-book text-18">Sara is wearing 32A</p>
+				
+			</swiper-slide>
+		
+			
+			<swiper-slide>
+				<picture class="rounded-4 overflow-hidden">
+					<source media="(max-width: 749px)" srcset="/cdn/shop/files/AOL_UGC_Black.jpg">
+					<img
+						loading="lazy"
+						src="/cdn/shop/files/AOL_UGC_Black.jpg"
+						alt=""
+						width="400"
+						height="400"
+					>
+				</picture>
+				
+					<p class="content abc-whyte-book text-18">Ashlee is wearing 36B</p>
+				
+			</swiper-slide>
+		
+	</swiper-container>
+</div>
+
+<script defer>
+	var carousels = document.querySelectorAll('.model-images-container swiper-container');
+	carousels.forEach((carousel) => {
+		const params = {
+			breakpoints: {
+				749: {
+					slidesPerView: 3,
+				},
+			},
+		};
+		Object.assign(carousel, params);
+		carousel.initialize();
+	});
+</script>
+
+
+</section>

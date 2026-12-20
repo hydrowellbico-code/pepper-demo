@@ -1,0 +1,104 @@
+{%- comment -%}
+	One item of the starter kit / bundle builder (sections/starter-kit-config.liquid).
+	Params: block, card_product, index (0-based line item index), kit_product, section_settings
+{%- endcomment -%}
+{%- assign card_variant = card_product.selected_or_first_available_variant -%}
+{%- assign card_final_sale = false -%}
+{%- if card_product.tags contains 'final_sale' -%}{%- assign card_final_sale = true -%}{%- endif %}
+
+<starter-kit-card class="starter-kit-card" {{ block.shopify_attributes }}>
+	<swiper-container class="gallery rounded-11" slidesPerView="1">
+		{% for media in card_product.media %}
+			<swiper-slide>
+				<img
+					loading="lazy"
+					src="{{ media.preview_image | image_url: width: 600 }}"
+					alt="{{ media.alt }}"
+					width="360"
+					height="360"
+				>
+			</swiper-slide>
+		{% endfor %}
+	</swiper-container>
+
+	<h3 class="product-title abc-whyte-bold text-18">{{ block.settings.title | default: card_product.title }}</h3>
+	<div
+		class="jdgm-widget jdgm-preview-badge text-14"
+		data-id="{{ card_product.id }}"
+		data-template="manual-installation"
+	>
+		{{ card_product.metafields.judgeme.badge }}
+	</div>
+	{%- if block.settings.description != blank %}
+		<p class="product-description text-16 ls-minus-001">{{ block.settings.description }}</p>
+	{%- endif %}
+
+	<span class="sold-out-message abc-whyte-bold">{{ section_settings.sold_out_message }}</span>
+
+	<product-swatches class="product-options" data-value="{{ section_settings.swatches_label }}">
+		<script type="application/json" id="data-json">
+			{
+				"collections": {{ block.settings.collections | json }},
+				"isStarterKit": true
+			}
+		</script>
+	</product-swatches>
+	<div class="final-sale-message-holder">
+		{%- if card_final_sale %}
+
+				<div class="final-sale-message text-12"><strong class="abc-whyte-bold">{{ section_settings.final_sale_title }}</strong> {{ section_settings.final_sale_text }} <a class="underline" href=" {{ section_settings.final_sale_link }}">{{ section_settings.final_sale_link_label }}</a></div>
+
+		{%- endif %}
+</div>
+
+	<div class="line-item-properties hidden">
+		{%- if card_final_sale %}
+
+<input id="line_item_prop_final_sale" type="hidden" name="items[{{ index }}]properties[Final Sale]" value="{{ section_settings.final_sale_property | escape }}" >
+
+		{%- endif %}
+	</div>
+
+	<input
+		type="hidden"
+		name="items[{{ index }}]id"
+		value="{{ card_variant.id }}"
+	>
+
+	<input
+		type="hidden"
+		name="items[{{ index }}]properties[_set_type]"
+		value="{{ section_settings.kit_type }}"
+	>
+
+	{% if section_settings.bundle_title != blank %}
+		<input
+			type="hidden"
+			name="items[{{ index }}]properties[_set_bundle_title]"
+			value="{{ section_settings.bundle_title | escape }}"
+		>
+	{% endif %}
+
+	{% if kit_product.url != blank %}
+		<input
+			type="hidden"
+			name="items[{{ index }}]properties[_set_bundle_link]"
+			value="{{ kit_product.url }}"
+		>
+	{% endif %}
+
+	{% if kit_product.handle != blank %}
+		<input
+			type="hidden"
+			name="items[{{ index }}]properties[_kit_bundle_handle]"
+			value="{{ kit_product.handle }}"
+		>
+	{% endif %}
+
+	<script type="application/json" id="variants-json">
+		{
+			"variants": {{ card_product.variants | json }},
+			"product_type": {{ card_product.type | json }}
+		}
+	</script>
+</starter-kit-card>
